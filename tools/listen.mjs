@@ -17,14 +17,14 @@ async function hear(name, act, ms, limit = -20) {
 await cdp('Page.navigate', { url: base + '/' }); await w(1500);
 const part = process.argv[4] || 'site', siteSound = async () => { await js(`document.querySelector('#sound').click()`); await w(1500); await js(`document.documentElement.style.scrollBehavior='auto'`); };
 if (part === 'site') {
-  await hear('turning sound on', `document.querySelector('#sound').click()`, 1800);
-  for (const n of ['tap', 'good', 'oops', 'doors', 'couple', 'flap', 'meow', 'depart', 'stop']) await hear(n, `(await import('/sound.js')).play('${n}')`, n === 'depart' || n === 'stop' ? 6000 : 1300);
+  await hear('turning sound on', `document.querySelector('#sound').click()`, 6000);
+  for (const n of ['tap', 'good', 'oops', 'doors', 'couple', 'flap', 'chime', 'depart', 'stop']) await hear(n, `(await import('/sound.js')).play('${n}')`, n === 'depart' || n === 'stop' ? 6000 : 1300);
 } else if (part === 'busy') {
   await siteSound();
   await hear('scrolling the whole page', `(async()=>{for(let i=0;i<150;i++){scrollBy(0,70);await new Promise(r=>setTimeout(r,45))}})()`, 7600);
   await hear('flinging up and down', `(async()=>{for(let i=0;i<60;i++){scrollBy(0,i%12<6?900:-900);await new Promise(r=>setTimeout(r,60))}})()`, 4500);
   await hear('at the crossing', `document.querySelector('.crossing').scrollIntoView({block:'center'})`, 4000);
-  await hear('pressing everything at once', `const {play}=await import('/sound.js');for(let i=0;i<12;i++){for(const n of ['doors','meow','good','couple','depart'])play(n);await new Promise(r=>setTimeout(r,110))}`, 5000);
+  await hear('pressing everything at once', `const {play}=await import('/sound.js');for(let i=0;i<12;i++){for(const n of ['doors','chime','good','couple','depart'])play(n);await new Promise(r=>setTimeout(r,110))}`, 5000);
   await hear('switching off mid-ride', `(async()=>{for(let i=0;i<25;i++){scrollBy(0,-90);await new Promise(r=>setTimeout(r,40))}document.querySelector('#sound').click()})()`, 2200);
   await js(`document.querySelector('#sound').click()`); await w(1600);
   await hear('switched off', `document.querySelector('#sound').click()`, 1200);

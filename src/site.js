@@ -12,7 +12,7 @@ const motion = $('#motion'), sound = $('#sound');
 const showMotion = () => { const s = still(); motion.setAttribute('aria-pressed', s); motion.hidden = reduce.matches; };
 motion.onclick = () => { root.classList.toggle('still'); store.set('kakueki-still', root.classList.contains('still') ? '1' : ''); showMotion(); fit(); pull(); move(); };
 reduce.addEventListener('change', showMotion); showMotion();
-sound.onclick = async () => { const on = !soundOn(); await setSound(on); sound.setAttribute('aria-pressed', on); if (on) play('chime'); };
+sound.onclick = async () => { const on = !soundOn(); await setSound(on); sound.setAttribute('aria-pressed', on); if (on) play('stop'); }; // a real train pulling in
 
 // Scrolling drives the trains
 const rides = $$('[data-ride]'), stops = $$('[data-stop]'), links = new Map($$('.stops a').map(a => [a.hash.slice(1), a])), consist = $('.consist'); let queued = false, last = scrollY, lastAt = performance.now();
@@ -66,7 +66,7 @@ toot.onclick = async () => {
 };
 const LINES = [['にゃあ！', 'Meow!', 'love'], ['日本語、楽しいよ。', 'Japanese is fun, you know.', 'happy'], ['電車が 大好き！', 'I love trains!', 'cheer'], ['おなかが すいたにゃ…', 'I’m hungry…', 'think'], ['いっしょに 行こう！', 'Let’s go together!', 'wave']]; let line = -1;
 function talk([a, b, m]) { $('#mike-says').replaceChildren(jp(a), el('small', {}, b)); mood($('#mike-mood'), 'm-' + m); }
-$('#mike').onclick = () => { talk(LINES[line = (line + 1) % LINES.length]); play('meow'); };
+$('#mike').onclick = () => { talk(LINES[line = (line + 1) % LINES.length]); };
 
 // Three questions
 const QS = [
