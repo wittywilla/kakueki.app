@@ -22,13 +22,14 @@ edit('app.js',
   ["'It goes to the owner of this server. You\\'ll see everything that\\'s sent.'", "'Opens GitHub in a new tab.'"]);
 // The demo plays its own recordings, and never the device's voice, so it sounds the same everywhere.
 edit('core.js',
-  ["player.src = '/api/tts?' + q;", "player.src = `voice/${(k => k[0] + '/' + k)(voiceKey(text + (kana ? '|' + kana : ''), role === 'B' ? 'B' : 'n'))}.mp3`; player.playbackRate = player.defaultPlaybackRate = setting('rate') * rate;"],
-  ['let vox = { voices: [], listen: false }, stopPlayer', "let vox = { voices: [{ id: 2, name: '四国めたん', credit: 'VOICEVOX:四国めたん' }], listen: false }, stopPlayer"],
-  ['  return speakDevice(text, opt);\n', '  return false;\n'],
-  ["if (r !== 'failed') return r; }", "if (r === 'failed') console.warn('No recording for: ' + text); return r === true; }"]);
-writeFileSync(join(out, 'core.js'), "import { voiceKey } from '../voice-key.js';\n" + readFileSync(join(out, 'core.js'), 'utf8'));
+  ["const lineAt = q => '/api/tts?' + q;", "const lineAt = q => { const k = voiceKey(q.get('text') + (q.get('kana') ? '|' + q.get('kana') : ''), Object.hasOwn(CAST, q.get('role') || '') ? q.get('role') : 'n'); return `voice/${k[0]}/${k}.mp3`; };"],
+  ['let vox = { voices: [], listen: false }, stopPlayer', "let vox = { voices: [{ id: 0, name: 'Kakueki', credit: CREDITS, recorded: true }], listen: false }, stopPlayer"],
+  ["if (r !== 'failed') return r;\n", "if (r !== 'failed') return r; console.warn('No recording for: ' + text);\n"]);
+writeFileSync(join(out, 'core.js'), "import { voiceKey } from '../voice-key.js';\nimport { CAST, CREDITS } from './cast.js';\n" + readFileSync(join(out, 'core.js'), 'utf8'));
 edit('manga-data.js', ['export const MANGA = ', 'const ALL = ']); writeFileSync(join(out, 'manga-data.js'), readFileSync(join(out, 'manga-data.js'), 'utf8') + "\nexport const MANGA = ALL.filter(m => m.level === 'N5');\n");
 
+// What the trips can say is worked out the same way for the website's recordings.
+writeFileSync(join(out, '../../tools/quest-lines.mjs'), '// Copied from the app by sync-app.mjs. Change it there.\n' + read('scripts/quest-lines.js'));
 const { loadContent, REFERENCE } = await import(pathToFileURL(join(from, 'server/content.js')).href), c = loadContent(join(out, 'none')), d = JSON.parse(c.json);
 d.stations = d.stations.filter(s => LINES.has(s.line)); const ids = new Set(d.stations.flatMap(s => s.items)); d.items = d.items.filter(i => ids.has(i.id)); d.journeys = d.journeys.filter(j => j.level <= 1);
 const here = new Set(d.journeys.map(j => j.id)); for (const j of d.journeys) if (j.next && !here.has(j.next)) delete j.next;

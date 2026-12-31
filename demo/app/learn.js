@@ -1,5 +1,6 @@
 // Builds questions for any item and runs lessons, reviews and tests with one player.
-import { h, add, fill, go, S, $app, shuffle, pick, card, known, record, dueCards, muted, speak, hush, sayBtn, speaker, jp, wordFace, setting, now, say, face, LINES } from './core.js';
+import { tripFor } from './stops.js';
+import { h, add, fill, go, S, $app, shuffle, pick, card, known, record, dueCards, silent, speak, hush, sayBtn, speaker, jp, wordFace, setting, now, say, face, LINES } from './core.js';
 import { arrival, doors } from './train.js';
 import { sfx, effectsOn } from './sound.js';
 import { closeTo, closeOrder } from './near.js';
@@ -36,6 +37,10 @@ export const M = {
   read: i => ({ title: 'Type the reading', prompt: () => big(i.word), accept: [i.kana], ime: true, kanaOnly: true, answer: i.kana, after: i.word, hint: i.en }),
   choose: i => ({ title: 'Choose the Japanese', prompt: () => h('div.cue', i.en), options: choices(i, x => x.en, x => h('span', wordFace(x)), x => x.kana !== i.kana), answer: i.word || i.phrase, after: say(i) }),
   write: i => ({ title: 'Type it in Japanese', prompt: () => h('div.cue', i.en), accept: S.content.items.filter(x => x.kind === i.kind && x.en === i.en).flatMap(x => [x.word || x.phrase, x.kana]), ime: true, answer: (i.word || i.phrase) + (hasKanji(i.word || i.phrase) ? `（${i.kana}）` : ''), after: say(i) }),
+  // Two gentler ways to type a word: copy it, then finish it from its first kana.
+  copy: i => ({ title: 'Type what you see', prompt: () => h('div', big(i.word || i.phrase, hasKanji(i.word || i.phrase) && i.kana), h('p.cue', i.en)), accept: [i.word || i.phrase, i.kana], ime: true, answer: i.kana, after: say(i) }),
+  finishIt: i => ({ title: 'Finish typing this word', prompt: () => h('div', h('div.cue', i.en), h('div.big.start', { lang: 'ja', 'aria-label': `Starts with ${i.kana[0]}, ${i.kana.length} kana` }, i.kana[0] + '○'.repeat(i.kana.length - 1))), accept: [i.word || i.phrase, i.kana], ime: true, hint: 'Type the whole word, including the part you can see.', answer: (i.word || i.phrase) + (hasKanji(i.word || i.phrase) ? `（${i.kana}）` : ''), after: say(i) }),
+  kanaWrite: i => ({ title: `Type "${i.romaji}" in ${i.script}`, prompt: () => h('div.cue', i.romaji), accept: S.content.items.filter(x => x.kind === 'kana' && x.script === i.script && x.romaji === i.romaji).map(x => x.char), ime: true, answer: i.char, after: i.char }),
   native: i => ({ title: 'How would someone in Tokyo say it?', prompt: () => h('div', h('div.cue', { lang: 'ja' }, i.plain), h('p.muted', i.en)), options: choices(i, x => x.phrase, x => h('span', wordFace(x)), x => x.phrase !== i.plain), answer: i.phrase, after: i.phrase, extra: i.note }),
   kanaType: i => ({ title: 'Type the sound in romaji', prompt: () => big(i.char), accept: [i.romaji, ...({ ji: ['zi', 'di'], zu: ['du'], wo: ['o'], shi: ['si'], chi: ['ti'], tsu: ['tu'], fu: ['hu'], n: ['nn'] }[i.romaji] || [])], answer: i.romaji, after: i.char }),
   kanaPick: i => ({ title: `Which one is "${i.romaji}"?`, prompt: () => h('div.cue', i.romaji), options: choices(i, x => x.romaji, x => h('span.jp.kbig', { lang: 'ja' }, x.char)), grid: true, answer: i.char, after: i.char }),
@@ -49,10 +54,10 @@ export const M = {
     const e = pick(i.examples), ans = /\{([^}]+)\}/.exec(e.jp)[1], [a, b] = e.jp.split(/\{[^}]+\}/);
     return { title: 'Fill in the gap', prompt: () => h('div', h('p.sentence', jp(a), h('span.gap', ' '), jp(b)), h('p.muted', e.en)), options: shuffle([{ t: ans, ok: true }, ...e.wrong.map(t => ({ t }))]).map(o => ({ node: jp(o.t), ok: o.ok })), answer: plain(e.jp), after: plain(e.jp), extra: i.en };
   },
-  // Typed grammar, for N3 and up. Kanji and kana both count.
-  typeGap: i => {
+  // Typed grammar. Kanji and kana both count. `help` lists the pieces to choose from.
+  typeGap: (i, { help } = {}) => {
     const e = pick(i.examples), ans = /\{([^}]+)\}/.exec(e.jp)[1], [a, b] = e.jp.split(/\{[^}]+\}/);
-    return { title: 'Type the missing part', prompt: () => h('div', h('p.sentence', jp(a), h('span.gap', ' '), jp(b)), h('p.muted', e.en)), check: t => sameText(ans, t) || sameText(e.jp, t), near: spelt(ans), ime: true, hint: `Use the pattern that means "${i.en}"`, answer: plain(ans), after: plain(e.jp), extra: plain(e.jp) };
+    return { title: 'Type the missing part', prompt: () => h('div', h('p.sentence', jp(a), h('span.gap', ' '), jp(b)), h('p.muted', e.en), help && h('p.wordlist', 'One of these: ', h('span', { lang: 'ja' }, shuffle([ans, ...e.wrong]).map(plain).join('、')))), check: t => sameText(ans, t) || sameText(e.jp, t), near: spelt(ans), ime: true, hint: `Use the pattern that means "${i.en}"`, answer: plain(ans), after: plain(e.jp), extra: plain(e.jp) };
   },
   typeSentence: i => {
     const e = pick(i.examples), full = e.jp.replace(/[{}]/g, ''), words = [...new Set(parseTokens(full).filter(t => hasKanji(t.surface)).map(t => t.lemma))];
@@ -80,16 +85,20 @@ export function buildQ(text, en, extra) {
   const comma = /、/.test(text), toks = parseTokens(text).filter(t => !t.punct), src = text.trim().split(/\s+/).filter(t => !parseTokens(t)[0].punct);
   return { title: 'Put the words in order', prompt: () => h('div.cue', en), tiles: src.map((s, i) => ({ s, t: toks[i]?.surface ?? plain(s) })), check: g => { const r = sameSentence(toks.map(t => t.surface), g); return comma && r === 'moved' ? false : r; }, nearly: g => closeOrder(toks.map(t => t.surface), g), answer: plain(text), after: plain(text), extra };
 }
-// Typing starts at N3, where people are ready to write their own Japanese. Settings can start it sooner or turn it off.
-const typing = i => { const t = setting('typing'); return t === 'always' ? i.kind !== 'kana' : t === 'advanced' && ['N3', 'N2', 'N1'].includes(i.level); };
-const typedGrammar = (i, firm) => pick(!firm ? [M.typeGap] : muted() ? [M.typeGap, M.typeSentence] : [M.typeGap, M.typeSentence, M.dictation])(i);
+// Typing turns up at every level, because it's a good way to remember. It starts with copying short words, and there's more of it, with less help, from level to level.
+export const RAMP = { N5: { share: .35, step: 0 }, N4: { share: .45, step: 1 }, N3: { share: .6, step: 2 }, N2: { share: .75, step: 3 }, N1: { share: .85, step: 4 } };
+const rampOf = i => RAMP[i.level] || (i.kind === 'kana' ? RAMP.N5 : RAMP.N4);
+const typing = i => { const t = setting('typing'); return t === 'always' || (t !== 'never' && Math.random() < rampOf(i).share); };
+// How much help a typed word comes with: copy it, finish it, or write it from nothing.
+export function typedWord(i, s = 0) { const { step } = rampOf(i), n = s > 4 || step >= 3 ? 2 : step >= 1 || s > 1 ? 1 : 0; return (n === 2 ? M.write : n === 1 && i.kana.length > 1 ? M.finishIt : M.copy)(i); }
+const typedGrammar = (i, firm) => { const { step } = rampOf(i); return !firm || step < 1 ? M.typeGap(i, { help: step < 2 && !firm }) : pick([M.typeGap, M.typeSentence, ...(silent() || step < 2 ? [] : [M.dictation])])(i); };
 export function question(item, skill = 'recognise', opt = {}) {
-  const c = card(item.id, skill), typed = typing(item) && !opt.easy, off = setting('typing') === 'never', firm = (c?.s || 0) > 4 && !opt.easy;
+  const c = card(item.id, skill), off = setting('typing') === 'never', typed = !off && !opt.easy && (opt.type || typing(item)), short = item.kana?.length <= 8, firm = (c?.s || 0) > 4 && !opt.easy;
   let q;
-  if (item.kind === 'vocab') q = skill === 'produce' ? ((firm || typed) && !off ? M.write : M.choose)(item) : pick(firm && !off && hasKanji(item.word) ? (muted() ? [M.meaning, M.read] : [M.meaning, M.hear, M.read]) : muted() ? [M.meaning] : [M.meaning, M.hear])(item);
-  else if (item.kind === 'phrase') q = skill === 'produce' ? (firm ? M.native : M.choose)(item) : pick(muted() ? [M.meaning] : [M.meaning, M.hear])(item);
-  else if (item.kind === 'kana') q = pick(firm ? [M.kanaType] : [M.kanaRead, M.kanaPick])(item);
-  else if (item.kind === 'kanji') q = pick(firm ? off ? [M.kanjiMeaning, M.kanjiRead] : [M.kanjiMeaning, M.kanjiRead, M.kanjiWord] : [M.kanjiMeaning, M.kanjiRead, M.kanjiPick])(item, opt);
+  if (item.kind === 'vocab') q = skill === 'produce' ? ((firm || typed) && !off ? typedWord(item, c?.s) : M.choose(item)) : pick(firm && !off && hasKanji(item.word) ? (silent() ? [M.meaning, M.read] : [M.meaning, M.hear, M.read]) : silent() ? [M.meaning] : [M.meaning, M.hear])(item);
+  else if (item.kind === 'phrase') q = skill === 'produce' ? (firm && Math.random() < .6 ? M.native(item) : typed && short ? typedWord(item, c?.s) : (firm ? M.native : M.choose)(item)) : pick(silent() ? [M.meaning] : [M.meaning, M.hear])(item);
+  else if (item.kind === 'kana') q = (typed ? pick(c && item.script === 'hiragana' ? [M.kanaType, M.kanaWrite] : [M.kanaType]) : firm ? M.kanaType : pick([M.kanaRead, M.kanaPick]))(item);
+  else if (item.kind === 'kanji') q = typed && c ? M.kanjiWord(item) : opt.type && kanjiWords(item).length ? { ...M.copy(kanjiWords(item)[0]), extra: `${item.char}: ${item.en}` } : pick(firm ? off ? [M.kanjiMeaning, M.kanjiRead] : [M.kanjiMeaning, M.kanjiRead, M.kanjiWord] : [M.kanjiMeaning, M.kanjiRead, M.kanjiPick])(item, opt);
   else if (typed && c && (firm || Math.random() < .5)) q = typedGrammar(item, firm);
   else q = pick(item.examples.some(e => parseTokens(e.jp.replace(/[{}]/g, '')).length > 3) ? [M.cloze, M.build] : [M.cloze])(item);
   return { ...q, item, skill };
@@ -227,11 +236,12 @@ export function startLesson(stationId, index) {
   let items = l.ids.map(id => S.items.get(id)); if (l.left && l.left < items.length) items = items.filter(i => !card(i.id));
   const steps = [], groups = []; for (let i = 0; i < items.length; i += 3) groups.push(items.slice(i, i + 3));
   for (const g of groups) { steps.push(...g.map(i => ({ teach: i }))); steps.push(...shuffle(g).map(i => i.kind === 'grammar' ? { ...M.cloze(i), item: i, skill: 'recognise' } : question(i, 'recognise', { easy: true }))); }
-  steps.push(...shuffle(items).map(i => i.kind === 'vocab' || i.kind === 'phrase' ? question(i, 'produce') : i.kind === 'grammar' ? { ...(typing(i) ? M.typeGap : M.build)(i), item: i, skill: 'recognise' } : question(i, 'recognise', { easy: true })));
+  const first = setting('typing') === 'never' ? null : pick(items); // every lesson has something to type
+  steps.push(...shuffle(items).map(i => i.kind === 'vocab' || i.kind === 'phrase' ? question(i, 'produce', { type: i === first }) : i.kind === 'grammar' ? { ...(i === first || typing(i) ? typedGrammar(i) : M.build(i)), item: i, skill: 'recognise' } : question(i, 'recognise', i === first ? { type: true } : { easy: true })));
   doors(() => play({ title: st.name, steps, back: '#/station/' + st.id, source: 'lesson', onDone: list => {
-    const left = nextLessons(st).some(x => x.left), on = nextStop(st.line);
+    const left = nextLessons(st).some(x => x.left), on = nextStop(st.line), trip = tripFor(st.id);
     const more = left ? h('button.btn.main.wide', { onclick: () => startLesson(st.id) }, 'Next lesson') : on ? h('a.btn.main.wide', { href: '#/station/' + on.id, onclick: () => callStop(on) }, h('span', 'Next stop: ', h('span', { lang: 'ja' }, on.jp))) : null;
-    summary({ title: left ? 'Lesson complete' : `You've finished ${st.name}`, jpTitle: left ? 'つぎは' : '到着', mood: left ? null : 'proud', list: list.filter(r => r.skill === 'recognise'), more: [more], back: '#/station/' + st.id, talk: true });
+    summary({ title: left ? 'Lesson complete' : `You've finished ${st.name}`, jpTitle: left ? 'つぎは' : '到着', mood: left ? null : 'proud', list: list.filter(r => r.skill === 'recognise'), more: [more, trip && h('a.btn.wide.trip', { href: trip.href }, h('small', 'Try it out'), trip.about)], back: '#/station/' + st.id, talk: true });
   } }));
 }
 export function startReview(limit = 25) {

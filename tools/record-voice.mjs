@@ -1,10 +1,11 @@
 // Records everything the demo can say, with VOICEVOX running on this computer. Only new lines are recorded.
+// The demo's clips are 32 kbps to keep the website small. Full-quality ones come from the app's scripts/record-voice.js.
 //   node tools/record-voice.mjs [--list] [--engine http://127.0.0.1:50021]
 import { execFile } from 'node:child_process'; import { promisify } from 'node:util';
-import { existsSync, mkdirSync, readFileSync, readdirSync, unlinkSync, writeFileSync } from 'node:fs'; import { dirname, join } from 'node:path'; import { fileURLToPath } from 'node:url';
-import { parseTokens, plain } from '../demo/app/text.js'; import { QUESTS, GOODS } from '../demo/app/quests.js'; import { MANGA } from '../demo/app/manga-data.js'; import { conjugate, FORMS } from '../demo/app/conj.js'; import { LINES_ON_BOARD, nextStopText } from '../demo/app/announce.js'; import { voiceKey } from '../demo/voice-key.js';
+import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, unlinkSync, writeFileSync } from 'node:fs'; import { dirname, join } from 'node:path'; import { fileURLToPath } from 'node:url';
+import { parseTokens, plain } from '../demo/app/text.js'; import { QUESTS, FARES, GOODS } from '../demo/app/quests.js'; import { MANGA } from '../demo/app/manga-data.js'; import { conjugate, FORMS } from '../demo/app/conj.js'; import { LINES_ON_BOARD, nextStopText } from '../demo/app/announce.js'; import { voiceKey } from '../demo/voice-key.js'; import { CAST, ROLE } from '../demo/app/cast.js'; import { questLines } from './quest-lines.mjs';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..'), OUT = join(root, 'demo/voice'), J = f => JSON.parse(readFileSync(join(root, 'demo/app', f), 'utf8')), run = promisify(execFile);
-const args = process.argv.slice(2), engine = args.includes('--engine') ? args[args.indexOf('--engine') + 1] : 'http://127.0.0.1:50021', VOICES = { n: 2, B: 11 }; // 四国めたん, 玄野武宏
+const args = process.argv.slice(2), engine = args.includes('--engine') ? args[args.indexOf('--engine') + 1] : 'http://127.0.0.1:50021', VOICES = Object.fromEntries(Object.entries(CAST).map(([k, [id]]) => [k, id]));
 const c = J('content.json'), exams = J('exams.json').N5, lines = new Map(), byWord = new Map(c.items.filter(i => i.word).map(i => [i.word, i])), ja = s => /[ぁ-ヶ一-龠]/.test(s || '');
 // what: the text as spoken. read: how it should sound, where the course says. src: the same with readings marked.
 const put = (text, { read, src, who = 'n', kana } = {}) => { if (!ja(text)) return; const k = voiceKey(text + (kana ? '|' + kana : ''), who); if (!lines.has(k)) lines.set(k, { text: text.trim(), read, src, who, kana }); };
@@ -14,28 +15,21 @@ for (const i of c.items) {
   else if (i.kind === 'grammar') for (const e of i.examples) marked(e.jp); else put(i.word || i.phrase, { read: i.kana });
 }
 for (const j of c.journeys) for (const s of Object.values(j.scenes)) for (const l of s.steps) { if (l.jp) marked(l.jp); for (const o of l.choices || []) marked(o.jp); }
-for (const m of MANGA) { const all = [...m.panels, ...(m.pick?.options || m.pick || []).flatMap?.(o => o.panels || []) || []]; for (const p of all) for (const l of p.say || []) marked(l[2]); for (const o of m.pick?.options || (Array.isArray(m.pick) ? m.pick : [])) if (o.jp) marked(o.jp); }
+for (const m of MANGA) { const all = [...m.panels, ...(m.pick?.options || m.pick || []).flatMap?.(o => o.panels || []) || []]; for (const p of all) for (const l of p.say || []) marked(l[2], ROLE[l[1]]); for (const o of m.pick?.options || (Array.isArray(m.pick) ? m.pick : [])) if (o.jp) marked(o.jp); }
 for (const q of Array.isArray(exams) ? exams : Object.values(exams).flat()) for (const l of q.script || []) put(l.text, { who: l.voice === 'B' ? 'B' : 'n' });
 for (const q of (Array.isArray(exams) ? exams : Object.values(exams).flat()).filter(q => q.spokenOptions)) q.options.forEach((o, i) => put(`${['いち', 'に', 'さん', 'よん'][i]}。${o}`));
 for (const [a] of [['赤い'], ['青い'], ['緑の'], ['黄色い'], ['白い'], ['黒い'], ['茶色の']]) put(`${a}電車に乗ってください。`);
-for (const t of ['いってらっしゃい', '次は、各駅。各駅です。', 'こんにちは', 'あ', 'ちょうどですね。ありがとうございます。']) put(t);
+for (const t of ['いってらっしゃい', '次は、各駅。各駅です。', 'こんにちは', 'あ']) put(t);
 for (const g of Object.values(GOODS)) marked(g[0]);
 // Announcements and prices the games make up as they go
 for (let h = 5; h <= 12; h++) for (const m of [0, 5, 10, 15, 20, 30, 40, 45, 50]) put(`次の電車は、${h}時${m === 30 ? '半' : m ? m + '分' : ''}です。`);
 for (let p = 1; p <= 14; p++) put(`電車は${p}番線から出ます。`); for (let n = 12; n <= 98; n++) for (const x of [10, 100]) put(`${n * x}円になります。`);
-for (let n = 10; n <= 2500; n += 10) put(`お会計は${n}円です。`); for (let n = 10; n <= 1000; n += 10) put(`${n}円のお返しです。`);
 const toKata = s => s.replace(/[ぁ-ゖ]/g, x => String.fromCharCode(x.charCodeAt(0) + 96));
 for (const p of c.pitch || []) { const b = [...toKata(p.kana + 'が')]; b.splice(p.accent || b.length, 0, "'"); put(p.word + 'が', { kana: b.join('') }); }
-// Each quest is played many times by an imaginary visitor who answers at random, to hear every line in it.
-const rnd = a => a[Math.random() * a.length | 0];
-for (const q of QUESTS) for (let k = 0; k < 1500; k++) { const base = {
-  pick: rnd, shuffle: a => [...a].sort(() => Math.random() - .5), chance: p => Math.random() < p, say: async (w, t) => marked(t), choose: async (p, o) => { const x = rnd(o); if (/[ぁ-ヶ]/.test(x.jp)) marked(x.jp); return x.value ?? x.v ?? x; },
-  shop: async ({ list, shelf, sale }) => { const items = Math.random() < .5 ? [...list] : shelf.filter(() => Math.random() < .35); if (!items.length) items.push(shelf[0]); return { items, total: items.reduce((a, x) => a + GOODS[x][2] / (x === sale ? 2 : 1), 0), sale }; },
-  pay: async () => rnd(['ic', 'exact', 'change']), board: async t => { const g = rnd(t); return g.track; }, blank: async (p, t, o, a) => { marked(t.replace('＿＿', a)); return Math.random() < .5; } };
-  await q.play(new Proxy(base, { get: (o, n) => o[n] ?? (async () => undefined) })).catch(e => { if (!k) console.log(q.id, e.message); }); }
+await questLines({ QUESTS, FARES, GOODS, ROLE, put, marked });
 // Switch the track has its own sentences, written with the particle in braces.
 const track = /^const P = (\[.*\]);$/m.exec(readFileSync(join(root, 'demo/app/games.js'), 'utf8')); if (!track) throw new Error('No sentences found for Switch the track'); for (const [t] of new Function('return ' + track[1])()) { const x = t.replace(/[{}]/g, ''); put(x, { read: x.replace(/ /g, '') }); }
-for (let p = 1; p <= 14; p++) put(`${p}番線`);
+for (let p = 1; p <= 14; p++) { put(`${p}番線`); put(`${p}番線で待ちます。`); }
 const { STOPS } = await import('../src/page.mjs'); for (const [, jp] of STOPS) put(nextStopText(jp)); // the front page's stops
 for (const [src] of LINES_ON_BOARD) marked(src); for (const st of c.stations) put(nextStopText(st.jp));
 const BASIC = ['polite', 'politeNeg', 'te', 'past', 'neg', 'want', 'adjNeg', 'adjPast', 'adjTe', 'adjAdv']; // the forms the demo's verb workshop asks for
@@ -60,10 +54,10 @@ async function record(key, l) {
     if (best) q = best; else odd.push([l.text, l.read, heard(q)].join('  '));
   }
   const wav = Buffer.from(await (await post('/synthesis', { speaker: id }, q)).arrayBuffer()); mkdirSync(dirname(file), { recursive: true });
-  const p = run('ffmpeg', ['-v', 'error', '-y', '-i', 'pipe:0', '-af', 'alimiter=limit=0.5:level=false', '-ar', '24000', '-ac', '1', '-b:a', '40k', '-map_metadata', '-1', file]); p.child.stdin.end(wav); await p; return true;
+  const p = run('ffmpeg', ['-v', 'error', '-y', '-i', 'pipe:0', '-af', 'volume=6dB,alimiter=limit=0.7:level=false', '-ar', '24000', '-ac', '1', '-b:a', '32k', '-write_xing', '0', '-id3v2_version', '0', '-map_metadata', '-1', '-f', 'mp3', file + '.part']); p.child.stdin.end(wav); await p; renameSync(file + '.part', file); return true;
 }
 const jobs = [...lines], total = jobs.length; let made = 0, n = 0, failed = 0;
 await Promise.all([0, 1, 2].map(async () => { for (let j; (j = jobs.shift());) { try { if (await record(...j)) made++; } catch (e) { failed++; console.log('failed', j[1].text, e.message); } if (!(++n % 500)) console.log(`${n} of ${total}`); } }));
 let gone = 0; if (!failed) for (const d of readdirSync(OUT, { withFileTypes: true })) if (d.isDirectory()) for (const f of readdirSync(join(OUT, d.name))) if (!lines.has(f.replace('.mp3', ''))) { unlinkSync(join(OUT, d.name, f)); gone++; }
-writeFileSync(join(OUT, 'README.md'), '# Voice\n\nMade with VOICEVOX by tools/record-voice.mjs. These recordings are **not** covered by the rest of the repository\'s licenses. Use them under the terms of [VOICEVOX and each voice](https://github.com/VOICEVOX/voicevox_vvm/blob/main/TERMS.txt), and credit them:\n\n- VOICEVOX:四国めたん\n- VOICEVOX:玄野武宏\n');
+writeFileSync(join(OUT, 'README.md'), '# Voice\n\nMade with VOICEVOX by tools/record-voice.mjs. These recordings are **not** covered by the rest of the repository\'s licenses. Use them under the terms of [VOICEVOX and each voice](https://github.com/VOICEVOX/voicevox_vvm/blob/main/TERMS.txt), and credit them:\n\n' + Object.values(CAST).map(([, n]) => `- VOICEVOX:${n}\n`).join(''));
 if (odd.length) console.log(`${odd.length} readings to check by hand:\n` + odd.join('\n')); console.log(`Recorded ${made}, already had ${total - made - failed}, removed ${gone}, failed ${failed}.`); process.exitCode = failed ? 1 : 0;

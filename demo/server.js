@@ -2,21 +2,24 @@
 import { review } from './app/srv-fsrs.js';
 import { progress } from './app/srv-progress.js';
 import { strip, grade } from './app/srv-exam.js';
+import { CREDITS } from './app/cast.js';
 import { EARN, SHOP, MILESTONES, GOAL, GOAL_POINTS } from './app/shop.js';
 
-const KEY = 'kakueki-demo-1', DAY = 864e5, real = window.fetch.bind(window), pad = n => String(n).padStart(2, '0'), dayOf = t => { const d = new Date(t); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+const KEY = 'kakueki-demo-2', DAY = 864e5, real = window.fetch.bind(window), pad = n => String(n).padStart(2, '0'), dayOf = t => { const d = new Date(t); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
 const file = async f => (await real(new URL('./app/' + f, import.meta.url))).json(); let content, exams, db;
+// The first version of the demo came with made-up progress, so that's cleared away.
 // The voice starts on. An earlier version of the demo switched it off for everyone, so that is undone once; after that, whatever the person chooses is kept.
-try { if (!localStorage.getItem('kk-demo-voice')) { localStorage.removeItem('kk-mute'); localStorage.setItem('kk-demo-voice', '1'); } } catch {}
+try { localStorage.removeItem('kakueki-demo-1'); if (!localStorage.getItem('kk-demo-voice')) { localStorage.removeItem('kk-mute'); localStorage.setItem('kk-demo-voice', '1'); } } catch {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch {} };
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } };
 
-// Someone a couple of weeks in: the kana, and the first few stops of N5.
-function sample() {
-  const now = Date.now(), d = { cards: {}, reviews: [], wallet: {}, journeys: {}, scenes: {}, writing: {}, exams: [], settings: { tour: true, level: 'N5', line: 'N5', theme: 'light', course: content.course.version } };
-  let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647, stops = [...content.stations.filter(s => s.line === 'KANA'), ...content.stations.filter(s => s.line === 'N5').slice(0, 3)];
-  stops.forEach((s, k) => s.items.forEach(item => { let t = 12 * (1 - k / stops.length) + .3 + rnd() * .3, gap = 1.1, c = null; while (t > .2) { const ts = Math.round(now - t * DAY), rating = rnd() < .08 ? 1 : 3; d.reviews.push([ts, c ? 0 : 1, rating]); c = review(c, rating, ts); t -= gap; gap *= 2.4; } if (c) d.cards[item + '\nrecognise'] = { item, skill: 'recognise', ...c, due: Math.max(c.due, now + (rnd() < .06 ? -1 : 1) * DAY * .5) }; }));
-  d.reviews.sort((a, b) => a[0] - b[0]); for (let i = 1; i <= 6; i++) d.wallet['tap:' + dayOf(now - i * DAY)] = EARN.tap; return d;
+// Everyone starts with nothing on record. Saying what you know already only marks those stops as known, the way the real app's level check does.
+const KNOWS = { zero: () => false, hiragana: s => s.line === 'KANA' && s.items.every(id => content.items.find(i => i.id === id)?.script === 'hiragana'), kana: s => s.line === 'KANA', some: (s, n, half) => s.line === 'KANA' || (s.line === 'N5' && n < half), n5: s => ['KANA', 'N5'].includes(s.line) };
+export const started = async () => { await files; return !!load(); };
+export async function begin(level) {
+  await files; const n5 = content.stations.filter(s => s.line === 'N5');
+  db = { cards: {}, reviews: [], wallet: {}, journeys: {}, scenes: {}, writing: {}, exams: [], settings: { tour: true, level: 'N5', line: { zero: 'KANA', hiragana: 'KANA', n5: 'EK' }[level] || 'N5', course: content.course.version } };
+  API.known({ items: content.stations.filter(s => KNOWS[level](s, n5.indexOf(s), n5.length / 2)).flatMap(s => s.items) }); save(); go();
 }
 const cards = () => Object.values(db.cards), credit = (k, n) => { if (!(k in db.wallet)) db.wallet[k] = n; };
 const wallet = () => { const w = Object.entries(db.wallet), keys = p => w.filter(([k]) => p.test(k)).map(([k]) => k.split(':')[1]); return { points: db.reviews.length * EARN.answer + Object.keys(db.journeys).length * EARN.journey + db.exams.length * EARN.exam + w.reduce((a, [, n]) => a + n, 0), owned: keys(/^(buy|gift):/), goals: keys(/^goal:/), taps: keys(/^tap:/) }; };
@@ -39,11 +42,11 @@ const API = {
   buy(b) { const t = SHOP.find(x => x.id === b.id), w = wallet(); if (t.days && !w.owned.includes(t.id)) throw new Fail(400, `You'll get this after studying for ${t.days} days.`); if (!w.owned.includes(t.id) && t.price) { if (w.points < t.price) throw new Fail(400, `You need ${t.price - w.points} more points.`); credit('buy:' + t.id, -t.price); } db.settings[t.type] = t.id; return { wallet: wallet(), settings: db.settings }; },
   settings: b => Object.assign(db.settings, b),
   journeys(b) { const j = db.journeys[b.id], better = !j || b.score * Math.max(j.total, 1) >= j.best * Math.max(b.total, 1); db.journeys[b.id] = { best: better ? b.score : j.best, total: better ? b.total : j.total, times: (j?.times || 0) + 1 }; return { ok: true }; },
-  voices: () => ({ voices: [{ id: 2, name: '四国めたん', credit: 'VOICEVOX:四国めたん, VOICEVOX:玄野武宏' }], listen: false }), // recorded: see tools/record-voice.mjs
+  voices: () => ({ voices: [{ id: 0, name: 'Kakueki', credit: CREDITS, recorded: true }], listen: false }), // recorded: see tools/record-voice.mjs
   exam(b, url) { if (!b) return { questions: (exams[url.searchParams.get('level')] || []).map(strip) }; const ids = new Set(b.ids), r = grade(b.level, exams[b.level].filter(x => ids.has(x.id)), b.answers || {}); db.exams.unshift({ id: Date.now(), level: b.level, ts: Date.now(), seconds: b.seconds, right: r.right, count: r.count, estimate: r.estimate, missed: r.detail.filter(x => !x.ok).map(x => x.id) }); return r; },
   export: () => db,
 };
-const ready = (async () => { [content, exams] = await Promise.all([file('content.json'), file('exams.json')]); db = load() || sample(); save(); })();
+const files = Promise.all([file('content.json'), file('exams.json')]).then(x => { [content, exams] = x; }); let go; const ready = new Promise(r => { go = r; }); files.then(() => { if ((db = load())) go(); });
 window.fetch = async (input, init = {}) => {
   const url = new URL(typeof input === 'string' ? input : input.url, location.href);
   if (url.pathname.startsWith('/strokes/')) return real(new URL('./app' + url.pathname, import.meta.url));

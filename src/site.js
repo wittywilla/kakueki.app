@@ -15,12 +15,14 @@ reduce.addEventListener('change', showMotion); showMotion();
 sound.onclick = async () => { const on = !soundOn(); await setSound(on); sound.setAttribute('aria-pressed', on); if (on) play('stop'); }; // a real train pulling in
 
 // Scrolling drives the trains
-const rides = $$('[data-ride]'), stops = $$('[data-stop]'), links = new Map($$('.stops a').map(a => [a.hash.slice(1), a])), consist = $('.consist'); let queued = false, last = scrollY, lastAt = performance.now();
+const rides = $$('[data-ride]'), stops = $$('[data-stop]'), links = $$('.stops a, .line a').map(a => [a, a.hash.slice(1)]), consist = $('.consist'); let queued = false, last = scrollY, lastAt = performance.now();
 function move() {
   queued = false; const vh = innerHeight, y = scrollY, t = performance.now(), mid = y + Math.min(y, vh * .4);
   const tops = stops.map(s => s.offsetTop), end = root.scrollHeight - vh; let i = tops.findLastIndex(v => v <= mid); if (i < 0) i = 0; if (y >= end - 2) i = stops.length - 1;
-  const next = tops[i + 1], part = next ? Math.min(1, Math.max(0, (mid - tops[i]) / (next - tops[i]))) : 0; root.style.setProperty('--trip', ((i + part) / (stops.length - 1)).toFixed(4));
-  links.forEach((a, id) => { const on = id === stops[i].id; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
+  // The little train reaches a stop just as that part of the page arrives under the bar.
+  const bar = $('.top').offsetHeight + 8, at = tops.map((v, k) => k ? Math.min(v - bar, end) : 0); let k = at.findLastIndex(v => v <= y + 1); if (k < 0) k = 0;
+  const part = k < at.length - 1 ? Math.min(1, Math.max(0, (y - at[k]) / Math.max(1, at[k + 1] - at[k]))) : 0; root.style.setProperty('--trip', ((k + part) / (stops.length - 1)).toFixed(4));
+  links.forEach(([a, id]) => { const on = id === stops[i].id; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
   for (const r of rides) { const b = r.getBoundingClientRect(), p = r.id ? Math.min(1, Math.max(0, (vh - b.top) / (vh * 1.1))) : Math.min(1, Math.max(0, (vh * .92 - b.top) / (vh * .82 + b.height * .6))); if (b.bottom > -200 && b.top < vh + 200) r.style.setProperty('--p', still() ? .5 : p.toFixed(4)); if (r.classList.contains('crossing')) { const down = p > .06 && p < .94 && b.bottom > 0 && b.top < vh; r.classList.toggle('down', down); bell(down && !still()); } }
   ride(Math.min(1, Math.abs(y - last) / Math.max(16, t - lastAt) / 2.2)); last = y; lastAt = t;
 }
@@ -44,7 +46,7 @@ consist.addEventListener('scroll', () => { if (far && Math.abs(consist.scrollLef
 addEventListener('scroll', pull, { passive: true }); for (const e of ['resize', 'load']) addEventListener(e, () => { fit(); pull(); }); reduce.addEventListener('change', fit); document.fonts?.ready.then(fit); fit(); pull();
 addEventListener('scroll', queue, { passive: true }); addEventListener('resize', queue); addEventListener('load', queue); move();
 consist.addEventListener('scroll', () => consist.style.setProperty('--roll', still() ? '0deg' : consist.scrollLeft * 1.5 + 'deg'), { passive: true });
-$$('.stops a').forEach(a => a.addEventListener('click', () => call(a.dataset.say)));
+$$('.stops a, .line a[data-say]').forEach(a => a.addEventListener('click', () => call(a.dataset.say)));
 const watch = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('off', !e.isIntersecting)), { rootMargin: '120px' }); [...stops, ...rides].forEach(x => watch.observe(x));
 
 // Doors close on the way to the demo. A new tab or a modified click is left alone.

@@ -1,5 +1,5 @@
 // The stand-in server goes in first, then the real app starts.
-import { reset } from './server.js';
+import { reset, started } from './server.js';
 import { leave, openDoors } from '/doors.js';
 document.getElementById('demo-reset').onclick = () => { reset(); location.hash = ''; location.reload(); };
 if (window.top !== window) document.documentElement.classList.add('framed');
@@ -12,8 +12,10 @@ document.addEventListener('click', e => {
   if (muted()) { setMuted(false); show(); toast('Sound is on. You can turn it off in Settings.'); }
 }, true);
 show();
+document.querySelector('#demo-bar a').addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return; e.preventDefault(); leave('/'); });
+const ready = async () => { await Promise.race([document.fonts?.ready, new Promise(r => setTimeout(r, 500))]); requestAnimationFrame(() => setTimeout(openDoors, 120)); };
+if (!await started()) { const { choose } = await import('./choose.js'), chosen = choose(); await ready(); await chosen; scrollTo(0, 0); }
 await import('./app/app.js');
 // The doors stay closed until there's something to see behind them.
 for (let i = 0; i < 200 && document.querySelector('#app .boot'); i++) await new Promise(r => setTimeout(r, 25));
-await Promise.race([document.fonts?.ready, new Promise(r => setTimeout(r, 500))]); requestAnimationFrame(() => setTimeout(openDoors, 120));
-document.querySelector('#demo-bar a').addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return; e.preventDefault(); leave('/'); });
+ready();

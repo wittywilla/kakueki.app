@@ -3,13 +3,13 @@ import { muted } from './core.js';
 // Everything passes through here on its way to the speakers. Deep rumble is taken out, sounds that pile up are held down, and nothing can ever go past the ceiling.
 const CEILING = .3;
 function guard(c, level) {
-  const into = c.createGain(), cut = [0, 1].map(() => { const f = c.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 120; f.Q.value = .7; return f; }), hold = c.createDynamicsCompressor(), trim = c.createGain(), cap = c.createWaveShaper(), end = c.createGain();
+  const into = c.createGain(), cut = [0, 1].map(() => { const f = c.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 120; f.Q.value = .7; return f; }), hold = c.createDynamicsCompressor(), trim = c.createGain(), cap = c.createWaveShaper(), low = c.createGain(), end = c.createGain();
   into.gain.value = level; hold.threshold.value = -26; hold.knee.value = 8; hold.ratio.value = 12; hold.attack.value = .003; hold.release.value = .2; trim.gain.value = .4; // the browser's compressor turns everything up by itself, so this turns it back down
   cap.curve = Float32Array.from({ length: 2049 }, (_, i) => { const x = i / 1024 - 1; return CEILING * Math.tanh(x / CEILING); });
-  into.connect(cut[0]).connect(cut[1]).connect(hold).connect(trim).connect(cap).connect(end).connect(c.destination); return { into, end };
+  into.connect(cut[0]).connect(cut[1]).connect(hold).connect(trim).connect(cap).connect(low).connect(end).connect(c.destination); return { into, low, end };
 }
-const LEVEL = .3;
-let ctx = null, out = null, end = null, recent = new Map(), live = [], bg = null, noiseBuf = null;
+const LEVEL = .3, UNDER = .13; // UNDER: how much is left of every sound while someone speaks
+let ctx = null, out = null, low = null, end = null, talking = false, recent = new Map(), live = [], bg = null, noiseBuf = null;
 export const effectsOn = () => { try { return !muted() && localStorage.getItem('kk-sfx') !== '0'; } catch { return !muted(); } };
 export const effectsWanted = () => { try { return localStorage.getItem('kk-sfx') !== '0'; } catch { return true; } };
 export const setEffects = on => { try { localStorage.setItem('kk-sfx', on ? '1' : '0'); } catch {} if (!on) ambience(null); };
@@ -62,7 +62,7 @@ export const BEDS = {
 };
 function ready() {
   if (!effectsOn()) return false;
-  try { ctx ||= new (window.AudioContext || window.webkitAudioContext)(); if (!out) ({ into: out, end } = guard(ctx, LEVEL)); wake(); fetchClips(); return true; } catch { return false; }
+  try { ctx ||= new (window.AudioContext || window.webkitAudioContext)(); if (!out) { ({ into: out, low, end } = guard(ctx, LEVEL)); low.gain.value = talking ? UNDER : 1; } wake(); fetchClips(); return true; } catch { return false; }
 }
 // Recordings: [file, loudness, seconds to play, seconds to fade out, where to start]. Until one has loaded, or if it can't, the generated sound plays instead.
 const CLIPS = { arrive: ['stop', .8, 6, 2.5, 4], leave: ['depart', .8, 12, 4], train: ['ride', .55] }, loaded = new Map();
@@ -90,10 +90,18 @@ export function ambience(name) {
   const real = clip(name, g); if (real) { bg = { g, nodes: [real, name === 'train' && clip('leave', g)].filter(Boolean), timer: 0 }; return; }
   bg = { g, nodes: b.bed(ctx, g), timer: setInterval(() => ctx.state === 'running' && !document.hidden && b.event(ctx, g, ctx.currentTime + .05), b.every * 1000) };
 }
+// Voices come first: everything else drops quickly when a line starts, and comes back slowly after it.
+document.addEventListener('kk-voice', e => { talking = e.detail; if (low) { low.gain.cancelScheduledValues(ctx.currentTime); low.gain.setTargetAtTime(talking ? UNDER : 1, ctx.currentTime, talking ? .04 : .5); } });
 document.addEventListener('visibilitychange', () => { if (!ctx || !end) return; if (document.hidden) rest(); else if (effectsOn()) wake(); });
 // Renders a sound without playing it, so its loudness can be checked in silence.
 export async function measure(name, secs = 3) {
   const c = new OfflineAudioContext(1, 44100 * secs, 44100), g = c.createGain(); g.gain.value = LEVEL; g.connect(c.destination); const saved = noiseBuf; noiseBuf = null;
   if (FX[name]) FX[name](c, g, .01); else { BEDS[name].bed(c, g); for (let t = .1; t < secs; t += BEDS[name].every) BEDS[name].event(c, g, t); }
   const d = (await c.startRendering()).getChannelData(0); noiseBuf = saved; let peak = 0, sum = 0; for (const v of d) { peak = Math.max(peak, Math.abs(v)); sum += v * v; } return { peak: +peak.toFixed(3), rms: +Math.sqrt(sum / d.length).toFixed(4) };
+}
+// How loud the background is through the whole chain, with and without someone speaking, in dB. Silent, like measure().
+export async function mix(name, talk, secs = 6) {
+  const c = new OfflineAudioContext(1, 44100 * secs, 44100), g = guard(c, LEVEL); g.low.gain.value = talk ? UNDER : 1; const [file, level] = CLIPS[name] || []; const saved = noiseBuf; noiseBuf = null;
+  if (file) { const s = c.createBufferSource(), v = c.createGain(); s.buffer = await c.decodeAudioData(await (await fetch(`/sounds/${file}.mp3`)).arrayBuffer()); v.gain.value = level; s.connect(v).connect(g.into); s.start(0, CLIPS[name][4] || 0); } else BEDS[name].bed(c, g.into);
+  const d = (await c.startRendering()).getChannelData(0).subarray(44100); noiseBuf = saved; let sum = 0; for (const v of d) sum += v * v; return +(10 * Math.log10(sum / d.length)).toFixed(1);
 }
