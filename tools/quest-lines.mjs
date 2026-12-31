@@ -1,6 +1,8 @@
 // Copied from the app by sync-app.mjs. Change it there.
 // Every line the trips can say, by playing each one many times with an imaginary visitor who answers at random. Used here and by the website's recorder.
-export async function questLines({ QUESTS, FARES, GOODS, ROLE, put, marked, rounds = 6000 }) {
+export async function questLines({ QUESTS, FARES, GOODS, ROLE, put, marked: mark, rounds = 6000 }) {
+  // The same lines come up again and again. Each only needs working out once.
+  const done = new Set(), marked = (t, w) => { const k = `${w}|${t}`; if (!done.has(k)) { done.add(k); mark(t, w); } };
   const rnd = a => a[Math.random() * a.length | 0], bills = new Map(), by = w => ROLE[w];
   const bill = (w, n) => { if (!bills.has(w)) bills.set(w, new Set()); bills.get(w).add(n); };
   const player = () => ({
