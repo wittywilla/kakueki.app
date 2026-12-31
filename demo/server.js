@@ -6,8 +6,8 @@ import { EARN, SHOP, MILESTONES, GOAL, GOAL_POINTS } from './app/shop.js';
 
 const KEY = 'kakueki-demo-1', DAY = 864e5, real = window.fetch.bind(window), pad = n => String(n).padStart(2, '0'), dayOf = t => { const d = new Date(t); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
 const file = async f => (await real(new URL('./app/' + f, import.meta.url))).json(); let content, exams, db;
-// Speech stays off until someone turns it on, so a web page never starts talking by surprise.
-try { if (localStorage.getItem('kk-mute') === null) localStorage.setItem('kk-mute', '1'); } catch {}
+// The voice starts on. An earlier version of the demo switched it off for everyone, so that is undone once; after that, whatever the person chooses is kept.
+try { if (!localStorage.getItem('kk-demo-voice')) { localStorage.removeItem('kk-mute'); localStorage.setItem('kk-demo-voice', '1'); } } catch {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch {} };
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } };
 

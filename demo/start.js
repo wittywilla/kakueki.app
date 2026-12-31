@@ -3,7 +3,7 @@ import { reset } from './server.js';
 import { leave, openDoors } from '/doors.js';
 document.getElementById('demo-reset').onclick = () => { reset(); location.hash = ''; location.reload(); };
 if (window.top !== window) document.documentElement.classList.add('framed');
-// Nothing speaks until someone asks. Pressing any speaker counts as asking, and so does the switch in the bar.
+// The voice is on unless someone turns it off, here or in Settings. Pressing a speaker while it's off turns it on again.
 const { muted, setMuted, jaVoices, speak, toast } = await import('./app/core.js'), sound = document.getElementById('demo-sound');
 const show = () => { sound.textContent = 'Sound: ' + (muted() ? 'off' : 'on'); sound.setAttribute('aria-pressed', !muted()); };
 const NOVOICE = 'This device has no Japanese voice, so words can’t be read aloud. You can add one in its speech settings.';
