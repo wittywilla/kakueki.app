@@ -1,0 +1,1 @@
+{ "name": "kakueki.app", "private": true, "scripts": { "build": "echo The site is already built." } }

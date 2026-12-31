@@ -1,0 +1,93 @@
+import { readManga } from './manga.js';
+import { playQuest } from './scenes.js';
+import { writePage } from './write.js';
+import { h, add, fill, S, $app, api, loadAll, LINES, card, known, dueCards, flush, setting, saveSettings, speak, jaVoices, toast, wordFace, face, sheet, pct, now, hush, engine, findVoices, muted, setMuted } from './core.js';
+import { ride } from './train.js';
+import { startReview, startLesson, stationState, nextStop, teach } from './learn.js';
+import { gamesPage } from './games.js';
+import { testsPage, scriptSetup, examSetup } from './exam.js';
+import { libraryPage, reader, readable, rank } from './read.js';
+import { progressPage } from './progress.js';
+import { mike } from './mascot.js';
+import { icCard, cardPage, tapIn, tapped, gap, goalRing, streak } from './card.js';
+import { MILESTONES } from './shop.js';
+import { choicesAt } from './stops.js';
+import { playStopGame } from './stopgames.js';
+import { courseNotice, courseSettings, placement } from './course.js';
+import { toHira, normKana } from './kana.js';
+import { keyboardPicker } from './keyboard.js';
+const reportIssue = () => open('https://github.com/wittywilla/Kakueki/issues', '_blank', 'noopener');
+const serverPage = () => { location.hash = '#/'; };
+const auth = () => {}, accountButtons = () => [];
+import { tour } from './tour.js';
+
+const TABS = [['', '路', 'Map'], ['games', '遊', 'Games'], ['library', '読', 'Read'], ['tests', '試', 'Tests'], ['progress', '録', 'Progress']];
+let line = null;
+function shell(tab, cls = '') {
+  const page = h('main.page', { class: 'page ' + cls, tabindex: -1 });
+  fill($app(), h('header.top', h('a.brand', { href: '#/' }, h('b', { lang: 'ja' }, '各駅'), ' Kakueki'), h('a.pts', { href: '#/card', 'aria-label': `IC card, ${S.data.wallet.points} points` }, h('i'), S.data.wallet.points.toLocaleString() + ' pt'), h('a.iconbtn', { href: '#/words', 'aria-label': 'Search words' }, h('b', { lang: 'ja', 'aria-hidden': 'true' }, '辞'), h('span', { 'aria-hidden': 'true' }, 'Search')), h('a.iconbtn', { href: '#/settings', 'aria-label': 'Settings' }, h('b', { lang: 'ja', 'aria-hidden': 'true' }, '設'), h('span', { 'aria-hidden': 'true' }, 'Settings'))),
+    h('nav.tabs', { 'aria-label': 'Main' }, TABS.map(([id, k, t]) => h('a', { href: '#/' + id, 'aria-current': tab === id ? 'page' : null }, h('b', { lang: 'ja', 'aria-hidden': 'true' }, k), h('span', t)))), page);
+  return page;
+}
+function sign(st, action) {
+  const sts = S.content.stations.filter(s => s.line === st.line), i = sts.indexOf(st), a = sts[i - 1], b = sts[i + 1];
+  return h('section.sign', { 'data-line': st.line }, h('div.sign-main', h('p.sign-jp', { lang: 'ja' }, st.jp), h('p', `${st.romaji} · ${st.name}`)), h('div.sign-band', h('span.num', h('small', st.line === 'KANA' ? 'KN' : st.line), String(i + 1).padStart(2, '0'))), h('div.sign-nb', a ? h('a', { href: '#/station/' + a.id, lang: 'ja', 'aria-label': 'Previous stop: ' + a.name }, '‹ ' + a.jp) : h('span'), b ? h('a', { href: '#/station/' + b.id, lang: 'ja', 'aria-label': 'Next stop: ' + b.name }, b.jp + ' ›') : h('span')), action);
+}
+function home() {
+  const kanaDone = S.data.progress.other.hiragana.learned; line ??= setting('line') || (kanaDone ? setting('level') : 'KANA'); if (!LINES[line]) line = 'N5';
+  const page = shell('', 'home'), due = dueCards().length, next = nextStop(line) || nextStop('N5'), js = S.content.journeys, st = js.filter(j => !S.data.journeys[j.id]);
+  const story = st.filter(j => j.kind === 'story').sort((a, b) => rank(a) - rank(b))[0], quest = st.filter(j => j.kind === 'quest').sort((a, b) => a.level - b.level)[0];
+  const hr = new Date().getHours(), greet = hr < 5 ? ['ねむい…', "It's late. Just a quick one tonight?", 'sleepy'] : hr < 11 ? ['おはよう！', 'Good morning.', 'wave'] : hr < 18 ? ['こんにちは！', 'Good to see you.', 'wave'] : hr < 23 ? ['こんばんは！', 'Good evening.', 'happy'] : ['そろそろねるよ', 'Nearly bedtime.', 'sleepy'];
+  const away = gap(); if (!tapped() && away > 0) greet.splice(0, 3, 'おかえり！', away > 2 ? 'Welcome back! Everything\'s just where you left it.' : 'Welcome back.', 'cheer');
+  const cat = h('div.cat', mike(greet[2], 132)), bubble = h('div.bubble', h('p', { lang: 'ja' }, greet[0]), h('span', greet[1]));
+  const tap = tapped() ? h('p.muted', 'You\'ve tapped in today') : h('button.tapin', { onclick: async e => { const b = e.currentTarget; if (await tapIn(b)) { fill(cat, mike(MILESTONES.some(m => m.days === streak()) ? 'proud' : 'conductor', 132)); fill(bubble, h('p', { lang: 'ja' }, 'ピッ！いってらっしゃい！'), h('span', 'Beep! Have a good one.')); speak('いってらっしゃい'); b.replaceWith(h('p.muted', { role: 'status' }, '+10 points on your card')); page.parentNode.querySelector('.pts').lastChild.textContent = S.data.wallet.points.toLocaleString() + ' pt'; } } }, h('i'), 'Tap in for today');
+  const row = (jpT, t, right, href, fn) => { const kids = [h('span', { lang: 'ja' }, jpT), h('span', t), h('b', { class: / due$/.test(right) ? 'due' : null }, right)]; return href ? h('a.dep', { href }, kids) : h('button.dep', { onclick: fn }, kids); };
+  const board = h('section.board', { 'aria-label': 'Departures' }, h('header', h('h2', { lang: 'ja' }, '発車案内'), h('span', 'Departures')), row('復習', 'Reviews', due ? `${due} due` : 'All done', due ? null : '#/games', () => startReview()), next && row('学習', next.name, 'Lesson', null, () => startLesson(next.id)), story && row('読書', story.en, pct(readable(story)) + ' known', '#/read/' + story.id), quest && row('寄道', quest.en, 'Quest', '#/read/' + quest.id));
+  const map = h('section.map', { 'data-line': line }), drawMap = () => {
+    const sts = S.content.stations.filter(s => s.line === line), here = nextStop(line); map.dataset.line = line;
+    fill(map, h('header', h('h2', LINES[line].name), h('p.muted', LINES[line].about)), h('ol', sts.map(s => { const x = stationState(s); return h('li', { class: x.done ? 'done' : s === here ? 'here' : x.n ? 'part' : '' }, h('a', { href: '#/station/' + s.id, 'aria-current': s === here ? 'step' : null }, h('i.dot'), h('span.sn', h('span', { lang: 'ja' }, s.jp), h('small', s.name)), s === here && h('span.catpin', mike('happy', 46)), h('small.cnt', x.done ? 'Done' : `${x.n}/${x.total}`, x.fresh > 0 && (x.done || x.n) ? h('span.newmark', `${x.fresh} new`) : null))); })));
+  };
+  const picker = h('nav.lines', { 'aria-label': 'Lines' }, Object.keys(LINES).filter(l => S.content.stations.some(s => s.line === l)).map(id => h('button', { 'data-line': id, 'aria-pressed': String(id === line), onclick: e => { line = id; picker.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === e.currentTarget))); drawMap(); const n = nextStop(id); if (n) { const s = mkSign(n); signEl.replaceWith(s); signEl = s; } saveSettings({ line: id }); } }, id === 'KANA' ? 'Kana' : LINES[id].name.replace(' Line', ''))));
+  const mkSign = s => sign(s, h('button.btn.main.wide', { onclick: () => startLesson(s.id) }, stationState(s).n ? 'Continue lesson' : 'Start lesson')); let signEl = next ? mkSign(next) : h('div');
+  drawMap(); add(page, h('h1.vh', 'Map'), h('div.left', h('div.greeting', h('section.hello', cat, h('div', bubble, tap)), ride(S.content.stations.filter(s => stationState(s).done).length)), courseNotice(), goalRing(), board, !kanaDone && !S.cards.size && h('a.btn.wide', { href: '#/placement' }, 'I already know some Japanese'), signEl), h('div.right', picker, map));
+}
+function station(id) {
+  const st = S.content.stations.find(s => s.id === id); if (!st) return void (location.hash = '#/');
+  const page = shell(''), x = stationState(st); page.dataset.line = st.line;
+  const list = h('ul.items', st.items.map(i => S.items.get(i)).map(i => h('li', h('button', { onclick: () => sheet(face(i), teach(i)) }, h('span', { lang: 'ja' }, face(i)), h('span.muted', i.en || i.romaji), h('span', { class: 'mem ' + mem(i.id), 'aria-label': MEM[mem(i.id)] })))));
+  fill(page, h('a.backlink', { href: '#/' }, 'Map'), h('h1.vh', st.name), sign(st), h('div.stack.lessons', st.lessons.map((ids, n) => { const left = ids.filter(i => !card(i)).length; return h('button.btn.wide' + (left && st.lessons.slice(0, n).every(l => l.every(i => card(i))) ? '.main' : ''), { onclick: () => startLesson(st.id, n) }, `Lesson ${n + 1}`, h('small', left ? `${left} new` : 'Practise again')); })), h('section', { 'aria-label': 'Things to do at this stop' }, h('h2', 'Things to do here'), ['Read', 'Interact', 'Play'].map(t => h('div', h('h3', t), h('div.tiles', choicesAt(S.content, st, rank).filter(c => c.type === t).map(c => h('a.tile', { href: c.href }, h('span.roundel', { lang: 'ja', 'aria-hidden': 'true' }, c.jp), h('span', h('strong', c.name), h('span', c.about), (c.id.startsWith('j:') ? S.data.journeys[c.id.slice(2)] : S.data.scenes?.[c.id.slice(2)]) && h('small', 'Done before')))))))), h('h2', 'On this stop'), h('p.muted.memkey', h('span', h('i.mem.new'), 'Not studied'), h('span', h('i.mem.weak'), 'Needs review'), h('span', h('i.mem.ok'), 'Learned'), h('span', h('i.mem.strong'), 'Strong')), list,
+    x.n < x.total && h('button.btn.quiet.wide', { onclick: async () => { if (!confirm('Mark everything at this stop as known? We\'ll still quiz you on it over the next few weeks, just to be sure.')) return; try { await api('known', { items: st.items }); await loadAll(); station(id); } catch (e) { toast(e.message); } } }, 'I know all of this already'));
+}
+const MEM = { new: 'Not studied', weak: 'Needs review', ok: 'Learned', strong: 'Strong' };
+const mem = id => { const c = card(id); return !c ? 'new' : c.rating === 1 || c.due <= now() ? 'weak' : c.s >= 21 ? 'strong' : 'ok'; };
+function words() {
+  const page = shell(null), out = h('ul.items'), note = h('p.muted', { role: 'status' }), input = h('input.type', { type: 'search', 'aria-label': 'Search words, kanji and grammar', placeholder: 'English, romaji, kana or kanji', oninput: () => find() });
+  const find = () => { const q = input.value.trim().toLowerCase(), k = normKana(q); const hits = S.content.items.filter(i => !q ? card(i.id) : (i.en || '').toLowerCase().includes(q) || face(i).includes(q) || (k && /^[ぁ-ゖー]+$/.test(k) && toHira(i.kana || '').startsWith(k))).sort((a, b) => q ? (face(b) === q) - (face(a) === q) || ((a.en || '').length - (b.en || '').length) : (card(b.id)?.last || 0) - (card(a.id)?.last || 0)); note.textContent = q ? `${hits.length} found` : hits.length ? 'Recently studied' : 'Search for a word. The ones you\'ve studied will show up here too.'; fill(out, ...hits.slice(0, 60).map(i => h('li', h('button', { onclick: () => sheet(face(i), teach(i)) }, h('span', { lang: 'ja' }, face(i)), h('span.muted', i.en || i.romaji), h('span', { class: 'mem ' + mem(i.id), 'aria-label': MEM[mem(i.id)] }))))); };
+  add(page, h('h1', 'Words'), input, note, out); find(); input.focus();
+}
+function settings() {
+  const page = shell(null), sel = (k, label, opts, help) => h('label.field', h('strong', label), h('select', { onchange: e => saveSettings({ [k]: typeof opts[0][0] === 'number' ? +e.target.value : e.target.value }) }, opts.map(([v, t]) => h('option', { value: v, selected: String(setting(k)) === String(v) }, t))), help && h('small', help)), tog = (k, label, help) => h('label.switch', h('input', { type: 'checkbox', checked: setting(k), onchange: e => saveSettings({ [k]: e.target.checked }) }), h('span', h('strong', label), h('small', help)));
+  const vs = jaVoices(), nv = engine().voices, short = Object.entries(S.data.progress.levels).filter(([, L]) => ['vocab', 'kanji', 'grammar'].some(k => L[k].bundled < L[k].total));
+  add(page, h('h1', 'Settings'), h('div.panel.form', h('h2', 'Reading help'), sel('furigana', 'Furigana', [['smart', 'Only on kanji I\'m still learning'], ['always', 'Always'], ['never', 'Never']]), sel('follow', 'Highlight words as they\'re read aloud', [['fade', 'Less and less as stories get harder'], ['always', 'Always'], ['never', 'Never']]), tog('kanjiKana', 'Show how to say kanji in tests', 'Harder questions never show it.'), tog('romaji', 'Show romaji on word cards', 'Handy at first. Turn it off once you\'re comfortable with kana.')),
+    h('div.panel.form', h('h2', 'Typing'), sel('typing', 'Type answers in Japanese', [['advanced', 'From N3 up'], ['always', 'At every level'], ['never', 'Never, just let me choose']]), h('div.field', keyboardPicker(() => {}, 'Keyboard on this device'), h('small', 'If your device doesn\'t have a Japanese keyboard, Kakueki has its own. You can type in romaji or kana and turn it into kanji.'))),
+    h('div.panel.form', h('h2', 'Voice'), h('label.switch', h('input', { type: 'checkbox', checked: !muted(), onchange: e => setMuted(!e.target.checked) }), h('span', h('strong', 'Sound'), h('small', 'Reads Japanese aloud on this device. You\'ll need it for listening questions.'))), nv.length ? [sel('vox', 'Voice', nv.map(v => [v.id, v.name])), h('small', 'Speech by ' + nv.map(v => v.credit).join(', '))] : vs.length ? sel('voice', 'Japanese voice', [['', 'Best available'], ...vs.map(v => [v.voiceURI, v.name])]) : h('p.muted', 'This device doesn\'t have a Japanese voice yet. You can add one in its speech or accessibility settings.'), sel('rate', 'Speed', [[0.7, 'Slow'], [0.9, 'Relaxed'], [1, 'Natural'], [1.15, 'Fast']]), h('button.btn', { onclick: () => speak('次は、各駅。各駅です。') }, 'Try it')),
+    h('div.panel.form', h('h2', 'Reviews'), sel('retention', 'How much do you want to remember?', [[0.85, '85%: fewer reviews'], [0.9, '90%: balanced'], [0.95, '95%: many more reviews']], 'This takes effect the next time each word comes up.')), h('div.panel.form', h('h2', 'Look'), sel('theme', 'Theme', [['auto', 'Match my device'], ['light', 'Light'], ['dark', 'Dark']])),
+    short.length > 0 && h('div.panel.form', h('h2', 'Course content'), h('p.muted', 'What\'s in Kakueki so far. Your progress is measured against everything the level covers, not just this.'), h('ul.words', short.map(([l, L]) => h('li', h('strong', l), h('span', `${L.vocab.bundled} words, ${L.kanji.bundled} kanji, ${L.grammar.bundled} grammar points`))))),
+    courseSettings(), h('div.panel.form', h('h2', 'Help'), h('a.btn', { href: '#/tour' }, 'Show me the tutorial'), h('a.btn', { href: 'https://github.com/wittywilla/Kakueki/blob/alpha/docs/GUIDE.md', target: '_blank', rel: 'noopener' }, 'Read the full guide'), h('button.btn', { onclick: reportIssue }, 'Report an issue'), h('small', 'Opens GitHub in a new tab.')), S.user.owner && h('div.panel.form', h('h2', 'Server'), h('a.btn', { href: '#/server' }, 'Manage this server'), h('small', 'Lessons, updates, accounts and backups.')), h('div.panel.form', h('h2', 'Account'), h('p.muted', `Signed in as ${S.user.name}`), accountButtons(boot), h('a.btn', { href: '/api/export', download: '' }, 'Export my data'), h('button.btn', { onclick: async () => { await flush(); try { await api('logout', {}); localStorage.removeItem('kk-state'); } catch (e) { return toast(e.message); } S.user = null; S.data = null; line = null; boot(); } }, 'Sign out')));
+}
+function route() {
+  if (!S.user) return; hush(); document.body.classList.remove('playing'); const [, a = '', b, c] = location.hash.split('/'); delete $app().dataset.line;
+  if (a === '') home(); else if (a === 'games') gamesPage(shell('games')); else if (a === 'library') libraryPage(shell('library'), b || 'stories'); else if (a === 'read') reader(b); else if (a === 'tests') testsPage(shell('tests'));
+  else if (a === 'test' && ['hiragana', 'katakana', 'kanji'].includes(b)) scriptSetup(shell('tests'), b); else if (a === 'exam') examSetup(shell('tests'), b); else if (a === 'manga') readManga(b); else if (a === 'play') playQuest(b); else if (a === 'write') writePage(shell('games')); else if (a === 'progress') progressPage(shell('progress')); else if (a === 'station') station(b); else if (a === 'placement') placement(); else if (a === 'at' && S.content.stations.some(s => s.id === b)) playStopGame(S.content.stations.find(s => s.id === b), c); else if (a === 'words') words(); else if (a === 'settings') settings(); else if (a === 'tour') tour(shell(null)); else if (a === 'server') serverPage(shell(null), b, c); else if (a === 'card') { shell(null); cardPage(); } else location.hash = '#/';
+  scrollTo(0, 0); document.querySelector('.page')?.focus({ preventScroll: true }); setTimeout(nameTab);
+}
+// The tab title says where you are, which screen readers announce on every move.
+const nameTab = () => { const t = document.querySelector('#app h1, #app .gname')?.textContent.trim(); document.title = t && location.hash.length > 2 ? `${t} · Kakueki` : 'Kakueki'; };
+async function boot() {
+  try { let st; try { st = await api('status'); } catch (e) { if (e.status) throw e; }
+    if (st && !st.user) return auth(st, boot); await loadAll(); findVoices(); await flush(); if (!S.settings.tour && !S.cards.size && location.hash.length < 3) history.replaceState(null, '', '#/tour'); route(); }
+  catch (e) { fill($app(), h('main.auth', mike('sleepy', 150), h('h1', 'No connection'), h('p', e.status ? e.message : 'Kakueki can\'t reach its server. Is it running?'), h('button.btn.main', { onclick: boot }, 'Try again'))); }
+}
+addEventListener('hashchange', route); addEventListener('kk-line', () => (line = null));
+addEventListener('click', e => { const a = e.target.closest?.('a[href^="#/"]'); if (a && a.getAttribute('href') === location.hash && !e.defaultPrevented) { e.preventDefault(); dispatchEvent(new HashChangeEvent('hashchange')); } });
+boot();

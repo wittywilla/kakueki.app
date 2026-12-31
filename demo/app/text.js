@@ -1,0 +1,24 @@
+// Parses the course text format: 食[た]べました=食べる  熊[くま]=:bear
+const TOKEN = /(\S+?)=:([\x20-\x7E]*?)(?= [^\x20-\x7E]|$)|\S+/g;
+const RUBY = /([\u3400-\u9FFF々〆ヶ]+)\[([^\]]+)\]/g;
+export const hasJapanese = s => /[\u3040-\u30FF\u3400-\u9FFF]/.test(s);
+export const hasKanji = s => /[\u3400-\u9FFF]/.test(s);
+export function segments(src) {
+  const segs = []; let last = 0;
+  for (const m of src.matchAll(RUBY)) {
+    if (m.index > last) segs.push({ t: src.slice(last, m.index) });
+    segs.push({ t: m[1], r: m[2] }); last = m.index + m[0].length;
+  }
+  if (last < src.length) segs.push({ t: src.slice(last) });
+  return segs;
+}
+export function parseTokens(text) {
+  return [...text.trim().matchAll(TOKEN)].map(m => {
+    let src = m[0], gloss, lemma;
+    if (m[1] !== undefined) { src = m[1]; gloss = m[2].trim(); }
+    else if (src.includes('=') && src !== '=') [src, lemma] = src.split('=');
+    const segs = segments(src), surface = segs.map(s => s.t).join('');
+    return { segs, surface, kana: segs.map(s => s.r ?? s.t).join(''), lemma: lemma || surface, gloss, punct: !/[\p{L}\p{N}]/u.test(surface) };
+  });
+}
+export const plain = text => parseTokens(text.replace(/[{}]/g, '')).map(t => t.surface).join('');
