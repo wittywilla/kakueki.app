@@ -54,7 +54,10 @@
 @media(min-width:680px){.bub{font-size:1.25rem}.frame{padding:16px}}
 
 /* Read-along */
-.phrase{border-radius:5px;transition:background-color .12s}.phrase.now{background:#FFE08A;color:#1B1B1F;box-shadow:0 0 0 3px #FFE08A}.phrase.now .word,.phrase.now rt{color:#1B1B1F}.saying{background:color-mix(in srgb,var(--amber) 22%,transparent);border-radius:8px;box-shadow:0 0 0 4px color-mix(in srgb,var(--amber) 22%,transparent)}.bub.saying{background:#FFF3CC;box-shadow:none;border-radius:26px}
+/* The highlight reaches over the furigana, and sits behind the words around it so it never hides them. */
+.phrase{border-radius:5px}.phrase.now{background:#FFE08A;color:#1B1B1F;padding-block:3px;position:relative;z-index:-1}:has(>.phrase.now){isolation:isolate}.phrase.now .word,.phrase.phrase.now ruby rt{color:#1B1B1F}
+.saying{--mark:color-mix(in srgb,var(--amber) 22%,transparent);background:var(--mark);border-radius:8px;box-shadow:0 0 0 2px var(--mark);-webkit-box-decoration-break:clone;box-decoration-break:clone}.phrase.now:has(rt),.saying:not(.bub):has(rt){padding-block-start:max(.68em,14px)}
+.bub.saying{background:#FFF3CC;box-shadow:none;border-radius:26px}
 .lit{display:inline-block;background:#FFE08A;color:#1B1B1F;border-radius:6px;padding:0 7px;margin-right:8px;font-weight:600}
 .mlisten{align-items:center;gap:12px;margin:0 0 4px}.mlisten .btn{flex:none}.mlisten small{flex:1}.bub{cursor:pointer}.mpick{margin-top:16px}.mtr{display:block;color:var(--soft);font-size:.95rem}
 @media(min-width:700px){.msfx{scale:1.4}}
