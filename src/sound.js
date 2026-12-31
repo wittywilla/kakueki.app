@@ -15,7 +15,7 @@ const hiss = (at, len, f, peak) => { const t = ctx.currentTime + at, b = ctx.cre
 // Kept soft and low, like felt on wood, so nothing sounds like an arcade machine. Trains are always the real recording.
 const felt = (f, at, len = .7, peak = .11) => { tone(f, at, len, { peak, attack: .018 }); tone(f * 2, at, len * .4, { peak: peak * .12, attack: .012 }); };
 const FX = {
-  tap: () => felt(587, 0, .3), good: () => { felt(392, 0); felt(494, .13, .9); }, oops: () => felt(262, 0, .45),
+  tap: () => felt(587, 0, .3), already: () => { felt(392, 0, .2); felt(392, .17, .3); }, good: () => { felt(392, 0); felt(494, .13, .9); }, oops: () => felt(262, 0, .45),
   chime: () => { felt(392, 0, 1); felt(494, .18, 1); felt(587, .36, 1.4); },
   doors: () => { hiss(0, .5, 1500, .16); tone(150, .45, .12, { peak: .2 }); }, couple: () => { tone(180, 0, .13, { peak: .25, slide: 120 }); hiss(0, .07, 1800, .09); },
   // Our own little tune before an announcement, not a copy of a railway's.

@@ -102,5 +102,24 @@ $('#fade').oninput = e => { const v = e.target.value; $('#sample').dataset.step 
 const ic = $('#ic'); let points = 120, hat = 0; const HATS = [['bow', 'a red ribbon'], ['sakura', 'a cherry blossom'], ['onigiri', 'a rice ball'], ['phones', 'headphones'], ['crown', 'a golden crown'], ['kabuto', 'a samurai helmet'], ['scarf', 'a conductor’s scarf'], ['cap', 'the stationmaster’s cap']];
 $('.pass').addEventListener('pointermove', e => { if (still() || e.pointerType === 'touch') return; const b = ic.getBoundingClientRect(); ic.style.setProperty('--ry', ((e.clientX - b.left) / b.width - .5) * 22 + 'deg'); ic.style.setProperty('--rx', (.5 - (e.clientY - b.top) / b.height) * 16 + 'deg'); });
 $('.pass').addEventListener('pointerleave', () => { ic.style.removeProperty('--rx'); ic.style.removeProperty('--ry'); });
-$('#tap').onclick = () => { points += 10; $('#points').textContent = points + ' pt'; $('#ic-status').textContent = `You have ${points} points.`; play('tap'); ic.classList.remove('beep'); void ic.offsetWidth; ic.classList.add('beep'); };
+// Drag the card to the reader, or click it, or press Enter on it. It scans the moment it touches, and only counts once, like the real app.
+const scan = $('#scan'), says = $('#scan-says'); let scanned = false, sayAgain = 0;
+function beep() {
+  clearTimeout(sayAgain); scan.classList.remove('good', 'again'); ic.classList.remove('beep'); void ic.offsetWidth;
+  if (scanned) { scan.classList.add('again'); says.textContent = 'Already scanned today'; $('#ic-status').textContent = ''; requestAnimationFrame(() => { $('#ic-status').textContent = 'Already scanned today.'; }); play('already'); sayAgain = setTimeout(() => { scan.classList.remove('again'); scan.classList.add('good'); says.textContent = 'You’ve tapped in today'; }, 2600); return; }
+  scanned = true; points += 10; $('#points').textContent = points + ' pt'; scan.classList.add('good'); says.textContent = 'Beep! Have a good trip.'; $('#ic-status').textContent = `Tapped in. You have ${points} points.`; play('tap'); ic.setAttribute('aria-label', 'Your NyaPass card. Scan it again');
+}
+let from = null, moved = false, touching = false, scanning = false;
+ic.tabIndex = 0; ic.setAttribute('role', 'button'); ic.setAttribute('aria-label', 'Your NyaPass card. Scan it for 10 points'); ic.classList.add('drag');
+const scanNow = async () => { if (scanning) return; if (still()) return beep(); scanning = true; const a = ic.getBoundingClientRect(), b = scan.getBoundingClientRect(); ic.style.translate = `0 ${b.bottom - a.top - 60}px`; await wait(330); beep(); await wait(420); ic.style.translate = ''; await wait(300); scanning = false; };
+ic.addEventListener('pointerdown', e => { if (e.button || scanning) return; from = [e.clientX, e.clientY]; moved = false; ic.setPointerCapture(e.pointerId); });
+ic.addEventListener('pointermove', e => {
+  if (!from) return; const x = e.clientX - from[0], y = e.clientY - from[1]; if (!moved && Math.hypot(x, y) < 6) return;
+  moved = true; ic.classList.add('held'); ic.style.translate = `${x}px ${y}px`; const a = ic.getBoundingClientRect(), b = scan.getBoundingClientRect(), on = a.top < b.bottom - 26 && a.bottom > b.top + 26 && a.left < b.right - 40 && a.right > b.left + 40;
+  if (on && !touching) beep(); touching = on;
+});
+for (const t of ['pointerup', 'pointercancel']) ic.addEventListener(t, () => { from = null; touching = false; ic.classList.remove('held'); if (!scanning) ic.style.translate = ''; });
+ic.addEventListener('dragstart', e => e.preventDefault());
+ic.addEventListener('click', () => { if (moved) moved = false; else scanNow(); });
+ic.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!e.repeat) scanNow(); } });
 $('#hats').onclick = () => { const [id, name] = HATS[hat++ % HATS.length]; mood($('#hat'), 'h-' + id); $('#ic-status').textContent = `Mike is wearing ${name}.`; play('good'); };

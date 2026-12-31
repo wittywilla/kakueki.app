@@ -29,7 +29,7 @@ const TABS = [['', '路', 'Map'], ['games', '遊', 'Games'], ['library', '読', 
 let line = null;
 function shell(tab, cls = '') {
   const page = h('main.page', { class: 'page ' + cls, tabindex: -1 });
-  fill($app(), h('header.top', h('a.brand', { href: '#/' }, h('b', { lang: 'ja' }, '各駅'), ' Kakueki'), h('a.pts', { href: '#/card', 'aria-label': `IC card, ${S.data.wallet.points} points` }, h('i'), S.data.wallet.points.toLocaleString() + ' pt'), h('a.iconbtn', { href: '#/words', 'aria-label': 'Search words' }, h('b', { lang: 'ja', 'aria-hidden': 'true' }, '辞'), h('span', { 'aria-hidden': 'true' }, 'Search')), h('a.iconbtn', { href: '#/settings', 'aria-label': 'Settings' }, h('b', { lang: 'ja', 'aria-hidden': 'true' }, '設'), h('span', { 'aria-hidden': 'true' }, 'Settings'))),
+  fill($app(), h('header.top', h('a.brand', { href: '#/' }, h('img', { src: '/favicon.svg', width: 34, height: 34, alt: '' }), h('b', { lang: 'ja' }, '各駅'), h('span.brandname', ' Kakueki')), h('a.pts', { href: '#/card', 'aria-label': `IC card, ${S.data.wallet.points} points` }, h('i'), S.data.wallet.points.toLocaleString() + ' pt'), h('a.iconbtn', { href: '#/words', 'aria-label': 'Search words' }, h('b', { lang: 'ja', 'aria-hidden': 'true' }, '辞'), h('span', { 'aria-hidden': 'true' }, 'Search')), h('a.iconbtn', { href: '#/settings', 'aria-label': 'Settings' }, h('b', { lang: 'ja', 'aria-hidden': 'true' }, '設'), h('span', { 'aria-hidden': 'true' }, 'Settings'))),
     h('nav.tabs', { 'aria-label': 'Main' }, TABS.map(([id, k, t]) => h('a', { href: '#/' + id, 'aria-current': tab === id ? 'page' : null }, h('b', { lang: 'ja', 'aria-hidden': 'true' }, k), h('span', t)))), page);
   return page;
 }

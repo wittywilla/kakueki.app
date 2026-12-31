@@ -59,6 +59,13 @@ export async function tapIn(el) {
   try { S.data.wallet = await api('tap', { day: today() }); sfx('tap'); if (el) { el.classList.add('tapped'); navigator.vibrate?.(25); if (!still()) await wait(520); } return true; }
   catch (e) { if (el) el.disabled = false; toast(e.status ? e.message : 'You need to be online to tap in. Try again once you\'re connected.'); return false; }
 }
+// The card leans toward the pointer, like something you could pick up. A finger has no hover, so there it leans the way it's being dragged.
+function tilt(area, c) {
+  const flat = () => { c.style.removeProperty('--rx'); c.style.removeProperty('--ry'); }, lean = (x, y) => { c.style.setProperty('--ry', `${Math.max(-1, Math.min(1, x)) * 11}deg`); c.style.setProperty('--rx', `${Math.max(-1, Math.min(1, y)) * -8}deg`); }; let last = null;
+  area.addEventListener('pointermove', e => { if (still()) return; if (e.pointerType === 'touch') { if (last) lean((e.clientX - last[0]) / 14, (e.clientY - last[1]) / 14); last = [e.clientX, e.clientY]; return; } const b = c.getBoundingClientRect(); lean((e.clientX - b.left) / b.width * 2 - 1, (e.clientY - b.top) / b.height * 2 - 1); });
+  for (const t of ['pointerleave', 'pointerup', 'pointercancel']) area.addEventListener(t, e => { last = null; if (t !== 'pointerup' || e.pointerType === 'touch') flat(); });
+  return c;
+}
 // Lets the card be picked up and held to the reader. It scans the moment it touches, like the real thing, and has to come away before it can scan again.
 function draggable(c, reader, hit) {
   let from = null, moved = false, on = false; c.classList.add('drag');
@@ -72,6 +79,7 @@ function draggable(c, reader, hit) {
   c.addEventListener('pointerup', drop); c.addEventListener('pointercancel', drop); c.addEventListener('dragstart', e => e.preventDefault());
   c.addEventListener('click', () => { if (moved) moved = false; else hit(false); });
 }
+const tilted = c => { const box = h('div.tilts', c); tilt(box, c); return box; };
 function countUp(from, to, els, ms = 800) {
   const show = v => els.forEach(e => (e.textContent = Math.round(v).toLocaleString()));
   if (still()) return show(to);
@@ -117,7 +125,7 @@ export function cardPage() {
   function look(x) {
     const need = x.days ? x.days - streak() : x.price - S.data.wallet.points, word = x.days ? `A gift for studying ${days(x.days)}. Only ${days(Math.max(0, need))} to go, and there's no rush.` : need > 0 ? `${x.price} pt. You need ${need} more, which is about ${Math.ceil(need / EARN.answer)} answers.` : `${x.price} pt. You have ${S.data.wallet.points.toLocaleString()}.`;
     let close; const buy = !x.days && need <= 0 && h('button.btn.main.wide', { onclick: () => take(x, close) }, `Get it for ${x.price} pt`);
-    close = sheet(x.name, h('h2', x.name), x.type === 'design' ? icCard(x.id) : icCard(undefined, x.id), h('p.look', word), buy);
+    close = sheet(x.name, h('h2', x.name), tilted(x.type === 'design' ? icCard(x.id) : icCard(undefined, x.id)), h('p.look', word), buy);
   }
   const shelf = (type, title) => h('section', h('h2', title), h('div', { class: 'shelf shelf-' + type }, SHOP.filter(x => x.type === type).map(x => {
     const own = x.price === 0 || S.data.wallet.owned.includes(x.id), on = using(type) === x.id;
@@ -127,7 +135,7 @@ export function cardPage() {
   function gate() {
     const done = tapped(), c = icCard(undefined, undefined, mood), read = h('span.rd-big', done ? { lang: 'ja' } : null, done ? '済' : `+${EARN.tap}`), line = h('span', { role: 'status' }, done ? 'You\'ve tapped in today' : 'Hold your card to the reader');
     const box = h('div', { class: 'gate' + (done ? ' lit' : '') }, h('div.reader', h('div.rd-screen', line, read), h('div.rd-pad', svg('', '0 0 24 24', WAVES))), h('div.beep', { 'aria-hidden': 'true' }, h('i'), h('i'), h('i')), c);
-    const reader = box.querySelector('.reader');
+    const reader = box.querySelector('.reader'); tilt(box, c);
     if (done) {
       let off = 0; const again = () => { clearTimeout(off); sfx('already'); navigator.vibrate?.([15, 60, 15]); line.textContent = ''; box.classList.remove('again'); void box.offsetWidth; box.classList.add('again'); requestAnimationFrame(() => { line.textContent = 'Already scanned today'; }); off = setTimeout(() => { box.classList.remove('again'); line.textContent = 'You\'ve tapped in today'; }, 2600); };
       draggable(c, reader, again); c.tabIndex = 0; c.setAttribute('role', 'button'); c.setAttribute('aria-label', 'Your card. Scan it again'); c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); again(); } });

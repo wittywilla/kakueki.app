@@ -159,7 +159,23 @@ tbody th{font:800 1.12rem/1.2 var(--round);white-space:nowrap}td:nth-child(2){pa
 @media(forced-colors:active){.btn,.opt,.tool,.sign,.quiz{border:2px solid ButtonText}.plate,.stamps b{forced-color-adjust:none}}
 @media print{.top,.curtain,.crossing,.viaduct{display:none}}
 /* The builder's plate, the same one as in the app */
-.maker{position:relative;background:var(--night,#14212B);color:#F4F7F8;border:3px solid #C9A24A;outline:3px solid var(--night,#14212B);border-radius:12px;padding:18px 30px;margin:20px auto;max-width:560px;text-align:center}.maker::before,.maker::after{content:"";position:absolute;left:8px;right:8px;top:8px;height:8px;background:radial-gradient(circle,#C9A24A 3.5px,#C9A24A00 4px) 0 0/8px 8px no-repeat,radial-gradient(circle,#C9A24A 3.5px,#C9A24A00 4px) 100% 0/8px 8px no-repeat}.maker::after{top:auto;bottom:8px}.maker h2::before{display:none}.maker h2{display:block;padding:0;border:0;text-align:center;color:#FFD27A;margin:4px 0 8px;font-size:1.25rem}.maker p{margin:6px 0;color:#F4F7F8}.maker .maker-top{display:flex;justify-content:center;gap:12px;color:#E3D3A6;font-size:1rem;letter-spacing:.04em}.maker a{color:#FFD27A;display:inline-block;padding:4px 0}
+.maker{position:relative;background:var(--night,#14212B);color:#F4F7F8;border:3px solid #C9A24A;outline:3px solid var(--night,#14212B);border-radius:12px;padding:18px 30px;margin:20px auto 26px;max-width:620px}.maker::before,.maker::after{content:"";position:absolute;left:8px;right:8px;top:8px;height:8px;background:radial-gradient(circle,#C9A24A 3.5px,#C9A24A00 4px) 0 0/8px 8px no-repeat,radial-gradient(circle,#C9A24A 3.5px,#C9A24A00 4px) 100% 0/8px 8px no-repeat}.maker::after{top:auto;bottom:8px}.maker h2::before{display:none}.maker h2{display:block;padding:0;border:0;color:#FFD27A;margin:4px 0 8px;font-size:1.25rem}.maker p{margin:6px 0;color:#F4F7F8}.maker .maker-top{display:flex;gap:12px;color:#E3D3A6;font-size:1rem;letter-spacing:.04em}.maker a{color:#FFD27A;display:inline-block;padding:4px 0}
 /* Donating: see docs/DONATIONS.md in the app's repository */
-.give{max-width:520px;margin:24px auto;padding:18px 22px;border-radius:18px;background:#141C46;border:2px solid #C9A24A;color:#F4F7F8;text-align:center}.give h3{margin:0 0 6px;color:#FFD27A;font-size:1.25rem}.give p{margin:0 0 14px;color:#F4F7F8}.hero-give{margin:.4em 0 0}.hero-give a{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:700}
+.give{max-width:620px;margin:24px auto;padding:18px 22px;border-radius:18px;background:#141C46;border:2px solid #C9A24A;color:#F4F7F8}.give h3{margin:0 0 6px;color:#FFD27A;font-size:1.25rem}.give p{margin:0 0 14px;color:#F4F7F8}.hero-give{margin:.4em 0 0}.hero-give a{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:700}
 :is(.give,.hero-give,.foot) a>span[aria-hidden]{margin-right:.4em}
+/* The home page is centred. Lists, the timetable and the quiz keep their own left edge inside, so they stay easy to read. */
+body:not(.plain) :is(.hero-text,.band,.foot){text-align:center}
+body:not(.plain) :is(.hero-text,.band) :is(h1,h2,h3,p,figcaption):not(.quiz *,.board *,.sleepy *){margin-inline:auto}
+body:not(.plain) .band>.sign,body:not(.plain) .scenic .sign{margin-inline:auto!important}
+body:not(.plain) :is(.hero-text,.band) .acts,.pass .acts,.carcount,.fade label,.sleepy,.maker .maker-top{justify-content:center}
+.quiz,.board,.stamps,.ticks,.ic{text-align:left}body:not(.plain) :is(.hero-text,.band,.foot) p:not(.board *){text-wrap-style:balance}
+.stamps,.ticks{width:fit-content;margin-inline:auto}
+.hero .hero-text{margin-inline:auto;max-width:860px;padding-inline:max(20px,5vw)}
+.figures{text-align:center}.guides a{justify-content:center}.mine{text-align:center}
+.last{grid-template-columns:1fr}.guides ul{max-width:760px;margin-inline:auto}.sleepy{text-align:left}
+.give .acts{margin:0;gap:12px}
+/* The card reader. The card is dragged up to it. */
+.scan{--led:#FFC95C;margin:0 0 22px;padding:8px 8px 10px;border-radius:18px;background:#2A3A46;border:4px solid var(--line);text-align:left}.scan-screen{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:50px;padding:4px 14px;border-radius:9px;background:#05090C;color:var(--led);font-weight:700;line-height:1.25}.scan-screen b{font-size:1.4rem}
+.scan-pad{display:grid;place-items:center;height:60px;margin-top:8px;border-radius:9px;background:#1A2731;border:3px solid var(--led);color:var(--led)}.scan-pad svg{width:32px}.scan.good{--led:#6FE8BC}.scan.good .scan-pad{background:#6FE8BC;color:#05090C}.scan.good b,.scan.again b{visibility:hidden}.scan.again{--led:#FFD34D;animation:nope .3s}@keyframes nope{25%{translate:-5px 0}75%{translate:5px 0}}
+.ic.drag{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;z-index:2;transition:transform .25s ease-out,translate .33s cubic-bezier(.2,1.1,.4,1)}.ic.held{cursor:grabbing;transition:transform .25s ease-out;z-index:5}.ic.drag:focus-visible{outline:4px solid var(--ink);outline-offset:4px}
+.pass .scan-hint{margin:34px auto 0;font-weight:700}.pass .acts{margin-top:14px}

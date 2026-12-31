@@ -104,8 +104,8 @@ export function page({ facts, release, docs, origin }) {
     <div><h2 id="t4">Missed a day? Call it a transfer</h2><p class="lead">Your streak counts the days you studied, and never the days you didn’t. Take a week off, and it waits on the platform for you.</p>
       <ul class="stamps"><li><b>+1</b> for every answer, right or wrong</li><li><b>+10</b> for tapping in each day</li><li><b>0</b> hearts to lose or things to buy</li></ul>
       <p>Spend your points on card designs and hats. Mike looks good in all of them.</p></div>
-    <div class="pass"><div class="ic" id="ic"><svg viewBox="0 0 340 214" aria-hidden="true"><g fill="none" stroke-width="13">${['#0F83BF', '#2C9FD8', '#7CCBEE', '#FFC95C', '#EAF7FD', '#2C9FD8', '#0F83BF'].map((k, i) => `<path d="M${318 - i * 21}-10V${36 + i * 4}Q${318 - i * 21} ${92 + i * 10} 380 ${92 + i * 10}" stroke="${k}"/>`).join('')}</g></svg><span class="ic-name"><b>NyaPass</b>${ja('ニャパス')}</span><span class="ic-low"><small>Points</small><b id="points">120 pt</b></span><span id="hat">${A.mike('happy')}</span></div>
-      <p class="js acts"><button class="btn" id="tap" type="button">Tap in (+10)</button><button class="btn pale" id="hats" type="button">Try a hat</button></p><p class="vh" role="status" id="ic-status"></p></div>
+    <div class="pass"><div class="scan js" id="scan"><div class="scan-screen"><span id="scan-says">Hold your card here</span><b id="scan-pts">+10</b></div><div class="scan-pad" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 8.500a5 5 0 0 1 0 7M11 5.500a9.500 9.500 0 0 1 0 13M15 2.500a14 14 0 0 1 0 19" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/></svg></div></div><div class="ic" id="ic"><svg viewBox="0 0 340 214" aria-hidden="true"><g fill="none" stroke-width="13">${['#0F83BF', '#2C9FD8', '#7CCBEE', '#FFC95C', '#EAF7FD', '#2C9FD8', '#0F83BF'].map((k, i) => `<path d="M${318 - i * 21}-10V${36 + i * 4}Q${318 - i * 21} ${92 + i * 10} 380 ${92 + i * 10}" stroke="${k}"/>`).join('')}</g></svg><span class="ic-name"><b>NyaPass</b>${ja('ニャパス')}</span><span class="ic-low"><small>Points</small><b id="points">120 pt</b></span><span id="hat">${A.mike('happy')}</span></div>
+      <p class="js scan-hint" id="scan-hint">Drag the card up to the reader, or just tap it.</p><p class="js acts"><button class="btn pale" id="hats" type="button">Try a hat</button></p><p class="vh" role="status" id="ic-status"></p></div>
   </div>
 </section>
 
@@ -115,7 +115,7 @@ export function page({ facts, release, docs, origin }) {
   ${sign(5)}
   <div class="two mid"><div>${A.home}</div>
     <div><h2 id="t5">It runs at your place</h2><p class="lead">Kakueki lives on a computer you own. Your phone, tablet and laptop connect to it, and your family’s can too.</p>
-      <ul class="ticks"><li>The server runs on Mac, Windows, Linux or Docker</li><li>The app opens on iPhone, iPad, Android and computers</li><li>Your password never leaves your device</li><li>No ads, no tracking and no subscription</li></ul><p class="acts"><a class="btn big" href="/open/">Open my Kakueki</a></p></div></div>
+      <ul class="ticks"><li>The server runs on Mac, Windows, Linux or Docker</li><li>The app opens on iPhone, iPad, Android and computers</li><li>Your password never leaves your device</li><li>No ads, no tracking and nothing to pay</li></ul><p class="acts"><a class="btn big" href="/open/">Open my Kakueki</a></p></div></div>
   <figure class="screen"><img src="/images/shots/server-overview.webp" width="2560" height="1720" loading="lazy" decoding="async" alt="Kakueki’s server page, with its status, updates and backups"><figcaption>One page looks after it all: updates, backups, people and lessons.</figcaption></figure>
 </section>
 
@@ -126,7 +126,7 @@ export function page({ facts, release, docs, origin }) {
     <h2 id="t6">${release ? 'The doors are open' : 'The first train leaves soon'}</h2>
     <p class="lead">${release ? 'This is an early test version, so keep backups and tell us what breaks.' : 'The first test version is almost ready. The demo is open now, and the download will appear here.'}</p>
     <p class="acts">${get}<a class="btn big pale" href="/demo/" data-doors>Play the demo</a></p>
-    <div class="give"><h3>Keep the train running</h3><p>Kakueki is free, with no subscriptions, ever. If you’d like to help, a donation gives its maker more time to work on it.</p><a class="btn give-btn" href="https://github.com/sponsors/wittywilla"><span aria-hidden="true">♥ </span>Support Kakueki</a></div>
+    <div class="give"><h3>Keep the train running</h3><p>Kakueki is free, and you’ll never need to pay for any of it. If you’d like to help fund it, you can give once or support it monthly. Both are optional, and neither unlocks anything.</p><p class="acts"><a class="btn give-btn" href="https://github.com/sponsors/wittywilla?frequency=one-time"><span aria-hidden="true">♥ </span>Give once</a><a class="btn give-btn" href="https://github.com/sponsors/wittywilla?frequency=recurring"><span aria-hidden="true">♥ </span>Support monthly</a></p></div>
     <p class="note">The lessons are original and haven’t been checked by a native speaker yet. If something sounds odd, <a href="${GH}/issues">please tell us</a>.</p>
     <div class="last"><div class="guides"><h3>Guidebooks</h3><ul>${guide('GUIDE.md', 'Using the app')}${guide('INSTALL.md', 'Setting it up')}${guide('SERVER.md', 'Running a server')}${guide('SECURITY.md', 'Accounts and security')}${guide('CONTENT.md', 'Writing lessons')}<li><a href="${GH}">Source code</a></li></ul><p class="mine"><a href="/open/">Already have a server? Open my Kakueki</a></p></div>
     <div class="sleepy">${A.mike('sleepy')}<p>${ja('おやすみなさい。')}<small>Good night.</small></p></div></div>
