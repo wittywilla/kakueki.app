@@ -4,14 +4,12 @@ import { leave, openDoors } from '/doors.js';
 document.getElementById('demo-reset').onclick = () => { reset(); location.hash = ''; location.reload(); };
 if (window.top !== window) document.documentElement.classList.add('framed');
 // The voice is on unless someone turns it off, here or in Settings. Pressing a speaker while it's off turns it on again.
-const { muted, setMuted, jaVoices, speak, toast } = await import('./app/core.js'), sound = document.getElementById('demo-sound');
+const { muted, setMuted, speak, toast } = await import('./app/core.js'), sound = document.getElementById('demo-sound');
 const show = () => { sound.textContent = 'Sound: ' + (muted() ? 'off' : 'on'); sound.setAttribute('aria-pressed', !muted()); };
-const NOVOICE = 'This device has no Japanese voice, so words can’t be read aloud. You can add one in its speech settings.';
-const check = ok => setTimeout(() => { const t = jaVoices().length ? ok : NOVOICE; if (t) toast(t); }, 400); // some browsers list their voices a moment late
-sound.onclick = () => { setMuted(!muted()); show(); if (!muted()) { speak('こんにちは'); check('Sound is on.'); } };
+sound.onclick = () => { setMuted(!muted()); show(); if (!muted()) { speak('こんにちは'); toast('Sound is on.'); } };
 document.addEventListener('click', e => {
   if (!e.target.closest?.('.say, .listen') && !/^(Read it to me|Play again|Listen|Play)$/.test(e.target.closest?.('button')?.textContent.trim() || '')) return void setTimeout(show);
-  if (muted()) { setMuted(false); show(); check('Sound is on. You can turn it off in Settings.'); } else if (!jaVoices().length) check('');
+  if (muted()) { setMuted(false); show(); toast('Sound is on. You can turn it off in Settings.'); }
 }, true);
 show();
 await import('./app/app.js');

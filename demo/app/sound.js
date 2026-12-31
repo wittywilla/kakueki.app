@@ -11,6 +11,7 @@ function guard(c, level) {
 const LEVEL = .3;
 let ctx = null, out = null, end = null, recent = new Map(), live = [], bg = null, noiseBuf = null;
 export const effectsOn = () => { try { return !muted() && localStorage.getItem('kk-sfx') !== '0'; } catch { return !muted(); } };
+export const effectsWanted = () => { try { return localStorage.getItem('kk-sfx') !== '0'; } catch { return true; } };
 export const setEffects = on => { try { localStorage.setItem('kk-sfx', on ? '1' : '0'); } catch {} if (!on) ambience(null); };
 
 const noiseOf = c => { const b = c.createBuffer(1, c.sampleRate * 2, c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; return b; };
@@ -24,6 +25,9 @@ function hiss(c, to, t, len, { freq = 1200, q = .7, type = 'bandpass', peak = .2
   n.connect(f).connect(env(c, to, t, peak, attack, len)); n.start(t, Math.random()); n.stop(t + len + .05);
 }
 // Melodies are our own, in the spirit of a shop door and a platform rather than copies of real ones.
+const wood = (c, to, t, f, len) => { tone(c, to, t, f, len, { peak: .3, attack: .004 }); tone(c, to, t, f * 3.9, .07, { peak: .06, attack: .002 }); hiss(c, to, t, .03, { freq: 1100, peak: .05, attack: .002 }); }; // like a small marimba
+const CHEERS = [[[523, 659, 784], .085], [[392, 523, 659, 784], .07], [[587, 740, 880], .09], [[659, 784, 659, 880], .075], [[440, 554, 659, 880], .07]]; let cheer = 0;
+const TUNE_NEXT = [[392, 0, .5], [523, .2, .5], [659, .4, .7], [587, .75, .5], [494, .95, .5], [587, 1.15, .6], [523, 1.5, 1.2]];
 export const FX = {
   door: (c, o, t) => { hiss(c, o, t, .5, { freq: 700, slide: 1600, peak: .12 }); [659, 880, 740, 988].forEach((f, i) => bell(c, o, t + .1 + i * .2, f, .7)); },
   beep: (c, o, t) => tone(c, o, t, 1760, .1, { type: 'triangle', peak: .22 }),
@@ -32,7 +36,9 @@ export const FX = {
   coin: (c, o, t) => { bell(c, o, t, 2093, .3); bell(c, o, t + .06, 2637, .4); },
   till: (c, o, t) => { hiss(c, o, t, .12, { freq: 3000, peak: .16 }); bell(c, o, t + .1, 1319, .8); bell(c, o, t + .18, 1568, .9); },
   tap: (c, o, t) => { tone(c, o, t, 1175, .09, { type: 'triangle', peak: .2 }); tone(c, o, t + .11, 1568, .16, { type: 'triangle', peak: .2 }); },
-  good: (c, o, t) => [523, 659, 784].forEach((f, i) => bell(c, o, t + i * .09, f, .5)),
+  already: (c, o, t) => { tone(c, o, t, 466, .1, { type: 'triangle', peak: .2 }); tone(c, o, t + .15, 466, .16, { type: 'triangle', peak: .2 }); }, // scanned already: two level notes, where a fresh scan goes up
+  good: (c, o, t) => { const [notes, gap] = CHEERS[cheer = (cheer + 1 + (Math.random() * (CHEERS.length - 1) | 0)) % CHEERS.length]; notes.forEach((f, i) => wood(c, o, t + i * gap, f, i === notes.length - 1 ? .7 : .4)); },
+  jingle: (c, o, t) => TUNE_NEXT.forEach(([f, at, len]) => { bell(c, o, t + at, f, len); tone(c, o, t + at, f / 2, len, { peak: .08, attack: .02 }); }),
   oops: (c, o, t) => { tone(c, o, t, 311, .2, { peak: .22, type: 'triangle' }); tone(c, o, t + .17, 247, .3, { peak: .22, type: 'triangle' }); },
   leave: (c, o, t) => { hiss(c, o, t, .5, { freq: 3400, slide: 1600, peak: .05, attack: .1 }); hiss(c, o, t + .4, 2.4, { freq: 90, slide: 280, peak: .4, attack: .8 }); },
   arrive: (c, o, t) => { hiss(c, o, t, 2.4, { freq: 260, slide: 90, peak: .4, attack: .5 }); hiss(c, o, t + 1.7, .7, { freq: 3800, slide: 1800, peak: .06, attack: .2 }); },

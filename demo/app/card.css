@@ -61,3 +61,6 @@ button.good{color:var(--ink);display:flex;flex-direction:column;align-items:cent
 .route li::before,.route li:first-child::before{left:-50%;top:17px;width:100%;height:10px}.route li:first-child::before{width:0}.route .tcar{margin:1px 0}.gpic{order:3}
 .cal{row-gap:8px}.shelf-design{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}.shelf-hat{grid-template-columns:repeat(auto-fill,minmax(116px,1fr))}}
 @media(prefers-reduced-motion:reduce){.gate.go .ic{transform:none}}
+/* Dragging the card to the reader */
+.ic.drag{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transition:translate .35s cubic-bezier(.2,1.2,.4,1);z-index:2}.ic.held{cursor:grabbing;transition:none;animation:none;z-index:5}.gate.again .reader{--led:#FFD34D;animation:nope .3s}@keyframes nope{25%{translate:-5px 0}75%{translate:5px 0}}
+.gate.lit{background:var(--night);box-shadow:none;border-radius:20px;color:inherit}

@@ -1,6 +1,9 @@
 // Builds questions for any item and runs lessons, reviews and tests with one player.
 import { h, add, fill, go, S, $app, shuffle, pick, card, known, record, dueCards, muted, speak, hush, sayBtn, speaker, jp, wordFace, setting, now, say, face, LINES } from './core.js';
 import { arrival, doors } from './train.js';
+import { sfx, effectsOn } from './sound.js';
+import { closeTo, closeOrder } from './near.js';
+import { nextStop as callStop, onBoard } from './board.js';
 import { normKana, toKana, toRomaji, toHira } from './kana.js';
 import { mike } from './mascot.js';
 import { parseTokens, plain, hasKanji } from './text.js';
@@ -24,6 +27,9 @@ const listen = text => ({ prompt: () => h('button.listen', { type: 'button', 'ar
 const kanjiReadings = k => [...k.on, ...k.kun].map(toHira);
 export const kanjiWords = k => S.content.items.filter(i => i.kind === 'vocab' && i.word.includes(k.char));
 
+// A text as it is written, and as it sounds.
+const spelt = src => { const s = src.replace(/[{}]/g, ''); return [plain(s), parseTokens(s).map(t => t.segs.map(x => x.r ?? x.t).join('')).join('')]; };
+
 export const M = {
   meaning: i => ({ title: 'What does this mean?', prompt: () => big(face(i)), options: choices(i, x => x.en), answer: i.en, after: say(i) }),
   hear: i => ({ title: 'What did you hear?', ...listen(i.word || i.phrase), options: choices(i, x => x.en, x => x.en, x => x.kana !== i.kana), answer: i.en, reveal: true }),
@@ -46,15 +52,15 @@ export const M = {
   // Typed grammar, for N3 and up. Kanji and kana both count.
   typeGap: i => {
     const e = pick(i.examples), ans = /\{([^}]+)\}/.exec(e.jp)[1], [a, b] = e.jp.split(/\{[^}]+\}/);
-    return { title: 'Type the missing part', prompt: () => h('div', h('p.sentence', jp(a), h('span.gap', ' '), jp(b)), h('p.muted', e.en)), check: t => sameText(ans, t) || sameText(e.jp, t), ime: true, hint: `Use the pattern that means "${i.en}"`, answer: plain(ans), after: plain(e.jp), extra: plain(e.jp) };
+    return { title: 'Type the missing part', prompt: () => h('div', h('p.sentence', jp(a), h('span.gap', ' '), jp(b)), h('p.muted', e.en)), check: t => sameText(ans, t) || sameText(e.jp, t), near: spelt(ans), ime: true, hint: `Use the pattern that means "${i.en}"`, answer: plain(ans), after: plain(e.jp), extra: plain(e.jp) };
   },
   typeSentence: i => {
     const e = pick(i.examples), full = e.jp.replace(/[{}]/g, ''), words = [...new Set(parseTokens(full).filter(t => hasKanji(t.surface)).map(t => t.lemma))];
-    return { title: 'Type the whole sentence', prompt: () => h('div', h('div.cue', e.en), words.length > 0 && h('p.wordlist', 'Words to use: ', h('span', { lang: 'ja' }, words.join('、')))), check: t => sameText(full, t), ime: true, hint: `Use the pattern that means "${i.en}"`, answer: plain(full), after: plain(full), extra: 'If yours says the same thing another way, tap "I was right".' };
+    return { title: 'Type the whole sentence', prompt: () => h('div', h('div.cue', e.en), words.length > 0 && h('p.wordlist', 'Words to use: ', h('span', { lang: 'ja' }, words.join('、')))), check: t => sameText(full, t), near: spelt(full), ime: true, hint: `Use the pattern that means "${i.en}"`, answer: plain(full), after: plain(full), extra: 'If yours says the same thing another way, tap "I was right".' };
   },
   dictation: i => {
     const e = pick(i.examples), full = e.jp.replace(/[{}]/g, ''), text = plain(full);
-    return { title: 'Type what you hear', ...listen(text), check: t => sameText(full, t), ime: true, answer: text, after: text, extra: e.en };
+    return { title: 'Type what you hear', ...listen(text), check: t => sameText(full, t), near: spelt(full), ime: true, answer: text, after: text, extra: e.en };
   },
   build: i => { const e = pick(i.examples); return buildQ(e.jp.replace(/[{}]/g, ''), e.en, i.en); },
 };
@@ -72,7 +78,7 @@ export function sameSentence(target, given) {
 }
 export function buildQ(text, en, extra) {
   const comma = /、/.test(text), toks = parseTokens(text).filter(t => !t.punct), src = text.trim().split(/\s+/).filter(t => !parseTokens(t)[0].punct);
-  return { title: 'Put the words in order', prompt: () => h('div.cue', en), tiles: src.map((s, i) => ({ s, t: toks[i]?.surface ?? plain(s) })), check: g => { const r = sameSentence(toks.map(t => t.surface), g); return comma && r === 'moved' ? false : r; }, answer: plain(text), after: plain(text), extra };
+  return { title: 'Put the words in order', prompt: () => h('div.cue', en), tiles: src.map((s, i) => ({ s, t: toks[i]?.surface ?? plain(s) })), check: g => { const r = sameSentence(toks.map(t => t.surface), g); return comma && r === 'moved' ? false : r; }, nearly: g => closeOrder(toks.map(t => t.surface), g), answer: plain(text), after: plain(text), extra };
 }
 // Typing starts at N3, where people are ready to write their own Japanese. Settings can start it sooner or turn it off.
 const typing = i => { const t = setting('typing'); return t === 'always' ? i.kind !== 'kana' : t === 'advanced' && ['N3', 'N2', 'N1'].includes(i.level); };
@@ -121,23 +127,23 @@ function example(item) {
 // steps: {teach:item} or question objects. onDone receives [{item, skill, misses}].
 export function play({ title, steps, back = '#/', immediate = false, source = 'lesson', onDone, retry = true, rate = true }) {
   document.body.classList.add('playing'); hush();
-  const total = steps.length, queue = [...steps], results = new Map(); let done = 0, finished = false, pending = null;
+  const total = steps.length, queue = [...steps], results = new Map(); let done = 0, finished = false, pending = null, later = 0;
   const bar = h('div.track', { role: 'progressbar', 'aria-label': 'Progress', 'aria-valuemin': 0, 'aria-valuemax': total }, h('div.track-fill'), h('div.track-train'));
   const stage = h('main.stage', { tabindex: -1 }), foot = h('footer.foot');
   const leave = () => { cleanup(); go(back); };
   // A lesson closed early keeps the answers given so far. Reviews save each answer as it is given.
-  const save = () => !immediate && rate ? record([...results.values()].map(r => ({ item: r.item.id, skill: r.skill, rating: r.easy ? 4 : r.misses ? 2 : 3, source }))) : null;
-  const cleanup = () => { if (!finished) { pending?.(); save(); } finished = true; hush(); document.body.classList.remove('playing'); removeEventListener('keydown', keys); removeEventListener('hashchange', cleanup); };
+  const save = () => !immediate && rate ? record([...results.values()].map(r => ({ item: r.item.id, skill: r.skill, rating: r.easy ? 4 : r.misses || r.almost ? 2 : 3, source }))) : null;
+  const cleanup = () => { clearTimeout(later); if (!finished) { pending?.(); save(); } finished = true; hush(); document.body.classList.remove('playing'); removeEventListener('keydown', keys); removeEventListener('hashchange', cleanup); };
   let onKey = null; const keys = e => { if (e.isComposing || document.querySelector('dialog[open]')) return; if (e.key === 'Escape') return leave(); onKey?.(e); };
   addEventListener('keydown', keys); setTimeout(() => !finished && addEventListener('hashchange', cleanup));
   fill($app(), h('div.player', h('header.phead', h('button.x', { 'aria-label': 'Leave ' + title, onclick: leave }, '×'), bar), stage, foot));
   const setBar = () => { const p = Math.min(1, done / total); bar.style.setProperty('--p', p); bar.setAttribute('aria-valuenow', done); };
-  const log = (q, ok) => { if (!q.item) return; const k = q.item.id + q.skill, r = results.get(k) || { item: q.item, skill: q.skill, misses: 0, right: 0 }; ok ? r.right++ : r.misses++; results.set(k, r); };
+  const log = (q, ok, almost) => { if (!q.item) return; const k = q.item.id + q.skill, r = results.get(k) || { item: q.item, skill: q.skill, misses: 0, right: 0 }; ok ? r.right++ : r.misses++; if (almost) r.almost = true; results.set(k, r); };
   const cta = (label, fn, cls = '') => h('button.btn.main' + cls, { onclick: fn }, label);
   const enter = fn => { onKey = e => { if (e.key === 'Enter' && e.target.tagName !== 'BUTTON') { e.preventDefault(); fn(); } }; };
 
   function next() {
-    if (finished) return; setBar(); hush(); foot.className = 'foot'; stage.scrollTop = 0; onKey = null;
+    if (finished) return; clearTimeout(later); setBar(); hush(); foot.className = 'foot'; stage.scrollTop = 0; onKey = null;
     const s = queue.shift(); if (!s) return end();
     if (s.teach) {
       const skip = card(s.teach.id) ? null : h('button.btn.quiet', { onclick: () => { for (let i = queue.length - 1; i >= 0; i--) if ((queue[i].item || queue[i].teach)?.id === s.teach.id) { queue.splice(i, 1); done++; } results.set(s.teach.id + 'known', { item: s.teach, skill: 'recognise', misses: 0, right: 1, easy: true }); done++; next(); } }, 'I know this');
@@ -147,22 +153,32 @@ export function play({ title, steps, back = '#/', immediate = false, source = 'l
     ask(s);
   }
   function ask(q) {
-    let answered = false;
+    let answered = false, almost = false;
+    // Another go for a near miss, or for something still new. Never in a test, and never when two choices would leave only the answer.
+    const learning = source === 'lesson' || source === 'game' || (q.item && (card(q.item.id, q.skill)?.s || 0) < 5), again = close => !almost && source !== 'test' && (close || learning);
+    const nudge = (close, tip) => {
+      almost = true; pending = null; foot.className = 'foot near'; foot.querySelectorAll('.nearly').forEach(e => e.remove());
+      foot.prepend(h('div.peek.nearly', mike('think', 64)), h('div.verdict.nearly', { role: 'status' }, h('i.lamp', { 'aria-hidden': 'true' }), h('strong', h('span', { lang: 'ja' }, 'おしい！'), ' Not quite right'), h('p', (close ? 'So close! ' : '') + tip)));
+    };
     const finish = (ok, { note, given, override } = {}) => {
       if (answered) return; answered = true; onKey = null; const first = !q.again;
       const settle = rating => { if (immediate && q.item && first) record([{ item: q.item.id, skill: q.skill, rating, source }]); };
-      pending = () => { if (first) { log(q, !!ok); settle(ok ? 3 : 1); } }; // answered, but Continue not pressed yet
-      const good = (rating) => { pending = null; if (first) { log(q, true); settle(rating); } done++; next(); };
+      pending = () => { if (first) { log(q, !!ok, almost); settle(ok ? almost ? 2 : 3 : 1); } }; // answered, but Continue not pressed yet
+      const good = (rating) => { pending = null; if (first) { log(q, true, almost); settle(almost ? 2 : rating); } done++; next(); };
       const bad = () => { pending = null; if (first) { log(q, false); settle(1); } if (retry) queue.splice(Math.min(queue.length, 3), 0, { ...(q.item && !q.fixed ? question(q.item, q.skill, { easy: true }) : q), again: true }); else done++; next(); };
       const main = cta('Continue', () => (ok ? good(3) : bad()), ok ? '.ok' : '.no');
       foot.className = 'foot ' + (ok ? 'ok' : 'no');
-      fill(foot, h('div.peek', mike(ok ? pick(['happy', 'cheer']) : 'oops', 64)), h('div.verdict', { role: 'status' }, h('i.lamp', { 'aria-hidden': 'true' }), h('strong', ok ? (note || h('span', { lang: 'ja' }, pick(['正解！', 'いいね！', 'その通り！']))) : [h('span', { lang: 'ja' }, 'おしい！'), ' Not quite']), (!ok || q.reveal || ok === 'moved') && h('p', !ok && 'Answer: ', h('span', { lang: 'ja' }, q.answer)), q.reveal && h('p.muted', { lang: 'ja' }, q.item.word || q.item.phrase), q.extra && h('p.muted', q.extra)),
-        h('div.row', immediate && ok && first && q.item && [h('button.btn.quiet', { onclick: () => good(2) }, 'Hard'), h('button.btn.quiet', { onclick: () => good(4) }, 'Easy')], !ok && override && h('button.btn.quiet', { onclick: () => good(3) }, 'I was right'), main));
-      if (q.after && !q.silent) speak(q.after); main.focus({ preventScroll: true });
+      fill(foot, h('div.peek', mike(ok ? pick(['happy', 'cheer']) : 'happy', 64)), h('div.verdict', { role: 'status' }, h('i.lamp', { 'aria-hidden': 'true' }), h('strong', ok ? (note || h('span', { lang: 'ja' }, almost ? 'できた！' : pick(['正解！', 'いいね！', 'その通り！']))) : [h('span', { lang: 'ja' }, 'ドンマイ！'), ' Not this time']), (!ok || q.reveal || ok === 'moved') && h('p', !ok && 'Answer: ', h('span', { lang: 'ja' }, q.answer)), q.reveal && h('p.muted', { lang: 'ja' }, q.item.word || q.item.phrase), q.extra && h('p.muted', q.extra)),
+        h('div.row', immediate && ok && first && !almost && q.item && [h('button.btn.quiet', { onclick: () => good(2) }, 'Hard'), h('button.btn.quiet', { onclick: () => good(4) }, 'Easy')], !ok && override && h('button.btn.quiet', { onclick: () => good(3) }, 'I was right'), main));
+      if (ok) sfx('good'); if (q.after && !q.silent) later = setTimeout(() => speak(q.after), ok && effectsOn() ? 520 : 0); main.focus({ preventScroll: true });
+      requestAnimationFrame(() => (stage.querySelector('.opt.no') || stage.querySelector('.opt.ok'))?.scrollIntoView({ block: 'nearest' }));
     };
     const body = h('div.q' + (q.look ? '.' + q.look : ''), h('h1.qtitle', q.title), q.prompt());
     if (q.options) {
-      const bs = q.options.map((o, i) => h('button.opt', { type: 'button', onclick: () => { if (answered) return; bs.forEach((b, j) => { b.disabled = true; if (q.options[j].ok) b.classList.add('ok'); }); if (!o.ok) bs[i].classList.add('no'); if (o.note) q.extra = o.note; finish(!!o.ok); } }, h('span.key', { 'aria-hidden': 'true' }, i + 1), h('span', o.node)));
+      const bs = q.options.map((o, i) => h('button.opt', { type: 'button', onclick: () => {
+        if (answered || bs[i].disabled) return;
+        if (!o.ok && bs.length > 2 && again(false)) { bs[i].disabled = true; bs[i].classList.add('near'); bs[i].append(h('span.mark', { 'aria-hidden': 'true' }, '△')); nudge(false, 'Have another go.'); const on = bs.find(b => !b.disabled); on.focus({ preventScroll: true }); requestAnimationFrame(() => bs.at(-1).scrollIntoView({ block: 'nearest' })); return; }
+        bs.forEach((b, j) => { b.disabled = true; if (q.options[j].ok) { b.classList.add('ok'); b.append(h('span.mark', { 'aria-hidden': 'true' }, '✓')); } }); if (!o.ok) { bs[i].classList.add('no'); bs[i].append(h('span.mark', { 'aria-hidden': 'true' }, '✗')); } if (o.note) q.extra = o.note; finish(!!o.ok); } }, h('span.key', { 'aria-hidden': 'true' }, i + 1), h('span', o.node)));
       add(body, h('div.opts' + (q.grid ? '.grid' : ''), bs)); fill(foot, );
       onKey = e => { const n = +e.key; if (n >= 1 && n <= bs.length) bs[n - 1].click(); };
     } else if (q.accept || q.ime) {
@@ -170,14 +186,16 @@ export function play({ title, steps, back = '#/', immediate = false, source = 'l
       let composing = false; input.addEventListener('compositionstart', () => (composing = true)); input.addEventListener('compositionend', () => (composing = false));
       if (q.ime) input.addEventListener('input', () => { if (composing) return; const v = toKana(input.value, false); if (v !== input.value) input.value = v; });
       const kb = q.ime && attach(input, { kanaOnly: q.kanaOnly, submit: () => submit() });
-      const submit = () => { if (composing || answered) return; kb && kb.finish(); const raw = input.value.trim(); if (!raw) { input.focus(); return; } input.disabled = true; const ok = q.check ? q.check(raw) : q.accept.some(a => q.ime ? raw === a || normKana(raw) === normKana(a) : raw.toLowerCase() === a); input.classList.add(ok ? 'ok' : 'no'); finish(ok, { override: true }); };
+      const submit = () => { if (composing || answered) return; kb && kb.finish(); const raw = input.value.trim(); if (!raw) { input.focus(); return; } const ok = q.check ? q.check(raw) : q.accept.some(a => q.ime ? raw === a || normKana(raw) === normKana(a) : raw.toLowerCase() === a), close = !ok && closeTo(raw, q.near || q.accept || [], !q.ime);
+        if (!ok && again(close)) { input.classList.add('near'); nudge(close, close ? 'Check it once more.' : 'Have another go.'); input.focus(); return; }
+        input.disabled = true; input.classList.remove('near'); input.classList.add(ok ? 'ok' : 'no'); finish(ok, { override: true }); };
       add(body, input, kb && kb.bar, q.hint && h('p.muted', q.hint), kb && kb.picker); fill(foot, h('div.row', h('button.btn.quiet', { onclick: () => { input.disabled = true; finish(false); } }, "Don't know"), cta('Check', submit)), kb && kb.panel);
       input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); e.stopPropagation(); submit(); } });
       setTimeout(() => input.focus(), 30);
     } else if (q.tiles) {
       const line = h('div.train', { 'aria-label': 'Your sentence', lang: 'ja' }), yard = h('div.yard', { lang: 'ja' });
       for (const t of shuffle(q.tiles)) { const b = h('button.car', { type: 'button', onclick: () => { if (answered) return; (b.parentNode === yard ? line : yard).append(b); } }, jp(t.s)); b.t = t.t; add(yard, b); }
-      const check = () => { if (yard.children.length) { line.classList.remove('shake'); void line.offsetWidth; line.classList.add('shake'); return; } const r = q.check([...line.children].map(b => b.t)); finish(r, { note: r === 'moved' ? 'Also correct. The usual order:' : null }); };
+      const check = () => { if (yard.children.length) { line.classList.remove('shake'); void line.offsetWidth; line.classList.add('shake'); return; } const got = [...line.children].map(b => b.t), r = q.check(got), close = !r && !!q.nearly?.(got); if (!r && again(close)) { line.classList.add('near'); return nudge(close, close ? 'Two words are in each other\'s place.' : 'Try a different order.'); } line.classList.remove('near'); finish(r, { note: r === 'moved' ? 'Also correct. The usual order:' : null }); };
       add(body, h('div.rail', line), yard); fill(foot, h('div.row', cta('Check', check))); enter(check);
     }
     fill(stage, body); if (q.auto) speak(q.auto); if (!q.accept && !q.ime) stage.focus({ preventScroll: true });
@@ -189,9 +207,9 @@ export function play({ title, steps, back = '#/', immediate = false, source = 'l
   next();
 }
 
-export function summary({ title, jpTitle, line, list, more = [], back = '#/', mood }) {
-  const missed = list.filter(r => r.misses), right = list.length - missed.length, scheduled = missed.some(r => S.items.has(r.item.id)); // made-up game sentences are not in the review schedule
-  fill($app(), h('main.page.finish', mike(mood || (missed.length > list.length / 2 ? 'happy' : list.length && !missed.length ? 'love' : 'cheer'), 150), h('p.arrive', { lang: 'ja' }, jpTitle || '到着'), h('h1', title), h('p.lead', !list.length ? '' : right * 2 >= list.length ? `You got ${right} of ${list.length} right first time` : `${list.length} practised.` + (scheduled ? ` You'll see ${missed.length} of them again soon.` : '')), arrival(),
+export function summary({ title, jpTitle, line, list, more = [], back = '#/', mood, talk = false }) {
+  const missed = list.filter(r => r.misses), right = list.filter(r => !r.misses && !r.almost).length, scheduled = missed.some(r => S.items.has(r.item.id)); // made-up game sentences are not in the review schedule
+  fill($app(), h('main.page.finish', mike(mood || (missed.length > list.length / 2 ? 'happy' : list.length && right === list.length ? 'love' : 'cheer'), 150), h('p.arrive', { lang: 'ja' }, jpTitle || '到着'), h('h1', title), h('p.lead', !list.length ? '' : right * 2 >= list.length ? `You got ${right} of ${list.length} right first time` : `${list.length} practised.` + (scheduled && missed.length ? ` You'll see ${missed.length} of them again soon.` : '')), arrival(), talk && onBoard(),
     missed.length ? h('section.panel', h('h2', scheduled ? 'Coming back soon' : 'Worth another look'), h('ul.words', missed.map(r => h('li', h('span', { lang: 'ja' }, face(r.item)), h('span.muted', r.item.en || r.item.romaji))))) : null,
     h('div.stack', more, h('a.btn.wide', { href: back }, 'Back')))); scrollTo(0, 0);
 }
@@ -212,8 +230,8 @@ export function startLesson(stationId, index) {
   steps.push(...shuffle(items).map(i => i.kind === 'vocab' || i.kind === 'phrase' ? question(i, 'produce') : i.kind === 'grammar' ? { ...(typing(i) ? M.typeGap : M.build)(i), item: i, skill: 'recognise' } : question(i, 'recognise', { easy: true })));
   doors(() => play({ title: st.name, steps, back: '#/station/' + st.id, source: 'lesson', onDone: list => {
     const left = nextLessons(st).some(x => x.left), on = nextStop(st.line);
-    const more = left ? h('button.btn.main.wide', { onclick: () => startLesson(st.id) }, 'Next lesson') : on ? h('a.btn.main.wide', { href: '#/station/' + on.id }, h('span', 'Next stop: ', h('span', { lang: 'ja' }, on.jp))) : null;
-    summary({ title: left ? 'Lesson complete' : `You've finished ${st.name}`, jpTitle: left ? 'つぎは' : '到着', mood: left ? null : 'proud', list: list.filter(r => r.skill === 'recognise'), more: [more], back: '#/station/' + st.id });
+    const more = left ? h('button.btn.main.wide', { onclick: () => startLesson(st.id) }, 'Next lesson') : on ? h('a.btn.main.wide', { href: '#/station/' + on.id, onclick: () => callStop(on) }, h('span', 'Next stop: ', h('span', { lang: 'ja' }, on.jp))) : null;
+    summary({ title: left ? 'Lesson complete' : `You've finished ${st.name}`, jpTitle: left ? 'つぎは' : '到着', mood: left ? null : 'proud', list: list.filter(r => r.skill === 'recognise'), more: [more], back: '#/station/' + st.id, talk: true });
   } }));
 }
 export function startReview(limit = 25) {

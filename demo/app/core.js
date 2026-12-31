@@ -1,3 +1,4 @@
+import { voiceKey } from '../voice-key.js';
 // Shared state, DOM helper, speech, saving, and Japanese text rendering.
 import { parseTokens, hasKanji } from './text.js';
 import { toRomaji } from './kana.js';
@@ -117,14 +118,14 @@ loadVoices(); window.speechSynthesis?.addEventListener?.('voiceschanged', loadVo
 export const jaVoices = () => { loadVoices(); return voices; };
 const NOVELTY = /Eddy|Flo|Grand|Reed|Rocko|Sandy|Shelley/;
 // One shared player: phones only allow sound from an element the learner has already started.
-const player = new Audio(); let vox = { voices: [], listen: false }, stopPlayer = null;
+const player = new Audio(); let vox = { voices: [{ id: 2, name: '四国めたん', credit: 'VOICEVOX:四国めたん' }], listen: false }, stopPlayer = null;
 export const engine = () => vox;
 export async function findVoices(tries = 3) { try { vox = await api('voices'); } catch { vox = { voices: [], listen: false }; } if (!vox.voices.length && tries > 1) setTimeout(() => S.user && findVoices(tries - 1), 12000); return vox; } // the engine may still be starting
 function speakVox(text, { rate, kana, role, me }) {
   const pickVoice = role === 'A' ? vox.voices.find(v => /四国めたん|春日部つむぎ/.test(v.name)) : role === 'B' ? vox.voices.find(v => /青山龍星|玄野武宏/.test(v.name)) : null;
   const q = new URLSearchParams({ text, speed: (setting('rate') * rate).toFixed(2), voice: pickVoice?.id ?? S.settings.vox ?? vox.voices[0].id }); if (kana) q.set('kana', kana);
   stopPlayer?.(false); if (me) player.onplaying = () => { const step = () => { if (reading !== me) return; if (player.duration) me.frac(player.currentTime / player.duration); requestAnimationFrame(step); }; step(); };
-  return new Promise(done => { const fin = r => { player.onended = player.onerror = player.onplaying = null; stopPlayer = null; done(r); }; stopPlayer = r => { player.pause(); fin(r); }; player.onended = () => fin(true); player.onerror = () => fin('failed'); player.src = '/api/tts?' + q; player.play().catch(e => fin(e.name === 'AbortError' ? false : e.name === 'NotAllowedError' ? false : 'failed')); });
+  return new Promise(done => { const fin = r => { player.onended = player.onerror = player.onplaying = null; stopPlayer = null; done(r); }; stopPlayer = r => { player.pause(); fin(r); }; player.onended = () => fin(true); player.onerror = () => fin('failed'); player.src = `voice/${(k => k[0] + '/' + k)(voiceKey(text + (kana ? '|' + kana : ''), role === 'B' ? 'B' : 'n'))}.mp3`; player.playbackRate = player.defaultPlaybackRate = setting('rate') * rate; player.play().catch(e => fin(e.name === 'AbortError' ? false : e.name === 'NotAllowedError' ? false : 'failed')); });
 }
 // Kept on the device, not the account: a phone on the train may be silent while the PC is not.
 export const muted = () => { try { return localStorage.getItem('kk-mute') === '1'; } catch { return false; } };
@@ -153,11 +154,14 @@ export async function speak(text, opt = {}) {
   try { return await speakNow(text, { ...opt, me }); } finally { me?.end(); }
 }
 async function speakNow(text, opt) {
-  if (vox.voices.length && text.length <= 400) { window.speechSynthesis?.cancel(); const r = await speakVox(text, { rate: 1, ...opt }); if (r !== 'failed') return r; }
-  return speakDevice(text, opt);
+  if (vox.voices.length && text.length <= 400) { window.speechSynthesis?.cancel(); const r = await speakVox(text, { rate: 1, ...opt }); if (r === 'failed') console.warn('No recording for: ' + text); return r === true; }
+  return false;
 }
+// Firefox on a Mac plays a loud noise in place of the Mac's Japanese voice (seen in Firefox 162). Silence is better.
+const NOISY = /Macintosh.*Firefox\//.test(navigator.userAgent); let warned = false;
 function speakDevice(text, { rate = 1, pitch = 1, voice, keep = false, me } = {}) {
   if (!window.speechSynthesis) return Promise.resolve(false);
+  if (NOISY) { if (!warned) { warned = true; toast('Firefox on a Mac turns the built-in Japanese voice into a loud noise, so it\'s kept quiet here. Try another browser, or add the natural voice to your server.'); } return Promise.resolve(false); }
   if (!keep) speechSynthesis.cancel();
   return new Promise(done => {
     const u = new SpeechSynthesisUtterance(text); u.lang = 'ja-JP'; u.rate = setting('rate') * rate; u.pitch = pitch;
