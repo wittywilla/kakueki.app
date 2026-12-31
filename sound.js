@@ -12,13 +12,13 @@ export const soundOn = () => on;
 const clip = async n => (clips[n] ??= ctx.decodeAudioData(await (await fetch(`/sounds/${n}.mp3`)).arrayBuffer()));
 const tone = (f, at, len, { type = 'sine', peak = .2, slide, attack = .006 } = {}) => { const t = ctx.currentTime + at, o = ctx.createOscillator(), g = ctx.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); if (slide) o.frequency.exponentialRampToValueAtTime(slide, t + len); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + attack); g.gain.exponentialRampToValueAtTime(.0001, t + len); o.connect(g).connect(out); o.start(t); o.stop(t + len + .05); };
 const hiss = (at, len, f, peak) => { const t = ctx.currentTime + at, b = ctx.createBuffer(1, ctx.sampleRate * len, ctx.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; const s = ctx.createBufferSource(), q = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = b; q.type = 'bandpass'; q.frequency.value = f; g.gain.setValueAtTime(peak, t); g.gain.exponentialRampToValueAtTime(.0001, t + len); s.connect(q).connect(g).connect(out); s.start(t); };
+// Kept soft and low, like felt on wood, so nothing sounds like an arcade machine. Trains are always the real recording.
+const felt = (f, at, len = .7, peak = .11) => { tone(f, at, len, { peak, attack: .018 }); tone(f * 2, at, len * .4, { peak: peak * .12, attack: .012 }); };
 const FX = {
-  tap: () => { tone(1175, 0, .09, { type: 'triangle' }); tone(1568, .11, .16, { type: 'triangle' }); },
-  good: () => [523, 659, 784].forEach((f, i) => tone(f, i * .09, .5)), oops: () => { tone(330, 0, .2, { type: 'triangle' }); tone(277, .16, .28, { type: 'triangle' }); },
-  chime: () => [659, 831, 988, 1319].forEach((f, i) => { tone(f, i * .16, .9, { peak: .16 }); tone(f * 2, i * .16, .5, { peak: .04 }); }),
-  doors: () => { hiss(0, .5, 1800, .22); tone(110, .45, .12, { peak: .3 }); }, couple: () => { tone(170, 0, .13, { peak: .35, slide: 80 }); hiss(0, .07, 2400, .16); },
-  flap: () => { for (let i = 0; i < 22; i++) hiss(i * .045, .025, 2600 + Math.random() * 900, .07); },
-  meow: () => { tone(620, 0, .16, { type: 'triangle', peak: .12, slide: 980, attack: .03 }); tone(980, .13, .34, { type: 'triangle', peak: .13, slide: 560, attack: .03 }); },
+  tap: () => felt(587, 0, .3), good: () => { felt(392, 0); felt(494, .13, .9); }, oops: () => felt(262, 0, .45),
+  chime: () => { felt(392, 0, 1); felt(494, .18, 1); felt(587, .36, 1.4); },
+  doors: () => { hiss(0, .5, 1500, .16); tone(150, .45, .12, { peak: .2 }); }, couple: () => { tone(180, 0, .13, { peak: .25, slide: 120 }); hiss(0, .07, 1800, .09); },
+  flap: () => { for (let i = 0; i < 22; i++) hiss(i * .045, .025, 2200 + Math.random() * 500, .06); },
 };
 // Fades rather than stops, because a sudden stop makes speakers thump.
 function hushOne() { if (!one) return; const t = ctx.currentTime; one.g.gain.cancelScheduledValues(t); one.g.gain.setTargetAtTime(0, t, .06); one.s.stop(t + .4); one = null; }
@@ -33,7 +33,7 @@ export async function play(name) {
 const swell = (to, over) => { const t = ctx.currentTime; bed.gain.cancelScheduledValues(t); bed.gain.setTargetAtTime(to, t, over); };
 // The faster you scroll, the louder the ride. It fades away when you stop.
 export function ride(speed) { if (!on || !bed) return; const now = ctx.currentTime; want = .05 + speed * .5; if (now - sent > .1) { sent = now; swell(want, .22); } clearTimeout(idle); idle = setTimeout(() => swell(0, .7), 160); }
-export function bell(ring) { if (!ring || !on) { clearInterval(bellTimer); bellTimer = 0; return; } if (bellTimer) return; const ding = () => { if (document.hidden) return; tone(710, 0, .4, { peak: .07 }); tone(755, 0, .4, { peak: .06 }); tone(1480, 0, .14, { peak: .03 }); }; ding(); bellTimer = setInterval(ding, 460); }
+export function bell(ring) { if (!ring || !on) { clearInterval(bellTimer); bellTimer = 0; return; } if (bellTimer) return; const ding = () => { if (document.hidden) return; tone(710, 0, .4, { peak: .045, attack: .012 }); tone(755, 0, .4, { peak: .04, attack: .012 }); }; ding(); bellTimer = setInterval(ding, 460); }
 export async function setSound(v) {
   on = v; if (!v) { bell(false); if (ctx) { hushOne(); rest(); } return; }
   if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); ({ into: out, end } = guard(ctx, .45)); }
