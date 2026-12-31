@@ -10,6 +10,8 @@ const go = async p => { await cdp('Page.navigate', { url: base + p }); await w(1
 const key = async k => { const e = { key: k, code: k === ' ' ? 'Space' : k, windowsVirtualKeyCode: CODES[k], ...(k === 'Enter' ? { text: '\r' } : k === ' ' ? { text: ' ' } : {}) }; await cdp('Input.dispatchKeyEvent', { type: 'keyDown', ...e }); await cdp('Input.dispatchKeyEvent', { type: 'keyUp', ...e }); };
 await cdp('Page.enable'); await cdp('Runtime.enable'); await cdp('Log.enable');
 
+const ONLY = process.env.ONLY; // site, demo or doors: run one part, so they can go side by side
+if (!ONLY || ONLY === 'site') {
 await go('/'); ok('sound starts off', await js(`return document.querySelector('#sound').getAttribute('aria-pressed') !== 'true'`));
 let seen = [], lost = 0; for (let i = 0; i < 70; i++) { await key('Tab'); const s = await js(`const e=document.activeElement;if(!e||e===document.body)return null;for(let i=0,b=e.getBoundingClientRect();i<12&&!(b.bottom>0&&b.top<innerHeight);i++){await new Promise(r=>setTimeout(r,120));b=e.getBoundingClientRect()}const s=getComputedStyle(e),b=e.getBoundingClientRect();return [(e.getAttribute('aria-label')||e.textContent||e.id).trim().slice(0,40),(s.outlineStyle!=='none'&&parseFloat(s.outlineWidth)>0)||s.boxShadow!=='none',b.width>0&&b.bottom>0&&b.top<innerHeight]`); if (!s) break; seen.push(s[0]); if (!s[1]) { lost++; console.log('     no focus mark: ' + s[0]); } if (!s[2]) { lost++; console.log('     off screen: ' + s[0]); } }
 ok(`Tab reaches ${seen.length} things, all marked and in view`, seen.length > 15 && !lost); ok('Tab leads out of the page again', seen.length < 70);
@@ -32,5 +34,26 @@ ok('pausing motion lets go of the page', await js(`document.querySelector('#moti
 await go('/open/'); ok('a wrong address is explained', await js(`const i=document.querySelector('#server');i.value='hello there';document.querySelector('#machine').requestSubmit();return !document.querySelector('#server-error').hidden&&document.activeElement===i&&i.getAttribute('aria-invalid')==='true'`));
 await js(`document.querySelector('#server').value=${JSON.stringify(base.replace('http://', ''))};document.querySelector('#machine').requestSubmit()`); await w(1300); ok('a right one opens', (await js('return location.pathname')) === '/');
 await go('/open/'); ok('and is remembered, then forgotten', await js(`const n=document.querySelectorAll('#tickets a').length;document.querySelector('#tickets button').click();return n===1&&localStorage.getItem('kakueki-servers')===null`));
+}
+if (!ONLY || ONLY === 'demo') {
 await go('/demo/'); await w(2500); ok('the demo starts', await js(`const d=document.querySelector('iframe')?.contentDocument||document;return !!d.querySelector('.board, .tour, main.page')`));
+// Listens in on what would be said, without saying it: --mute-audio doesn't cover the system's own voices.
+await cdp('Page.addScriptToEvaluateOnNewDocument', { source: `window.said=[];speechSynthesis.speak=u=>{said.push(u.text);setTimeout(()=>u.onend?.({}),20)};` });
+const demo = async () => { await js(`localStorage.clear()`); await go('/demo/'); await w(2000); };
+await demo(); ok('the demo starts quiet', await js(`return said.length===0&&/off/.test(document.querySelector('#demo-sound').textContent)`));
+await js(`[...document.querySelectorAll('button')].find(b=>/^(Start|Continue) lesson/.test(b.textContent)).click()`); await w(1500);
+ok('a lesson stays quiet until asked', await js(`return said.length===0&&!!document.querySelector('.say')`));
+ok('pressing a speaker in a lesson says the word', await js(`document.querySelector('.say').click();await new Promise(r=>setTimeout(r,700));return said.length===1&&/[ぁ-んァ-ヶ一-龠]/.test(said[0])&&document.querySelector('#toast').textContent.length>5`));
+await demo(); ok('the sound switch works both ways', await js(`const b=document.querySelector('#demo-sound');b.click();await new Promise(r=>setTimeout(r,200));const on=said.length===1&&b.getAttribute('aria-pressed')==='true';b.click();return on&&b.getAttribute('aria-pressed')==='false'`));
+}
+if (!ONLY || ONLY === 'doors') {
+// The doors: where the left one is, seen many times over the whole trip. It should close, stay closed across the change of page, and open once.
+const trip = async (from, press, to) => { await go(from); await w(900); await js(`localStorage.removeItem('kakueki-still')`); const seen = []; js(press); for (let i = 0; i < 400; i++) { const s = await js(`const i=document.querySelector('.curtain i');return i&&document.body?[location.pathname,Math.round(i.getBoundingClientRect().right/innerWidth*200),!!document.querySelector('#app .boot')]:null`).catch(() => null); if (s) seen.push(s); if (s?.[0] === to && s[1] <= 0 && seen.length > 5) break; await w(8); }
+  const here = seen.filter(s => s[0] === from).map(s => s[1]), there = seen.filter(s => s[0] === to).map(s => s[1]), slid = l => l.some(v => v > 8 && v < 92), order = (l, up) => l.every((v, i) => !i || (up ? v >= l[i - 1] - 1 : v <= l[i - 1] + 1));
+  return { slid: slid(here), closed: here.at(-1) >= 99, arrives: there[0] >= 99, opens: slid(there) && there.at(-1) <= 0, smooth: order(here, true) && order(there, false), ready: !seen.some(s => s[0] === to && s[1] < 99 && s[2]) }; };
+for (const [name, ...t] of [['site to demo', '/', `document.querySelector('.top a[data-doors]').click()`, '/demo/'], ['demo to site', '/demo/', `document.querySelector('#demo-bar a').click()`, '/']]) { const r = await trip(...t), no = Object.keys(r).filter(k => !r[k]); ok(`doors, ${name}: close, stay closed, then open once${no.length ? ' (not: ' + no + ')' : ''}`, !no.length); }
+ok('going back finds the doors open', await (async () => { await js('history.back()'); await w(1800); return js(`return !document.documentElement.classList.contains('shut')&&document.querySelector('.curtain i').getBoundingClientRect().right<=0`); })());
+await go('/demo/'); await w(1200); ok('opening the demo directly shows no doors', await js(`return !document.documentElement.classList.contains('shut')`));
+
+}
 for (const e of new Set(errors)) { console.log('FAIL error: ' + e); bad++; } console.log(bad ? bad + ' problems' : 'All good.'); sock.close(); chrome.kill(); await w(300); try { rmSync(dir, { recursive: true, force: true, maxRetries: 5 }); } catch {} process.exitCode = bad ? 1 : 0;

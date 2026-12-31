@@ -1,4 +1,5 @@
 // Everything on the page that moves or answers back. The words are all in the HTML, so it reads without this file.
+import { leave, openDoors } from './doors.js';
 import { play, ride, setSound, soundOn, bell } from './sound.js';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], root = document.documentElement, wait = ms => new Promise(r => setTimeout(r, ms));
 const reduce = matchMedia('(prefers-reduced-motion: reduce)'), still = () => reduce.matches || root.classList.contains('still');
@@ -49,9 +50,10 @@ const watch = new IntersectionObserver(es => es.forEach(e => e.target.classList.
 $$('[data-doors]').forEach(a => a.addEventListener('click', async e => {
   if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button || still()) return; e.preventDefault();
   if ('gate' in a.dataset) { $('#gate').classList.add('go'); play('tap'); await wait(700); }
-  play('doors'); root.classList.add('shut'); await wait(520); location.href = a.href;
+  play('doors'); await leave(a.href);
 }));
-addEventListener('pageshow', e => { if (e.persisted) { root.classList.remove('shut'); $('#gate').classList.remove('go'); } });
+wait(120).then(openDoors); // a moment to see them closed
+addEventListener('pageshow', e => { if (e.persisted) { $('#gate').classList.remove('go'); } });
 
 // The platform
 const train = $('#hero-train .train'), toot = $('#toot'), ended = () => Promise.race([Promise.allSettled(train.getAnimations().map(a => a.finished)), wait(3600)]); let busy = false;

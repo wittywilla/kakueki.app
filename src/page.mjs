@@ -33,13 +33,13 @@ export function page({ facts, release, docs, origin }) {
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 <meta property="og:type" content="website"><meta property="og:title" content="Kakueki: learn Japanese one stop at a time"><meta property="og:description" content="Free, open source, and looked after by a cat. Try it in your browser."><meta property="og:url" content="${origin}/"><meta property="og:image" content="${origin}/images/share.png"><meta property="og:image:alt" content="A train with a cat’s face at a platform, with Mike the stationmaster waving"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/site.css">
-<script src="/early.js"></script>
+<script src="/early.js" data-doors="always"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
 <div class="curtain" aria-hidden="true"><i></i><i></i></div>
 <header class="top">
-  <a class="logo" href="#hajime" aria-label="Kakueki, back to the top"><img src="/favicon.svg" width="40" height="40" alt=""><span>Kakueki</span></a>
+  <a class="logo" href="#hajime" aria-label="Kakueki, back to the top"><img src="/favicon.svg" width="40" height="40" alt=""><span class="names"><b lang="ja">各駅</b><span>Kakueki</span></span></a>
   <nav class="stops" aria-label="Stops on this page">${STOPS.slice(1).map(([id, , , en]) => `<a href="#${id}">${en}</a>`).join('')}</nav>
   <div class="tools"><button id="motion" class="tool js" type="button" aria-pressed="false" aria-label="Pause animations"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8.500 5.500v13M15.500 5.500v13"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg></button><button id="sound" class="tool js" type="button" aria-pressed="false" aria-label="Train sounds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 9.500v5h3.500L11.500 18.500v-13L7 9.500z"/><path class="i-on" d="M15 9a4.200 4.200 0 0 1 0 6M17.500 6.500a8 8 0 0 1 0 11"/><path class="i-off" d="M15.500 9.500l5 5M20.500 9.500l-5 5"/></svg></button><a class="tool words" href="/open/">Open mine</a><a class="btn small" href="/demo/" data-doors>Demo</a></div>
   <div class="line" aria-hidden="true"><i></i>${STOPS.map((_, i) => `<b style="left:${(i / (STOPS.length - 1) * 100).toFixed(2)}%"></b>`).join('')}<span class="line-train">${A.tiny}</span></div>

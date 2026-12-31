@@ -1,0 +1,7 @@
+/* The train doors between the site and the demo. Both pages use this file, so one page's doors can close and the next page's can open in exactly the same place. */
+.curtain{position:fixed;inset:0;z-index:200;pointer-events:none;overflow:hidden;visibility:hidden;transition:visibility 0s .75s}
+.curtain i{position:absolute;top:0;bottom:0;width:50.5%;box-sizing:border-box;background:linear-gradient(#1C67A6,#1C67A6) 0 78%/100% 15% no-repeat,#F4F0EA;border:0 solid #3B2A30;transition:transform .7s cubic-bezier(.65,0,.3,1)}
+.curtain i:first-child{left:0;border-right-width:5px;transform:translateX(-102%)}.curtain i:last-child{right:0;border-left-width:5px;transform:translateX(102%)}
+.curtain i::after{content:"";position:absolute;box-sizing:border-box;top:16%;height:34%;left:22%;right:22%;border:6px solid #3B2A30;border-radius:26px;background:linear-gradient(115deg,#BFE6F5 45%,#E4F6FC 45% 58%,#BFE6F5 58%)}
+.shut .curtain{visibility:visible;pointer-events:auto;transition-delay:0s}.shut .curtain i{transform:none;transition-duration:.55s}
+.shut.arriving .curtain i{transition:none}

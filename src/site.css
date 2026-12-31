@@ -21,19 +21,10 @@ html:not(.has-js) .js{display:none!important}
 .band>*{max-width:1160px}
 .two{display:grid;gap:44px}.mike{width:100%}
 
-/* The doors that open the page, and close again on the way to the demo */
-.curtain{position:fixed;inset:0;z-index:50;pointer-events:none;overflow:hidden;visibility:hidden}
-.curtain i{position:absolute;top:0;bottom:0;width:50.5%;background:linear-gradient(#1C67A6,#1C67A6) 0 78%/100% 15% no-repeat,#F4F0EA;border:0 solid var(--line)}
-.curtain i:first-child{left:0;border-right-width:5px}.curtain i:last-child{right:0;border-left-width:5px}
-.curtain i::after{content:"";position:absolute;top:16%;height:34%;left:22%;right:22%;border:6px solid var(--line);border-radius:26px;background:linear-gradient(115deg,#BFE6F5 45%,#E4F6FC 45% 58%,#BFE6F5 58%)}
-.has-js .curtain{animation:show 1.15s both}.has-js .curtain i{animation:openl .85s .25s cubic-bezier(.7,0,.3,1) both}.has-js .curtain i:last-child{animation-name:openr}
-.shut .curtain{animation:none;visibility:visible}.shut .curtain i{animation:openl .5s cubic-bezier(.6,0,.3,1) reverse both}.shut .curtain i:last-child{animation-name:openr}
-@keyframes show{0%,99%{visibility:visible}100%{visibility:hidden}}@keyframes openl{to{transform:translateX(-102%)}}@keyframes openr{to{transform:translateX(102%)}}
-
 /* Top bar, with a tiny train that travels as you scroll */
 .top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:7px max(14px,3vw) 17px;background:var(--fur);border-bottom:3px solid var(--line)}
-.logo{display:flex;align-items:center;gap:8px;font:800 1.25rem/1 var(--round);text-decoration:none;min-height:44px}.logo img{width:38px;height:38px}
-.stops{display:none;gap:4px;margin:0 auto}.stops a{padding:10px;font-weight:700;font-size:.98rem;text-decoration:none;border-radius:10px}.stops a:hover,.stops a.on{background:#FFE7A6}
+.logo{display:flex;align-items:center;gap:8px;font:800 1.25rem/1 var(--round);text-decoration:none;min-height:44px}.logo img{width:38px;height:38px}.names{display:flex;align-items:center;gap:8px;white-space:nowrap}.names b{background:#14212B;color:#FFC95C;padding:5px 8px;border-radius:7px;font-size:1.05rem;line-height:1.1}@media(max-width:479px){.logo{gap:6px}.names{flex-direction:column;align-items:flex-start;gap:2px;font-size:1rem}.names b{font-size:.86rem;padding:2px 6px;border-radius:5px}}
+.stops{display:none;gap:4px;margin:0 auto}.stops a{white-space:nowrap;padding:10px;font-weight:700;font-size:.98rem;text-decoration:none;border-radius:10px}.stops a:hover,.stops a.on{background:#FFE7A6}
 .tools{display:flex;gap:6px;margin-left:auto;align-items:center}
 .tool{width:46px;height:46px;display:grid;place-items:center;background:none;border:0;border-radius:14px;color:var(--ink);cursor:pointer;padding:0}.tool:hover{background:#FFE7A6}
 .tool svg{width:27px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -153,10 +144,10 @@ tbody th{font:800 1.12rem/1.2 var(--round);white-space:nowrap}td:nth-child(2){pa
 .check{display:flex;gap:12px;align-items:center;min-height:48px;font-weight:600}.check input{width:26px;height:26px;accent-color:var(--blue);flex:none}
 .tickets{list-style:none;margin:0;padding:0;display:grid;gap:14px}.stub{display:flex;align-items:center;gap:12px;background:#FFE7A6;color:var(--ink);border:3px solid var(--line);border-radius:12px;padding:10px 14px;animation:print .5s cubic-bezier(.3,1.3,.5,1)}.stub a{flex:1;min-height:48px;text-decoration:none;display:grid;line-height:1.3}.stub b{font:800 1.12rem/1.35 var(--round);overflow-wrap:anywhere;text-decoration:underline}@keyframes print{from{transform:translateY(-26px);opacity:0}}
 .departing{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;background:#15181D;color:#FFC95C;border-radius:18px;padding:14px 18px;margin-bottom:18px}.departing p{margin:0;flex:1;font-size:1.15rem;font-weight:700}.departing[hidden],[hidden]{display:none!important}.how{padding-left:1.2em;display:grid;gap:10px;max-width:62ch;margin:0 0 1.2em}.mine{margin:14px 0 0;font-weight:700}
-@media(min-width:560px){.kiosk-head{grid-template-columns:auto 1fr}.kiosk-mike{width:150px}}@media(min-width:1080px){.tool.words{display:grid}}
+@media(min-width:560px){.kiosk-head{grid-template-columns:auto 1fr}.kiosk-mike{width:150px}}@media(min-width:1240px){.tool.words{display:grid}}
 
 @media(max-width:560px){tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;border-bottom:1px solid #353B45;padding:10px 0}tbody th,td{border:0;padding:0}td:nth-child(2){grid-area:2/1/3/3;padding:4px 0 0 58px}td:last-child{align-self:center}.waiting .late{display:none}.waiting{left:20px;bottom:66px}.waiting .friend{width:46px}.bubble{bottom:46%;right:96%;max-width:42vw}}
-@media(max-width:359px){.waiting{display:none}.logo span{display:none}}
+@media(max-width:359px){.waiting{display:none}.names>span{display:none}.names b{font-size:1.05rem;padding:5px 7px}}
 @media(min-width:760px){.figures{grid-template-columns:repeat(4,1fr)}.ways{grid-template-columns:1fr 1fr}.fade{grid-column:1/3}.guides ul{grid-template-columns:repeat(3,auto)}.last{grid-template-columns:1fr auto;align-items:end}.night .band{padding-top:380px}.moon{width:150px;height:150px}.stars{height:400px}.waiting{left:max(40px,8vw)}.toot{left:max(40px,8vw)}.friend{width:66px}.waiting .friend{width:62px}.greeter,.cat{width:170px}.hero .slot{right:12vw}.hero{--deck:150px}.hills{height:280px}.town{height:200px}.hero-text{padding-top:44px}.sun{right:8vw}.crossing{height:440px}.viaduct{height:470px}.sea{height:380px}}
 @media(min-width:960px){.two{grid-template-columns:1fr 1fr;gap:64px;align-items:start}.two.mid{align-items:center}.stops{display:flex}.ways{grid-template-columns:1fr 1fr 1.3fr}.fade{grid-column:auto}.coach{width:320px}.sky-train{top:120px}}
 @media(min-width:960px) and (min-height:600px){.hero-text{padding-left:max(5vw,calc(50vw - 580px));max-width:calc(max(5vw,50vw - 580px) + 720px)}}
