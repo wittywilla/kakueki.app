@@ -74,6 +74,13 @@ if (!ONLY || ONLY === 'card') {
   ok('dragging the card to the reader taps in', settled > before && /Beep/.test(one.says)); ok('scanning again says so, and adds nothing', /Already scanned today/.test(two.says) && /Already scanned today/.test(three.says) && three.points === settled);
   ok(`a repeat scan sounds different (${one.notes} / ${two.notes})`, one.notes.length > 0 && two.notes.length > 0 && String(one.notes) !== String(two.notes)); await js(`document.querySelector('.gate .ic').focus()`); await w(2700); await key('Enter'); await w(200); ok('it works from the keyboard', /Already scanned today/.test(await js(`return document.querySelector('.rd-screen').textContent`)));
 }
+if (!ONLY || ONLY === 'donate') {
+  const real = await js(`return navigator.userAgent`), count = async p => { await go(p); await w(1200); return js(`return document.querySelectorAll('a[href*="github.com/sponsors"]').length`); };
+  for (const [name, ua, want] of [['a browser', real.replace('Headless', ''), true], ['the Itch.io app', real + ' KakuekiApp/1.0 (itch)', true], ['the Steam app', real + ' KakuekiApp/1.0 (steam)', false], ['an Android web view', real.replace('Mozilla/5.0 (', 'Mozilla/5.0 (Linux; Android 16; Pixel 9; wv) ('), false]]) {
+    await cdp('Emulation.setUserAgentOverride', { userAgent: ua }); const n = [await count('/demo/?d#/'), await count('/demo/?e#/settings')]; ok(`donate buttons ${want ? 'show' : 'stay hidden'} in ${name} (${n})`, n.every(x => want ? x > 0 : x === 0));
+  }
+  await cdp('Emulation.setUserAgentOverride', { userAgent: real }); await go('/'); ok('no line badge is styled as the maker\'s plate', await js(`return [...document.querySelectorAll('.plate')].every(b=>getComputedStyle(b,'::before').content==='none')&&document.querySelectorAll('.maker').length===1`));
+}
 if (!ONLY || ONLY === 'doors') {
 // The doors: where the left one is, seen many times over the whole trip. It should close, stay closed across the change of page, and open once.
 const trip = async (from, press, to) => { await go(from); await w(900); await js(`localStorage.removeItem('kakueki-still')`); const seen = []; js(press); for (let i = 0; i < 400; i++) { const s = await js(`const i=document.querySelector('.curtain i');return i&&document.body?[location.pathname,Math.round(i.getBoundingClientRect().right/innerWidth*200),!!document.querySelector('#app .boot')]:null`).catch(() => null); if (s) seen.push(s); if (s?.[0] === to && s[1] <= 0 && seen.length > 5) break; await w(8); }

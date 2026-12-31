@@ -52,7 +52,7 @@ export function page({ facts, release, docs, origin }) {
   <div class="sun" aria-hidden="true"></div>${A.cloud('c1')}${A.cloud('c2')}${A.cloud('c3')}
   <div class="hero-text"><h1 id="t0">Learn Japanese, one stop at a time</h1>
   <p>Hop on a friendly local train from your first ${ja('あ')} all the way to N1. Kakueki is free, open source, and has no ads.</p>
-  <p class="acts"><a class="btn big" href="/demo/" data-doors>Play the demo</a><a class="btn big pale" href="#shuuten">Get the app</a></p></div>
+  <p class="acts"><a class="btn big" href="/demo/" data-doors>Play the demo</a><a class="btn big pale" href="#shuuten">Get the app</a></p><p class="hero-give"><a href="https://github.com/sponsors/wittywilla"><span aria-hidden="true">♥ </span>Support Kakueki</a></p></div>
   <div class="stage">${A.hills}${A.town}
     <div class="track">${A.rails}<div class="slot" id="hero-train">${A.train('arrive')}</div></div>
     <div class="platform"><button class="btn toot js" id="toot" type="button">Send the train off</button>
@@ -126,13 +126,14 @@ export function page({ facts, release, docs, origin }) {
     <h2 id="t6">${release ? 'The doors are open' : 'The first train leaves soon'}</h2>
     <p class="lead">${release ? 'This is an early test version, so keep backups and tell us what breaks.' : 'The first test version is almost ready. The demo is open now, and the download will appear here.'}</p>
     <p class="acts">${get}<a class="btn big pale" href="/demo/" data-doors>Play the demo</a></p>
+    <div class="give"><h3>Keep the train running</h3><p>Kakueki is free, with no subscriptions, ever. If you’d like to help, a donation gives its maker more time to work on it.</p><a class="btn give-btn" href="https://github.com/sponsors/wittywilla"><span aria-hidden="true">♥ </span>Support Kakueki</a></div>
     <p class="note">The lessons are original and haven’t been checked by a native speaker yet. If something sounds odd, <a href="${GH}/issues">please tell us</a>.</p>
     <div class="last"><div class="guides"><h3>Guidebooks</h3><ul>${guide('GUIDE.md', 'Using the app')}${guide('INSTALL.md', 'Setting it up')}${guide('SERVER.md', 'Running a server')}${guide('SECURITY.md', 'Accounts and security')}${guide('CONTENT.md', 'Writing lessons')}<li><a href="${GH}">Source code</a></li></ul><p class="mine"><a href="/open/">Already have a server? Open my Kakueki</a></p></div>
     <div class="sleepy">${A.mike('sleepy')}<p>${ja('おやすみなさい。')}<small>Good night.</small></p></div></div>
   </div>
 </section>
 </main>
-<footer class="foot"><section class="plate" aria-labelledby="plate-h"><p class="plate-top">${ja('製造銘板')}<span>Builder’s plate</span></p><h2 id="plate-h">Built with heavy use of AI</h2><p>AI wrote most of Kakueki’s code, lessons and stories, and drew most of its pictures. It built this website too. The Japanese voices are computer-generated too.</p></section><p>Kakueki (${ja('各駅')}) means “every station”, like the local train that stops at them all.</p><p>Code: <a href="https://mozilla.org/MPL/2.0/">MPL 2.0</a>. Lessons and art: <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <a href="/credits/">Credits</a></p><p>Kakueki isn’t connected with the JLPT’s organizers or any railway. This site sets no cookies and tracks nobody.</p></footer>
+<footer class="foot"><section class="maker" aria-labelledby="plate-h"><p class="maker-top">${ja('製造銘板')}<span>Builder’s plate</span></p><h2 id="plate-h">Built with heavy use of AI</h2><p>AI wrote most of Kakueki’s code, lessons and stories, and drew most of its pictures. It built this website too. The Japanese voices are computer-generated too.</p></section><p>Kakueki (${ja('各駅')}) means “every station”, like the local train that stops at them all.</p><p>Code: <a href="https://mozilla.org/MPL/2.0/">MPL 2.0</a>. Lessons and art: <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <a href="/credits/">Credits</a></p><p><a href="https://github.com/sponsors/wittywilla"><span aria-hidden="true">♥ </span>Support Kakueki on GitHub Sponsors</a></p><p>Kakueki isn’t connected with the JLPT’s organizers or any railway. This site sets no cookies and tracks nobody.</p></footer>
 ${['happy', 'cheer', 'love', 'surprised', 'proud', 'think', 'oops', 'conductor', 'wave'].map(m => `<template id="m-${m}">${A.mike(m)}</template>`).join('')}
 ${['bow', 'sakura', 'onigiri', 'phones', 'crown', 'kabuto', 'scarf', 'cap'].map(h => `<template id="h-${h}">${A.mike(h === 'cap' ? 'happy' : 'proud', h)}</template>`).join('')}
 <script type="module" src="/site.js"></script>

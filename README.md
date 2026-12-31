@@ -6,6 +6,8 @@ This is the website. The app and its server live in [the main repository](https:
 
 Like the app, this site is built with heavy use of AI: most of its code, words and pictures.
 
+[♥ Support Kakueki](https://github.com/sponsors/wittywilla)
+
 ## What's here
 
 | | |
