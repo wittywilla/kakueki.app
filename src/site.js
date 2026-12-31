@@ -1,6 +1,6 @@
 // Everything on the page that moves or answers back. The words are all in the HTML, so it reads without this file.
 import { leave, openDoors } from './doors.js';
-import { play, ride, setSound, soundOn, bell } from './sound.js';
+import { play, ride, call, setSound, soundOn, bell } from './sound.js';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], root = document.documentElement, wait = ms => new Promise(r => setTimeout(r, ms));
 const reduce = matchMedia('(prefers-reduced-motion: reduce)'), still = () => reduce.matches || root.classList.contains('still');
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; }, jp = t => { const s = el('span', {}, t); s.lang = 'ja'; return s; };
@@ -44,6 +44,7 @@ consist.addEventListener('scroll', () => { if (far && Math.abs(consist.scrollLef
 addEventListener('scroll', pull, { passive: true }); for (const e of ['resize', 'load']) addEventListener(e, () => { fit(); pull(); }); reduce.addEventListener('change', fit); document.fonts?.ready.then(fit); fit(); pull();
 addEventListener('scroll', queue, { passive: true }); addEventListener('resize', queue); addEventListener('load', queue); move();
 consist.addEventListener('scroll', () => consist.style.setProperty('--roll', still() ? '0deg' : consist.scrollLeft * 1.5 + 'deg'), { passive: true });
+$$('.stops a').forEach(a => a.addEventListener('click', () => call(a.dataset.say)));
 const watch = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('off', !e.isIntersecting)), { rootMargin: '120px' }); [...stops, ...rides].forEach(x => watch.observe(x));
 
 // Doors close on the way to the demo. A new tab or a modified click is left alone.

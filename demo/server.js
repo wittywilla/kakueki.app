@@ -39,7 +39,7 @@ const API = {
   buy(b) { const t = SHOP.find(x => x.id === b.id), w = wallet(); if (t.days && !w.owned.includes(t.id)) throw new Fail(400, `You'll get this after studying for ${t.days} days.`); if (!w.owned.includes(t.id) && t.price) { if (w.points < t.price) throw new Fail(400, `You need ${t.price - w.points} more points.`); credit('buy:' + t.id, -t.price); } db.settings[t.type] = t.id; return { wallet: wallet(), settings: db.settings }; },
   settings: b => Object.assign(db.settings, b),
   journeys(b) { const j = db.journeys[b.id], better = !j || b.score * Math.max(j.total, 1) >= j.best * Math.max(b.total, 1); db.journeys[b.id] = { best: better ? b.score : j.best, total: better ? b.total : j.total, times: (j?.times || 0) + 1 }; return { ok: true }; },
-  voices: () => ({ voices: [], listen: false }),
+  voices: () => ({ voices: [{ id: 2, name: '四国めたん', credit: 'VOICEVOX:四国めたん, VOICEVOX:玄野武宏' }], listen: false }), // recorded: see tools/record-voice.mjs
   exam(b, url) { if (!b) return { questions: (exams[url.searchParams.get('level')] || []).map(strip) }; const ids = new Set(b.ids), r = grade(b.level, exams[b.level].filter(x => ids.has(x.id)), b.answers || {}); db.exams.unshift({ id: Date.now(), level: b.level, ts: Date.now(), seconds: b.seconds, right: r.right, count: r.count, estimate: r.estimate, missed: r.detail.filter(x => !x.ok).map(x => x.id) }); return r; },
   export: () => db,
 };

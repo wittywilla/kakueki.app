@@ -4,6 +4,7 @@ import { conjugate, FORMS } from './conj.js';
 import { plain } from './text.js';
 import { KANA, toKata, normKana } from './kana.js';
 import { mike } from './mascot.js';
+import { sfx } from './sound.js';
 
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 // "Take your time" turns every clock off. It is remembered on this device.
@@ -12,7 +13,7 @@ const token = (n, en, word) => ({ id: 'x:' + n, kind: 'game', en, word });
 const learnedVocab = () => S.content.items.filter(i => i.kind === 'vocab' && known(i.id));
 const vocabPool = min => { const l = learnedVocab(); return l.length >= min ? l : [...l, ...S.content.items.filter(i => i.kind === 'vocab' && i.level === 'N5' && !known(i.id)).slice(0, min - l.length + 10)]; };
 const again = (fn, label = 'Play again') => h('button.btn.main.wide', { onclick: fn }, label);
-const rounds = (title, jpTitle, steps, fn, real) => play({ title, steps, back: '#/games', rate: false, retry: false, source: 'game', onDone: list => { if (real) for (const r of list) noteGame(r.item.id, r.skill, !r.misses, 'game'); summary({ title, jpTitle, list, more: [again(fn)], back: '#/games' }); } });
+const rounds = (title, jpTitle, steps, fn, real) => play({ title, steps, back: '#/games', rate: false, retry: false, source: 'game', onDone: list => { if (real) for (const r of list) if (!r.almost) noteGame(r.item.id, r.skill, !r.misses, 'game'); summary({ title, jpTitle, list, more: [again(fn)], back: '#/games' }); } });
 
 // A frame for the arcade games: header, score, clean-up when leaving.
 export function arena(title, back = '#/games') {
@@ -37,7 +38,7 @@ function colourTrains() {
     const lanes = set.map((c, i) => { const label = phase === 3 ? pick(COLOURS.filter(x => x !== c)) : null;
       return h('button.lane', { 'aria-label': `Platform ${i + 1}, ${c[3]} train`, onclick: () => choose(c) }, h('span.pf', i + 1), h('span.gtrain', { style: `--c:${c[2]};--t:${time}ms;--tk:${['yellow', 'white'].includes(c[3]) ? '#14212B' : '#fff'}` }, h('i'), h('i'), h('b', { lang: 'ja' }, label ? label[1] : ''), h('i'))); });
     const choose = c => { if (done) return; done = true; g.stop(t); const ok = c === goal; list.push({ item: { ...(colourItem(goal) || {}), word: goal[1], en: goal[3] }, misses: ok ? 0 : 1 }); const it = colourItem(goal); if (it) noteGame(it.id, 'recognise', ok, 'game');
-      lanes.forEach((l, i) => l.classList.add(set[i] === goal ? 'ok' : 'dim')); if (ok) pts += 10 * phase; g.score(pts); msg.textContent = ok ? '✓ 出発進行！' : `✗ ${goal[1]} is ${goal[3]}.`; if (easy()) { const b = h('button.btn.main.wide', { onclick: round }, n === N ? 'See how you did' : 'Next train'); fill(g.foot, b); b.focus({ preventScroll: true }); } else g.after(round, ok ? 900 : 1900); };
+      lanes.forEach((l, i) => l.classList.add(set[i] === goal ? 'ok' : 'dim')); if (ok) { pts += 10 * phase; sfx('good'); } g.score(pts); msg.textContent = ok ? '✓ 出発進行！' : `✗ ${goal[1]} is ${goal[3]}.`; if (easy()) { const b = h('button.btn.main.wide', { onclick: round }, n === N ? 'See how you did' : 'Next train'); fill(g.foot, b); b.focus({ preventScroll: true }); } else g.after(round, ok ? 900 : 1900); };
     fill(g.stage, h('div.q', h('h1.qtitle', phase === 1 ? 'Catch the right train' : phase === 2 ? 'Now by ear only' : "Don't trust the sign on the train"), phase === 1 || muted() ? h('p.cue', { lang: 'ja' }, goal[1] + 'でんしゃ') : h('button.btn', { onclick: () => speak(text) }, 'Play again'), h('div.lanes' + (still ? '.calm' : ''), lanes), msg)); fill(g.foot);
     g.keys = n => lanes[n - 1]?.click(); speak(text); const t = easy() ? 0 : g.after(() => choose(null), time + (phase > 1 ? 1200 : 0));
   };
@@ -114,7 +115,7 @@ function transfer() {
     let sel = null, left = set.length; const make = (i, side) => { const b = h('button.opt', { 'aria-pressed': 'false', onclick: () => tap(b) }, side ? i.en : h('span', { lang: 'ja' }, face(i), i.word !== i.kana && h('span.reading', i.kana))); b.i = i; b.side = side; return b; };
     const tap = b => { if (!b.side) speak(b.i.word); if (!sel || sel.side === b.side) { sel?.setAttribute('aria-pressed', 'false'); sel = sel === b ? null : b; sel?.setAttribute('aria-pressed', 'true'); return; }
       const a = sel; sel = null; a.setAttribute('aria-pressed', 'false');
-      if (a.i === b.i) { for (const x of [a, b]) { x.disabled = true; x.classList.add('ok'); } noteGame(b.i.id, 'recognise', !missed.has(b.i), 'game'); if (!--left) { r++; g.score(r * 5); g.after(round, 500); } }
+      if (a.i === b.i) { for (const x of [a, b]) { x.disabled = true; x.classList.add('ok'); } noteGame(b.i.id, 'recognise', !missed.has(b.i), 'game'); sfx('good'); if (!--left) { r++; g.score(r * 5); g.after(round, 500); } }
       else { for (const x of [a, b]) { x.classList.add('no'); g.after(() => x.classList.remove('no'), 500); } for (const x of [a.i, b.i]) if (!missed.has(x)) { missed.add(x); noteGame(x.id, 'recognise', false, 'game'); } } };
     fill(g.stage, h('div.q', h('h1.qtitle', 'Match each word to its meaning'), h('div.pairs', h('div.opts', shuffle(set).map(i => make(i, 0))), h('div.opts', shuffle(set).map(i => make(i, 1))))));
   }; round();

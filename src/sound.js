@@ -7,7 +7,7 @@ function guard(c, level) {
   cap.curve = Float32Array.from({ length: 2049 }, (_, i) => { const x = i / 1024 - 1; return CEILING * Math.tanh(x / CEILING); });
   into.connect(cut[0]).connect(cut[1]).connect(hold).connect(trim).connect(cap).connect(end).connect(c.destination); return { into, end };
 }
-let ctx = null, out = null, end = null, resting = 0, on = false, want = 0, sent = 0, recent = new Map(), bed = null, idle = 0, bellTimer = 0, one = null; const clips = {};
+let ctx = null, out = null, end = null, resting = 0, on = false, recent = new Map(), bed = null, bellTimer = 0, one = null; const clips = {};
 export const soundOn = () => on;
 const clip = async n => (clips[n] ??= ctx.decodeAudioData(await (await fetch(`/sounds/${n}.mp3`)).arrayBuffer()));
 const tone = (f, at, len, { type = 'sine', peak = .2, slide, attack = .006 } = {}) => { const t = ctx.currentTime + at, o = ctx.createOscillator(), g = ctx.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); if (slide) o.frequency.exponentialRampToValueAtTime(slide, t + len); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + attack); g.gain.exponentialRampToValueAtTime(.0001, t + len); o.connect(g).connect(out); o.start(t); o.stop(t + len + .05); };
@@ -18,6 +18,8 @@ const FX = {
   tap: () => felt(587, 0, .3), good: () => { felt(392, 0); felt(494, .13, .9); }, oops: () => felt(262, 0, .45),
   chime: () => { felt(392, 0, 1); felt(494, .18, 1); felt(587, .36, 1.4); },
   doors: () => { hiss(0, .5, 1500, .16); tone(150, .45, .12, { peak: .2 }); }, couple: () => { tone(180, 0, .13, { peak: .25, slide: 120 }); hiss(0, .07, 1800, .09); },
+  // Our own little tune before an announcement, not a copy of a railway's.
+  jingle: () => [[392, 0], [523, .2], [659, .4], [587, .75], [494, .95], [587, 1.15], [523, 1.5]].forEach(([f, at], i) => felt(f, at, i === 6 ? 1.4 : .7, .1)),
   flap: () => { for (let i = 0; i < 22; i++) hiss(i * .045, .025, 2200 + Math.random() * 500, .06); },
 };
 // Fades rather than stops, because a sudden stop makes speakers thump.
@@ -29,15 +31,27 @@ export async function play(name) {
   if (FX[name]) return FX[name]();
   const buffer = await clip(name).catch(() => null); if (!buffer || !on) return; hushOne(); const s = ctx.createBufferSource(), g = ctx.createGain(), t = ctx.currentTime; one = { s, g }; s.buffer = buffer; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.7, t + .05); s.connect(g).connect(out); s.start();
 }
-// One change at a time: hundreds of overlapping ones can make the sound crackle.
-const swell = (to, over) => { const t = ctx.currentTime; bed.gain.cancelScheduledValues(t); bed.gain.setTargetAtTime(to, t, over); };
-// The faster you scroll, the louder the ride. It fades away when you stop.
-export function ride(speed) { if (!on || !bed) return; const now = ctx.currentTime; want = .05 + speed * .5; if (now - sent > .1) { sent = now; swell(want, .22); } clearTimeout(idle); idle = setTimeout(() => swell(0, .7), 160); }
+// The ride. Scrolling is the throttle: the train gathers speed, its wheels go "gatan, goton" over each rail joint you pass, and when you stop it rolls on for a moment, slows, and lets out its brakes.
+let want = 0, v = 0, far = 0, top = 0, joint = 0, engine = 0, heardAt = 0;
+const glide = (p, to, over) => { p.cancelScheduledValues(ctx.currentTime); p.setTargetAtTime(to, ctx.currentTime, over); }; // one change at a time: hundreds of overlapping ones can crackle
+const clack = (at, f, peak) => { tone(f, at, .11, { peak, slide: f * .62, attack: .003 }); tone(f * 2.7, at, .035, { peak: peak * .3, attack: .002 }); hiss(at, .045, 1500, peak * .55); };
+function roll() {
+  if (!on || !bed || document.hidden) { v = want = 0; clearInterval(engine); engine = 0; if (bed) glide(bed.gain.gain, 0, .2); return; }
+  if (performance.now() - heardAt > 130) want = 0;
+  v += (want - v) * (want > v ? .16 : .05); top = Math.max(top, v); far += .05 * (.5 + v * 3);
+  glide(bed.gain.gain, v < .03 ? 0 : .08 + v * .62, .12); glide(bed.speed, .72 + v * .5, .15); glide(bed.tone.frequency, 500 + v * 4200, .15);
+  if (v > .05 && far >= 1) { far %= 1; const low = joint++ % 2, loud = .12 + v * .2, gap = .13 - v * .06; clack(.01, low ? 210 : 250, loud); clack(.01 + gap, low ? 185 : 222, loud * .85); }
+  if (v < .02 && !want) { if (top > .35) hiss(0, .9, 2600, .09); v = top = 0; clearInterval(engine); engine = 0; glide(bed.gain.gain, 0, .3); }
+}
+export function ride(speed) { if (!on || !bed) return; heardAt = performance.now(); want = Math.max(want * .6, speed ** .6); if (!engine && speed > .02) { clack(0, 170, .14); far = .5; engine = setInterval(roll, 50); } }
+// The jingle, then the name of the stop, in the same recorded voice as the demo.
+let voice = null, callAt = 0;
+export function call(key) { if (!on) return; clearTimeout(callAt); voice?.pause(); FX.jingle(); callAt = setTimeout(() => { if (!on) return; voice = new Audio(`/demo/voice/${key[0]}/${key}.mp3`); voice.volume = .7; voice.play().catch(() => {}); }, 2200); }
 export function bell(ring) { if (!ring || !on) { clearInterval(bellTimer); bellTimer = 0; return; } if (bellTimer) return; const ding = () => { if (document.hidden) return; tone(710, 0, .4, { peak: .045, attack: .012 }); tone(755, 0, .4, { peak: .04, attack: .012 }); }; ding(); bellTimer = setInterval(ding, 460); }
-export async function setSound(v) {
-  on = v; if (!v) { bell(false); if (ctx) { hushOne(); rest(); } return; }
+export async function setSound(to) {
+  on = to; if (!to) { bell(false); clearTimeout(callAt); voice?.pause(); if (ctx) { hushOne(); rest(); } return; }
   if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); ({ into: out, end } = guard(ctx, .45)); }
   await wake();
-  if (!bed && !clips.ride) { const g = ctx.createGain(); g.gain.value = 0; g.connect(out); clip('ride').then(b => { const s = ctx.createBufferSource(); s.buffer = b; s.loop = true; s.loopStart = .06; s.loopEnd = b.duration - .06; s.connect(g); s.start(); bed = g; }).catch(() => {}); }
+  if (!bed && !clips.ride) { const g = ctx.createGain(), f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 500; g.gain.value = 0; f.connect(g).connect(out); clip('ride').then(b => { const s = ctx.createBufferSource(); s.buffer = b; s.loop = true; s.loopStart = .06; s.loopEnd = b.duration - .06; s.connect(f); s.start(); bed = { gain: g, tone: f, speed: s.playbackRate }; }).catch(() => {}); }
 }
 document.addEventListener('visibilitychange', () => { if (ctx && on) document.hidden ? rest() : wake(); });

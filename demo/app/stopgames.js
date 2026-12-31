@@ -3,6 +3,7 @@
 // Right and wrong are always said in words and with a mark (✓ ✗), never by colour alone. Nothing here runs on a clock.
 import { h, fill, S, shuffle, pick, speak, noteGame, face, jp } from './core.js';
 import { arena } from './games.js';
+import { sfx } from './sound.js';
 import { summary } from './learn.js';
 import { hasKanji, plain } from './text.js';
 const means = i => i.en || i.romaji, again = f => h('button.btn.main.wide', { onclick: f }, 'Play again');
@@ -10,6 +11,8 @@ const read = i => h('div.big' + (face(i).length > 7 ? '.long' : ''), { lang: 'ja
 const words = items => items.filter(i => i.kind !== 'grammar'), single = items => items.filter((i, k, a) => a.findIndex(x => means(x) === means(i) || face(x) === face(i)) === k);
 // The little line along the top: one dot for each question, filled when it went well, crossed when it didn't, and a train on the one being asked.
 const dots = (list, total) => h('div.gline', { role: 'img', 'aria-label': `Question ${Math.min(list.length + 1, total)} of ${total}` }, Array.from({ length: total }, (_, k) => h('i' + (k < list.length ? (list[k].misses ? '.miss' : '.hit') : k === list.length ? '.now' : ''))));
+// A first miss turns yellow and leaves the other choices open.
+const nearly = (b, msg) => { b.disabled = true; b.classList.add('near'); b.append(h('span.mark', { 'aria-hidden': 'true' }, '△')); fill(msg, h('strong', h('span', { lang: 'ja' }, 'おしい！'), ' Not quite right.'), ' Have another go.'); };
 const verdict = (ok, ...rest) => [h('strong', { class: ok ? 'good' : 'bad' }, ok ? '✓ せいかい！' : '✗ Not quite.'), ' ', ...rest];
 const onward = (g, f, last) => { const b = h('button.btn.main.wide', { onclick: f }, last ? 'See how you did' : 'Next'); fill(g.foot, b); b.focus({ preventScroll: true }); };
 const done = (g, title, jpTitle, list, replay, back, line) => { g.quit(); summary({ title, jpTitle, line, list, more: [again(replay)], back }); };
@@ -21,7 +24,7 @@ function tickets(items, title, back) {
   const round = () => {
     const i = set[list.length]; if (!i) return done(g, `${title}: ${right} of ${set.length}`, '改札', list, () => tickets(items, title, back), back);
     const others = items.filter(x => means(x) !== means(i)), good = Math.random() < .5 || !others.length, shown = good ? i : pick(others), msg = h('div.gmsg', { role: 'status' });
-    const say = yes => { const ok = yes === good; if (ok) right++; g.score(right); list.push({ item: i, skill: 'recognise', misses: ok ? 0 : 1 }); noteGame(i.id, 'recognise', ok, 'game'); speak(face(i)); bs.forEach(b => (b.disabled = true)); ticket.classList.add(good ? 'valid' : 'void');
+    const say = yes => { const ok = yes === good; if (ok) { right++; sfx('good'); } g.score(right); list.push({ item: i, skill: 'recognise', misses: ok ? 0 : 1 }); noteGame(i.id, 'recognise', ok, 'game'); speak(face(i)); bs.forEach(b => (b.disabled = true)); ticket.classList.add(good ? 'valid' : 'void');
       fill(msg, verdict(ok, h('span', { lang: 'ja' }, face(i)), ` means "${means(i)}".`)); onward(g, round, list.length === set.length); };
     const bs = [h('button.opt', { onclick: () => say(true) }, keyed(1, h('span', { lang: 'ja' }, 'はい'), ' Yes, they match')), h('button.opt', { onclick: () => say(false) }, keyed(2, h('span', { lang: 'ja' }, 'いいえ'), " No, they don't"))];
     const ticket = h('div.ticket', read(i), h('p.cue', means(shown)));
@@ -43,7 +46,7 @@ function spell(items, title, back) {
     undo = () => { if (!over && put.length) { put.pop(); draw(); } };
     const check = () => { const ok = put.map(x => x.t).join('') === i.kana;
       if (!ok) { misses++; put.length = 0; draw(); fill(msg, h('strong.bad', '✗ Not quite.'), misses > 1 ? [' It goes ', h('b', { lang: 'ja' }, i.kana), '. Have one more go.'] : [' It starts with ', h('b', { lang: 'ja' }, goal[0]), '.']); return; }
-      over = true; if (!misses) right++; g.score(right); list.push({ item: i, skill: 'produce', misses: misses ? 1 : 0 }); noteGame(i.id, 'produce', !misses, 'game'); speak(face(i)); draw(); line.classList.add('set');
+      over = true; if (!misses) right++; g.score(right); list.push({ item: i, skill: 'produce', misses: misses ? 1 : 0 }); noteGame(i.id, 'produce', !misses, 'game'); sfx('good'); speak(face(i)); draw(); line.classList.add('set');
       fill(msg, h('strong.good', '✓ できた！'), ' ', hasKanji(face(i)) && h('span', { lang: 'ja' }, `${face(i)}（${i.kana}）`)); onward(g, round, list.length === set.length); };
     fill(g.stage, h('div.q', dots(list, set.length), h('h1.qtitle', 'Spell it in Japanese'), h('p.cue', i.en), line, h('div.tilekeys', bs), msg)); fill(g.foot, h('button.btn.quiet', { onclick: undo }, 'Undo')); g.keys = k => bs[k - 1]?.click(); draw();
   }; round();
@@ -54,7 +57,7 @@ function signs(items, title, back) {
   const round = () => {
     const i = set[list.length]; if (!i) return done(g, `${title}: ${right} of ${set.length}`, '標識', list, () => signs(items, title, back), back);
     const kana = i.kind === 'kana', opts = shuffle([i, ...shuffle(pool.filter(x => x !== i && (x.kind === 'kana') === kana)).slice(0, 3)]), msg = h('div.gmsg', { role: 'status' });
-    const choose = (o, k) => { const ok = o === i; if (ok) right++; g.score(right); list.push({ item: i, skill: 'recognise', misses: ok ? 0 : 1 }); noteGame(i.id, 'recognise', ok, 'game'); speak(face(i));
+    let again = false; const choose = (o, k) => { if (bs[k].disabled) return; const ok = o === i; if (!ok && !again && bs.length > 2) { again = true; return nearly(bs[k], msg); } if (ok) sfx('good'); if (ok && !again) right++; g.score(right); list.push({ item: i, skill: 'recognise', misses: ok ? 0 : 1, almost: ok && again }); if (!ok || !again) noteGame(i.id, 'recognise', ok, 'game'); speak(face(i));
       bs.forEach((b, j) => { b.disabled = true; if (opts[j] === i) { b.classList.add('ok'); b.append(h('span.mark', '✓')); } }); if (!ok) { bs[k].classList.add('no'); bs[k].append(h('span.mark', '✗')); }
       fill(msg, verdict(ok, h('span', { lang: 'ja' }, face(i)), kana ? ` is "${means(i)}".` : ` means "${means(i)}".`, !ok && [' You picked ', h('span', { lang: 'ja' }, face(o)), `, which is "${means(o)}".`])); onward(g, round, list.length === set.length); };
     const bs = opts.map((o, k) => h('button.opt.signopt', { onclick: () => choose(o, k) }, h('span.key', { 'aria-hidden': 'true' }, k + 1), h('span.kbig', { lang: 'ja' }, face(o))));
@@ -68,7 +71,7 @@ function gaps(items, title, back) {
   const round = () => {
     const x = set[list.length]; if (!x) return done(g, `${title}: ${right} of ${set.length}`, 'すき間', list, () => gaps(items, title, back), back);
     const { i, e } = x, ans = /\{([^}]+)\}/.exec(e.jp)[1], [a, b] = e.jp.split(/\{[^}]+\}/), opts = shuffle([ans, ...shuffle(e.wrong.filter(w => w !== ans)).slice(0, 3)]), gap = h('span.gap', { 'aria-label': 'gap' }, ' '), msg = h('div.gmsg', { role: 'status' });
-    const choose = (o, k) => { const ok = o === ans; if (ok) right++; g.score(right); list.push({ item: i, skill: 'recognise', misses: ok ? 0 : 1 }); noteGame(i.id, 'recognise', ok, 'game'); speak(plain(e.jp.replace(/[{}]/g, '')));
+    let again = false; const choose = (o, k) => { if (bs[k].disabled) return; const ok = o === ans; if (!ok && !again && bs.length > 2) { again = true; return nearly(bs[k], msg); } if (ok) sfx('good'); if (ok && !again) right++; g.score(right); list.push({ item: i, skill: 'recognise', misses: ok ? 0 : 1, almost: ok && again }); if (!ok || !again) noteGame(i.id, 'recognise', ok, 'game'); speak(plain(e.jp.replace(/[{}]/g, '')));
       bs.forEach((bt, j) => { bt.disabled = true; if (opts[j] === ans) { bt.classList.add('ok'); bt.append(h('span.mark', '✓')); } }); if (!ok) { bs[k].classList.add('no'); bs[k].append(h('span.mark', '✗')); }
       gap.removeAttribute('aria-label'); gap.classList.add('filled'); fill(gap, jp(ans)); fill(msg, verdict(ok, h('span', { lang: 'ja' }, i.title), `: ${i.en}`)); onward(g, round, list.length === set.length); };
     const bs = opts.map((o, k) => h('button.opt', { onclick: () => choose(o, k) }, h('span.key', { 'aria-hidden': 'true' }, k + 1), jp(o)));
@@ -85,7 +88,7 @@ function lost(items, title, back) {
   const flip = k => { const c = cards[k]; if (c.done || open.includes(k)) return; stale = []; open.push(k);
     if (open.length < 2) { fill(msg, `Card ${k + 1}: `, h('span', { lang: c.ja ? 'ja' : null }, text(c))); return paint(); }
     const [a, b] = open.map(n => cards[n]); turns++; turnsEl.textContent = turns === 1 ? '1 turn' : `${turns} turns`;
-    if (a.i === b.i) { a.done = b.done = true; found++; g.score(found); noteGame(a.i.id, 'recognise', !missed.has(a.i), 'game'); speak(face(a.i)); open = []; fill(msg, h('strong.good', '✓ A pair!'), ' ', h('span', { lang: 'ja' }, face(a.i)), ` means "${means(a.i)}".`);
+    if (a.i === b.i) { a.done = b.done = true; found++; g.score(found); noteGame(a.i.id, 'recognise', !missed.has(a.i), 'game'); sfx('good'); speak(face(a.i)); open = []; fill(msg, h('strong.good', '✓ A pair!'), ' ', h('span', { lang: 'ja' }, face(a.i)), ` means "${means(a.i)}".`);
       if (found === set.length) onward(g, () => done(g, `${title}: every pair in ${turns} turns`, '忘れ物', set.map(i => ({ item: i, skill: 'recognise', misses: missed.has(i) ? 1 : 0 })), () => lost(items, title, back), back), true); }
     else { if (open.every(n => seen.has(n))) for (const x of [a.i, b.i]) missed.add(x); fill(msg, h('strong.bad', '✗ Not a pair.'), ` Card ${k + 1}: `, h('span', { lang: c.ja ? 'ja' : null }, text(c)), '. Both stay up until you pick another card.'); stale = open; open = []; }
     for (const n of stale) seen.add(n); paint(); };

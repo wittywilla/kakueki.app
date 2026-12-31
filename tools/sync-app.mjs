@@ -20,6 +20,13 @@ edit('app.js',
   ["import { auth, accountButtons } from './account.js';\n", "const auth = () => {}, accountButtons = () => [];\n"],
   ['const picker = h(\'nav.lines\', { \'aria-label\': \'Lines\' }, Object.keys(LINES).map(', 'const picker = h(\'nav.lines\', { \'aria-label\': \'Lines\' }, Object.keys(LINES).filter(l => S.content.stations.some(s => s.line === l)).map('],
   ["'It goes to the owner of this server. You\\'ll see everything that\\'s sent.'", "'Opens GitHub in a new tab.'"]);
+// The demo plays its own recordings, and never the device's voice, so it sounds the same everywhere.
+edit('core.js',
+  ["player.src = '/api/tts?' + q;", "player.src = `voice/${(k => k[0] + '/' + k)(voiceKey(text + (kana ? '|' + kana : ''), role === 'B' ? 'B' : 'n'))}.mp3`; player.playbackRate = player.defaultPlaybackRate = setting('rate') * rate;"],
+  ['let vox = { voices: [], listen: false }, stopPlayer', "let vox = { voices: [{ id: 2, name: '四国めたん', credit: 'VOICEVOX:四国めたん' }], listen: false }, stopPlayer"],
+  ['  return speakDevice(text, opt);\n', '  return false;\n'],
+  ["if (r !== 'failed') return r; }", "if (r === 'failed') console.warn('No recording for: ' + text); return r === true; }"]);
+writeFileSync(join(out, 'core.js'), "import { voiceKey } from '../voice-key.js';\n" + readFileSync(join(out, 'core.js'), 'utf8'));
 edit('manga-data.js', ['export const MANGA = ', 'const ALL = ']); writeFileSync(join(out, 'manga-data.js'), readFileSync(join(out, 'manga-data.js'), 'utf8') + "\nexport const MANGA = ALL.filter(m => m.level === 'N5');\n");
 
 const { loadContent, REFERENCE } = await import(pathToFileURL(join(from, 'server/content.js')).href), c = loadContent(join(out, 'none')), d = JSON.parse(c.json);

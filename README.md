@@ -4,6 +4,8 @@
 
 This is the website. The app and its server live in [the main repository](https://github.com/wittywilla/Kakueki).
 
+Like the app, this site is built with heavy use of AI: most of its code, words and pictures.
+
 ## What's here
 
 | | |

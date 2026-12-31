@@ -38,14 +38,41 @@ await go('/open/'); ok('and is remembered, then forgotten', await js(`const n=do
 if (!ONLY || ONLY === 'demo') {
 await go('/demo/'); await w(2500); ok('the demo starts', await js(`const d=document.querySelector('iframe')?.contentDocument||document;return !!d.querySelector('.board, .tour, main.page')`));
 // Listens in on what would be said, without saying it: --mute-audio doesn't cover the system's own voices.
-await cdp('Page.addScriptToEvaluateOnNewDocument', { source: `window.said=[];speechSynthesis.speak=u=>{said.push(u.text);setTimeout(()=>u.onend?.({}),20)};` });
+await cdp('Page.addScriptToEvaluateOnNewDocument', { source: `window.said=[];window.lost=[];speechSynthesis.speak=()=>said.push('DEVICE VOICE');HTMLMediaElement.prototype.play=function(){const u=this.src;said.push(u);fetch(u,{method:'HEAD'}).then(r=>{if(!r.ok)lost.push(u)});setTimeout(()=>this.onended?.({}),30);return Promise.resolve()};` });
 const demo = async () => { await js(`localStorage.clear()`); await go('/demo/'); await w(2000); };
 await demo(); ok('the demo starts with its voice on, and says nothing by itself', await js(`return said.length===0&&/on/.test(document.querySelector('#demo-sound').textContent)&&localStorage.getItem('kk-mute')!=='1'`));
 await js(`[...document.querySelectorAll('button')].find(b=>/^(Start|Continue) lesson/.test(b.textContent)).click()`); await w(1500);
-ok('pressing a speaker in a lesson says the word', await js(`said.length=0;document.querySelector('.say').click();await new Promise(r=>setTimeout(r,700));return said.length===1&&/[ぁ-んァ-ヶ一-龠]/.test(said[0])`));
+ok('pressing a speaker in a lesson says the word', await js(`said.length=0;document.querySelector('.say').click();await new Promise(r=>setTimeout(r,700));return said.length===1&&said[0].includes('/voice/')&&!lost.length`));
 await demo(); await js(`document.querySelector('#demo-sound').click()`); await go('/demo/'); await w(2000); ok('switched off, it stays off next time', await js(`return /off/.test(document.querySelector('#demo-sound').textContent)&&said.length===0`));
 ok('switching it on again says hello', await js(`document.querySelector('#demo-sound').click();await new Promise(r=>setTimeout(r,300));return said.length===1&&document.querySelector('#demo-sound').getAttribute('aria-pressed')==='true'`));
 await js(`localStorage.clear();localStorage.setItem('kk-mute','1')`); await go('/demo/'); await w(2000); ok('people the old demo had muted get the voice back', await js(`return /on/.test(document.querySelector('#demo-sound').textContent)`));
+}
+if (!ONLY || ONLY === 'lesson') {
+  await cdp('Page.addScriptToEvaluateOnNewDocument', { source: `window.said=[];window.lost=[];window.tunes=0;const os=OscillatorNode.prototype.start;OscillatorNode.prototype.start=function(...a){tunes++;return os.apply(this,a)};speechSynthesis.speak=()=>said.push('DEVICE VOICE');HTMLMediaElement.prototype.play=function(){const u=this.src;said.push(u);fetch(u,{method:'HEAD'}).then(r=>{if(!r.ok)lost.push(u)});setTimeout(()=>this.onended?.({}),30);return Promise.resolve()};` });
+  // Plays a whole lesson, missing every other question on purpose, on a phone about the size of the one that showed the cut-off answers.
+  for (const [W, H] of [[411, 642], [360, 560], [390, 844]]) {
+    await cdp('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: 1, mobile: true }); await go('/demo/'); await js(`localStorage.clear()`); await go('/demo/'); await w(1800);
+    const r = await js(`const w=ms=>new Promise(r=>setTimeout(r,ms)),out={asked:0,cut:0,near:0,fixed:0,twice:0,moved:0,cheer:0,wrongQuiet:true,typed:0};[...document.querySelectorAll('button')].find(b=>/^(Start|Continue) lesson/.test(b.textContent)).click();await w(900);
+      const main=()=>document.querySelector('.foot .main'),stage=()=>document.querySelector('.stage');let n=0;
+      for(let k=0;k<190;k++){const opts=[...document.querySelectorAll('.stage .opt')];if(document.querySelector('.finish'))break;
+        if(!opts.length||document.querySelector('.foot.ok,.foot.no')){const m=main();if(document.querySelector('.train')&&!document.querySelector('.foot.ok,.foot.no')){[...document.querySelectorAll('.yard .car')].forEach(b=>b.click());m.click();await w(60);if(!document.querySelector('.foot.ok'))m.isConnected&&main().click();await w(60);continue}m?.click();await w(90);continue}
+        out.asked++;const s=stage(),b=s.getBoundingClientRect(),low=Math.max(...opts.map(o=>o.getBoundingClientRect().bottom));if(low>b.bottom+1)out.cut++;
+        n++;const before=tunes;
+        if(n%2){opts[0].click();await w(120);if(document.querySelector('.foot.near')){out.near++;if(opts[0].disabled&&opts.filter(o=>!o.disabled).length===opts.length-1)out.fixed++;if(tunes>before)out.wrongQuiet=false;const l=Math.max(...opts.map(o=>o.getBoundingClientRect().bottom));if(l>stage().getBoundingClientRect().bottom+1)out.moved++;opts[1].click();await w(80);if(document.querySelector('.foot.near'))out.twice++}}
+        else opts[2]?.click();await w(80);if(document.querySelector('.foot.ok')&&tunes>before)out.cheer++;}
+      out.done=!!document.querySelector('.finish');out.device=said.filter(x=>x==='DEVICE VOICE').length;out.lost=lost.length;out.said=said.length;out.board=!!document.querySelector('.onboard');return out`);
+    ok(`${W}x${H}: every answer fits (${r?.asked} questions)`, r?.asked > 3 && r.cut === 0 && r.moved === 0); ok(`${W}x${H}: a first miss turns yellow, once, and the rest stay open (${r?.near} times)`, r?.near > 0 && r.fixed === r.near && r.twice === 0 && r.wrongQuiet);
+    ok(`${W}x${H}: right answers play a tune (${r?.cheer}), and only recordings speak (${r?.said})`, r?.cheer > 0 && r.said > 3 && !r.device && !r.lost); ok(`${W}x${H}: the lesson finishes with an announcement`, r?.done && r.board); if (!r?.done || r.cut || r.lost) console.log(JSON.stringify(r));
+  }
+}
+if (!ONLY || ONLY === 'card') {
+  await cdp('Emulation.setDeviceMetricsOverride', { width: 411, height: 780, deviceScaleFactor: 1, mobile: true });
+  await cdp('Page.addScriptToEvaluateOnNewDocument', { source: `window.notes=[];const sv=AudioParam.prototype.setValueAtTime;AudioParam.prototype.setValueAtTime=function(v,t){if(v>150)notes.push(Math.round(v));return sv.call(this,v,t)};const d=Object.getOwnPropertyDescriptor(AudioParam.prototype,'value');Object.defineProperty(AudioParam.prototype,'value',{get:d.get,set(v){if(v>150)notes.push(Math.round(v));d.set.call(this,v)}});` });
+  await go('/demo/'); await js(`localStorage.clear()`); await go('/demo/#/card'); await w(1200);
+  const drag = async () => { const [x, y, up] = await js(`const c=document.querySelector('.gate .ic').getBoundingClientRect(),r=document.querySelector('.reader').getBoundingClientRect();return [c.x+c.width/2,c.y+c.height/2,c.y-r.y-40]`), m = (type, dy, buttons = 1) => cdp('Input.dispatchMouseEvent', { type, x, y: y - dy, button: 'left', buttons, clickCount: 1 }); await m('mousePressed', 0); for (let i = 1; i <= 8; i++) await m('mouseMoved', up * i / 8); await w(120); await m('mouseReleased', up, 0); await w(400); return js(`const n=notes.splice(0);return {says:document.querySelector('.rd-screen').textContent,points:+document.querySelector('.pts').textContent.replace(/\\D/g,''),days:document.querySelector('.streak,.goals')?.textContent,notes:n,bg:getComputedStyle(document.querySelector('.gate')).backgroundColor}`); };
+  const before = await js(`return +document.querySelector('.pts').textContent.replace(/\\D/g,'')`), one = await drag(); await w(2200); const settled = await js(`return +document.querySelector('.pts').textContent.replace(/\\D/g,'')`), two = await drag(), three = (await w(300), await drag());
+  ok('dragging the card to the reader taps in', settled > before && /Beep/.test(one.says)); ok('scanning again says so, and adds nothing', /Already scanned today/.test(two.says) && /Already scanned today/.test(three.says) && three.points === settled);
+  ok(`a repeat scan sounds different (${one.notes} / ${two.notes})`, one.notes.length > 0 && two.notes.length > 0 && String(one.notes) !== String(two.notes)); await js(`document.querySelector('.gate .ic').focus()`); await w(2700); await key('Enter'); await w(200); ok('it works from the keyboard', /Already scanned today/.test(await js(`return document.querySelector('.rd-screen').textContent`)));
 }
 if (!ONLY || ONLY === 'doors') {
 // The doors: where the left one is, seen many times over the whole trip. It should close, stay closed across the change of page, and open once.
