@@ -1,7 +1,15 @@
 // Sound effects and background noise. The moving train is a public-domain recording (see CREDITS.md); the rest is generated here. Quiet by design, and background noise always fades in.
 import { muted } from './core.js';
+// Everything passes through here on its way to the speakers. Deep rumble is taken out, sounds that pile up are held down, and nothing can ever go past the ceiling.
+const CEILING = .3;
+function guard(c, level) {
+  const into = c.createGain(), cut = [0, 1].map(() => { const f = c.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 120; f.Q.value = .7; return f; }), hold = c.createDynamicsCompressor(), trim = c.createGain(), cap = c.createWaveShaper(), end = c.createGain();
+  into.gain.value = level; hold.threshold.value = -26; hold.knee.value = 8; hold.ratio.value = 12; hold.attack.value = .003; hold.release.value = .2; trim.gain.value = .4; // the browser's compressor turns everything up by itself, so this turns it back down
+  cap.curve = Float32Array.from({ length: 2049 }, (_, i) => { const x = i / 1024 - 1; return CEILING * Math.tanh(x / CEILING); });
+  into.connect(cut[0]).connect(cut[1]).connect(hold).connect(trim).connect(cap).connect(end).connect(c.destination); return { into, end };
+}
 const LEVEL = .3;
-let ctx = null, out = null, bg = null, noiseBuf = null;
+let ctx = null, out = null, end = null, recent = new Map(), live = [], bg = null, noiseBuf = null;
 export const effectsOn = () => { try { return !muted() && localStorage.getItem('kk-sfx') !== '0'; } catch { return !muted(); } };
 export const setEffects = on => { try { localStorage.setItem('kk-sfx', on ? '1' : '0'); } catch {} if (!on) ambience(null); };
 
@@ -48,18 +56,27 @@ export const BEDS = {
 };
 function ready() {
   if (!effectsOn()) return false;
-  try { ctx ||= new (window.AudioContext || window.webkitAudioContext)(); if (!out) { const lim = ctx.createDynamicsCompressor(); lim.connect(ctx.destination); out = ctx.createGain(); out.gain.value = LEVEL; out.connect(lim); } if (ctx.state === 'suspended') ctx.resume(); fetchClips(); return true; } catch { return false; }
+  try { ctx ||= new (window.AudioContext || window.webkitAudioContext)(); if (!out) ({ into: out, end } = guard(ctx, LEVEL)); wake(); fetchClips(); return true; } catch { return false; }
 }
 // Recordings: [file, loudness, seconds to play, seconds to fade out, where to start]. Until one has loaded, or if it can't, the generated sound plays instead.
 const CLIPS = { arrive: ['stop', .8, 6, 2.5, 4], leave: ['depart', .8, 12, 4], train: ['ride', .55] }, loaded = new Map();
 function fetchClips() { for (const [file] of Object.values(CLIPS)) if (!loaded.has(file)) { loaded.set(file, null); fetch(`/sounds/${file}.mp3`).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => ctx.decodeAudioData(b)).then(b => loaded.set(file, b)).catch(() => loaded.delete(file)); } }
 function clip(name, to) {
   const [file, level, secs, fade, from = 0] = CLIPS[name] || [], b = loaded.get(file); if (!b) return null;
-  const s = ctx.createBufferSource(), g = ctx.createGain(), t = ctx.currentTime; s.buffer = b; g.gain.value = level; s.connect(g).connect(to); s.start(t, from);
+  const s = ctx.createBufferSource(), g = ctx.createGain(), t = ctx.currentTime; s.buffer = b; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(level, t + .05); s.connect(g).connect(to); s.start(t, from);
   if (secs) { g.gain.setValueAtTime(level, t + secs - fade); g.gain.linearRampToValueAtTime(0, t + secs); s.stop(t + secs); } else { s.loop = true; s.loopStart = .06; s.loopEnd = b.duration - .06; }
   return s;
 }
-export function sfx(name) { if (FX[name] && ready() && !clip(name, out)) FX[name](ctx, out, ctx.currentTime + .01); }
+// Fades in and out rather than switching, because a sudden stop makes speakers thump.
+let resting = 0;
+const wake = () => { clearTimeout(resting); if (ctx.state === 'suspended') ctx.resume(); end.gain.cancelScheduledValues(ctx.currentTime); end.gain.setTargetAtTime(1, ctx.currentTime, .02); };
+const rest = () => { end.gain.cancelScheduledValues(ctx.currentTime); end.gain.setTargetAtTime(0, ctx.currentTime, .02); clearTimeout(resting); resting = setTimeout(() => ctx.suspend(), 120); };
+// The same sound again within a moment is skipped, and a new recording fades out the one before it.
+export function sfx(name) {
+  if (!FX[name] || !ready()) return; const now = ctx.currentTime; if (now - (recent.get(name) ?? -1) < .09) return; recent.set(name, now);
+  if (CLIPS[name] && loaded.get(CLIPS[name][0])) { for (const { s, g } of live) { g.gain.setTargetAtTime(0, now, .06); try { s.stop(now + .4); } catch {} } const g = ctx.createGain(); g.connect(out); const s = clip(name, g); live = [{ s, g }]; return; }
+  FX[name](ctx, out, now + .01);
+}
 export function ambience(name) {
   if (bg) { const { g, nodes, timer } = bg; bg = null; clearInterval(timer); g.gain.cancelScheduledValues(ctx.currentTime); g.gain.setTargetAtTime(0, ctx.currentTime, .25); setTimeout(() => { nodes.forEach(n => { try { n.stop(); } catch {} }); g.disconnect(); }, 1500); }
   const b = BEDS[name]; if (!b || !ready()) return;
@@ -67,7 +84,7 @@ export function ambience(name) {
   const real = clip(name, g); if (real) { bg = { g, nodes: [real, name === 'train' && clip('leave', g)].filter(Boolean), timer: 0 }; return; }
   bg = { g, nodes: b.bed(ctx, g), timer: setInterval(() => ctx.state === 'running' && !document.hidden && b.event(ctx, g, ctx.currentTime + .05), b.every * 1000) };
 }
-document.addEventListener('visibilitychange', () => { if (!ctx) return; if (document.hidden) ctx.suspend(); else if (effectsOn()) ctx.resume(); });
+document.addEventListener('visibilitychange', () => { if (!ctx || !end) return; if (document.hidden) rest(); else if (effectsOn()) wake(); });
 // Renders a sound without playing it, so its loudness can be checked in silence.
 export async function measure(name, secs = 3) {
   const c = new OfflineAudioContext(1, 44100 * secs, 44100), g = c.createGain(); g.gain.value = LEVEL; g.connect(c.destination); const saved = noiseBuf; noiseBuf = null;

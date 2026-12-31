@@ -1,0 +1,38 @@
+// Records what the page sends to the speakers, in a silent Chrome, and measures it. node tools/listen.mjs <base address> <folder for .wav files> <site|busy|demo|background>
+import { spawn } from 'node:child_process'; import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'; import { tmpdir } from 'node:os'; import { join } from 'node:path';
+const base = process.argv[2] || 'http://localhost:4174', out = process.argv[3], port = 9100 + process.pid % 90, dir = mkdtempSync(join(tmpdir(), 'listen-')), w = ms => new Promise(r => setTimeout(r, ms)); if (out) mkdirSync(out, { recursive: true });
+const chrome = spawn(process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', ['--headless=new', '--mute-audio', '--no-first-run', '--window-size=390,844', '--autoplay-policy=no-user-gesture-required', `--remote-debugging-port=${port}`, `--user-data-dir=${dir}`, 'about:blank'], { stdio: 'ignore' });
+let ws; for (let i = 0; i < 60 && !ws; i++) { await w(200); ws = await fetch(`http://127.0.0.1:${port}/json`).then(r => r.json()).then(l => l.find(x => x.type === 'page')?.webSocketDebuggerUrl, () => null); }
+const sock = new WebSocket(ws), waiting = new Map(); let id = 0, bad = 0; await new Promise(r => { sock.onopen = r; }); sock.onmessage = m => { const d = JSON.parse(m.data); waiting.get(d.id)?.(d.result || d); waiting.delete(d.id); };
+const cdp = (method, params = {}) => new Promise(r => { waiting.set(++id, r); sock.send(JSON.stringify({ id, method, params })); }), js = async e => { const r = await cdp('Runtime.evaluate', { expression: `(async()=>{${e}})()`, awaitPromise: true, returnByValue: true }); if (r.exceptionDetails) console.log('  error:', r.exceptionDetails.exception?.description?.slice(0, 200)); return r.result?.value; };
+await cdp('Page.enable'); await cdp('Runtime.enable'); await cdp('Page.addScriptToEvaluateOnNewDocument', { source: `speechSynthesis.speak=u=>setTimeout(()=>u.onend?.({}),20);window.tape=[];const link=AudioNode.prototype.connect;AudioNode.prototype.connect=function(to,...a){if(to===this.context.destination&&!this.isTape){const c=this.context,p=c.createScriptProcessor(4096,2,2);p.isTape=1;window.rate=c.sampleRate;p.onaudioprocess=e=>{const l=e.inputBuffer.getChannelData(0),r=e.inputBuffer.getChannelData(1),m=new Float32Array(l.length);for(let i=0;i<m.length;i++)m[i]=(l[i]+r[i])/2;tape.push(m)};link.call(this,p);link.call(p,c.destination)}return link.call(this,to,...a)};` });
+const db = v => (20 * Math.log10(Math.max(v, 1e-6))), low = (x, r, f) => { const k = 1 - Math.exp(-2 * Math.PI * f / r); let a = 0, b = 0; return x.map(v => { a += k * (v - a); b += k * (a - b); return b; }); };
+// Loudest tenth of a second, highest peak, and how much of it is rumble below about 120 Hz.
+async function hear(name, act, ms, limit = -20) {
+  await js(`tape.length=0;` + act); await w(ms); const got = await js(`const n=tape.reduce((a,t)=>a+t.length,0),o=new Int16Array(n);let i=0,over=0,nan=0;for(const t of tape)for(const v of t){if(v!==v)nan++;if(Math.abs(v)>=1)over++;o[i++]=Math.max(-1,Math.min(1,v||0))*32767}let s='';const b=new Uint8Array(o.buffer);for(let k=0;k<b.length;k+=30000)s+=String.fromCharCode(...b.subarray(k,k+30000));return {s:btoa(s),rate:window.rate,over,nan}`); if (!got?.s) return console.log('     ' + name.padEnd(34) + 'silent' + (/switched off/.test(name) ? ' (as it should be)' : (bad++, ' (NOT RECORDED)')));
+  const raw = Buffer.from(got.s, 'base64'), x = Array.from({ length: raw.length / 2 }, (_, i) => raw.readInt16LE(i * 2) / 32768), step = Math.round(got.rate / 10), loud = y => { let m = 0; for (let i = 0; i + step <= y.length; i += step) { let s = 0; for (let k = i; k < i + step; k++) s += y[k] * y[k]; m = Math.max(m, Math.sqrt(s / step)); } return db(m); }, L = loud(x), R = loud(low(x, got.rate, 120)), P = db(x.reduce((a, v) => Math.max(a, Math.abs(v)), 0)), jump = x.reduce((m, v, k) => k ? Math.max(m, Math.abs(v - x[k - 1])) : 0, 0), ok = L <= limit && R <= limit - 6 && P <= -6 && !got.nan; if (!ok) bad++;
+  console.log((ok ? 'ok   ' : 'LOUD ') + name.padEnd(34) + `loudest ${L.toFixed(1)} dB, peak ${P.toFixed(1)}, rumble ${R.toFixed(1)}, sharpest step ${jump.toFixed(3)}` + (got.over ? `, ${got.over} clipped` : '') + (got.nan ? ', broken samples' : ''));
+  if (out) { const h = Buffer.alloc(44); h.write('RIFF'); h.writeUInt32LE(36 + raw.length, 4); h.write('WAVEfmt ', 8); h.writeUInt32LE(16, 16); h.writeUInt16LE(1, 20); h.writeUInt16LE(1, 22); h.writeUInt32LE(got.rate, 24); h.writeUInt32LE(got.rate * 2, 28); h.writeUInt16LE(2, 32); h.writeUInt16LE(16, 34); h.write('data', 36); h.writeUInt32LE(raw.length, 40); writeFileSync(join(out, name.replace(/\W+/g, '-') + '.wav'), Buffer.concat([h, raw])); }
+}
+await cdp('Page.navigate', { url: base + '/' }); await w(1500);
+const part = process.argv[4] || 'site', siteSound = async () => { await js(`document.querySelector('#sound').click()`); await w(1500); await js(`document.documentElement.style.scrollBehavior='auto'`); };
+if (part === 'site') {
+  await hear('turning sound on', `document.querySelector('#sound').click()`, 1800);
+  for (const n of ['tap', 'good', 'oops', 'doors', 'couple', 'flap', 'meow', 'depart', 'stop']) await hear(n, `(await import('/sound.js')).play('${n}')`, n === 'depart' || n === 'stop' ? 6000 : 1300);
+} else if (part === 'busy') {
+  await siteSound();
+  await hear('scrolling the whole page', `(async()=>{for(let i=0;i<150;i++){scrollBy(0,70);await new Promise(r=>setTimeout(r,45))}})()`, 7600);
+  await hear('flinging up and down', `(async()=>{for(let i=0;i<60;i++){scrollBy(0,i%12<6?900:-900);await new Promise(r=>setTimeout(r,60))}})()`, 4500);
+  await hear('at the crossing', `document.querySelector('.crossing').scrollIntoView({block:'center'})`, 4000);
+  await hear('pressing everything at once', `const {play}=await import('/sound.js');for(let i=0;i<12;i++){for(const n of ['doors','meow','good','couple','depart'])play(n);await new Promise(r=>setTimeout(r,110))}`, 5000);
+  await hear('switching off mid-ride', `(async()=>{for(let i=0;i<25;i++){scrollBy(0,-90);await new Promise(r=>setTimeout(r,40))}document.querySelector('#sound').click()})()`, 2200);
+  await js(`document.querySelector('#sound').click()`); await w(1600);
+  await hear('switched off', `document.querySelector('#sound').click()`, 1200);
+} else {
+  await cdp('Page.navigate', { url: base + '/demo/' }); await w(500); await js(`localStorage.setItem('kk-mute','0')`); await cdp('Page.navigate', { url: base + '/demo/?again' }); for (let i = 0; i < 100 && !await js(`return !!document.querySelector('.ride')`); i++) await w(200); await w(900);
+  const S = `const {sfx,ambience,FX}=await import('/demo/app/sound.js');`;
+  if (!await js(S + `return (await import('/demo/app/sound.js')).effectsOn()`)) { console.log('LOUD the demo is muted, so nothing was tested'); bad++; }
+  if (part === 'demo') { await hear('demo: train, generated', S + `sfx('leave')`, 3200); await w(1500); for (const n of await js(S + `return Object.keys(FX)`)) await hear('demo: ' + n, S + `sfx('${n}')`, n === 'leave' || n === 'arrive' ? 5000 : 1500); }
+  else { for (const n of ['konbini', 'supa', 'platform', 'evening', 'train']) { await hear('demo background: ' + n, S + `ambience('${n}')`, 6000); await js(S + `ambience(null)`); await w(1700); } await hear('demo: pressing everything at once', S + `for(let i=0;i<12;i++){for(const n of ['doors','good','till','leave','arrive'])sfx(n);await new Promise(r=>setTimeout(r,110))}`, 5000); }
+}
+console.log(bad ? bad + ' too loud' : 'Nothing is too loud.'); sock.close(); chrome.kill(); await w(300); try { rmSync(dir, { recursive: true, force: true, maxRetries: 5 }); } catch {} process.exitCode = bad ? 1 : 0;

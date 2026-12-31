@@ -40,11 +40,12 @@ await go('/demo/'); await w(2500); ok('the demo starts', await js(`const d=docum
 // Listens in on what would be said, without saying it: --mute-audio doesn't cover the system's own voices.
 await cdp('Page.addScriptToEvaluateOnNewDocument', { source: `window.said=[];speechSynthesis.speak=u=>{said.push(u.text);setTimeout(()=>u.onend?.({}),20)};` });
 const demo = async () => { await js(`localStorage.clear()`); await go('/demo/'); await w(2000); };
-await demo(); ok('the demo starts quiet', await js(`return said.length===0&&/off/.test(document.querySelector('#demo-sound').textContent)`));
+await demo(); ok('the demo starts with its voice on, and says nothing by itself', await js(`return said.length===0&&/on/.test(document.querySelector('#demo-sound').textContent)&&localStorage.getItem('kk-mute')!=='1'`));
 await js(`[...document.querySelectorAll('button')].find(b=>/^(Start|Continue) lesson/.test(b.textContent)).click()`); await w(1500);
-ok('a lesson stays quiet until asked', await js(`return said.length===0&&!!document.querySelector('.say')`));
-ok('pressing a speaker in a lesson says the word', await js(`document.querySelector('.say').click();await new Promise(r=>setTimeout(r,700));return said.length===1&&/[ぁ-んァ-ヶ一-龠]/.test(said[0])&&document.querySelector('#toast').textContent.length>5`));
-await demo(); ok('the sound switch works both ways', await js(`const b=document.querySelector('#demo-sound');b.click();await new Promise(r=>setTimeout(r,200));const on=said.length===1&&b.getAttribute('aria-pressed')==='true';b.click();return on&&b.getAttribute('aria-pressed')==='false'`));
+ok('pressing a speaker in a lesson says the word', await js(`said.length=0;document.querySelector('.say').click();await new Promise(r=>setTimeout(r,700));return said.length===1&&/[ぁ-んァ-ヶ一-龠]/.test(said[0])`));
+await demo(); await js(`document.querySelector('#demo-sound').click()`); await go('/demo/'); await w(2000); ok('switched off, it stays off next time', await js(`return /off/.test(document.querySelector('#demo-sound').textContent)&&said.length===0`));
+ok('switching it on again says hello', await js(`document.querySelector('#demo-sound').click();await new Promise(r=>setTimeout(r,300));return said.length===1&&document.querySelector('#demo-sound').getAttribute('aria-pressed')==='true'`));
+await js(`localStorage.clear();localStorage.setItem('kk-mute','1')`); await go('/demo/'); await w(2000); ok('people the old demo had muted get the voice back', await js(`return /on/.test(document.querySelector('#demo-sound').textContent)`));
 }
 if (!ONLY || ONLY === 'doors') {
 // The doors: where the left one is, seen many times over the whole trip. It should close, stay closed across the change of page, and open once.
