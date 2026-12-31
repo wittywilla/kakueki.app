@@ -1,10 +1,13 @@
 // Reads the four-panel manga: ink drawings, speech bubbles, and Japanese that can be tapped.
-import { h, fill, go, S, $app, api, card, record, known, jp, speak, hush, sayBtn, sheet, toast, dayId, shuffle, helpAt, muted } from './core.js';
+import { h, fill, go, S, $app, api, card, record, known, jp, speak, hush, sayBtn, sheet, toast, dayId, shuffle, helpAt, muted, speaker } from './core.js';
 import { plain, parseTokens } from './text.js';
 import { MANGA, SFX } from './manga-data.js';
+import { MANGA_WORDS } from './manga-words.js';
+import { ROLE } from './cast.js';
 import { draw, heads, settle } from './manga-art.js';
 import { mike } from './mascot.js';
 import { sfx } from './sound.js';
+const NAMES = { ハル: 'Haru', ミケ: 'Mike', メイ: 'Mei', 店員: 'the clerk', 部長: 'the boss', 編集者: 'the editor', 電話: 'the voice on the phone' };
 const isRead = m => !!S.data.scenes?.[m.id];
 export const mangaTiles = () => ['N5', 'N4', 'N3', 'N2', 'N1'].map(l => h('section', h('h2', l), h('div.mtiles', MANGA.filter(m => m.level === l).map(m => { const art = h('span.mthumb'); art.innerHTML = draw(m.panels.at(-1), true); return h('a.mtile', { href: '#/manga/' + m.id }, art, h('strong', { lang: 'ja' }, plain(m.title)), h('span', m.en), h('small', m.pick ? `${Object.keys(S.data.scenes?.[m.id] || {}).length} of ${m.pick.options.length} endings` : isRead(m) ? 'Read' : 'Four panels')); }))));
 export function readManga(id) {
@@ -13,9 +16,9 @@ export function readManga(id) {
   const words = new Map(); let en = false, up = !['N5', 'N4'].includes(m.level); try { const v = localStorage.getItem('kk-tate'); if (v) up = v === '1'; } catch {}
   document.body.classList.add('playing'); const quit = () => { run = 0; hush(); document.body.classList.remove('playing'); removeEventListener('hashchange', quit); }; setTimeout(() => location.hash === '#/manga/' + id && addEventListener('hashchange', quit));
   const tap = info => { const i = info.item, c = i && card(i.id), close = sheet(info.word, h('div.big', { lang: 'ja' }, info.word, info.kana !== info.word && h('span.reading', info.kana)), h('p.cue', info.en), sayBtn(info.word), i && !c && h('button.btn.main.wide', { onclick: () => { record([{ item: i.id, skill: 'recognise', rating: 1, source: 'story' }]); toast(`${info.word} is now in your reviews.`); close(); } }, 'Add to my reviews')); speak(info.word); };
-  const J = src => { for (const t of parseTokens(src)) if (!t.punct && !t.gloss) { const v = S.byWord.get(t.lemma); if (v) words.set(v.id, v); } return jp(src, { tap }); };
-  const watch = [], VOICE = { ミケ: 1.35, 店員: 1.1, メイ: 1.15, 部長: .8, 編集者: .9 };
-  const say = (el, who, text) => speak(plain(text), { pitch: VOICE[who] || 1, el, mode });
+  const J = src => { for (const t of parseTokens(src)) if (!t.punct && !t.gloss) { const v = S.byWord.get(t.lemma); if (v) words.set(v.id, v); } return jp(src, { tap, more: t => MANGA_WORDS[t.surface] && { word: t.surface, kana: t.kana, en: MANGA_WORDS[t.surface] } }); };
+  const watch = [];
+  const say = (el, who, text) => speak(plain(text), { role: ROLE[who], el, mode });
   const listen = h('button.btn', { onclick: () => (run ? stop() : play()) }), listenBtn = () => { listen.textContent = run ? 'Stop' : 'Read it to me'; };
   let run = 0; const stop = () => { run = 0; hush(); listenBtn(); };
   async function play(from = 0) {
@@ -32,13 +35,13 @@ export function readManga(id) {
     const crowded = (x.who || []).some(w => w[1] > 120 || (w[3]?.k || 1) > 1.2), cls = (spoken > 1 ? '.two' : '') + (crowded || !spoken ? '.crowd' : '') + (more && first ? '.top-note' : '') + (more && !first && x.say.at(-1)[0] === 'box' ? '.foot-note' : '') + (more ? '' : '.solo');
     const room = Math.max(...faces.map(f => 200 - f.top)) / 340 * 100 + 2;
     const fx = x.sfx && h('button.msfx', { lang: 'ja', style: `rotate:${x.sfx[3]}deg;font-size:${x.sfx[4]}rem`, 'aria-label': `Sound word ${x.sfx[0]}`, onclick: () => sheet(x.sfx[0], h('div.big', { lang: 'ja' }, x.sfx[0]), h('p.cue', SFX[x.sfx[0]]), h('p.muted', 'You\'ll see words like this all over manga, and people use them when they talk, too.')) }, x.sfx[0]);
-    const lines = x.say.map(([side, who, text, , kind]) => { const b = h(`div.bub.${side}.${side === 'box' ? 'narr' : kind || 'talk'}`, { 'aria-label': who || 'Narration', onclick: e => { if (!e.target.closest('.word')) { run = 0; listenBtn(); say(b, who, text); } } }, J(text)); queue.push([b, who, text]); return b; });
-    const talk = x.say.map(([, who, text, english]) => h('li', sayBtn(plain(text)), h('span', who && h('b', { lang: 'ja' }, who + ' '), english)));
+    const lines = x.say.map(([side, who, text, , kind]) => { const b = h(`div.bub.${side}.${side === 'box' ? 'narr' : kind || 'talk'}`, { role: 'group', 'aria-label': who || 'Narration', onclick: e => { if (!e.target.closest('.word')) { run = 0; listenBtn(); say(b, who, text); } } }, J(text), h('button.bsay', { type: 'button', 'aria-label': who ? `Hear what ${NAMES[who] || who} says` : 'Hear the narration' }, speaker())); queue.push([b, who, text]); return b; });
+    const talk = x.say.map(([, who, text, english]) => h('li', sayBtn(plain(text), 'Play audio', () => ({ role: ROLE[who] })), h('span', who && h('b', { lang: 'ja' }, who + ' '), english)));
     let frame; const out = h('section.koma', { 'aria-label': `Panel ${n + 1}` }, frame = h('div.frame' + cls, { style: `--room:${room.toFixed(1)}%` }, art, fx, lines), h('ul.gloss', { hidden: !en }, talk));
     if (fx) watch.push([frame, () => settle(frame, fx, x, faces)]);
     return out;
   };
-  const page = h('main.page.manga' + (up ? '.tate' : ''), h('h1', { lang: 'ja' }, jp(m.title)), h('p.muted', `${m.en} · ${m.level} · Read right to left`), h('div.row.mlisten', listen, h('small', mode === 'word' ? 'Words light up as you hear them. Tap a bubble to hear just that line.' : mode === 'line' ? 'Bubbles light up as you hear them. Tap one to hear just that line.' : 'No highlighting this time. Just listen and follow along.')), m.panels.map(panel));
+  const page = h('main.page.manga' + (up ? '.tate' : ''), h('h1', { lang: 'ja' }, jp(m.title)), h('p.muted', `${m.en} · ${m.level} · Read right to left`), h('div.row.mlisten', listen, h('small', mode === 'word' ? 'Words light up as you hear them. Tap a speaker to hear one line, or a word to see what it means.' : mode === 'line' ? 'Bubbles light up as you hear them. Tap a speaker to hear one line, or a word to see what it means.' : 'No highlighting this time. Tap a speaker to hear one line, or a word to see what it means.')), m.panels.map(panel));
   const btn = (label, on, f) => h('button.btn.quiet', { 'aria-pressed': String(on), onclick: e => { const v = f(); e.currentTarget.setAttribute('aria-pressed', String(v)); } }, label);
   const after = h('div'), sizes = new ResizeObserver(list => list.forEach(e => watch.find(w => w[0] === e.target)?.[1]())), place = () => watch.forEach(w => { w[1](); sizes.observe(w[0]); });
   const [q, options, right] = m.ask || ['', [], 0]; let tried = false, again = false;

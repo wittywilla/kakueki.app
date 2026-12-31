@@ -1,4 +1,5 @@
 import { voiceKey } from '../voice-key.js';
+import { CAST, CREDITS } from './cast.js';
 // Shared state, DOM helper, speech, saving, and Japanese text rendering.
 import { parseTokens, hasKanji } from './text.js';
 import { toRomaji } from './kana.js';
@@ -112,39 +113,47 @@ export function sheet(title, ...kids) {
 }
 
 // ---- speech ----
-let voices = [];
-const loadVoices = () => { voices = (window.speechSynthesis?.getVoices() || []).filter(v => /^ja/i.test(v.lang)); };
-loadVoices(); window.speechSynthesis?.addEventListener?.('voiceschanged', loadVoices);
-export const jaVoices = () => { loadVoices(); return voices; };
-const NOVELTY = /Eddy|Flo|Grand|Reed|Rocko|Sandy|Shelley/;
+// The device's own voice is never used: it sounds different everywhere, and on some browsers it's only noise.
 // One shared player: phones only allow sound from an element the learner has already started.
-const player = new Audio(); let vox = { voices: [{ id: 2, name: '四国めたん', credit: 'VOICEVOX:四国めたん' }], listen: false }, stopPlayer = null;
+const player = new Audio(); let vox = { voices: [{ id: 0, name: 'Kakueki', credit: CREDITS, recorded: true }], listen: false }, stopPlayer = null, turn = null;
+const lineAt = q => { const k = voiceKey(q.get('text') + (q.get('kana') ? '|' + q.get('kana') : ''), Object.hasOwn(CAST, q.get('role') || '') ? q.get('role') : 'n'); return `voice/${k[0]}/${k}.mp3`; };
 export const engine = () => vox;
-export async function findVoices(tries = 3) { try { vox = await api('voices'); } catch { vox = { voices: [], listen: false }; } if (!vox.voices.length && tries > 1) setTimeout(() => S.user && findVoices(tries - 1), 12000); return vox; } // the engine may still be starting
+export async function findVoices(tries = 3) {
+  try { vox = await api('voices'); try { localStorage.setItem('kk-voices', JSON.stringify(vox.voices)); } catch {} }
+  catch (e) { let last = []; if (!e.status) try { last = JSON.parse(localStorage.getItem('kk-voices')) || []; } catch {} vox = { voices: last.filter(v => v.recorded), listen: false }; } // offline, lines heard before still play
+  if (!vox.voices.length && tries > 1) setTimeout(() => S.user && findVoices(tries - 1), 12000); return vox; // an engine may still be starting
+}
 function speakVox(text, { rate, kana, role, me }) {
-  const pickVoice = role === 'A' ? vox.voices.find(v => /四国めたん|春日部つむぎ/.test(v.name)) : role === 'B' ? vox.voices.find(v => /青山龍星|玄野武宏/.test(v.name)) : null;
-  const q = new URLSearchParams({ text, speed: (setting('rate') * rate).toFixed(2), voice: pickVoice?.id ?? S.settings.vox ?? vox.voices[0].id }); if (kana) q.set('kana', kana);
-  stopPlayer?.(false); if (me) player.onplaying = () => { const step = () => { if (reading !== me) return; if (player.duration) me.frac(player.currentTime / player.duration); requestAnimationFrame(step); }; step(); };
-  return new Promise(done => { const fin = r => { player.onended = player.onerror = player.onplaying = null; stopPlayer = null; done(r); }; stopPlayer = r => { player.pause(); fin(r); }; player.onended = () => fin(true); player.onerror = () => fin('failed'); player.src = `voice/${(k => k[0] + '/' + k)(voiceKey(text + (kana ? '|' + kana : ''), role === 'B' ? 'B' : 'n'))}.mp3`; player.playbackRate = player.defaultPlaybackRate = setting('rate') * rate; player.play().catch(e => fin(e.name === 'AbortError' ? false : e.name === 'NotAllowedError' ? false : 'failed')); });
+  const mine = vox.voices.find(v => v.id === S.settings.vox) || vox.voices[0], by = re => vox.voices.find(v => !v.recorded && re.test(v.name));
+  const v = mine.recorded ? mine : (role === 'A' && by(/四国めたん|春日部つむぎ/)) || (role === 'B' && by(/玄野武宏/)) || mine, speed = setting('rate') * rate;
+  // The recorded voice is sped up or slowed down here. An engine makes the line at the speed asked for.
+  const q = new URLSearchParams({ text, voice: v.id }); if (kana) q.set('kana', kana); if (v.recorded) { if (role) q.set('role', role); } else q.set('speed', speed.toFixed(2));
+  stopPlayer?.(false); const mineNow = turn = {}; document.dispatchEvent(new CustomEvent('kk-voice', { detail: true })); // background noise drops while someone speaks
+  if (me) player.onplaying = () => { const step = () => { if (reading !== me) return; if (player.duration) me.frac(player.currentTime / player.duration); requestAnimationFrame(step); }; step(); };
+  // Only the line that's playing now may clear the player. A line that was cut off reports back late, and mustn't touch the one after it.
+  return new Promise(done => {
+    const fin = r => { if (turn === mineNow) { turn = null; player.onended = player.onerror = player.onplaying = null; stopPlayer = null; document.dispatchEvent(new CustomEvent('kk-voice', { detail: false })); } done(r); };
+    stopPlayer = r => { player.pause(); fin(r); }; player.onended = () => fin(true); player.onerror = () => fin('failed');
+    player.src = lineAt(q); player.defaultPlaybackRate = player.playbackRate = v.recorded ? speed : 1; player.play().catch(e => fin(e.name === 'AbortError' || e.name === 'NotAllowedError' ? false : 'failed'));
+  });
 }
 // Kept on the device, not the account: a phone on the train may be silent while the PC is not.
 export const muted = () => { try { return localStorage.getItem('kk-mute') === '1'; } catch { return false; } };
+// No sound to listen to, whether it's switched off or the server has no voice. Listening questions give way to written ones.
+export const silent = () => muted() || !vox.voices.length;
 export const setMuted = on => { try { localStorage.setItem('kk-mute', on ? '1' : '0'); } catch {} if (on) hush(); };
 // ---- read-along: phrases light up as they are said ----
 // Easier texts light up phrase by phrase, middling ones mark only the line, and the hardest leave it to your ears.
 export const helpAt = (i, n) => { const f = setting('follow'); if (f !== 'fade') return f === 'always' ? 'word' : 'off'; const x = i / Math.max(1, n); return x < .5 ? 'word' : x < .75 ? 'line' : 'off'; };
 let reading = null;
 function follow(el, mode) {
-  const all = [...el.querySelectorAll('.phrase')]; let at = 0, sum = 0, timer = 0, exact = false;
-  const parts = all.map(p => { const p0 = { p, from: at, start: sum }; at += p.say.chars; sum += p.say.beats; return p0; });
+  const all = [...el.querySelectorAll('.phrase')]; let sum = 0;
+  const parts = all.map(p => { const p0 = { p, start: sum }; sum += p.say.beats; return p0; });
   const light = q => parts.forEach(x => x.p.classList.toggle('now', x === q)), last = f => parts.filter(f).at(-1);
   if (mode === 'line') el.classList.add('saying');
   const me = {
-    char(i) { exact = true; if (mode === 'word') light(last(x => x.from <= i)); },
-    frac(f) { if (!exact && mode === 'word') light(last(x => x.start <= f * sum)); },
-    // Voices that do not report where they are get a steady estimate from the length of each phrase.
-    begin(ms) { const t0 = performance.now(), step = () => { me.frac(Math.min(.999, (performance.now() - t0) / ms(sum))); if (!exact && reading === me) timer = requestAnimationFrame(step); }; step(); },
-    end() { cancelAnimationFrame(timer); exact = true; light(null); el.classList.remove('saying'); if (reading === me) reading = null; },
+    frac(f) { if (mode === 'word') light(last(x => x.start <= f * sum)); },
+    end() { light(null); el.classList.remove('saying'); if (reading === me) reading = null; },
   };
   return me;
 }
@@ -153,26 +162,13 @@ export async function speak(text, opt = {}) {
   const me = opt.el && opt.mode && opt.mode !== 'off' ? (reading = follow(opt.el, opt.mode)) : null;
   try { return await speakNow(text, { ...opt, me }); } finally { me?.end(); }
 }
+const once = new Set(), tell = t => { if (!once.has(t)) { once.add(t); toast(t); } };
 async function speakNow(text, opt) {
-  if (vox.voices.length && text.length <= 400) { window.speechSynthesis?.cancel(); const r = await speakVox(text, { rate: 1, ...opt }); if (r === 'failed') console.warn('No recording for: ' + text); return r === true; }
-  return false;
+  if (!vox.voices.length) { tell(S.user?.owner ? 'The voice isn\'t on your server yet. You can add it in Settings.' : 'The voice isn\'t on this server yet. Its owner can add it.'); return false; }
+  if (text.length > 400) return false; const r = await speakVox(text, { rate: 1, ...opt }); if (r !== 'failed') return r; console.warn('No recording for: ' + text);
+  tell(navigator.onLine ? 'This line can\'t be read aloud yet.' : 'You\'re offline. Only lines you\'ve heard before can be read aloud.'); return false;
 }
-// Firefox on a Mac plays a loud noise in place of the Mac's Japanese voice (seen in Firefox 162). Silence is better.
-const NOISY = /Macintosh.*Firefox\//.test(navigator.userAgent); let warned = false;
-function speakDevice(text, { rate = 1, pitch = 1, voice, keep = false, me } = {}) {
-  if (!window.speechSynthesis) return Promise.resolve(false);
-  if (NOISY) { if (!warned) { warned = true; toast('Firefox on a Mac turns the built-in Japanese voice into a loud noise, so it\'s kept quiet here. Try another browser, or add the natural voice to your server.'); } return Promise.resolve(false); }
-  if (!keep) speechSynthesis.cancel();
-  return new Promise(done => {
-    const u = new SpeechSynthesisUtterance(text); u.lang = 'ja-JP'; u.rate = setting('rate') * rate; u.pitch = pitch;
-    const list = jaVoices(), v = list.find(x => x.voiceURI === (voice || setting('voice'))) || list.find(x => !NOVELTY.test(x.name)) || list[0]; if (v) u.voice = v;
-    const limit = setTimeout(() => done(false), 3000 + text.length * 500);
-    if (me) { u.onstart = () => me.begin(beats => beats * 145 / u.rate); u.onboundary = e => me.char(e.charIndex); }
-    u.onend = () => { clearTimeout(limit); done(true); }; u.onerror = () => { clearTimeout(limit); done(false); };
-    speechSynthesis.speak(u);
-  });
-}
-export const hush = () => { reading?.end(); stopPlayer?.(false); window.speechSynthesis?.cancel(); };
+export const hush = () => { reading?.end(); stopPlayer?.(false); };
 // Turns any browser recording into the 16 kHz mono WAV that the recogniser expects.
 export async function toWav(blob) {
   const ctx = new AudioContext(), src = await ctx.decodeAudioData(await blob.arrayBuffer()); ctx.close();
@@ -199,7 +195,7 @@ export function lookup(tok) {
   const v = S.byWord.get(tok.lemma); if (v && !PARTICLES.has(tok.surface)) return { item: v, word: v.word, kana: v.kana, en: v.en };
   const g = S.content.items.find(i => i.kind === 'grammar' && i.title.split('・').includes(tok.surface)); return g ? { grammar: g, word: tok.surface, kana: tok.kana, en: g.en } : null;
 }
-export function jp(text, { tap, blank } = {}) {
+export function jp(text, { tap, more } = {}) {
   // Lines break between phrases: a particle or 。 stays with its word, and an opening bracket with the next one.
   const wrap = h('span.jp', { lang: 'ja' }); let group, size = 0, open = false;
   for (const t of parseTokens(text)) {
@@ -207,7 +203,7 @@ export function jp(text, { tap, blank } = {}) {
     if (!joins) { wrap.append(group = h('span.phrase')); group.say = { chars: 0, beats: 0 }; size = 0; } size += t.surface.length;
     group.say.chars += t.surface.length; group.say.beats += t.punct ? (/[。！？…]/.test(t.surface) ? 3 : 1.5) : t.kana.replace(/[ゃゅょぁぃぅぇぉャュョァィゥェォ]/g, '').length; open = opens;
     const kids = t.segs.map(s => s.r && !hideReading(s, t.lemma) ? h('ruby', s.t, h('rt', s.r)) : s.t);
-    const info = tap && !t.punct && lookup(t);
+    const info = tap && !t.punct && (lookup(t) || more?.(t));
     group.append(info ? h('button.word', { type: 'button', class: 'word' + (info.item ? (known(info.item.id) ? ' known' : ' new') : ''), onclick: () => tap(info, t) }, kids) : h('span', kids));
   }
   return wrap;

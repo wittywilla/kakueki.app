@@ -32,23 +32,46 @@ const centred = p => { const c = [0, 1].map(j => p.reduce((a, q) => a + q[j], 0)
 const back = p => [...p].reverse();
 const near = (u, e) => Math.min(apart(u, e), apart(u, back(e)));
 
+// How far a stroke may sit from its place, in units of the 109 square: on average along it, where it starts, and where it ends.
+export const PLACE = { trace: { mean: 9, start: 12, end: 13 }, dots: { mean: 10, start: 11, end: 15 }, memory: { mean: 9, start: 13, end: 14 } };
+const way = ([dx, dy]) => [Math.abs(dy) > 5 && (dy > 0 ? 'low' : 'high'), Math.abs(dx) > 5 && (dx > 0 ? 'far right' : 'far left')].filter(Boolean).join(' and too ');
 // Why one stroke is wrong, or ok. `model` holds the resampled model strokes, `i` the one expected now.
-export function judge(u, model, i, { tol = 16 } = {}) {
-  const e = model[i], d = near(u, e); let best = i, bd = d;
+export function judge(u, model, i, { place = PLACE.trace } = {}) {
+  const e = model[i], d = near(u, e), len = lengthOf(e); let best = i, bd = d;
   model.forEach((m, j) => { const x = near(u, m); if (x < bd) { bd = x; best = j; } });
-  if (best !== i && bd < tol && d > 5 && d > bd * 1.5) return { ok: false, why: 'order', drew: best };
-  const cu = centred(u), ce = centred(e), fwd = apart(cu, ce), rev = apart(cu, back(ce)), len = lengthOf(e), shape = Math.min(tol, 3 + len * .14);
+  if (best !== i && bd < 14 && d > 5 && d > bd * 1.5) return { ok: false, why: 'order', drew: best };
+  const cu = centred(u), ce = centred(e), fwd = apart(cu, ce), rev = apart(cu, back(ce)), shape = Math.min(11, 3 + len * .14);
   if (rev < fwd * .8 && rev < shape * 1.3) return { ok: false, why: 'direction' };
   const ratio = lengthOf(resample(u, 6)) / lengthOf(resample(e, 6)); // Few points, so a shaky pen does not count as extra length.
-  if (len > 15 && (ratio < .5 || ratio > 1.8)) return { ok: false, why: ratio < 1 ? 'short' : 'long' };
+  if (len > 15 && (ratio < .6 || ratio > 1.8)) return { ok: false, why: ratio < 1 ? 'short' : 'long' };
   if (fwd > shape) return { ok: false, why: 'shape' };
-  return apart(u, e) > tol ? { ok: false, why: 'position' } : { ok: true };
+  const off = k => [u.at(k)[0] - e.at(k)[0], u.at(k)[1] - e.at(k)[1]], a = off(0), b = off(-1), mean = [0, 1].map(k => u.reduce((t, p, n) => t + p[k] - e[n][k], 0) / u.length);
+  if (apart(u, e) > place.mean) return { ok: false, why: 'position', where: way(mean) };
+  if (Math.hypot(...a) > place.start) return { ok: false, why: 'start', where: way(a) };
+  if (Math.hypot(...b) > place.end) return { ok: false, why: 'end', where: way(b) };
+  return { ok: true };
+}
+// Whether two strokes properly cross, each running on at least `past` either side of the crossing.
+function crosses(a, b, past) {
+  const side = (p, q, r) => (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]), la = lengthOf(a) / (a.length - 1), lb = lengthOf(b) / (b.length - 1);
+  for (let i = 1; i < a.length; i++) for (let j = 1; j < b.length; j++) if (side(a[i - 1], a[i], b[j - 1]) * side(a[i - 1], a[i], b[j]) < 0 && side(b[j - 1], b[j], a[i - 1]) * side(b[j - 1], b[j], a[i]) < 0 && Math.min((i - .5) * la, (a.length - i - .5) * la, (j - .5) * lb, (b.length - j - .5) * lb) >= past) return true;
+  return false;
+}
+const closest = (a, b) => Math.min(...a.map(p => Math.min(...b.map(q => gap(p, q)))));
+// Strokes that should cross and don't, or do and shouldn't. It's what tells 刀 from 力 and 田 from 由.
+function meetings(us, model) {
+  const out = [];
+  for (let j = 1; j < model.length; j++) for (let i = 0; i < j; i++) {
+    if (crosses(model[i], model[j], 12)) { if (!crosses(us[i], us[j], 1)) out.push({ why: 'cross', at: j, with: i }); }
+    else if (closest(model[i], model[j]) > 10 && crosses(us[i], us[j], 4)) out.push({ why: 'apart', at: j, with: i });
+  }
+  return out;
 }
 // Forgives writing a little small, large or off centre, but only a little.
 function align(strokes, model) {
   const box = s => { const p = s.flat(), xs = p.map(q => q[0]), ys = p.map(q => q[1]); return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]; };
   const a = box(strokes), b = box(model), clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v)), size = r => Math.max(r[2] - r[0], r[3] - r[1], 1);
-  const k = clamp(size(b) / size(a), .75, 1.35), mid = r => [(r[0] + r[2]) / 2, (r[1] + r[3]) / 2], ma = mid(a), mb = mid(b), shift = [0, 1].map(j => clamp(mb[j] - ma[j], -14, 14));
+  const k = clamp(size(b) / size(a), .75, 1.35), mid = r => [(r[0] + r[2]) / 2, (r[1] + r[3]) / 2], ma = mid(a), mb = mid(b), shift = [0, 1].map(j => clamp(mb[j] - ma[j], -12, 12));
   return strokes.map(s => s.map(p => [0, 1].map(j => (p[j] - ma[j]) * k + ma[j] + shift[j])));
 }
 // Marks a whole character written from memory. Returns every fault, in the order the strokes were drawn.
@@ -59,13 +82,14 @@ export function mark(drawn, model) {
     faults.push({ why: 'count', drew: us.length, need: model.length, missing: us.length < model.length ? model.map((_, j) => j).filter(j => !hit.has(j)) : [] });
     return { ok: false, faults };
   }
-  us.forEach((u, i) => { const r = judge(u, model, i, { tol: 11 }); if (!r.ok) faults.push({ ...r, at: i }); });
+  us.forEach((u, i) => { const r = judge(u, model, i, { place: PLACE.memory }); if (!r.ok) faults.push({ ...r, at: i }); });
+  if (!faults.length) faults.push(...meetings(us, model));
   return { ok: !faults.length, faults };
 }
 export function explain(f) {
   const n = f.at + 1;
   if (f.why === 'count') return `You used ${f.drew} stroke${f.drew === 1 ? '' : 's'}. It should be ${f.need}.` + (f.missing.length ? ` Look at stroke ${f.missing.map(j => j + 1).join(' and ')}.` : '');
-  return { order: `Stroke ${n} should have come next, but you drew stroke ${f.drew + 1}.`, direction: `Stroke ${n} goes the other way.`, short: `Stroke ${n} is too short.`, long: `Stroke ${n} is too long.`, shape: `Stroke ${n} has the wrong shape.`, position: `Stroke ${n} is a bit out of place.` }[f.why];
+  return { order: `Stroke ${n} should have come next, but you drew stroke ${f.drew + 1}.`, direction: `Stroke ${n} goes the other way.`, short: `Stroke ${n} is too short.`, long: `Stroke ${n} is too long.`, shape: `Stroke ${n} has the wrong shape.`, position: `Stroke ${n} is ${f.where ? `too ${f.where}` : 'out of place'}.`, start: `Stroke ${n} starts ${f.where ? `too ${f.where}` : 'in the wrong place'}.`, end: `Stroke ${n} ends ${f.where ? `too ${f.where}` : 'in the wrong place'}.`, cross: `Stroke ${n} should cross stroke ${f.with + 1}.`, apart: `Stroke ${n} shouldn't cross stroke ${f.with + 1}.` }[f.why];
 }
 // ---- Guidance that fades ----
 // Where a stroke starts and ends, in words, for people who can't see the drawing.
@@ -98,3 +122,6 @@ export function advance({ stage = 0, clean = 0, tries = 0 } = {}, slips) {
   if (stage === 3) return slips ? { stage: 2, clean: 0, tries } : { stage: 3, clean: Math.min(99, clean + 1), tries };
   return { stage: slips === 0 ? stage + 1 : slips >= 3 ? Math.max(0, stage - 1) : stage, clean: 0, tries };
 }
+// Extra goes at a character whose strokes keep going wrong. `weak` is how many strokes needed showing again this time. Clean goes work them off.
+export const RETEACH = 2; // misses on one stroke before it's shown again
+export const extraGoes = (left, weak, slips) => (weak ? Math.max(left, Math.min(4, 1 + weak)) : slips ? left : Math.max(0, left - 1));

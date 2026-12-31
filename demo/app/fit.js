@@ -16,7 +16,8 @@ function plain(el) { el.classList.remove('scroller'); if (!el.className) el.remo
 const shown = new WeakMap(); let busy = false;
 export function fit(stage, fresh = false) {
   if (stage.matches('.tale')) { const log = stage.querySelector('.story'); if (log) scroller(log); return; }
-  const now = stage.querySelector('.q,.teach') || stage.firstElementChild; fresh ||= shown.get(stage) !== now; if (!now) return;
+  const now = stage.querySelector('.q,.teach') || stage.querySelector('.scene>.talkbox')?.firstElementChild || stage.firstElementChild; // each step of a side quest starts afresh, so one long step doesn't leave the picture small
+  fresh ||= shown.get(stage) !== now; if (!now) return;
   if (!fresh && over(stage) <= 1 && !stage.classList.contains('scroller')) { stage.querySelectorAll('.scroller').forEach(scroller); return; }
   // Within one question it only ever gets tighter, so answers don't jump about when the reply appears.
   shown.set(stage, now); let level = fresh ? 0 : +stage.dataset.fit || 0; const was = new Map([...stage.querySelectorAll('.scroller')].map(x => [x, x.scrollTop])), top = stage.scrollTop;
