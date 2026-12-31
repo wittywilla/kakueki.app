@@ -1,0 +1,75 @@
+# Builds kakueki.app and puts the finished site on the "live" branch, which Hostinger publishes.
+name: Publish
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "23 * * * *" # picks up new Kakueki releases and guides
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: publish-${{ github.event_name == 'pull_request' && github.ref || 'live' }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - run: node --test test/*.test.mjs
+      - name: Build and check the site
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -o pipefail
+          node build.mjs | tee build.log
+          ! grep -q '✗' build.log
+          test -s site/index.html && test -s site/.htaccess && test -s site.zip
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: site.zip
+          archive: false
+
+  publish:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && !github.event.repository.fork
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site.zip
+          path: ${{ runner.temp }}
+          skip-decompress: true
+      - name: Put the site on the live branch
+        run: |
+          set -euo pipefail
+          if git ls-remote --exit-code --heads origin live > /dev/null; then
+            git switch -q -C live origin/live
+          else
+            git switch -q --orphan live
+          fi
+          git rm -rfq --ignore-unmatch . && git clean -fdxq
+          unzip -q "$RUNNER_TEMP/site.zip" -d .
+          printf '%s\n' '{ "name": "kakueki.app", "private": true, "scripts": { "build": "echo The site is already built." } }' > package.json
+          git add -A
+          if git diff --cached --quiet; then echo "Nothing has changed."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "Publish ${GITHUB_SHA::7}"
+          git push -q origin live

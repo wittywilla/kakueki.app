@@ -1,0 +1,160 @@
+// The words and layout of the site. Change a sentence here and run: node build.mjs --preview
+import * as A from './art.mjs';
+const GH = 'https://github.com/wittywilla/Kakueki', ja = t => `<span lang="ja">${t}</span>`, rb = (k, r) => `<ruby>${k}<rt>${r}</rt></ruby>`;
+const STOPS = [['hajime', 'はじめ', 'Hajime', 'The beginning'], ['tamesu', 'ためす', 'Tamesu', 'Try it'], ['rosen', 'ろせん', 'Rosen', 'The lines'], ['yorimichi', 'よりみち', 'Yorimichi', 'Side trips'], ['nyapass', 'ニャパス', 'Nyapasu', 'Your card'], ['wagaya', 'わがや', 'Wagaya', 'Home'], ['shuuten', 'しゅうてん', 'Shūten', 'Last stop']];
+const sign = i => {
+  const [, jp, ro, en] = STOPS[i], p = STOPS[i - 1], n = STOPS[i + 1];
+  return `<div class="sign" aria-hidden="true"><span class="sign-jp" lang="ja">${jp}</span><span class="sign-ro">${ro} · ${en}</span><span class="sign-bar"><b>KK<i>${String(i + 1).padStart(2, '0')}</i></b></span><span class="sign-near"><span lang="ja">${p ? '‹ ' + p[1] : ''}</span><span lang="ja">${n ? n[1] + ' ›' : ''}</span></span></div>`;
+};
+const LINES = [['KANA', 'かな', 'Kana Line', 'Hiragana and katakana, from zero', '#B8540F'], ['N5', 'N5', 'N5 Line', 'First words and sentences', '#0A77A8'], ['N4', 'N4', 'N4 Line', 'Everyday conversation', '#1B7F4B'], ['N3', 'N3', 'N3 Line', 'Opinions and feelings', '#7A4FB0'], ['N2', 'N2', 'N2 Line', 'News and work', '#B0336B'], ['N1', 'N1', 'N1 Line', 'Full nuance', '#A3271F'], ['EK', '駅前', 'Ekimae Line', 'Konbini, supermarket, station and bus', '#00776A'], ['TK', '東京', 'Tokyo Line', 'How people in Tokyo really talk', '#3D4FB5']];
+const shot = (f, alt) => `<img src="/images/shots/${f}.webp" width="780" height="1688" loading="lazy" decoding="async" alt="${alt}">`;
+const pic = (alt, svg) => `<div role="img" aria-label="${alt}">${svg}</div>`;
+const CARS = [
+  ['Side quests', 'Pop into a konbini, beat the supermarket rush, or catch a train with Mike. What you say changes the ending. There are 21 to find.', pic('Mike’s local konbini, with a green sign and automatic doors', A.scene('konbini-out'))],
+  ['Manga', '40 short manga, from first words to N1. Tap a speech bubble to hear it.', shot('manga', 'A manga in the app, where a boy is looking for Mike')],
+  ['Stories', '34 stories that light up word by word as they’re read to you.', shot('story', 'A story in the app about a hungry bear')],
+  ['Games', 'Catch falling kana, sort colors, or couple words into a sentence. It all counts as practice.', shot('games', 'The list of games in the app')],
+  ['Writing', 'Draw kana and kanji stroke by stroke, with a gentle nudge when one goes the wrong way.', shot('write', 'Writing practice in the app')],
+  ['Riding along', 'Buy a ticket, find your platform, and give up your seat to a rabbit. All in Japanese.', pic('A rabbit sitting on a train while the town goes by outside', A.scene('train-in', { who: 'rabbit' }))],
+];
+
+export function page({ facts, release, docs, origin }) {
+  const c = facts.counts, n = x => x.toLocaleString('en-US'), guide = (f, t) => `<li><a href="${docs}/${f}">${t}</a></li>`;
+  const get = release ? `<a class="btn big" href="${release.url}">Download ${release.name}</a>` : `<a class="btn big" href="${GH}">Follow along on GitHub</a>`;
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kakueki: learn Japanese one stop at a time</title>
+<meta name="description" content="A free, open-source app for learning Japanese, with lessons, stories, manga and games. Run it on your own computer. No ads, no tracking.">
+<meta name="theme-color" content="#FFFBF5">
+<link rel="canonical" href="${origin}/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:title" content="Kakueki: learn Japanese one stop at a time"><meta property="og:description" content="Free, open source, and looked after by a cat. Try it in your browser."><meta property="og:url" content="${origin}/"><meta property="og:image" content="${origin}/images/share.png"><meta property="og:image:alt" content="A train with a cat’s face at a platform, with Mike the stationmaster waving"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/site.css">
+<script src="/early.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<div class="curtain" aria-hidden="true"><i></i><i></i></div>
+<header class="top">
+  <a class="logo" href="#hajime" aria-label="Kakueki, back to the top"><img src="/favicon.svg" width="40" height="40" alt=""><span>Kakueki</span></a>
+  <nav class="stops" aria-label="Stops on this page">${STOPS.slice(1).map(([id, , , en]) => `<a href="#${id}">${en}</a>`).join('')}</nav>
+  <div class="tools"><button id="motion" class="tool js" type="button" aria-pressed="false" aria-label="Pause animations"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8.500 5.500v13M15.500 5.500v13"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg></button><button id="sound" class="tool js" type="button" aria-pressed="false" aria-label="Train sounds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 9.500v5h3.500L11.500 18.500v-13L7 9.500z"/><path class="i-on" d="M15 9a4.200 4.200 0 0 1 0 6M17.500 6.500a8 8 0 0 1 0 11"/><path class="i-off" d="M15.500 9.500l5 5M20.500 9.500l-5 5"/></svg></button><a class="tool words" href="/open/">Open mine</a><a class="btn small" href="/demo/" data-doors>Demo</a></div>
+  <div class="line" aria-hidden="true"><i></i>${STOPS.map((_, i) => `<b style="left:${(i / (STOPS.length - 1) * 100).toFixed(2)}%"></b>`).join('')}<span class="line-train">${A.tiny}</span></div>
+</header>
+<main id="main" tabindex="-1">
+
+<section class="hero" id="hajime" data-stop aria-labelledby="t0">
+  <div class="sun" aria-hidden="true"></div>${A.cloud('c1')}${A.cloud('c2')}${A.cloud('c3')}
+  <div class="hero-text"><h1 id="t0">Learn Japanese, one stop at a time</h1>
+  <p>Hop on a friendly local train from your first ${ja('あ')} all the way to N1. Kakueki is free, open source, and has no ads.</p>
+  <p class="acts"><a class="btn big" href="/demo/" data-doors>Play the demo</a><a class="btn big pale" href="#shuuten">Get the app</a></p></div>
+  <div class="stage">${A.hills}${A.town}
+    <div class="track">${A.rails}<div class="slot" id="hero-train">${A.train('arrive')}</div></div>
+    <div class="platform"><button class="btn toot js" id="toot" type="button">Send the train off</button>
+      <div class="waiting">${A.friend('shiba')}${A.friend('penguin', 'late')}</div>
+      <div class="greeter"><p class="bubble" id="mike-says" role="status">${ja('いらっしゃい！')}<small>Welcome!</small></p><button class="cat" id="mike" type="button" aria-label="Talk to Mike the cat"><span id="mike-mood">${A.mike('wave')}</span></button></div></div>
+  </div>
+</section>
+
+<section class="band sunny" id="tamesu" data-stop aria-labelledby="t1">
+  ${sign(1)}
+  <div class="two">
+    <div><h2 id="t1">Your first stop takes a minute</h2>
+      <p class="lead">Answer three questions with Mike, right here. You don’t need to know any Japanese.</p>
+      <div class="quiz js" id="quiz"><div class="q-bar" aria-hidden="true"><i></i><span>${A.tiny}</span></div><div id="q-body"></div><p class="vh" role="status" id="q-status"></p></div>
+      <noscript><p>The questions and the demo need JavaScript.</p></noscript></div>
+    <div class="ticket"><h3>Then ride the real thing</h3><p>The demo is the actual app, with the kana and N5 lines, stories, manga and games. There’s nothing to install and no account to make.</p>
+      <div class="gate" id="gate" aria-hidden="true"><div class="reader"><i></i><i></i><i></i></div><b class="flap l"></b><b class="flap r"></b><b class="post"></b><div class="mini-card">NyaPass</div></div>
+      <p><a class="btn big" href="/demo/" data-doors data-gate>Tap in to the demo</a></p></div>
+  </div>
+</section>
+
+<section class="band rail" id="rosen" data-stop aria-labelledby="t2">
+  ${sign(2)}
+  <h2 id="t2">Eight lines, ${n(c.stops)} stops</h2>
+  <p class="lead">Five lines follow the levels of the JLPT, the standard Japanese test. The other three teach kana, daily life, and how Tokyo talks.</p>
+  <div class="board"><div class="board-top" aria-hidden="true"><b lang="ja">発車案内</b><span>Departures</span><time id="clock"></time></div>
+    <table><caption class="vh">The eight lines, what each one teaches, and how many stops it has</caption><thead><tr><th scope="col"><span class="vh">Line</span></th><th scope="col"><span class="vh">What you’ll learn</span></th><th scope="col"><span class="vh">Stops</span></th></tr></thead><tbody>${LINES.map(([id, jp, en, what, col]) => `<tr><th scope="row"><span class="plate" style="--c:${col}" lang="ja" aria-hidden="true">${jp}</span><span class="flip">${en}</span></th><td>${what}</td><td><span class="flip num">${facts.lines[id]}</span> <span>stops</span></td></tr>`).join('')}</tbody></table>
+    <p class="ticker" aria-hidden="true"><span lang="ja">まもなく、電車がまいります。黄色い線の内側でお待ちください。</span></p></div>
+  <dl class="figures"><div><dt>words</dt><dd>${n(c.words)}</dd></div><div><dt>kanji</dt><dd>${n(c.kanji)}</dd></div><div><dt>grammar points</dt><dd>${n(c.grammar)}</dd></div><div><dt>practice test questions</dt><dd>576</dd></div></dl>
+  <div class="ways"><div><h3>Reviews arrive on time</h3><p>Kakueki works out when you’re about to forget a word, and brings it back just before you do.</p></div><div><h3>You can see what stuck</h3><p>For every level, it shows how much you’ve learned and how much you’d still remember today.</p></div>
+    <div class="fade"><h3>Help steps back as you improve</h3><p class="sample" id="sample" data-step="0" lang="ja">${rb('電車', 'でんしゃ')}で${rb('学校', 'がっこう')}へ${rb('行', 'い')}きます。</p><p id="sample-en">I go to school by train.</p><label class="js"><span>New to me</span><input type="range" min="0" max="3" value="0" id="fade" aria-label="How well you know these words" aria-valuetext="New: readings and English shown"><span>I know it</span></label></div></div>
+</section>
+
+<div class="crossing" data-ride aria-hidden="true">${A.town}${A.signal('l')}<div class="track">${A.rails}<div class="slot">${A.train('ride')}</div></div>${A.signal('r')}<div class="barrier l"></div><div class="barrier r"></div><div class="road">${A.friend('rabbit')}${A.friend('bear')}</div></div>
+
+<section class="band sakura" id="yorimichi" data-stop aria-labelledby="t3">
+  <div class="scenic"><div class="scenic-in">
+  ${sign(3)}
+  <h2 id="t3">Take the scenic route</h2>
+  <p class="lead">Between lessons, get off anywhere that looks fun. Everything you do there counts.</p>
+  <div class="consist" tabindex="0" role="region" aria-label="Things to do between lessons. Scrolls sideways."><ul class="couple">${CARS.map(([t, d, art]) => `<li class="coach"><div class="view">${art}</div><h3>${t}</h3><p>${d}</p><span class="bogie" aria-hidden="true"><i></i><i></i><i></i><i></i></span></li>`).join('')}</ul></div>
+  <p class="carcount" aria-hidden="true"><span>Car <b>1</b> of ${CARS.length}</span><i></i></p>
+  </div></div>
+</section>
+
+<section class="band coral" id="nyapass" data-stop aria-labelledby="t4">
+  ${sign(4)}
+  <div class="two mid">
+    <div><h2 id="t4">Missed a day? Call it a transfer</h2><p class="lead">Your streak counts the days you studied, and never the days you didn’t. Take a week off, and it waits on the platform for you.</p>
+      <ul class="stamps"><li><b>+1</b> for every answer, right or wrong</li><li><b>+10</b> for tapping in each day</li><li><b>0</b> hearts to lose or things to buy</li></ul>
+      <p>Spend your points on card designs and hats. Mike looks good in all of them.</p></div>
+    <div class="pass"><div class="ic" id="ic"><svg viewBox="0 0 340 214" aria-hidden="true"><g fill="none" stroke-width="13">${['#0F83BF', '#2C9FD8', '#7CCBEE', '#FFC95C', '#EAF7FD', '#2C9FD8', '#0F83BF'].map((k, i) => `<path d="M${318 - i * 21}-10V${36 + i * 4}Q${318 - i * 21} ${92 + i * 10} 380 ${92 + i * 10}" stroke="${k}"/>`).join('')}</g></svg><span class="ic-name"><b>NyaPass</b>${ja('ニャパス')}</span><span class="ic-low"><small>Points</small><b id="points">120 pt</b></span><span id="hat">${A.mike('happy')}</span></div>
+      <p class="js acts"><button class="btn" id="tap" type="button">Tap in (+10)</button><button class="btn pale" id="hats" type="button">Try a hat</button></p><p class="vh" role="status" id="ic-status"></p></div>
+  </div>
+</section>
+
+<div class="viaduct" data-ride aria-hidden="true">${A.bridge}<div class="track"><div class="slot">${A.train('ride')}</div></div>${A.arches}</div>
+
+<section class="band dusk" id="wagaya" data-stop aria-labelledby="t5">
+  ${sign(5)}
+  <div class="two mid"><div>${A.home}</div>
+    <div><h2 id="t5">It runs at your place</h2><p class="lead">Kakueki lives on a computer you own. Your phone, tablet and laptop connect to it, and your family’s can too.</p>
+      <ul class="ticks"><li>The server runs on Mac, Windows, Linux or Docker</li><li>The app opens on iPhone, iPad, Android and computers</li><li>Your password never leaves your device</li><li>No ads, no tracking and no subscription</li></ul><p class="acts"><a class="btn big" href="/open/">Open my Kakueki</a></p></div></div>
+  <figure class="screen"><img src="/images/shots/server-overview.webp" width="2560" height="1720" loading="lazy" decoding="async" alt="Kakueki’s server page, with its status, updates and backups"><figcaption>One page looks after it all: updates, backups, people and lessons.</figcaption></figure>
+</section>
+
+<section class="night" id="shuuten" data-stop data-ride aria-labelledby="t6">
+  ${A.stars}<div class="moon" aria-hidden="true"></div>
+  <div class="sky-train" aria-hidden="true">${A.train('fly', false)}</div>
+  <div class="band">${sign(6)}
+    <h2 id="t6">${release ? 'The doors are open' : 'The first train leaves soon'}</h2>
+    <p class="lead">${release ? 'This is an early test version, so keep backups and tell us what breaks.' : 'The first test version is almost ready. The demo is open now, and the download will appear here.'}</p>
+    <p class="acts">${get}<a class="btn big pale" href="/demo/" data-doors>Play the demo</a></p>
+    <p class="note">The lessons are original and haven’t been checked by a native speaker yet. If something sounds odd, <a href="${GH}/issues">please tell us</a>.</p>
+    <div class="last"><div class="guides"><h3>Guidebooks</h3><ul>${guide('GUIDE.md', 'Using the app')}${guide('INSTALL.md', 'Setting it up')}${guide('SERVER.md', 'Running a server')}${guide('SECURITY.md', 'Accounts and security')}${guide('CONTENT.md', 'Writing lessons')}<li><a href="${GH}">Source code</a></li></ul><p class="mine"><a href="/open/">Already have a server? Open my Kakueki</a></p></div>
+    <div class="sleepy">${A.mike('sleepy')}<p>${ja('おやすみなさい。')}<small>Good night.</small></p></div></div>
+  </div>
+</section>
+</main>
+<footer class="foot"><p>Kakueki (${ja('各駅')}) means “every station”, like the local train that stops at them all.</p><p>Code: <a href="https://mozilla.org/MPL/2.0/">MPL 2.0</a>. Lessons and art: <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <a href="/credits/">Credits</a></p><p>Kakueki isn’t connected with the JLPT’s organizers or any railway. This site sets no cookies and tracks nobody.</p></footer>
+${['happy', 'cheer', 'love', 'surprised', 'proud', 'think', 'oops', 'conductor', 'wave'].map(m => `<template id="m-${m}">${A.mike(m)}</template>`).join('')}
+${['bow', 'sakura', 'onigiri', 'phones', 'crown', 'kabuto', 'scarf', 'cap'].map(h => `<template id="h-${h}">${A.mike(h === 'cap' ? 'happy' : 'proud', h)}</template>`).join('')}
+<script type="module" src="/site.js"></script>
+</body>
+</html>`;
+}
+
+export const open = ({ connect }) => plain('Open my Kakueki', `<p><a href="/">‹ Back to kakueki.app</a></p>
+<div id="departing" class="departing" hidden><p role="status">Next stop: <b id="departing-to"></b></p><button class="btn" id="stay" type="button">Stay here</button></div>
+<div class="kiosk"><div class="kiosk-head"><div class="kiosk-mike" aria-hidden="true">${A.mike('conductor')}</div><div><h1>Open my Kakueki</h1><p class="lead">Type the address of your own server, and this machine will take you there.</p></div></div>
+<noscript><p><strong>This machine needs JavaScript.</strong> You can also type your server’s address into your browser’s address bar.</p></noscript>
+<form id="machine" class="js" novalidate><label for="server">Your server’s address</label><p id="server-hint" class="hint">At home, try kakueki.local, or a number like 192.168.1.20</p>
+<input id="server" type="text" inputmode="url" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-describedby="server-hint server-error"><p id="server-error" class="err" role="alert" hidden></p>
+<label class="check"><input type="checkbox" id="remember" checked><span>Remember it on this device</span></label><button class="btn big" type="submit">Take me there</button></form>
+<div id="saved" hidden><h2>Your tickets</h2><ul id="tickets" class="tickets"></ul></div><p class="vh" role="status" id="open-status"></p></div>
+<h2>Even easier: scan a code</h2><p>On the server computer, open Kakueki and go to <b>Settings</b>, <b>Manage this server</b>, <b>Connect</b>. Point your phone’s camera at the code there, and there’s nothing to type.</p><p><a class="btn" href="${connect}">Guides to https and remote access</a></p>
+<h2>Put it on your home screen</h2><p>Open your own server first, then add that page. You get Kakueki full screen, with its own icon.</p>
+<ul class="how"><li><b>iPhone and iPad:</b> in Safari, choose Share, then <b>Add to Home Screen</b>, and turn on <b>Open as Web App</b>.</li><li><b>Android:</b> in Chrome, open the ⋮ menu and choose <b>Add to Home screen</b>. For a full install, your server needs an https address.</li><li><b>Computers:</b> in Chrome or Edge, click the install icon in the address bar.</li></ul>
+<p>No https yet? Add <em>this</em> page to your home screen instead. It opens the last server you visited.</p><p><button class="btn pale" id="install" type="button" hidden>Install this shortcut</button></p>
+<h2>If your server doesn’t open</h2><ul class="how"><li>Check that Kakueki is running, and that this device is on the same Wi-Fi as it.</li><li>At first, only the computer it runs on can open it. On that computer, go to <b>Settings</b>, <b>Manage this server</b>, <b>Connect</b>, and let your home network in.</li><li>Your address is in the window where you started Kakueki.</li></ul>
+<p class="hint">The address stays in this browser. It’s never sent to kakueki.app.</p>`, '<link rel="manifest" href="/open/app.webmanifest"><script src="/early.js"></script><script type="module" src="/open.js"></script>');
+const plain = (title, body, more = '') => `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title}</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/site.css">${more}</head><body class="plain"><main class="band">${body}</main></body></html>`;
+export const missing = () => plain('Wrong platform · Kakueki', `<div class="lost">${A.mike('oops')}</div><h1>Wrong platform</h1><p class="lead">There’s no page at this address. It’s easily done in a big station.</p><p class="acts"><a class="btn big" href="/">Back to the first stop</a></p>`);
+export const credits = () => plain('Credits · Kakueki', `<p><a href="/">‹ Back to kakueki.app</a></p><h1>Credits</h1>
+<h2>Sounds</h2><p>The moving train is a real one: a 201 series train on Tokyo’s Chūō line, between Ochanomizu and Yotsuya. Toshinori baba <a href="https://commons.wikimedia.org/wiki/File:Sound_of_a_MoHa_201_series_electric_multiple_unit_train_on_the_Ch%C5%AB%C5%8D_Main_Line_(Ochanomizu%E2%80%93Yotsuya),_Tokyo,_Japan_-_20101010.ogg">recorded it</a> on October 10, 2010 and released it into the public domain, with permission for any use in places where that isn’t possible. We use three short parts, with no announcements or melodies in them.</p><p>Our own code makes the crossing bell, card beep, chimes and meow. None of them copies a railway’s melody.</p>
+<h2>Pictures and lessons</h2><p>The drawings, stories and lessons are by the Kakueki contributors, under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. The code is under the <a href="https://mozilla.org/MPL/2.0/">Mozilla Public License 2.0</a>. The source of <a href="https://github.com/wittywilla/kakueki.app">this site</a> and <a href="${GH}">the app</a> is on GitHub.</p><p>Stroke order in the demo comes from <a href="https://kanjivg.tagaini.net">KanjiVG</a>, © Ulrich Apel, under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. We extracted the stroke paths from its files.</p>
+<h2>Names</h2><p>NyaPass is a made-up card in our app, not a real ticket. Kakueki isn’t connected with any railway, any card company, or the organizers of the JLPT.</p>`);

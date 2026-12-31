@@ -1,0 +1,35 @@
+// Copies a light version of the real Kakueki app into demo/app/, for the demo page.
+//   node tools/sync-app.mjs <path to a Kakueki checkout>
+// Nothing in the checkout changes. The parts of the app that need a server are answered by demo/server.js instead.
+import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const from = resolve(process.argv[2] || '../Kakueki'), out = join(dirname(fileURLToPath(import.meta.url)), '..', 'demo', 'app'), read = f => readFileSync(join(from, f), 'utf8');
+const LINES = new Set(['KANA', 'N5', 'EK', 'TK']), LEVELS = new Set(['N5']), SKIP = new Set(['sw.js', 'index.html', 'manifest.webmanifest', 'secret.js', 'account.js', 'report.js', 'server.js', 'icon.svg']);
+rmSync(out, { recursive: true, force: true }); mkdirSync(join(out, 'strokes'), { recursive: true });
+for (const f of readdirSync(join(from, 'client'))) if (!SKIP.has(f) && /\.(js|css|svg)$/.test(f)) cpSync(join(from, 'client', f), join(out, f));
+
+// Each change must match exactly once, so a change in the app stops this rather than breaking the demo quietly.
+const edit = (f, ...pairs) => { let s = readFileSync(join(out, f), 'utf8'); for (const [a, b] of pairs) { if (s.split(a).length !== 2) throw new Error(`${f} has changed. Look at: ${a.slice(0, 70)}`); s = s.replace(a, () => b); } writeFileSync(join(out, f), s); };
+edit('app.js',
+  ["if ('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('/sw.js').catch(() => {});\n", ''],
+  ["import { reportIssue } from './report.js';\n", "const reportIssue = () => open('https://github.com/wittywilla/Kakueki/issues', '_blank', 'noopener');\n"],
+  ["import { serverPage } from './server.js';\n", "const serverPage = () => { location.hash = '#/'; };\n"],
+  ["import { auth, accountButtons } from './account.js';\n", "const auth = () => {}, accountButtons = () => [];\n"],
+  ['const picker = h(\'nav.lines\', { \'aria-label\': \'Lines\' }, Object.keys(LINES).map(', 'const picker = h(\'nav.lines\', { \'aria-label\': \'Lines\' }, Object.keys(LINES).filter(l => S.content.stations.some(s => s.line === l)).map('],
+  ["'It goes to the owner of this server. You\\'ll see everything that\\'s sent.'", "'Opens GitHub in a new tab.'"]);
+edit('manga-data.js', ['export const MANGA = ', 'const ALL = ']); writeFileSync(join(out, 'manga-data.js'), readFileSync(join(out, 'manga-data.js'), 'utf8') + "\nexport const MANGA = ALL.filter(m => m.level === 'N5');\n");
+
+const { loadContent, REFERENCE } = await import(pathToFileURL(join(from, 'server/content.js')).href), c = loadContent(join(out, 'none')), d = JSON.parse(c.json);
+d.stations = d.stations.filter(s => LINES.has(s.line)); const ids = new Set(d.stations.flatMap(s => s.items)); d.items = d.items.filter(i => ids.has(i.id)); d.journeys = d.journeys.filter(j => j.level <= 1);
+const here = new Set(d.journeys.map(j => j.id)); for (const j of d.journeys) if (j.next && !here.has(j.next)) delete j.next;
+writeFileSync(join(out, 'content.json'), JSON.stringify(d)); writeFileSync(join(out, 'exams.json'), JSON.stringify({ N5: c.exams.N5 }));
+const { strokes, credit } = JSON.parse(read('third_party/kanjivg/strokes.json')), sets = { hiragana: i => i.script === 'hiragana', katakana: i => i.script === 'katakana', N5: i => i.kind === 'kanji' && LEVELS.has(i.level) };
+for (const [n, f] of Object.entries(sets)) writeFileSync(join(out, 'strokes', n + '.json'), JSON.stringify({ credit, strokes: Object.fromEntries(d.items.filter(i => i.char && f(i) && strokes[i.char]).map(i => [i.char, strokes[i.char]])) }));
+for (const f of ['fsrs.js', 'exam.js']) writeFileSync(join(out, 'srv-' + f), read('server/' + f));
+writeFileSync(join(out, 'srv-progress.js'), read('server/progress.js').replace("'./fsrs.js'", "'./srv-fsrs.js'").replace("import { LEVELS, REFERENCE } from './content.js';", `const LEVELS = ['N5', 'N4', 'N3', 'N2', 'N1'], REFERENCE = ${JSON.stringify(REFERENCE)};`));
+const git = (...a) => execFileSync('git', ['-C', from, ...a], { encoding: 'utf8' }).trim();
+writeFileSync(join(out, 'FROM.json'), JSON.stringify({ version: JSON.parse(read('package.json')).version, commit: git('rev-parse', 'HEAD'), counts: { words: c.items.filter(i => i.kind === 'vocab').length, kanji: c.items.filter(i => i.kind === 'kanji').length, grammar: c.items.filter(i => i.kind === 'grammar').length, stops: c.stations.length, manga: (await import(pathToFileURL(join(from, 'client/manga-data.js')).href)).MANGA.length, stories: c.journeys.length }, lines: Object.fromEntries([...new Set(c.stations.map(s => s.line))].map(l => [l, c.stations.filter(s => s.line === l).length])) }, null, 2) + '\n');
+console.log(`Copied ${d.items.length} items, ${d.stations.length} stops and ${d.journeys.length} stories.`);

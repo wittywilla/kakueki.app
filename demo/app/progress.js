@@ -1,0 +1,18 @@
+import { h, add, fill, S, now, pct, LINES } from './core.js';
+import { mike } from './mascot.js';
+const DAY = 86400000;
+export const meter = (label, t, detail) => h('div.meter', h('div.mlabel', h('span', label), h('span', detail || `${t.learned} of ${t.total} learned, ${Math.round(t.retained)} retained`)), h('div.mbar', { role: 'img', 'aria-label': `${pct(t.learned / t.total)} learned, ${pct(t.retained / t.total)} retained` }, h('i.l', { style: `width:${100 * t.learned / t.total}%` }), h('i.r', { style: `width:${100 * t.retained / t.total}%` })));
+const dayKey = t => new Date(t).toDateString();
+function bars(title, rows) { const max = Math.max(1, ...rows.map(r => r[1])); return h('section.panel', h('h2', title), h('div.bars', { role: 'img', 'aria-label': rows.map(r => `${r[0]}: ${r[1]}`).join(', ') }, rows.map(([l, n]) => h('div', h('b', n || ''), h('i', { style: `height:${n ? Math.max(3, 90 * n / max) : 1}px` }), h('span', l))))); }
+export function progressPage(page) {
+  const P = S.data.progress, T = now(), rec = S.data.recall, revs = S.data.reviews;
+  const news = revs.filter(r => r[1] && r[0] > T - 14 * DAY).length, first = revs.length ? revs[0][0] : T, span = Math.min(14, Math.max(1, (T - first) / DAY)), pace = news / span;
+  const level = l => { const L = P.levels[l], left = ['vocab', 'kanji', 'grammar'].reduce((a, k) => a + L[k].total - L[k].learned, 0), days = pace >= .5 ? left / pace : null;
+    return h('details.panel.level', { 'data-line': l, open: L.learned > 0 || l === 'N5' }, h('summary', h('span.roundel', l), h('span', h('strong', `${pct(L.learned)} learned`), h('small', `You remember ${pct(L.retained)}`))), meter('Words', L.vocab), meter('Kanji', L.kanji), meter('Grammar', L.grammar),
+      days !== null && L.learned > 0 && h('p.muted', `You're learning about ${pace.toFixed(1)} new things a day. At that rate, you'll finish in about ${days > 60 ? Math.round(days / 30) + ' months' : Math.ceil(days) + ' days'}.`)); };
+  const LV = ['N5', 'N4', 'N3', 'N2', 'N1'], started = LV.filter(l => l === 'N5' || P.levels[l].learned > 0), later = LV.filter(l => !started.includes(l));
+  const week = Array.from({ length: 7 }, (_, i) => { const d = T - (6 - i) * DAY; return [new Date(d).toLocaleDateString('en', { weekday: 'short' }), revs.filter(r => dayKey(r[0]) === dayKey(d)).length]; });
+  const ahead = Array.from({ length: 7 }, (_, i) => { const d = T + i * DAY; return [i ? new Date(d).toLocaleDateString('en', { weekday: 'short' }) : 'Now', [...S.cards.values()].filter(c => i ? dayKey(c.due) === dayKey(d) && c.due > T : c.due <= T).length]; });
+  fill(page, h('header.phero', h('div', h('h1', 'Progress'), h('p.muted', '"Learned" is what you\'ve studied. "Retained" is how much of it you\'d probably still remember right now.')), mike(rec.n && rec.ok / rec.n > .85 ? 'cheer' : 'happy', 104)),
+    h('div.cols', h('div', started.map(level), later.length > 0 && h('details.panel.later', h('summary', `Further down the line: ${later.join(', ')}`), later.map(level))), h('div', h('section.panel', h('h2', 'Measured recall'), rec.n >= 10 ? [h('p.stat', pct(rec.ok / rec.n)), h('p.muted', `How often you got it right first time after at least a day's break. Based on ${rec.n} answers over the last 30 days.`)] : h('p.muted', `You'll see this once you've done 10 reviews at least a day apart. You've done ${rec.n} so far.`)), h('section.panel', h('h2', 'Kana and real life'), meter('Hiragana', P.other.hiragana), meter('Katakana', P.other.katakana), meter('Ekimae', P.other.ekimae), meter('Tokyo speech', P.other.tokyo), h('p.muted', "The JLPT doesn't test speaking or slang, so these don't count towards your level.")), bars('Answers this week', week), bars('Reviews coming up', ahead))));
+}

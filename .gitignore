@@ -1,0 +1,5 @@
+# What a build makes: rebuild it with node build.mjs
+/site/
+/site.zip
+node_modules/
+.DS_Store
