@@ -47,6 +47,10 @@ export function ride(speed) { if (!on || !bed) return; heardAt = performance.now
 // The jingle, then the name of the stop, in the same recorded voice as the demo.
 let voice = null, callAt = 0;
 export function call(key) { if (!on) return; clearTimeout(callAt); voice?.pause(); FX.jingle(); callAt = setTimeout(() => { if (!on) return; voice = new Audio(`/demo/voice/${key[0]}/${key}.mp3`); voice.volume = .7; voice.play().catch(() => {}); }, 2200); }
+// A character's name, only ever when someone asks for it, so it plays with the train sounds off too.
+let name = null;
+export function hushName() { name?.pause(); name = null; }
+export function sayName(id, done) { hushName(); const a = name = new Audio(`/sounds/names/${id}.mp3`); a.volume = .7; for (const e of ['ended', 'pause', 'error']) a.addEventListener(e, done, { once: true }); a.play().catch(done); }
 export function bell(ring) { if (!ring || !on) { clearInterval(bellTimer); bellTimer = 0; return; } if (bellTimer) return; const ding = () => { if (document.hidden) return; tone(710, 0, .4, { peak: .045, attack: .012 }); tone(755, 0, .4, { peak: .04, attack: .012 }); }; ding(); bellTimer = setInterval(ding, 460); }
 export async function setSound(to) {
   on = to; if (!to) { bell(false); clearTimeout(callAt); voice?.pause(); if (ctx) { hushOne(); rest(); } return; }

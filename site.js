@@ -1,6 +1,6 @@
 // Everything on the page that moves or answers back. The words are all in the HTML, so it reads without this file.
 import { leave, openDoors } from './doors.js';
-import { play, ride, call, setSound, soundOn, bell } from './sound.js';
+import { play, ride, call, setSound, soundOn, bell, sayName, hushName } from './sound.js';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], root = document.documentElement, wait = ms => new Promise(r => setTimeout(r, ms));
 const reduce = matchMedia('(prefers-reduced-motion: reduce)'), still = () => reduce.matches || root.classList.contains('still');
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; }, jp = t => { const s = el('span', {}, t); s.lang = 'ja'; return s; };
@@ -69,7 +69,15 @@ toot.onclick = async () => {
 };
 const LINES = [['にゃあ！', 'Meow!', 'love'], ['日本語、楽しいよ。', 'Japanese is fun, you know.', 'happy'], ['電車が 大好き！', 'I love trains!', 'cheer'], ['おなかが すいたにゃ…', 'I’m hungry…', 'think'], ['いっしょに 行こう！', 'Let’s go together!', 'wave']]; let line = -1;
 function talk([a, b, m]) { $('#mike-says').replaceChildren(jp(a), el('small', {}, b)); mood($('#mike-mood'), 'm-' + m); }
-$('#mike').onclick = () => { talk(LINES[line = (line + 1) % LINES.length]); };
+
+// Mike, and the friends at the crossing. Each one opens a short bio, and closing it goes back to whoever was picked.
+const bio = $('#bio'), friends = $$('[data-bio]'); let met = 0, opener = 0;
+const meet = i => { hushName(); met = i; mood($('#bio-body'), 'bio-' + friends[i].dataset.bio); bio.scrollTop = 0; $('#bio-next').textContent = friends[(i + 1) % friends.length].getAttribute('aria-label'); play('good'); if (!bio.open) bio.showModal(); $('#bio-name').focus({ preventScroll: true }); };
+friends.forEach((b, i) => { b.onclick = () => { opener = i; meet(i); }; });
+$('#bio-next').onclick = () => meet((met + 1) % friends.length); $('.bio-x').onclick = () => bio.close();
+bio.addEventListener('click', e => { if (e.target !== bio) return; const b = bio.getBoundingClientRect(); if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) bio.close(); });
+$('#bio-body').addEventListener('click', e => { const b = e.target.closest('.hear'); if (!b) return; sayName(b.dataset.hear, () => b.classList.remove('on')); b.classList.add('on'); });
+bio.addEventListener('close', () => { hushName(); friends[opener].focus({ preventScroll: true }); if (friends[opener].id === 'mike') talk(LINES[line = (line + 1) % LINES.length]); });
 
 // Three questions
 const QS = [
