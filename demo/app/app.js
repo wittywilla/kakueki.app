@@ -55,7 +55,7 @@ function home() {
   const picker = h('nav.lines', { 'aria-label': 'Lines' }, Object.keys(LINES).filter(l => S.content.stations.some(s => s.line === l)).map(id => h('button', { 'data-line': id, 'aria-pressed': String(id === line), onclick: e => { line = id; picker.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === e.currentTarget))); drawMap(); const n = nextStop(id); if (n) { const s = mkSign(n); signEl.replaceWith(s); signEl = s; } saveSettings({ line: id }); } }, id === 'KANA' ? 'Kana' : LINES[id].name.replace(' Line', ''))));
   const mkSign = s => sign(s, h('button.btn.main.wide', { onclick: () => startLesson(s.id) }, stationState(s).n ? 'Continue lesson' : 'Start lesson')); let signEl = next ? mkSign(next) : h('div');
   drawMap(); add(page, h('h1.vh', 'Map'), h('div.left', h('div.greeting', h('section.hello', cat, h('div', bubble, tap)), ride(S.content.stations.filter(s => stationState(s).done).length)), courseNotice(), voiceNotice(), goalRing(), board, !kanaDone && !S.cards.size && h('a.btn.wide', { href: '#/placement' }, 'I already know some Japanese'), signEl), h('div.right', picker, map));
-  add(page, h('div.homefoot', donateLine(), plateLine('#/settings')));
+  add(page, h('div.homefoot', donateLine(), plateLine('#/settings/ai')));
 }
 function station(id) {
   const st = S.content.stations.find(s => s.id === id); if (!st) return void (location.hash = '#/');
@@ -86,7 +86,12 @@ function route() {
   if (!S.user) return; hush(); document.body.classList.remove('playing'); const [, a = '', b, c] = location.hash.split('/'); delete $app().dataset.line;
   if (a === '') home(); else if (a === 'games') gamesPage(shell('games')); else if (a === 'library') libraryPage(shell('library'), b || 'stories'); else if (a === 'read') reader(b); else if (a === 'tests') testsPage(shell('tests'));
   else if (a === 'test' && ['hiragana', 'katakana', 'kanji'].includes(b)) scriptSetup(shell('tests'), b); else if (a === 'exam') examSetup(shell('tests'), b); else if (a === 'manga') readManga(b); else if (a === 'play') playQuest(b, c); else if (a === 'write') writePage(shell('games')); else if (a === 'progress') progressPage(shell('progress')); else if (a === 'station') station(b); else if (a === 'placement') placement(); else if (a === 'at' && S.content.stations.some(s => s.id === b)) playStopGame(S.content.stations.find(s => s.id === b), c); else if (a === 'words') words(); else if (a === 'settings') settings(); else if (a === 'tour') tour(shell(null)); else if (a === 'server') serverPage(shell(null), b, c); else if (a === 'card') { shell(null); cardPage(); } else location.hash = '#/';
-  scrollTo(0, 0); document.querySelector('.page')?.focus({ preventScroll: true }); setTimeout(nameTab);
+  scrollTo(0, 0); document.querySelector('.page')?.focus({ preventScroll: true });
+  // The AI plate on the map leads straight to the full notice. Parts of Settings load late and push it down, so it's kept in view until the page settles or the reader moves.
+  if (a === 'settings' && b === 'ai') {
+    const el = document.querySelector('.plate'), stay = () => el.scrollIntoView({ block: 'start' }), ro = new ResizeObserver(stay), stop = () => ro.disconnect();
+    el.tabIndex = -1; el.focus({ preventScroll: true }); stay(); ro.observe(el.parentNode); setTimeout(stop, 2000); for (const t of ['wheel', 'touchstart', 'pointerdown', 'keydown', 'hashchange']) addEventListener(t, stop, { once: true, passive: true });
+  } setTimeout(nameTab);
 }
 // The tab title says where you are, which screen readers announce on every move.
 const nameTab = () => { const t = document.querySelector('#app h1, #app .gname')?.textContent.trim(); document.title = t && location.hash.length > 2 ? `${t} · Kakueki` : 'Kakueki'; };
