@@ -46,7 +46,7 @@ function roll() {
 export function ride(speed) { if (!on || !bed) return; heardAt = performance.now(); want = Math.max(want * .6, speed ** .6); if (!engine && speed > .02) { clack(0, 170, .14); far = .5; engine = setInterval(roll, 50); } }
 // The jingle, then the name of the stop, in the same recorded voice as the demo.
 let voice = null, callAt = 0;
-export function call(key) { if (!on) return; clearTimeout(callAt); voice?.pause(); FX.jingle(); callAt = setTimeout(() => { if (!on) return; voice = new Audio(`/demo/voice/${key[0]}/${key}.mp3`); voice.volume = .7; voice.play().catch(() => {}); }, 2200); }
+export function call(key) { if (!on) return; clearTimeout(callAt); voice?.pause(); FX.jingle(); callAt = setTimeout(() => { if (!on) return; voice = new Audio(`/demo/voice/${key[0]}/${key}.mp3?v=2`); voice.volume = .7; voice.play().catch(() => {}); }, 2200); }
 // A character's name, only ever when someone asks for it, so it plays with the train sounds off too.
 let name = null;
 export function hushName() { name?.pause(); name = null; }

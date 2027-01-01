@@ -25,7 +25,8 @@
 @keyframes beep{from{scale:.12;opacity:.95}to{scale:1.1;opacity:0}}@keyframes bump{35%{scale:1.22}}
 .cardrow{display:grid;gap:16px;margin:12px 0 20px}.cardside{display:grid;gap:12px}.cardside>*{margin:0}.lead:focus{outline:none}
 .earn{list-style:none;padding:0;display:grid;gap:4px}.earn li{display:flex;gap:12px;align-items:baseline}.earn b{min-width:2.6em;text-align:right;font-variant-numeric:tabular-nums}
-.tapin.tapped{background:#6FE8BC;color:#05090C;transition:background .12s}.tapin.tapped i{animation:touch .5s ease-out}@keyframes touch{40%{translate:0 -9px;scale:1.25}}
+/* The card shows which way to go, a few times, then waits. */
+.gate .ready:not(.held){animation:lift 2.2s ease-in-out .8s 3}@keyframes lift{0%,60%,100%{translate:0 0}30%{translate:0 -14px}}
 
 /* daily goal */
 .goals{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;background:var(--panel);border-radius:var(--r);padding:12px 14px;margin:0 0 14px;text-decoration:none}.goals>span:not(.ring){display:grid;line-height:1.35}
@@ -66,3 +67,9 @@ button.good{color:var(--ink);display:flex;flex-direction:column;align-items:cent
 .gate.lit{background:var(--night);box-shadow:none;border-radius:20px;color:inherit}
 /* The card leans toward the pointer */
 .gate .ic,.tilts .ic{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}.tilts .ic{transition:transform .25s ease-out}.gate .ic.drag{transition:translate .35s cubic-bezier(.2,1.2,.4,1),transform .25s ease-out}.gate .ic.held{transition:transform .2s ease-out}
+/* A phone on its side: the card waits beside the reader, so both are in view and the drag goes across. */
+@media(max-height:520px) and (min-width:520px){
+.page .cardrow{grid-template-columns:minmax(0,1fr)}.page .gate{width:auto;max-width:660px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:14px;align-items:center;padding:12px}.page .gate .ic{grid-area:1/1;width:100%;max-width:285px}.page .reader{grid-area:1/2;width:100%;margin:0}.rd-screen{padding:4px 10px;gap:8px}.page .cardrow{margin-top:6px}
+.beep{left:auto;right:25%;top:50%}.gate.go .ic{transform:translateX(34%) scale(.95) rotate(1.5deg)}@keyframes lift{0%,60%,100%{translate:0 0}30%{translate:14px 0}}
+}
+@media(max-height:520px) and (min-width:520px) and (max-width:700px){.gate .ic-who small{display:none}.gate .ic-cat{scale:.75;transform-origin:100% 100%}.gate .ic-low{padding-right:74px}}

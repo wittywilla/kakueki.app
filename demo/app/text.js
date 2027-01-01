@@ -22,3 +22,5 @@ export function parseTokens(text) {
   });
 }
 export const plain = text => parseTokens(text.replace(/[{}]/g, '')).map(t => t.surface).join('');
+// A kana as a letter of its own. は and へ alone are read as the particles wa and e, so their letter sounds are asked for in katakana.
+export const letter = c => ({ は: 'ハ', へ: 'ヘ' })[c] || c;

@@ -1,5 +1,5 @@
 // The IC card: tap in each day, charge it by studying, spend points on Mike and new designs.
-import { h, S, $app, api, toast, sheet, dayId } from './core.js';
+import { h, S, $app, api, toast, sheet, dayId, speak } from './core.js';
 import { mike } from './mascot.js';
 import { sfx } from './sound.js';
 import { SHOP, EARN, MILESTONES, GOAL, GOAL_POINTS } from './shop.js';
@@ -53,11 +53,10 @@ export function goalRing(link = true) {
   return h(link ? 'a.goals' : 'div.goals', { href: link && '#/card' }, h('span', { class: 'ring' + (full ? ' full' : ''), style: `--g:${n / GOAL}` }, h('b', full ? { lang: 'ja', 'aria-label': 'Done' } : null, full ? '済' : n)), h('span', h('strong', full ? 'Daily goal reached' : n ? `${GOAL - n} more to reach today's goal` : `Today: ${GOAL} answers`), h('small', full ? `+${GOAL_POINTS} points` : `Worth ${GOAL_POINTS} points`)),
     h('span.streak', h('strong', streak(), h('small', streak() === 1 ? ' day' : ' days')), next ? h('span.sbar', h('i', { style: `width:${100 * (streak() - prev) / (next.days - prev)}%` })) : null, h('small', next ? `Gift at ${next.days}` : 'You\'ve earned every gift')));
 }
-// el is the button on the home page. It gets a moment to light up before the page swaps it for a message.
-export async function tapIn(el) {
-  if (el?.disabled) return false; if (el) el.disabled = true;
-  try { S.data.wallet = await api('tap', { day: today() }); sfx('tap'); if (el) { el.classList.add('tapped'); navigator.vibrate?.(25); if (!still()) await wait(520); } return true; }
-  catch (e) { if (el) el.disabled = false; toast(e.status ? e.message : 'You need to be online to tap in. Try again once you\'re connected.'); return false; }
+// Tapping in only happens here, at the reader. The map sends people to this page.
+async function tapIn() {
+  try { S.data.wallet = await api('tap', { day: today() }); sfx('tap'); return true; }
+  catch (e) { toast(e.status ? e.message : 'You need to be online to tap in. Try again once you\'re connected.'); return false; }
 }
 // The card leans toward the pointer, like something you could pick up. A finger has no hover, so there it leans the way it's being dragged.
 function tilt(area, c) {
@@ -133,13 +132,13 @@ export function cardPage() {
       type === 'hat' ? mike(own ? (on && mood === 'love' ? 'love' : 'happy') : 'think', 84, x.id) : mini(x.id), h('strong', x.name), h('small', on ? 'In use' : own ? 'Use this' : x.days ? `Gift at ${x.days} days` : x.price + ' pt'));
   })));
   function gate() {
-    const done = tapped(), c = icCard(undefined, undefined, mood), read = h('span.rd-big', done ? { lang: 'ja' } : null, done ? '済' : `+${EARN.tap}`), line = h('span', { role: 'status' }, done ? 'You\'ve tapped in today' : 'Hold your card to the reader');
+    const done = tapped(), c = icCard(undefined, undefined, mood), read = h('span.rd-big', done ? { lang: 'ja' } : null, done ? '済' : `+${EARN.tap}`), line = h('span', { role: 'status' }, done ? 'You\'ve tapped in today' : 'Drag your card to the reader');
     const box = h('div', { class: 'gate' + (done ? ' lit' : '') }, h('div.reader', h('div.rd-screen', line, read), h('div.rd-pad', svg('', '0 0 24 24', WAVES))), h('div.beep', { 'aria-hidden': 'true' }, h('i'), h('i'), h('i')), c);
     const reader = box.querySelector('.reader'); tilt(box, c);
     if (done) {
       let off = 0; const again = () => { clearTimeout(off); sfx('already'); navigator.vibrate?.([15, 60, 15]); line.textContent = ''; box.classList.remove('again'); void box.offsetWidth; box.classList.add('again'); requestAnimationFrame(() => { line.textContent = 'Already scanned today'; }); off = setTimeout(() => { box.classList.remove('again'); line.textContent = 'You\'ve tapped in today'; }, 2600); };
       draggable(c, reader, again); c.tabIndex = 0; c.setAttribute('role', 'button'); c.setAttribute('aria-label', 'Your card. Scan it again'); c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); again(); } });
-      return [box, h('p.lead', { tabindex: -1 }, news || 'You\'ve tapped in today.')];
+      return [box, h('p.lead', { tabindex: -1 }, news || 'You\'ve tapped in today.'), news && h('a.btn.main.wide', { href: '#/' }, 'Go to the map')];
     }
     let busy = false;
     const go = async held => {
@@ -147,12 +146,12 @@ export function cardPage() {
       if (!held) box.classList.add('go'); const [ok] = await Promise.all([tapIn(), wait(still() || held ? 0 : 300)]);
       if (!ok) { box.classList.remove('go'); btn.disabled = false; busy = false; return; }
       const w = S.data.wallet, got = w.points - w0.points, stop = MILESTONES.find(m => m.days > n0 && m.days <= streak()), gift = stop?.gift && thing(stop.gift);
-      navigator.vibrate?.(25); box.classList.add('lit', 'beeping'); mood = stop ? 'proud' : 'conductor'; c.querySelector('.ic-cat').replaceChildren(mike(mood, 88)); line.textContent = 'Beep! Have a good trip.'; read.textContent = `+${got}`; countUp(w0.points, w.points, [c.querySelector('.ic-pts')]); syncPill();
+      navigator.vibrate?.(25); box.classList.add('lit', 'beeping'); mood = stop ? 'proud' : 'conductor'; c.querySelector('.ic-cat').replaceChildren(mike(mood, 88)); line.textContent = 'Beep! Have a good trip.'; read.textContent = `+${got}`; countUp(w0.points, w.points, [c.querySelector('.ic-pts')]); syncPill(); setTimeout(() => speak('いってらっしゃい'), 450);
       news = stop ? `${stop.name}! +${stop.points} pt${gift ? `, and the ${gift.name} is yours. Find it in the shop below.` : ' for reaching this stop.'}` : `+${got} points on your card. You've studied for ${days(streak())} now.`;
       await wait(still() ? 900 : 950); box.classList.remove('go'); await wait(still() ? 0 : 650);
       const mine = document.activeElement === btn || [page, document.body].includes(document.activeElement); render(); if (mine && page.isConnected) page.querySelector('.lead')?.focus({ preventScroll: true });
     };
-    const btn = h('button.btn.main.wide', { onclick: () => go(false) }, `Tap in (+${EARN.tap})`), away = gap(); draggable(c, reader, go); c.classList.add('ready');
+    const btn = h('button.btn.quiet.wide', { onclick: () => go(false) }, 'Tap in without dragging'), away = gap(); draggable(c, reader, go); c.classList.add('ready');
     return [box, away > 0 ? h('p.lead', 'Welcome back! All your points and days are still here.') : null, btn];
   }
   const cal = () => calendar(view, step => { view = new Date(view.getFullYear(), view.getMonth() + step, 1); const old = page.querySelector('.calhead').parentNode, fresh = cal(); old.replaceWith(fresh); const b = fresh.querySelector(`[data-step="${step}"]`); (b.disabled ? fresh.querySelector('.calnav:not(:disabled)') : b)?.focus({ preventScroll: true }); });

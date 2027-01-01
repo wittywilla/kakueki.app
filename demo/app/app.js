@@ -24,8 +24,7 @@ import { libraryPage, reader, readable, rank } from './read.js';
 import { glance } from './glance.js';
 import { welcome } from './welcome.js';
 import { mike } from './mascot.js';
-import { icCard, cardPage, tapIn, tapped, gap, goalRing, streak } from './card.js';
-import { MILESTONES } from './shop.js';
+import { icCard, cardPage, tapped, gap, goalRing, streak } from './card.js';
 import { choicesAt, moreAt } from './stops.js';
 import { playStopGame } from './stopgames.js';
 import { courseNotice, courseSettings, placement } from './course.js';
@@ -58,7 +57,7 @@ function home() {
   // Mike likes being patted, and answers a little differently each time.
   const said = h('div.mikesays', { role: 'status' }, h('p', { lang: 'ja' }, greet[0]), h('span', greet[1])), say = (j, e) => fill(said, h('p', { lang: 'ja' }, j), h('span', e));
   const cat = h('button.cat', { type: 'button', 'aria-label': 'Pat Mike', onclick: () => { const [m, j, e] = PATS[pats++ % PATS.length]; fill(cat, mike(m, 116)); say(j, e); } }, mike(greet[2], 116));
-  const tap = tapped() ? h('small.muted', 'You\'ve tapped in today') : h('button.tapin', { onclick: async e => { const b = e.currentTarget; if (await tapIn(b)) { fill(cat, mike(MILESTONES.some(m => m.days === streak()) ? 'proud' : 'conductor', 116)); say('ピッ！いってらっしゃい！', 'Beep! Have a good one.'); speak('いってらっしゃい'); b.replaceWith(h('small.muted', { role: 'status' }, '+10 points on your card')); page.parentNode.querySelector('.pts').lastChild.textContent = S.data.wallet.points.toLocaleString() + ' pt'; } } }, h('i'), 'Tap in for today'), bubble = h('div.bubble', said, tap);
+  const tap = tapped() ? h('small.muted', 'You\'ve tapped in today') : h('a.tapin', { href: '#/card' }, h('i'), 'Tap in for today'), bubble = h('div.bubble', said, tap);
   // The platform: Mike in front, the cat train behind him, and this line's countryside beyond.
   const aboard = S.content.stations.filter(s => stationState(s).done).length, mkScene = l => add(diorama(l, '.dio-home'), catTrain(aboard), h('i.dio-plat'), cat, bubble); let sceneEl = mkScene(line);
   const row = (jpT, t, right, href) => h('a.dep', { href }, h('span', { lang: 'ja' }, jpT), h('span', t), h('b', right));
