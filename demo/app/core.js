@@ -25,6 +25,12 @@ export const add = (el, ...kids) => { el.append(...kids.flat(Infinity).filter(k 
 export const fill = (el, ...kids) => { el.replaceChildren(); return add(el, ...kids); };
 // Setting the hash to its current value fires no event, so leaving a game would otherwise do nothing.
 export const go = hash => { if (location.hash === hash) dispatchEvent(new HashChangeEvent('hashchange')); else location.hash = hash; };
+// Copies text. The older way still works where a page isn't given the clipboard, as over plain http and in the desktop app.
+export async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch {}
+  const was = document.activeElement, box = h('textarea', { value: text, readonly: true, 'aria-hidden': 'true', style: 'position:fixed;top:0;opacity:0' }); (document.querySelector('dialog[open]') || document.body).append(box); box.select();
+  try { return document.execCommand('copy'); } catch { return false; } finally { box.remove(); was?.focus({ preventScroll: true }); }
+}
 export const $app = () => document.getElementById('app');
 export const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 export const pick = a => a[Math.random() * a.length | 0];
@@ -49,13 +55,19 @@ export async function api(path, body) {
   return data;
 }
 const store = { get: k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+// The course is too big for localStorage in Safari, which stops at 5 MB, so it has a database of its own.
+const keep = (mode, ask) => new Promise((yes, no) => {
+  const o = indexedDB.open('kakueki', 1); o.onupgradeneeded = () => o.result.createObjectStore('kept'); o.onerror = () => no(o.error);
+  o.onsuccess = () => { const t = o.result.transaction('kept', mode), r = ask(t.objectStore('kept')), end = f => () => { o.result.close(); f(); }; t.oncomplete = end(() => yes(r.result)); t.onabort = end(() => no(t.error)); };
+});
 export async function loadAll() {
   try {
     const [content, data] = await Promise.all([S.content || api('content'), api('state')]);
-    useContent(content); useState(data); store.set('kk-content', content); store.set('kk-state', data);
+    if (content !== S.content) keep('readwrite', s => s.put(content, 'content')).then(() => localStorage.removeItem('kk-content')).catch(() => {});
+    useContent(content); useState(data); store.set('kk-state', data);
   } catch (e) {
     if (e.status) throw e;
-    const c = store.get('kk-content'), d = store.get('kk-state'); if (!c || !d) throw e;
+    const c = await keep('readonly', s => s.get('content')).catch(() => null) || store.get('kk-content'), d = store.get('kk-state'); if (!c || !d) throw e;
     useContent(c); useState(d); toast('You\'re offline. We\'ll save your answers once you\'re back.');
   }
 }
@@ -177,7 +189,7 @@ export async function speak(text, opt = {}) {
 }
 const once = new Set(), tell = t => { if (!once.has(t)) { once.add(t); toast(t); } };
 async function speakNow(text, opt) {
-  if (!vox.voices.length) { tell(S.user?.owner ? 'The voice isn\'t on your server yet. You can add it in Settings.' : 'The voice isn\'t on this server yet. Its owner can add it.'); return false; }
+  if (!vox.voices.length) { tell(S.user?.owner ? `${S.user.desktop ? 'Kakueki\'s voice isn\'t here yet' : 'The voice isn\'t on your server yet'}. You can add it in Settings.` : 'The voice isn\'t on this server yet. Its owner can add it.'); return false; }
   if (text.length > 400) return false; const r = await speakVox(text, { rate: 1, ...opt }); if (r !== 'failed') return r; console.warn('No recording for: ' + text);
   tell(navigator.onLine ? 'This line can\'t be read aloud yet.' : 'You\'re offline. Only lines you\'ve heard before can be read aloud.'); return false;
 }

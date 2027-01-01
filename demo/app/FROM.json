@@ -1,6 +1,6 @@
 {
-  "version": "0.1.0-alpha",
-  "commit": "1f855a9707b06a7096564b543168deb8bbe98ce6",
+  "version": "0.1.1-alpha",
+  "commit": "c18a0ccc33e70e82ee0ebc6ca05c4ad07cd305df",
   "counts": {
     "words": 4037,
     "kanji": 1120,

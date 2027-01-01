@@ -115,7 +115,7 @@ const same = (a, b) => { a = [...normKana(a)]; b = [...normKana(b)]; if (!a.leng
 
 // Browsers built into other apps often refuse the microphone without asking, and have no setting for it.
 const mac = () => /Mac/.test(navigator.platform) && !navigator.maxTouchPoints;
-const blocked = () => ['The microphone is blocked here. ', h('strong', 'If you said no'), ', allow it for this site in your browser\'s settings, then try again. ', mac() && [h('strong', 'On a Mac'), ', also check that your browser is turned on in System Settings > Privacy & Security > Microphone. '], h('strong', 'If you weren\'t asked'), ', you may be in a browser inside another app. Open this page in Safari, Chrome or Firefox instead.'];
+const blocked = () => (/\bElectron\//.test(navigator.userAgent) ? 'The microphone is blocked. Allow Kakueki to use it in your computer\'s privacy settings, then open Kakueki again.' : ['The microphone is blocked here. ', h('strong', 'If you said no'), ', allow it for this site in your browser\'s settings, then try again. ', mac() && [h('strong', 'On a Mac'), ', also check that your browser is turned on in System Settings > Privacy & Security > Microphone. '], h('strong', 'If you weren\'t asked'), ', you may be in a browser inside another app. Open this page in Safari, Chrome or Firefox instead.']);
 // One "Say this" screen, in a lesson or a game. o: { stage, foot, alive(), next(result), rest() }.
 export function sayThis(l, { stage, foot, alive, next, rest }) {
   let stop = null, pcm = null, tries = 0, result = null, playing = null, busy = false; const ready = compareWith(l).catch(() => null), slot = h('div.hearoffer'); wake();
