@@ -1,6 +1,7 @@
 // "Say this": the learner says a line aloud, and hears at once how it went. The grading is in ear.js and runs on this device, so it works without a speech server.
-import { h, add, fill, S, shuffle, pick, card, known, speak, hush, jp, setting, engine, recognise, lineAudio, toPcm } from './core.js';
+import { h, add, fill, S, shuffle, pick, card, known, speak, hush, jp, sheet, setting, engine, recognise, lineAudio, toPcm } from './core.js';
 import { shape, grade } from './ear.js';
+import { wake, listenClosely, hearingState, hearingBox } from './hearing.js';
 import { parseTokens, plain, hasKanji } from './text.js';
 import { normKana, toRomaji } from './kana.js';
 import { mike } from './mascot.js';
@@ -77,11 +78,28 @@ function melody(g) {
   const box = h('figure.melody'), pic = h('div'); pic.innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><path class="ours" d="${draw(2)}"/><path class="mine" d="${draw(1)}"/></svg>`; // only ever our own numbers
   return add(box, pic, h('figcaption', h('span.k-ours', 'Kakueki'), h('span.k-mine', 'You'), h('span.vh', ' The rise and fall of both voices. ' + shiftName(g.pace)))), box;
 }
+// The line beat by beat, with the one or two to work on marked, and what to do about them in words.
+const ja = t => h('span', { lang: 'ja' }, t);
+const beatRow = c => h('p.saybeats', { lang: 'ja', 'aria-hidden': 'true' }, c.beats.map((b, i) => h(c.off.some(o => o.at === i) ? 'mark' : 'span', b)));
+export function advice(c) {
+  const o = c.off[0]; if (!o) return ['Listen once more, and copy each sound.']; const before = c.beats[o.at - 1];
+  if (o.sound === 'cl') return o.kind === 'missing' ? ['Leave a tiny pause before ', ja(c.beats[o.at + 1] || o.want), '.'] : ['Keep the small ', ja('っ'), ' silent, like holding your breath for a beat.'];
+  if (o.kind === 'missing' && o.long) return ['Hold ', ja(before), ' for one more beat.'];
+  if (o.kind === 'extra') return ['Keep ', ja(o.want), ' short, just one beat.'];
+  if (o.kind === 'missing') return ['I couldn\'t quite hear ', ja(o.want), '. Give it a full beat.'];
+  return o.got && o.got !== o.want ? ['Your ', ja(o.want), ' sounded closer to ', ja(o.got), '.'] : ['Listen closely to ', ja(o.want), ', then try it again.'];
+}
+// Offers the better listening once, and never in the way.
+const asked = on => { try { if (on) localStorage.setItem('kk-hearing-asked', '1'); return !!localStorage.getItem('kk-hearing-asked'); } catch { return true; } };
+function offer(slot) {
+  if (asked()) return; hearingState().then(s => { if (!slot.isConnected || (s !== 'offered' && s !== 'owner')) return; fill(slot, h('button.linkish', { type: 'button', onclick: () => { asked(true); slot.remove();
+    sheet('Better listening', h('div.hearcat', mike('think', 72)), hearingBox()); } }, 'Get feedback on each sound')); });
+}
 const same = (a, b) => { a = [...normKana(a)]; b = [...normKana(b)]; if (!a.length || !b.length) return 0; let row = Array(b.length + 1).fill(0); for (const x of a) { let d = 0; for (let j = 1; j <= b.length; j++) { const t = row[j]; row[j] = x === b[j - 1] ? d + 1 : Math.max(row[j], row[j - 1]); d = t; } } return 2 * row[b.length] / (a.length + b.length); };
 
 // One "Say this" screen, in a lesson or a game. o: { stage, foot, alive(), next(result), rest() }.
 export function sayThis(l, { stage, foot, alive, next, rest }) {
-  let stop = null, pcm = null, tries = 0, result = null, playing = null, busy = false; const ready = compareWith(l).catch(() => null);
+  let stop = null, pcm = null, tries = 0, result = null, playing = null, busy = false; const ready = compareWith(l).catch(() => null), slot = h('div.hearoffer'); wake();
   const done = () => { stop?.(true); quietMine(); removeEventListener('hashchange', done); }, quietMine = () => { try { playing?.stop(); } catch {} playing = null; }; addEventListener('hashchange', done);
   const on = () => { done(); next(result); }, msg = h('p.muted.saymsg', { role: 'status' }, 'Tap the button and say it aloud. It stops when you do.'), shown = h('div.sayout');
   const mine = () => { if (!pcm) return; hush(); quietMine(); const c = audio(); c.resume(); const b = c.createBuffer(1, pcm.length, 16000), n = c.createBufferSource(); let top = .01; for (const x of pcm) top = Math.max(top, Math.abs(x)); b.copyToChannel(pcm.map(x => x * Math.min(8, .5 / top)), 0); n.buffer = b; n.connect(c.destination); n.start(); playing = n; };
@@ -98,19 +116,19 @@ export function sayThis(l, { stage, foot, alive, next, rest }) {
   async function ended(blob) {
     stop = null; button.classList.remove('live'); button.textContent = 'Again'; button.removeAttribute('aria-label'); button.style.removeProperty('--loud'); if (!alive()) return; busy = true; msg.textContent = 'Comparing…';
     try {
-      pcm = await toPcm(blob); back.hidden = false; const set = await ready; if (!alive()) return;
-      if (!set) { msg.textContent = 'This one couldn\'t be graded, because the voice didn\'t load. Listen to both and compare them yourself.'; fill(foot, h('button.btn.main.wide', { onclick: on }, 'Continue')); return; }
-      const g = await grade(pcm, ...set, () => new Promise(r => setTimeout(r))); let heard = '';
-      if (g.grade !== 'clear' && g.grade !== 'quiet' && engine().listen) { heard = await recognise(blob).catch(() => ''); if (Math.max(same(heard, l.text), same(heard, l.kana)) > .85) g.grade = 'clear'; }
-      if (!alive()) return; tries++; const rank = { clear: 2, close: 1 }; if ((rank[g.grade] || 0) >= (rank[result] || 0)) result = g.grade; if (['clear', 'close'].includes(g.grade)) fill(shown, melody(g)); msg.textContent = heard ? `It heard: ${heard}` : '';
+      pcm = await toPcm(blob); back.hidden = false; const closely = listenClosely(pcm, l.kana), set = await ready, c = await closely; if (!alive()) return;
+      if (!set && !c) { msg.textContent = 'This one couldn\'t be graded, because the voice didn\'t load. Listen to both and compare them yourself.'; fill(foot, h('button.btn.main.wide', { onclick: on }, 'Continue')); return; }
+      const g = set ? await grade(pcm, ...set, () => new Promise(r => setTimeout(r))) : { grade: 'quiet' }; let heard = ''; if (c && (g.grade !== 'quiet' || !set)) g.grade = c.grade;
+      if (!c && g.grade !== 'clear' && g.grade !== 'quiet' && engine().listen) { heard = await recognise(blob).catch(() => ''); if (Math.max(same(heard, l.text), same(heard, l.kana)) > .85) g.grade = 'clear'; }
+      if (!alive()) return; tries++; const rank = { clear: 2, close: 1 }; if ((rank[g.grade] || 0) >= (rank[result] || 0)) result = g.grade; if (g.grade === 'close' && c?.off.length) fill(shown, beatRow(c)); else if (['clear', 'close'].includes(g.grade) && g.melody) fill(shown, melody(g)); msg.textContent = heard ? `It heard: ${heard}` : '';
       const jpn = t => h('span', { lang: 'ja' }, t);
-      if (g.grade === 'clear') { sfx('good'); say([jpn(pick(['いい声！', '伝わるよ！', 'その調子！'])), ' That was clear'], shiftName(g.pace), 'ok'); }
-      else if (g.grade === 'close') say([jpn('おしい！'), ' Nearly there'], g.pace > 1.7 ? 'Listen once more, then say it in one breath.' : 'Listen once more, and copy the rhythm.', 'near');
+      if (g.grade === 'clear') { sfx('good'); say([jpn(pick(['いい声！', '伝わるよ！', 'その調子！'])), ' That was clear'], g.pace ? shiftName(g.pace) : 'Every sound came through.', 'ok'); }
+      else if (g.grade === 'close') say([jpn('おしい！'), ' Nearly there'], c ? advice(c) : g.pace > 1.7 ? 'Listen once more, then say it in one breath.' : 'Listen once more, and copy the rhythm.', 'near');
       else if (g.grade === 'part') say('I only caught part of it', 'Say the whole line once more.', 'near');
       else if (g.grade === 'quiet') say('I couldn\'t hear you', 'Move closer to the microphone, or speak up a little.', 'near');
       else say('I couldn\'t match that one', tries > 1 ? 'Try it slowly, one beat at a time. You can move on whenever you like.' : 'Listen slowly, then have another go.', 'near');
     } catch { msg.textContent = 'That recording couldn\'t be read. Try once more.'; } finally { busy = false; }
   }
   const text = l.src ? h('p.sentence', jp(l.src)) : h('div.big' + (l.text.length > 7 ? '.long' : ''), { lang: 'ja' }, l.shown || l.text, l.romaji ? h('span.reading', { lang: 'en' }, l.romaji) : hasKanji(l.shown || l.text) && h('span.reading', l.kana));
-  foot.className = 'foot'; fill(stage, h('div.q.sayq', h('h1.qtitle', 'Say this'), text, h('p.cue', l.en), h('div.row', h('button.btn', { onclick: () => model() }, 'Listen'), h('button.btn', { onclick: () => model(.65) }, 'Slowly'), back), button, msg, shown)); fill(foot, skip()); model(0, false); button.focus({ preventScroll: true }); return done;
+  foot.className = 'foot'; fill(stage, h('div.q.sayq', h('h1.qtitle', 'Say this'), text, h('p.cue', l.en), h('div.row', h('button.btn', { onclick: () => model() }, 'Listen'), h('button.btn', { onclick: () => model(.65) }, 'Slowly'), back), button, msg, shown, slot)); fill(foot, skip()); offer(slot); model(0, false); button.focus({ preventScroll: true }); return done;
 }
