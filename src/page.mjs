@@ -3,7 +3,7 @@ import { voiceKey } from '../demo/voice-key.js';
 import { nextStopText } from '../demo/app/announce.js';
 import * as A from './art.mjs';
 // Scenery for very wide screens: a park in blossom either side of the page. There's no train here, so nothing competes with the one in the middle.
-const side = (cls, who) => `<div class="side ${cls}" aria-hidden="true">${cls === 'l' ? '<i class="sun"></i>' : ''}${A.cloud('c1')}${A.cloud('c2')}${A.hills}${A.town}<div class="lawn"></div>${A.blossom}${A.blossom}<div class="late">${A.stars}</div>${A.lantern}${A.lantern}${A.picnic(...who)}</div>`;
+const side = (cls, who) => `<div class="side ${cls}" aria-hidden="true">${cls === 'l' ? '<i class="sun"></i>' : ''}${A.cloud('c1')}${A.cloud('c2')}${A.hills}${A.town}<div class="lawn"></div>${A.blossom}${A.blossom}<div class="late">${A.stars}</div>${A.lantern}${A.lantern}${A.picnic(...who)}${'<i class="petal"></i>'.repeat(6)}</div>`;
 const sides = side('l', ['rabbit', 'penguin']) + side('r', ['shiba', 'bear', 'tanuki']);
 const GH = 'https://github.com/wittywilla/Kakueki', ja = t => `<span lang="ja">${t}</span>`, rb = (k, r) => `<ruby>${k}<rt>${r}</rt></ruby>`;
 export const STOPS = [['hajime', 'はじめ', 'Hajime', 'The beginning'], ['tamesu', 'ためす', 'Tamesu', 'Try it'], ['rosen', 'ろせん', 'Rosen', 'The lines'], ['yorimichi', 'よりみち', 'Yorimichi', 'Side trips'], ['nyapass', 'ニャパス', 'Nyapasu', 'Your card'], ['wagaya', 'わがや', 'Wagaya', 'Home'], ['shuuten', 'しゅうてん', 'Shūten', 'Last stop']];
