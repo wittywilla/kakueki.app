@@ -2,6 +2,7 @@
 //   node build.mjs            build, check, and pack site.zip
 //   node build.mjs --preview  build and check, then show it at http://localhost:4174
 //   node build.mjs --offline  don't ask GitHub about releases
+import { downloads } from './src/downloads.mjs';
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { execFileSync } from 'node:child_process';
@@ -18,10 +19,11 @@ async function github(path) {
   if (!r.ok) throw new Error('it answered ' + r.status);
   return r.json();
 }
-let release = null, branch = 'nightly', connect = null; // where the guide to connecting devices is
+let release0 = null; if (args.has('--sample')) release0 = { url: `https://github.com/${REPO}/releases`, name: 'sample', files: downloads(['mac-apple-silicon.dmg', 'mac-intel.dmg', 'mac-apple-silicon-portable.zip', 'mac-intel-portable.zip', 'windows-x64-setup.exe', 'windows-x64-portable.exe', 'linux-x64.deb', 'linux-x64-portable.AppImage', 'linux-arm64.deb', 'linux-arm64-portable.AppImage', 'android.apk'].map(n => ({ name: 'Kakueki-0-' + n, size: 12e7, url: `https://github.com/${REPO}/releases/download/v0/Kakueki-0-${n}` }))) }; // to look at the layout before there's a release
+let release = release0, branch = 'nightly', connect = null; // where the guide to connecting devices is
 if (!args.has('--offline')) try {
   const [list, repo] = await Promise.all([github('/releases?per_page=20'), github('')]), r = (list || []).find(x => !x.draft);
-  if (r) release = { url: r.html_url, name: r.tag_name };
+  if (r) release = { url: r.html_url, name: r.tag_name, files: downloads(r.assets.map(a => ({ name: a.name, size: a.size, url: a.browser_download_url }))) };
   if (await github('/contents/docs/GUIDE.md?ref=' + repo.default_branch)) branch = repo.default_branch;
 } catch (e) { console.log(`✗ couldn't ask GitHub about releases (${e.message}). Try again later, or use --offline.`); process.exitCode = 1; }
 

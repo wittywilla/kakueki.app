@@ -2,6 +2,7 @@
 import { voiceKey } from '../demo/voice-key.js';
 import { nextStopText } from '../demo/app/announce.js';
 import * as A from './art.mjs';
+import { shelf } from './downloads.mjs';
 // Scenery for very wide screens: a park in blossom either side of the page. There's no train here, so nothing competes with the one in the middle.
 const side = (cls, who) => `<div class="side ${cls}" aria-hidden="true">${cls === 'l' ? '<i class="sun"></i>' : ''}${A.cloud('c1')}${A.cloud('c2')}${A.hills}${A.town}<div class="lawn"></div>${A.blossom}${A.blossom}<div class="late">${A.stars}</div>${A.lantern}${A.lantern}${A.picnic(...who)}${'<i class="petal"></i>'.repeat(6)}</div>`;
 const sides = side('l', ['rabbit', 'penguin']) + side('r', ['shiba', 'bear', 'tanuki']);
@@ -148,6 +149,7 @@ ${FRIENDS.map(f => `<template id="bio-${f.id}"><div class="bio-art">${f.art}</di
     <h2 id="t6">${release ? 'The doors are open' : 'The first train leaves soon'}</h2>
     <p class="lead">${release ? 'This is an early test version, so keep backups and tell us what breaks.' : 'The first test version is almost ready. The demo is open now, and the download will appear here.'}</p>
     <p class="acts">${get}<a class="btn big pale" href="/demo/" data-doors>Play the demo</a></p>
+    ${shelf(release?.files || [])}
     <div class="give"><h3>Keep the train running</h3><p>Kakueki is free, and you’ll never need to pay for any of it. If you’d like to help fund it, you can give once or support it monthly. Both are optional, and neither unlocks anything.</p><p class="acts"><a class="btn give-btn" href="https://github.com/sponsors/wittywilla?frequency=one-time"><span aria-hidden="true">♥ </span>Give once</a><a class="btn give-btn" href="https://github.com/sponsors/wittywilla?frequency=recurring"><span aria-hidden="true">♥ </span>Support monthly</a></p></div>
     <p class="note">AI wrote the lessons, and no native speaker has checked them yet. They’re still good practice, but from N2 up, work with a tutor as well. Plenty of online platforms offer one-to-one lessons. If something sounds odd, <a href="${GH}/issues">please tell us</a>.</p>
     <div class="last"><div class="guides"><h3>Guidebooks</h3><ul>${guide('GUIDE.md', 'Using the app')}${guide('INSTALL.md', 'Setting it up')}${guide('SERVER.md', 'Running a server')}${guide('SECURITY.md', 'Accounts and security')}${guide('CONTENT.md', 'Writing lessons')}<li><a href="${GH}">Source code</a></li></ul><p class="mine"><a href="/open/">Already have a server? Open my Kakueki</a></p></div>
