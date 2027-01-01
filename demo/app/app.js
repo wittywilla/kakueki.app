@@ -8,6 +8,7 @@ import { animal } from './art.js';
 import './fit.js';
 import './sides.js';
 import { plate, plateLine } from './plate.js';
+import { tutorNote } from './tutor.js';
 import { donateLine, donatePanel } from './donate.js';
 import { voiceBox, voiceNotice } from './getvoice.js';
 import { hearingBox } from './hearing.js';
@@ -67,7 +68,7 @@ function home() {
     const stop = (s, i) => { const x = state.get(s), now = s === here; return h('li', { class: x.done ? 'done' : now ? 'here' : x.n ? 'part' : '' }, h('a', { href: '#/station/' + s.id, 'aria-current': now ? 'step' : null }, x.done ? friend(i) : h('i.dot'), h('span.sn', now && h('small.herelabel', 'You are here'), h('span', { lang: 'ja' }, s.jp), h('small', s.name)), now && h('span.catpin', mike('happy', 56)), h('small.cnt', x.done ? [h('span', { 'aria-hidden': 'true' }, '✓ '), 'Done'] : x.n ? `${x.n} of ${x.total}` : null, x.fresh > 0 && (x.done || x.n) ? h('span.newmark', `${x.fresh} new`) : null))); };
     // Stops you've finished fold away once there are a few, so the map opens where you are.
     let past = sts.findIndex(s => !state.get(s).done); if (past < 0) past = sts.length; if (past < 4) past = 0;
-    fill(map, h('header', h('h2', LINES[line].name), h('p.muted', LINES[line].about), h('div.linebar', { style: `--p:${done / sts.length}` }, h('i'), h('img', { src: '/favicon.svg', width: 30, height: 31, alt: '' })), h('p.linecount', done ? `${done} of ${sts.length} stops finished` : `${sts.length} stops to explore`)),
+    fill(map, h('header', h('h2', LINES[line].name), h('p.muted', LINES[line].about), h('div.linebar', { style: `--p:${done / sts.length}` }, h('i'), h('img', { src: '/favicon.svg', width: 30, height: 31, alt: '' })), h('p.linecount', done ? `${done} of ${sts.length} stops finished` : `${sts.length} stops to explore`)), tutorNote(line),
       past > 0 && h('details.behind', h('summary', h('span.pals', { 'aria-hidden': 'true' }, sts.slice(Math.max(0, past - 4), past).map((s, i) => friend(Math.max(0, past - 4) + i))), h('span', `${past} finished ${past === 1 ? 'stop' : 'stops'}`)), h('ol', sts.slice(0, past).map(stop))),
       h('ol', sts.slice(past).map((s, i) => stop(s, past + i)), h('li.end', h('div', h('i.dot'), h('span.sn', h('span', { lang: 'ja' }, '終点'), h('small', after ? `End of the line. Change here for the ${LINES[after].name}.` : 'End of the line.'))))));
   };
