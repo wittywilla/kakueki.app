@@ -1,20 +1,20 @@
 {
   "version": "0.1.0-alpha",
-  "commit": "ebd5758bda178d05492d0ccd19f4c96a78cc107c",
+  "commit": "9c720171a9d74b52b35ec5429204965bcb72317b",
   "counts": {
-    "words": 3995,
+    "words": 4037,
     "kanji": 1120,
     "grammar": 585,
-    "stops": 256,
-    "manga": 40,
+    "stops": 258,
+    "manga": 150,
     "stories": 52
   },
   "lines": {
     "KANA": 38,
     "N5": 38,
-    "N4": 32,
+    "N4": 33,
     "N3": 43,
-    "N2": 49,
+    "N2": 50,
     "N1": 44,
     "EK": 6,
     "TK": 6

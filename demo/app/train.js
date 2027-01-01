@@ -23,7 +23,7 @@ export function colourTrain(colour, { dark = false, sign = false, riders = [] } 
 // Friends get on in this order, one for every finished stop.
 export const FRIENDS = ['rabbit', 'bear', 'penguin', 'shiba', 'tanuki', 'rabbit'];
 export const aboard = stops => Math.min(stops, FRIENDS.length);
-function train(friends, cars = 2) {
+export function train(friends, cars = 2) {
   const who = i => (i < friends ? FRIENDS[i] : null), w = 86 + 256 * cars + 316, at = i => 84 + 256 * i;
   return `<svg class="cattrain" viewBox="0 -14 ${w} 166" aria-hidden="true"><g>${tail}</g>${Array.from({ length: cars }, (_, i) => `<g transform="translate(${at(i)} 0)">${car([who(2 + (cars - 1 - i) * 2 + 1), who(2 + (cars - 1 - i) * 2)])}</g>`).join('')}<g transform="translate(${at(cars)} 0)">${head([who(1), who(0)])}</g></svg>`;
 }

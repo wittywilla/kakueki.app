@@ -1,5 +1,5 @@
 // Mike (ミケ), the calico stationmaster.
-// Moods: happy, cheer, think, surprised, sleepy, proud, love, wave, conductor, oops.
+// Moods: happy, cheer, think, surprised, sleepy, proud, love, wave, conductor, oops, excited, yum, sing.
 // Mike never scolds or looks sad. Every mood is friendly, "oops" most of all.
 import { S } from './core.js';
 
@@ -21,7 +21,8 @@ const EYES = {
   conductor: twice(x => round(x, 108, 1)) + line('M64 91Q72 88 81 91M136 91Q128 88 119 91', 4.5),
   oops: round(73) + line('M136 100L119 108L136 115', 5),
 };
-EYES.wave = EYES.happy;
+EYES.wave = EYES.happy; EYES.yum = EYES.cheer; EYES.sing = EYES.sleepy;
+EYES.excited = `<g class="m-beat">${twice(x => `<circle cx="${x}" cy="108" r="13" fill="${EYE}"/><path transform="translate(${x} 107) scale(.95)" d="M0-11L3-3.500L11-3L5 2.500L7 10L0 6L-7 10L-5 2.500L-11-3L-3-3.500z" fill="${GOLD}"/><circle cx="${x + 5}" cy="101" r="2.600" fill="#fff"/>`)}</g>`;
 
 const OPEN = (d, tongue) => `<path d="${d}" fill="#9C3446" stroke="${EYE}" stroke-width="3"/>${tongue}`;
 const SMILE = line('M89 120q5.500 7 11 0q5.500 7 11 0', 3.5);
@@ -36,7 +37,8 @@ const MOUTH = {
   conductor: OPEN('M91 121Q100 117 109 121Q111 136 100 136T91 121z', '<ellipse cx="100" cy="132" rx="5" ry="2.600" fill="#FF8F9C"/>'),
   oops: `<path d="M95 122v6a6 6.500 0 0 0 12 0v-6z" fill="#FF8F9C" stroke="${EYE}" stroke-width="3"/>` + SMILE,
 };
-MOUTH.love = MOUTH.wave;
+MOUTH.love = MOUTH.wave; MOUTH.excited = MOUTH.cheer;
+MOUTH.yum = `<g class="m-chew">${line('M90 121Q100 133 110 121', 4)}</g>`; MOUTH.sing = OPEN('M93 126a7 7.500 0 1 0 14 0a7 7.500 0 1 0-14 0z', '<ellipse cx="100" cy="130" rx="4" ry="2.300" fill="#FF8F9C"/>');
 
 // Limbs are thick strokes: ink underneath, fur on top. "back" arms are drawn behind the body, "front" arms over the head.
 const limb = (d, c = FUR) => `<path class="m-limb" d="${d}" fill="none" stroke="${INK}" stroke-width="23"/><path d="${d}" fill="none" stroke="${c}" stroke-width="16"/>`;
@@ -48,7 +50,9 @@ const BACK = {
   proud: arm('l', 'M76 158Q38 164 74 180') + arm('r', 'M124 158Q162 164 126 180'),
   conductor: arm('l', 'M76 158Q38 164 74 180') + arm('r', 'M126 166L166 153', `<path class="m-finger" d="M170 147L191 140" stroke="${INK}" stroke-width="14"/><circle cx="168" cy="152" r="12" fill="#fff" stroke="${INK}" stroke-width="3.500"/><path d="M169 147.500L191 140" stroke="#fff" stroke-width="7.500"/><path d="M171 155h6" stroke="${INK}" stroke-width="2.500"/><path d="M151 146L156 166" stroke="#4E86C6" stroke-width="6"/>`),
 };
+BACK.excited = BACK.cheer; BACK.sing = BACK.proud;
 const FRONT = {
+  yum: `<g class="m-bite">${arm('l', 'M74 166Q72 156 86 156') + arm('r', 'M126 166Q128 156 114 156')}<path d="M100 137Q105 137 108 142L117 158Q120 166 112 166H88Q80 166 83 158L92 142Q95 137 100 137z" fill="#fff" stroke="${INK}" stroke-width="3.500"/><path d="M93 155h14v11H93z" fill="#3B5247"/></g>`,
   think: arm('r', 'M124 166Q122 154 112 146'),
   surprised: arm('l', 'M74 166Q60 158 57 142') + arm('r', 'M126 166Q140 158 143 142'),
   love: arm('l', 'M74 164Q82 168 91 160') + arm('r', 'M126 164Q118 168 109 160'),
@@ -57,7 +61,11 @@ const FRONT = {
 
 // Little signs beside the head, clear of every hat.
 const star = (x, y, s) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0-12Q2-2 12 0Q2 2 0 12Q-2 2-12 0Q-2-2 0-12z" fill="${GOLD}" stroke="#C98612" stroke-width="2.500"/>`;
+const note = (x, y, s, c) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-3 12V-10L10-13V8" fill="none" stroke="${c}" stroke-width="4"/><ellipse cx="-7" cy="12" rx="5" ry="4" fill="${c}"/><ellipse cx="6" cy="8" rx="5" ry="4" fill="${c}"/></g>`;
 const FX = {
+  excited: `<g class="m-pop">${star(17, 66, 1.1)}${star(185, 60, 1.2)}${star(194, 92, .6)}</g>`,
+  yum: `<g class="m-rise">${heart(182, 74, .8, '#FF7E95')}</g>`,
+  sing: `<g class="m-rise">${note(184, 62, 1, '#3F95CC')}</g><g class="m-rise m-rise2">${note(18, 76, .85, '#F08A2C')}</g>`,
   cheer: `<g class="m-pop">${star(17, 68, .9)}${star(185, 62, 1.1)}</g>`,
   think: `<g class="m-pop">${line('M177 44Q178 33 188 34Q199 36 196 46Q193 53 186 55V61', 6.5, '#3F95CC')}<circle cx="186" cy="72" r="4" fill="#3F95CC"/></g>`,
   surprised: `<g class="m-pop">${line('M174 66L181 46M186 78L198 64', 6.5, '#F08A2C')}</g>`,
@@ -100,7 +108,7 @@ const EAR_L = 'M43 88C38 62 38 40 46 34S76 43 90 60z', EAR_R = 'M157 88C162 62 1
 
 const LABEL = {
   happy: 'smiling', cheer: 'cheering', think: 'thinking', surprised: 'surprised', sleepy: 'sleepy', proud: 'looking proud',
-  love: 'with heart eyes', wave: 'waving', conductor: 'pointing and calling', oops: 'winking kindly',
+  love: 'with heart eyes', wave: 'waving', conductor: 'pointing and calling', oops: 'winking kindly', excited: 'with stars in both eyes', yum: 'eating a rice ball', sing: 'singing',
 };
 
 export function mike(mood = 'happy', size = 120, hat = S.settings.hat || 'cap') {

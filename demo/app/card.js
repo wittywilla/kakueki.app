@@ -50,7 +50,7 @@ export function icCard(design = S.settings.design || 'sky', hat, mood = 'happy')
 }
 export function goalRing(link = true) {
   const n = Math.min(GOAL, doneToday()), full = n >= GOAL, next = MILESTONES.find(m => m.days > streak()), prev = [...MILESTONES].reverse().find(m => m.days <= streak())?.days || 0;
-  return h(link ? 'a.goals' : 'div.goals', { href: link && '#/card' }, h('span', { class: 'ring' + (full ? ' full' : ''), style: `--g:${n / GOAL}` }, h('b', full ? { lang: 'ja', 'aria-label': 'Done' } : null, full ? '済' : n)), h('span', h('strong', full ? 'Daily goal reached' : n ? `${GOAL - n} more to reach today's goal` : `Today's goal: ${GOAL} answers`), h('small', full ? `+${GOAL_POINTS} points` : `Worth ${GOAL_POINTS} points`)),
+  return h(link ? 'a.goals' : 'div.goals', { href: link && '#/card' }, h('span', { class: 'ring' + (full ? ' full' : ''), style: `--g:${n / GOAL}` }, h('b', full ? { lang: 'ja', 'aria-label': 'Done' } : null, full ? '済' : n)), h('span', h('strong', full ? 'Daily goal reached' : n ? `${GOAL - n} more to reach today's goal` : `Today: ${GOAL} answers`), h('small', full ? `+${GOAL_POINTS} points` : `Worth ${GOAL_POINTS} points`)),
     h('span.streak', h('strong', streak(), h('small', streak() === 1 ? ' day' : ' days')), next ? h('span.sbar', h('i', { style: `width:${100 * (streak() - prev) / (next.days - prev)}%` })) : null, h('small', next ? `Gift at ${next.days}` : 'You\'ve earned every gift')));
 }
 // el is the button on the home page. It gets a moment to light up before the page swaps it for a message.

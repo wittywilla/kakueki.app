@@ -29,20 +29,21 @@ function move() {
 const queue = () => { if (!queued) { queued = true; requestAnimationFrame(move); } };
 
 // The scenic route: the page holds still until every car has gone by. Without motion, or when the cars don't fit the screen, they scroll sideways by hand instead.
-const scenic = $('.scenic'), inner = $('.scenic-in'), HOLD = 60, cars = $$('.coach'); let far = 0, hold = 0, ours = 0;
+const scenic = $('.scenic'), inner = $('.scenic-in'), HOLD = 60, PACE = 1.5, cars = $$('.coach'), ruler = el('i', { className: 'ruler', ariaHidden: 'true' }); document.body.append(ruler); let far = 0, hold = 0, ours = 0;
 function fit() {
-  const was = far && far + HOLD * 2, from = scenic.offsetTop - hold, y = scrollY; scenic.classList.add('pinned');
-  const bar = $('.top').offsetHeight, room = innerHeight - bar, size = inner.offsetHeight, cut = inner.offsetHeight - consist.offsetTop; far = still() || cut > room ? 0 : Math.max(0, consist.scrollWidth - consist.clientWidth); hold = size > room ? innerHeight - size : bar;
-  scenic.classList.toggle('pinned', far > 0); scenic.style.setProperty('--hold', hold + 'px'); scenic.style.height = far ? inner.offsetHeight + far + HOLD * 2 + 'px' : '';
-  const now = far && far + HOLD * 2; if (now !== was && y > from + was && was) scrollTo({ top: y + now - was, behavior: 'instant' }); else if (!now && was && y > from) scrollTo({ top: from, behavior: 'instant' });
+  const was = far && far / PACE + HOLD * 2, tall = ruler.offsetHeight || innerHeight, from = scenic.offsetTop - hold, y = scrollY; scenic.classList.add('pinned');
+  const bar = $('.top').offsetHeight, room = tall - bar, size = inner.offsetHeight, cut = inner.offsetHeight - consist.offsetTop; far = still() || cut > room ? 0 : Math.max(0, consist.scrollWidth - consist.clientWidth); hold = size > room ? tall - size : bar;
+  scenic.classList.toggle('pinned', far > 0); scenic.style.setProperty('--hold', hold + 'px'); scenic.style.height = far ? inner.offsetHeight + far / PACE + HOLD * 2 + 'px' : '';
+  const now = far && far / PACE + HOLD * 2; if (now !== was && y > from + was && was) scrollTo({ top: y + now - was, behavior: 'instant' }); else if (!now && was && y > from) scrollTo({ top: from, behavior: 'instant' });
 }
-const into = () => hold - scenic.getBoundingClientRect().top - HOLD;
+// The cars go by a little faster than the page would, so a long train doesn't take long to see. The ruler is as tall as the screen with the browser's bars showing, so those bars sliding away never makes the page jump.
+const into = () => (hold - scenic.getBoundingClientRect().top - HOLD) * PACE;
 function pull() {
   if (!far) return; const x = Math.min(far, Math.max(0, into())); if (Math.abs(consist.scrollLeft - x) > .5) consist.scrollLeft = x; ours = consist.scrollLeft;
-  const n = Math.min(cars.length, Math.round(x / far * (cars.length - 1)) + 1), b = $('.carcount b'); if (b.textContent !== String(n)) b.textContent = n; scenic.style.setProperty('--seen', (x / far).toFixed(3));
+  const eye = x + consist.clientWidth * (.3 + .6 * x / far), n = Math.max(1, cars.filter(e => e.offsetLeft - consist.offsetLeft < eye).length), b = $('.carcount b'); if (b.textContent !== String(n)) b.textContent = n; scenic.style.setProperty('--seen', (x / far).toFixed(3));
 }
 // Swiping or using the arrow keys on the cars moves the page along with them.
-consist.addEventListener('scroll', () => { if (far && Math.abs(consist.scrollLeft - ours) > 1) { ours = consist.scrollLeft; scrollTo({ top: scrollY + consist.scrollLeft - into(), behavior: 'instant' }); } }, { passive: true });
+consist.addEventListener('scroll', () => { if (far && Math.abs(consist.scrollLeft - ours) > 1) { ours = consist.scrollLeft; scrollTo({ top: scrollY + (consist.scrollLeft - into()) / PACE, behavior: 'instant' }); } }, { passive: true });
 addEventListener('scroll', pull, { passive: true }); for (const e of ['resize', 'load']) addEventListener(e, () => { fit(); pull(); }); reduce.addEventListener('change', fit); document.fonts?.ready.then(fit); fit(); pull();
 addEventListener('scroll', queue, { passive: true }); addEventListener('resize', queue); addEventListener('load', queue); move();
 consist.addEventListener('scroll', () => consist.style.setProperty('--roll', still() ? '0deg' : consist.scrollLeft * 1.5 + 'deg'), { passive: true });
