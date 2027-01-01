@@ -10,6 +10,7 @@ import { mike } from './mascot.js';
 import { parseTokens, plain, hasKanji } from './text.js';
 import { sameText } from './ime.js';
 import { attach } from './keyboard.js';
+import { sayable, sayThis } from './speak.js';
 
 const pool = (item, f) => S.content.items.filter(i => i.kind === item.kind && i.id !== item.id && f(i));
 function distract(item, label, n = 3, ok = () => true) {
@@ -136,13 +137,13 @@ function example(item) {
 // steps: {teach:item} or question objects. onDone receives [{item, skill, misses}].
 export function play({ title, steps, back = '#/', immediate = false, source = 'lesson', onDone, retry = true, rate = true }) {
   document.body.classList.add('playing'); hush();
-  const total = steps.length, queue = [...steps], results = new Map(); let done = 0, finished = false, pending = null, later = 0;
+  const total = steps.length, queue = [...steps], results = new Map(); let done = 0, finished = false, pending = null, later = 0, talking = null;
   const bar = h('div.track', { role: 'progressbar', 'aria-label': 'Progress', 'aria-valuemin': 0, 'aria-valuemax': total }, h('div.track-fill'), h('div.track-train'));
   const stage = h('main.stage', { tabindex: -1 }), foot = h('footer.foot');
   const leave = () => { cleanup(); go(back); };
   // A lesson closed early keeps the answers given so far. Reviews save each answer as it is given.
   const save = () => !immediate && rate ? record([...results.values()].map(r => ({ item: r.item.id, skill: r.skill, rating: r.easy ? 4 : r.misses || r.almost ? 2 : 3, source }))) : null;
-  const cleanup = () => { clearTimeout(later); if (!finished) { pending?.(); save(); } finished = true; hush(); document.body.classList.remove('playing'); removeEventListener('keydown', keys); removeEventListener('hashchange', cleanup); };
+  const cleanup = () => { clearTimeout(later); talking?.(); talking = null; if (!finished) { pending?.(); save(); } finished = true; hush(); document.body.classList.remove('playing'); removeEventListener('keydown', keys); removeEventListener('hashchange', cleanup); };
   let onKey = null; const keys = e => { if (e.isComposing || document.querySelector('dialog[open]')) return; if (e.key === 'Escape') return leave(); onKey?.(e); };
   addEventListener('keydown', keys); setTimeout(() => !finished && addEventListener('hashchange', cleanup));
   fill($app(), h('div.player', h('header.phead', h('button.x', { 'aria-label': 'Leave ' + title, onclick: leave }, '×'), bar), stage, foot));
@@ -159,6 +160,7 @@ export function play({ title, steps, back = '#/', immediate = false, source = 'l
       const on = () => { done++; next(); };
       fill(stage, h('h1.vh', card(s.teach.id) ? 'Look at this again' : 'Something new'), source === 'lesson' && !done && h('div.depart', mike('conductor', 76), h('p', h('span', { lang: 'ja' }, '出発進行！'), h('small', 'And we\'re off!'))), teach(s.teach)); fill(foot, h('div.row', skip, cta('Continue', on))); enter(on); if (say(s.teach)) speak(say(s.teach)); stage.focus({ preventScroll: true }); return;
     }
+    if (s.speak) { talking = sayThis(s.speak, { stage, foot, alive: () => !finished && talking, next: () => { talking = null; done++; next(); }, rest: () => { talking = null; done++; for (let i = queue.length - 1; i >= 0; i--) if (queue[i].speak) { queue.splice(i, 1); done++; } next(); } }); return; }
     ask(s);
   }
   function ask(q) {
@@ -238,6 +240,8 @@ export function startLesson(stationId, index) {
   for (const g of groups) { steps.push(...g.map(i => ({ teach: i }))); steps.push(...shuffle(g).map(i => i.kind === 'grammar' ? { ...M.cloze(i), item: i, skill: 'recognise' } : question(i, 'recognise', { easy: true }))); }
   const first = setting('typing') === 'never' ? null : pick(items); // every lesson has something to type
   steps.push(...shuffle(items).map(i => i.kind === 'vocab' || i.kind === 'phrase' ? question(i, 'produce', { type: i === first }) : i.kind === 'grammar' ? { ...(i === first || typing(i) ? typedGrammar(i) : M.build(i)), item: i, skill: 'recognise' } : question(i, 'recognise', i === first ? { type: true } : { easy: true })));
+  // Something to say aloud in every lesson: once near the middle, and again at the end of a longer one.
+  const talk = sayable(items, items.length > 5 ? 2 : 1); if (talk[0]) steps.splice(steps.length - Math.ceil(items.length / 2), 0, talk[0]); if (talk[1]) steps.push(talk[1]);
   doors(() => play({ title: st.name, steps, back: '#/station/' + st.id, source: 'lesson', onDone: list => {
     const left = nextLessons(st).some(x => x.left), on = nextStop(st.line), trip = tripFor(st.id);
     const more = left ? h('button.btn.main.wide', { onclick: () => startLesson(st.id) }, 'Next lesson') : on ? h('a.btn.main.wide', { href: '#/station/' + on.id, onclick: () => callStop(on) }, h('span', 'Next stop: ', h('span', { lang: 'ja' }, on.jp))) : null;
@@ -248,7 +252,7 @@ export function startReview(limit = 25) {
   const due = dueCards(); if (!due.length) return void (go('#/'));
   // Keep the two sides of one word apart, so the first doesn't give away the second.
   const batch = shuffle(due.slice(0, limit)).sort((a, b) => (a.skill === 'produce') - (b.skill === 'produce'));
-  play({ title: 'Reviews', immediate: true, source: 'review', steps: batch.map(c => question(S.items.get(c.item), c.skill)), onDone: list => {
+  play({ title: 'Reviews', immediate: true, source: 'review', steps: [...batch.map(c => question(S.items.get(c.item), c.skill)), ...(batch.length >= 6 ? sayable(batch.map(c => S.items.get(c.item)), 1) : [])], onDone: list => {
     const left = dueCards().filter(c => c.rating > 1).length;
     summary({ title: 'Reviews done', jpTitle: 'お疲れ様', list, more: [left ? h('button.btn.main.wide', { onclick: () => startReview() }, `Keep going (${left} left)`) : null] });
   } });
