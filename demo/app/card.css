@@ -70,6 +70,13 @@ button.good{color:var(--ink);display:flex;flex-direction:column;align-items:cent
 /* A phone on its side: the card waits beside the reader, so both are in view and the drag goes across. */
 @media(max-height:520px) and (min-width:520px){
 .page .cardrow{grid-template-columns:minmax(0,1fr)}.page .gate{width:auto;max-width:660px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:14px;align-items:center;padding:12px}.page .gate .ic{grid-area:1/1;width:100%;max-width:285px}.page .reader{grid-area:1/2;width:100%;margin:0}.rd-screen{padding:4px 10px;gap:8px}.page .cardrow{margin-top:6px}
+.page:has(.gate)>h1{font-size:1.15rem;margin:0 0 4px}.page .rd-pad{height:48px;margin-top:6px}.page .rd-screen{min-height:42px}.page .cardside{gap:8px}
 .beep{left:auto;right:25%;top:50%}.gate.go .ic{transform:translateX(34%) scale(.95) rotate(1.5deg)}@keyframes lift{0%,60%,100%{translate:0 0}30%{translate:14px 0}}
 }
-@media(max-height:520px) and (min-width:520px) and (max-width:700px){.gate .ic-who small{display:none}.gate .ic-cat{scale:.75;transform-origin:100% 100%}.gate .ic-low{padding-right:74px}}
+/* Everything on the card is sized from the card's own width, so it keeps its place however small the card gets. 343 is its full width. */
+.ic{container-type:inline-size}.ic>*{--u:calc(100cqw/343)}
+.ic .ic-top{inset:calc(14*var(--u)) calc(16*var(--u)) auto}.ic .ic-name{line-height:1.2}.ic .ic-name b{font-size:max(16px,calc(23.2*var(--u)))}.ic .ic-name span:lang(ja){font-size:max(12px,calc(17.6*var(--u)))}
+.ic .ic-waves{width:calc(34*var(--u));height:calc(34*var(--u))}.ic .ic-waves svg{width:calc(20*var(--u))}
+.ic .ic-low{padding:0 calc(104*var(--u)) calc(2*var(--u)) calc(16*var(--u))}.ic .ic-who{font-size:max(11.5px,calc(14*var(--u)));gap:calc(8*var(--u))}.ic .ic-who small{font-size:max(11.5px,calc(12.8*var(--u)))}.ic .ic-low strong{font-size:max(15px,calc(24.8*var(--u)));line-height:1.1}.ic .ic-low strong small{font-size:.65em}
+.ic .ic-cat{right:calc(12*var(--u));bottom:calc(6*var(--u))}.ic .ic-cat svg{display:block;width:calc(88*var(--u));height:auto}
+@container (max-width:290px){.ic-who small{display:none}}
