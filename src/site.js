@@ -1,5 +1,6 @@
 // Everything on the page that moves or answers back. The words are all in the HTML, so it reads without this file.
 import { leave, openDoors } from './doors.js';
+import { stroll, sitDown } from './stroll.js';
 import { play, ride, call, setSound, soundOn, bell, sayName, hushName } from './sound.js';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], root = document.documentElement, wait = ms => new Promise(r => setTimeout(r, ms));
 const reduce = matchMedia('(prefers-reduced-motion: reduce)'), still = () => reduce.matches || root.classList.contains('still');
@@ -10,7 +11,7 @@ const mood = (into, id) => into.replaceChildren($('#' + id).content.cloneNode(tr
 // Motion and sound switches
 const motion = $('#motion'), sound = $('#sound');
 const showMotion = () => { const s = still(); motion.setAttribute('aria-pressed', s); motion.hidden = reduce.matches; };
-motion.onclick = () => { root.classList.toggle('still'); store.set('kakueki-still', root.classList.contains('still') ? '1' : ''); showMotion(); fit(); pull(); move(); };
+motion.onclick = () => { root.classList.toggle('still'); store.set('kakueki-still', root.classList.contains('still') ? '1' : ''); showMotion(); fit(); pull(); move(); still() ? sitDown(train) : train.classList.contains('open') && stroll(train, still); };
 reduce.addEventListener('change', showMotion); showMotion();
 sound.onclick = async () => { const on = !soundOn(); await setSound(on); sound.setAttribute('aria-pressed', on); if (on) play('stop'); }; // a real train pulling in
 
@@ -61,12 +62,13 @@ addEventListener('pageshow', e => { if (e.persisted) { $('#gate').classList.remo
 
 // The platform
 const train = $('#hero-train .train'), toot = $('#toot'), ended = () => Promise.race([Promise.allSettled(train.getAnimations().map(a => a.finished)), wait(3600)]); let busy = false;
-const arrive = async () => { train.classList.remove('leaving'); train.classList.add('arrive'); await ended(); train.classList.add('open'); };
+const arrive = async () => { train.classList.remove('leaving'); train.classList.add('arrive'); await ended(); train.classList.add('open'); stroll(train, still); };
 const busyIs = b => { busy = b; toot.setAttribute('aria-disabled', b); }; busyIs(true); arrive().then(() => busyIs(false));
 toot.onclick = async () => {
   if (busy) return; busyIs(true); talk(['出発進行！', 'All clear, off we go!', 'conductor']);
   if (still()) { play('depart'); train.classList.toggle('open'); return busyIs(false); }
-  play('doors'); train.classList.remove('open'); await wait(800); play('depart'); train.classList.remove('arrive'); train.classList.add('leaving'); await ended(); await wait(500); play('stop'); await arrive(); play('doors'); busyIs(false);
+  play('doors'); train.classList.remove('open'); await Promise.all([sitDown(train), wait(800)]); // everyone's back in their seat before it moves
+  play('depart'); train.classList.remove('arrive'); train.classList.add('leaving'); await ended(); await wait(500); play('stop'); await arrive(); play('doors'); busyIs(false);
 };
 const LINES = [['にゃあ！', 'Meow!', 'love'], ['日本語、楽しいよ。', 'Japanese is fun, you know.', 'happy'], ['電車が 大好き！', 'I love trains!', 'cheer'], ['おなかが すいたにゃ…', 'I’m hungry…', 'think'], ['いっしょに 行こう！', 'Let’s go together!', 'wave']]; let line = -1;
 function talk([a, b, m]) { $('#mike-says').replaceChildren(jp(a), el('small', {}, b)); mood($('#mike-mood'), 'm-' + m); }

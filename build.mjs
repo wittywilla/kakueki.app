@@ -40,7 +40,7 @@ cpSync(at('images/favicon.svg'), join(OUT, 'favicon.svg'));
 { const all = new Set(), follow = f => { if (all.has(f)) return; all.add(f); for (const [, , to] of readFileSync(join(OUT, 'demo', f), 'utf8').matchAll(/(from |import\(|import )'(\.[^']+\.js)'/g)) follow(join(dirname(f), to)); }; follow('start.js');
   put('demo/index.html', readFileSync(at('demo/index.html'), 'utf8').replace('</head>', [...all].map(f => `<link rel="modulepreload" href="${f}">`).join('') + '<link rel="modulepreload" href="/doors.js">\n</head>')); }
 put('site.css', readFileSync(at('demo/app/mascot.css'), 'utf8') + readFileSync(at('src/doors.css'), 'utf8') + readFileSync(at('src/site.css'), 'utf8')); put('doors.css', readFileSync(at('src/doors.css'), 'utf8'));
-for (const f of ['site.js', 'sound.js', 'early.js', 'open.js', 'address.js', 'doors.js', 'device.js', 'download.js']) cpSync(at('src', f), join(OUT, f));
+for (const f of ['site.js', 'sound.js', 'early.js', 'open.js', 'address.js', 'doors.js', 'device.js', 'download.js', 'stroll.js', 'motion.js']) cpSync(at('src', f), join(OUT, f));
 put('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap.xml\n`);
 put('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['/', ...(release ? ['/download/'] : []), '/demo/', '/open/', '/credits/'].map(u => `<url><loc>${ORIGIN}${u}</loc></url>`).join('')}</urlset>\n`);
 

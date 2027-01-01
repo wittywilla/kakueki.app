@@ -1,7 +1,7 @@
 // The view either side of the app on super-ultrawide screens (32:9): Mike's platform on the left, a picnic under the blossom on the right.
 // Only decoration: screen readers skip it, clicks pass through it, and nothing is drawn until a screen is wide enough to need it.
 import { h } from './core.js';
-import { animal } from './art.js';
+import { animal, pace } from './art.js';
 import { mike } from './mascot.js';
 import { timeOf } from './diorama.js';
 // Everything here moves slowly and only a little. It rests during lessons, and stops for anyone who asks their device, or us, for less motion.
@@ -28,7 +28,7 @@ const left = () => scene(orb(640, 330), cloud(210, 300, 1.05) + cloud(500, 460, 
   `${house(90, 690, 92, 64, 's-r1', 's-w1')}${house(206, 704, 76, 84, 's-r2', 's-w2')}${house(560, 692, 96, 70, 's-r3', 's-w1')}${house(680, 690, 78, 92, 's-r1', 's-w2')}<path class="s-near" d="M0 860V720Q160 664 340 712T690 700T900 690V860z"/>${tree(60, 770, 1.15)}${tree(440, 752, .85, 's-leaf')}${tree(830, 764, 1.2)}
   <g><path class="s-plat" d="M0 850H900V1000H0z"/><path d="M0 850H900V868H0z" fill="#FFCB4D"/><path class="s-platline" d="M0 868H900V876H0zM0 930H900V934H0z"/></g>
   <g stroke="${INK}" stroke-width="5"><path d="M546 856V640M806 856V640" stroke-width="12" stroke-linecap="round"/><rect x="520" y="596" width="312" height="150" rx="22" fill="#FFFBF5"/><path d="M522 694H830V708H522z" fill="#2F7FC1" stroke="none"/><rect x="655" y="680" width="42" height="42" rx="10" fill="#FFFBF5" stroke="#2F7FC1" stroke-width="6"/></g>${text(676, 666, 50, 'かくえき', INK)}${text(676, 709, 20, '各', '#2F7FC1')}${text(594, 734, 19, 'Kakueki', INK, 600)}
-  <svg x="120" y="556" width="320" height="330" viewBox="0 0 200 206" overflow="visible">${mike('wave', 200, 'cap').querySelector('svg').innerHTML}</svg>${flowers([[40, 900], [500, 905], [862, 908]])}`);
+  <svg x="120" y="556" width="320" height="330" viewBox="0 0 200 206" overflow="visible" style="${pace()}">${mike('wave', 200, 'cap').querySelector('svg').innerHTML}</svg>${flowers([[40, 900], [500, 905], [862, 908]])}`);
 const right = () => scene(balloon(270, 330), cloud(620, 270, 1.1) + cloud(610, 440, .7) + cloud(90, 190, .75),
   `<path class="s-far" d="M-60 740Q120 470 300 560T640 500T980 740z"/><path class="s-hill" d="M0 800V600Q170 560 340 624T660 600T900 650V800z"/>`,
   `${house(120, 672, 82, 78, 's-r2', 's-w2')}${house(226, 690, 96, 62, 's-r3', 's-w1')}${house(600, 680, 84, 86, 's-r1', 's-w1')}${house(708, 694, 92, 62, 's-r2', 's-w2')}<path class="s-near" d="M0 1000V700Q190 660 380 708T700 694T900 712V1000z"/>${tree(70, 772, 1.2)}${tree(430, 742, .8)}${tree(540, 748, .9, 's-leaf')}${tree(846, 776, 1.1)}

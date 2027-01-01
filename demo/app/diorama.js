@@ -3,7 +3,7 @@
 // Only transform and opacity ever move, and whatever is off screen stands still.
 import { h } from './core.js';
 import { train, FRIENDS } from './train.js';
-import { animal } from './art.js';
+import { animal, pace } from './art.js';
 import { sfx } from './sound.js';
 
 const W = 1600, calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -62,7 +62,7 @@ export function catTrain(stops) {
 }
 // A friend lives at every stop. The same one as on the map.
 export const friendAt = i => FRIENDS[i % (FRIENDS.length - 1)];
-export const friendArt = (kind, size = 72) => { const s = h('span.dio-pal', { 'aria-hidden': 'true', style: `width:${size}px` }); s.innerHTML = `<svg viewBox="-34 -50 68 78">${animal(kind, 0, 0)}</svg>`; return s; };
+export const friendArt = (kind, size = 72) => { const s = h('span.dio-pal', { 'aria-hidden': 'true', style: `width:${size}px;${pace()}` }); s.innerHTML = `<svg viewBox="-34 -50 68 78">${animal(kind, 0, 0)}</svg>`; return s; };
 // The top of a lesson: the train crosses the view as the answers come in, and a friend gets on at every quarter.
 export function rideBar(total, line, halfway) {
   const view = diorama(line, '.dio-ride', 5), car = h('span.band-train'), el = h('div.band', { role: 'progressbar', 'aria-label': 'Progress', 'aria-valuemin': 0, 'aria-valuemax': total }, view, h('i.band-rail'), halfway && h('i.band-stop'), h('i.band-end'), car);

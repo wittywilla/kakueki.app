@@ -2,6 +2,7 @@
 // Moods: happy, cheer, think, surprised, sleepy, proud, love, wave, conductor, oops, excited, yum, sing.
 // Mike never scolds or looks sad. Every mood is friendly, "oops" most of all.
 import { S } from './core.js';
+import { pace } from './art.js';
 
 const INK = '#4A353B', EYE = '#33242A', FUR = '#FFFBF5', DARK = '#66525B', ORANGE = '#F9AE57', PINK = '#FFB6BE', GOLD = '#FFCB4D', RED = '#E9575A';
 const line = (d, w = 4, c = EYE) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}"/>`;
@@ -117,7 +118,7 @@ export function mike(mood = 'happy', size = 120, hat = S.settings.hat || 'cap') 
   const [hatShape, hatDetail] = HAT[hat], [neckShape, neckDetail] = NECK[hat] || NECK.collar;
   const back = BACK[mood] || '', front = FRONT[mood] || '';
   const el = document.createElement('span');
-  el.className = 'mike mike-' + mood; el.style.width = size + 'px';
+  el.className = 'mike mike-' + mood; el.style.cssText = `width:${size}px;${pace()}`;
   el.setAttribute('role', 'img'); el.setAttribute('aria-label', `Mike the cat, ${LABEL[mood]}`);
   // Fixed markup only: nothing here comes from user input. No ids, so any number of Mikes can share a page.
   // The m-halo copy is the white sticker edge that keeps dark parts visible on dark backgrounds. It moves with the same classes.
