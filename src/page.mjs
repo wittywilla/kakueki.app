@@ -49,11 +49,11 @@ export function page({ facts, release, docs, origin }) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kakueki: learn Japanese one stop at a time</title>
-<meta name="description" content="A free, open-source app for learning Japanese, with lessons, stories, manga and games. Run it on your own computer. No ads, no tracking.">
+<meta name="description" content="A free, open-source app for learning Japanese, with lessons, stories, manga and games. Every feature is free: no subscription, no ads, no tracking.">
 <meta name="theme-color" content="#FFFBF5">
 <link rel="canonical" href="${origin}/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
-<meta property="og:type" content="website"><meta property="og:title" content="Kakueki: learn Japanese one stop at a time"><meta property="og:description" content="Free, open source, and looked after by a cat. Try it in your browser."><meta property="og:url" content="${origin}/"><meta property="og:image" content="${origin}/images/share.png"><meta property="og:image:alt" content="A train with a cat’s face at a platform, with Mike the stationmaster waving"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:title" content="Kakueki: learn Japanese one stop at a time"><meta property="og:description" content="Actually free, open source, and looked after by a cat. Try it in your browser."><meta property="og:url" content="${origin}/"><meta property="og:image" content="${origin}/images/share.png"><meta property="og:image:alt" content="A train with a cat’s face at a platform, with Mike the stationmaster waving"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/site.css">
 <script src="/early.js" data-doors="always"></script>
 </head>
@@ -72,7 +72,7 @@ ${sides}
 <section class="hero" id="hajime" data-stop aria-labelledby="t0">
   <div class="sun" aria-hidden="true"></div>${A.cloud('c1')}${A.cloud('c2')}${A.cloud('c3')}
   <div class="hero-text"><h1 id="t0">Learn Japanese, one stop at a time</h1>
-  <p>Hop on a friendly local train from your first ${ja('あ')} all the way to N1. Kakueki is free, open source, and has no ads.</p>
+  <p>Hop on a friendly local train from your first ${ja('あ')} all the way to N1. It’s open source and actually free: no subscription, no ads, nothing locked.</p>
   <p class="acts"><a class="btn big" href="/demo/" data-doors>Play the demo</a><a class="btn big pale" href="#shuuten">Get the app</a></p><p class="hero-give"><a href="https://github.com/sponsors/wittywilla"><span aria-hidden="true">♥ </span>Support Kakueki</a></p></div>
   <div class="stage">${A.hills}${A.town}
     <div class="track">${A.rails}<div class="slot" id="hero-train">${A.train('arrive')}</div></div>
@@ -126,7 +126,7 @@ ${FRIENDS.map(f => `<template id="bio-${f.id}"><div class="bio-art">${f.art}</di
   <div class="two mid">
     <div><h2 id="t4">Missed a day? Call it a transfer</h2><p class="lead">Your streak counts the days you studied, and never the days you didn’t. Take a week off, and it waits on the platform for you.</p>
       <ul class="stamps"><li><b>+1</b> for every answer, right or wrong</li><li><b>+10</b> for tapping in each day</li><li><b>0</b> hearts to lose or things to buy</li></ul>
-      <p>Spend your points on card designs and hats. Mike looks good in all of them.</p></div>
+      <p>Spend your points on card designs and hats. You earn points by studying, and they’re never for sale. Mike looks good in all of them.</p></div>
     <div class="pass"><div class="scan js" id="scan"><div class="scan-screen"><span id="scan-says">Hold your card here</span><b id="scan-pts">+10</b></div><div class="scan-pad" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 8.500a5 5 0 0 1 0 7M11 5.500a9.500 9.500 0 0 1 0 13M15 2.500a14 14 0 0 1 0 19" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/></svg></div></div><div class="ic" id="ic"><svg viewBox="0 0 340 214" aria-hidden="true"><g fill="none" stroke-width="13">${['#0F83BF', '#2C9FD8', '#7CCBEE', '#FFC95C', '#EAF7FD', '#2C9FD8', '#0F83BF'].map((k, i) => `<path d="M${318 - i * 21}-10V${36 + i * 4}Q${318 - i * 21} ${92 + i * 10} 380 ${92 + i * 10}" stroke="${k}"/>`).join('')}</g></svg><span class="ic-name"><b>NyaPass</b>${ja('ニャパス')}</span><span class="ic-low"><small>Points</small><b id="points">120 pt</b></span><span id="hat">${A.mike('happy')}</span></div>
       <p class="js scan-hint" id="scan-hint">Drag the card up to the reader, or just tap it.</p><p class="js acts"><button class="btn pale" id="hats" type="button">Try a hat</button></p><p class="vh" role="status" id="ic-status"></p></div>
   </div>
@@ -138,7 +138,7 @@ ${FRIENDS.map(f => `<template id="bio-${f.id}"><div class="bio-art">${f.art}</di
   ${sign(5)}
   <div class="two mid"><div>${A.home}</div>
     <div><h2 id="t5">It runs at your place</h2><p class="lead">On a Mac, Windows or Linux computer, the app has everything inside. To study on your phone too, or share with family, run the Kakueki server on a computer you own.</p>
-      <ul class="ticks"><li>Computer apps need no server</li><li>Phones and tablets connect to your server for now</li><li>The server runs on Mac, Windows, Linux or Docker</li><li>Your password never leaves your device</li><li>No ads, no tracking and nothing to pay</li></ul><p class="acts"><a class="btn big" href="/open/">Open my Kakueki</a></p></div></div>
+      <ul class="ticks"><li>Computer apps need no server</li><li>Phones and tablets connect to your server for now</li><li>The server runs on Mac, Windows, Linux or Docker</li><li>Your password never leaves your device</li><li>No ads, no tracking and no subscription</li></ul><p class="acts"><a class="btn big" href="/open/">Open my Kakueki</a></p></div></div>
   <figure class="screen"><img src="/images/shots/server-overview.webp" width="2560" height="1720" loading="lazy" decoding="async" alt="Kakueki’s server page, with its status, updates and backups"><figcaption>One page looks after it all: updates, backups, people and lessons.</figcaption></figure>
 </section>
 
@@ -150,7 +150,8 @@ ${FRIENDS.map(f => `<template id="bio-${f.id}"><div class="bio-art">${f.art}</di
     <p class="lead">${release ? 'This is an early test version, so keep backups and tell us what breaks.' : 'The first test version is almost ready. The demo is open now, and the download will appear here.'}</p>
     <p class="acts">${get}<a class="btn big pale" href="/demo/" data-doors>Play the demo</a></p>
     ${shelf(release?.files || [])}
-    <div class="give"><h3>Keep the train running</h3><p>Kakueki is free, and you’ll never need to pay for any of it. If you’d like to help fund it, you can give once or support it monthly. Both are optional, and neither unlocks anything.</p><p class="acts"><a class="btn give-btn" href="https://github.com/sponsors/wittywilla?frequency=one-time"><span aria-hidden="true">♥ </span>Give once</a><a class="btn give-btn" href="https://github.com/sponsors/wittywilla?frequency=recurring"><span aria-hidden="true">♥ </span>Support monthly</a></p></div>
+    <div class="fare"><div class="fare-yen"><span>${ja('きっぷ')} Ticket</span><b>¥0</b><span>All stops, N5 to N1</span></div><div><h3>Free. Actually free.</h3><p>Every lesson, story, game and test is included for everyone. There’s no paid version, and no feature sits behind a subscription.</p><p>If you ever see something to buy in one of our apps, it’s only an optional way to support the developers. It won’t unlock anything.</p></div></div>
+    <div class="give"><h3>Keep the train running</h3><p>If you’d like to help pay for Kakueki’s development, you can give once or support it monthly. It’s completely optional.</p><p class="acts"><a class="btn give-btn" href="https://github.com/sponsors/wittywilla?frequency=one-time"><span aria-hidden="true">♥ </span>Give once</a><a class="btn give-btn" href="https://github.com/sponsors/wittywilla?frequency=recurring"><span aria-hidden="true">♥ </span>Support monthly</a></p></div>
     <p class="note">AI wrote the lessons, and no native speaker has checked them yet. They’re still good practice, but from N2 up, work with a tutor as well. Plenty of online platforms offer one-to-one lessons. If something sounds odd, <a href="${GH}/issues">please tell us</a>.</p>
     <div class="last"><div class="guides"><h3>Guidebooks</h3><ul>${guide('GUIDE.md', 'Using the app')}${guide('INSTALL.md', 'Setting it up')}${guide('SERVER.md', 'Running a server')}${guide('SECURITY.md', 'Accounts and security')}${guide('CONTENT.md', 'Writing lessons')}<li><a href="${GH}">Source code</a></li></ul><p class="mine"><a href="/open/">Already have a server? Open my Kakueki</a></p></div>
     <div class="sleepy">${A.mike('sleepy')}<p>${ja('おやすみなさい。')}<small>Good night.</small></p></div></div>
