@@ -14,13 +14,20 @@ const sign = i => {
 const LINES = [['KANA', 'かな', 'Kana Line', 'Hiragana and katakana, from zero', '#B8540F'], ['N5', 'N5', 'N5 Line', 'First words and sentences', '#0A77A8'], ['N4', 'N4', 'N4 Line', 'Everyday conversation', '#1B7F4B'], ['N3', 'N3', 'N3 Line', 'Opinions and feelings', '#7A4FB0'], ['N2', 'N2', 'N2 Line', 'News and work', '#B0336B'], ['N1', 'N1', 'N1 Line', 'Full nuance', '#A3271F'], ['EK', '駅前', 'Ekimae Line', 'Konbini, supermarket, station and bus', '#00776A'], ['TK', '東京', 'Tokyo Line', 'How people in Tokyo really talk', '#3D4FB5']];
 const shot = (f, alt) => `<img src="/images/shots/${f}.webp" width="780" height="1688" loading="lazy" decoding="async" alt="${alt}">`;
 const pic = (alt, svg) => `<div role="img" aria-label="${alt}">${svg}</div>`;
+const BOGIE = '<span class="bogie" aria-hidden="true"><i></i><i></i><i></i><i></i></span>';
+const close = (f, alt, who) => `<img src="/images/shots/car-${f}.webp" width="640" height="514" loading="lazy" decoding="async" alt="${alt}">${who ? A.friend(who, 'peek') : ''}`;
+// Each car: name, what's inside, its window, its color, and what's on the roof.
 const CARS = [
-  ['Side quests', 'Pop into a konbini, beat the supermarket rush, or catch a train with Mike. What you say changes the ending. There are 32 to find.', pic('Mike’s local konbini, with a green sign and automatic doors', A.scene('konbini-out'))],
-  ['Manga', '40 short manga, from first words to N1. Tap a speech bubble to hear it.', shot('manga', 'A manga in the app, where a boy is looking for Mike')],
-  ['Stories', '34 stories that light up word by word as they’re read to you.', shot('story', 'A story in the app about a hungry bear')],
-  ['Games', 'Catch falling kana, sort colors, or couple words into a sentence. It all counts as practice.', shot('games', 'The list of games in the app')],
-  ['Writing', 'Draw kana and kanji stroke by stroke, with a gentle nudge when one goes the wrong way.', shot('write', 'Writing practice in the app')],
-  ['Riding along', 'Buy a ticket, find your platform, and give up your seat to a rabbit. All in Japanese.', pic('A rabbit sitting on a train while the town goes by outside', A.scene('train-in', { who: 'rabbit' }))],
+  ['Side quests', 'Pop into a konbini, beat the supermarket rush, or visit the police box. What you say changes the ending. There are 32 to find.', pic('Mike’s local konbini, with a green sign and automatic doors', A.scene('konbini-out')), '#1B7F4B', 'fan'],
+  ['Manga', '150 short manga, from first words to N1. Tap a speech bubble to hear it.', close('manga', 'A manga in the app, where two people share a lift'), '#B0336B', 'arm'],
+  ['Stories', '34 stories that light up word by word as they’re read to you.', close('story', 'The first line of a story in the app: “This is a cat.”', 'bear'), '#7A4FB0', 'fan'],
+  ['Conversations', '208 chats with the people in town. Listen, answer, and say your part out loud.', close('talk', 'Mike meeting someone new in the park'), '#B8540F', 'flag'],
+  ['Ekimae Radio', '37 shows from the station’s own studio, with jokes, dedications and train news.', close('radio', 'Two animal hosts on air in a radio studio'), '#A3271F', 'dish'],
+  ['The town paper', '77 articles about Ekimae and the people who live there. Tap any word you don’t know.', close('news', 'An article in the town paper about a new bakery'), '#3D4FB5', 'fan'],
+  ['Games', 'Catch falling kana, sort colors, or couple words into a sentence. It all counts as practice.', close('games', 'The list of games in the app', 'tanuki'), '#00776A', 'arm'],
+  ['Writing', 'Draw kana and kanji stroke by stroke, with a gentle nudge when one goes the wrong way.', close('write', 'Writing practice in the app', 'shiba'), '#1C67A6', 'fan'],
+  ['Practice tests', 'Try questions laid out like the JLPT, from N5 to N1. Anything you miss comes back in your reviews.', close('tests', 'The list of tests in the app', 'penguin'), '#7A4FB0', 'flag'],
+  ['Riding along', 'Buy a ticket, find your platform, and give up your seat to a rabbit. All in Japanese.', pic('A rabbit sitting on a train while the town goes by outside', A.scene('train-in', { who: 'rabbit' })), '#1B7F4B', 'arm'],
 ];
 
 // The friends waiting at the crossing. Penda and Ponkotsu poke fun at famous card mascots, so they never name one, or a card.
@@ -108,7 +115,7 @@ ${FRIENDS.map(f => `<template id="bio-${f.id}"><div class="bio-art">${f.art}</di
   ${sign(3)}
   <h2 id="t3">Take the scenic route</h2>
   <p class="lead">Between lessons, get off anywhere that looks fun. Everything you do there counts.</p>
-  <div class="consist" tabindex="0" role="region" aria-label="Things to do between lessons. Scrolls sideways."><ul class="couple">${CARS.map(([t, d, art]) => `<li class="coach"><div class="view">${art}</div><h3>${t}</h3><p>${d}</p><span class="bogie" aria-hidden="true"><i></i><i></i><i></i><i></i></span></li>`).join('')}</ul></div>
+  <div class="consist" tabindex="0" role="region" aria-label="Things to do between lessons. Scrolls sideways."><ul class="couple"><li class="engine" aria-hidden="true">${A.engine}<span class="carno" lang="ja">各駅停車</span>${BOGIE}</li>${CARS.map(([t, d, art, color, roof], i) => `<li class="coach" style="--livery:${color}">${A.roof(roof)}<div class="view">${art}</div><div class="inside"><h3>${t}</h3><p>${d}</p></div><span class="carno" lang="ja" aria-hidden="true">${i + 1}号車</span>${BOGIE}</li>`).join('')}<li class="caboose" aria-hidden="true">${A.tail}</li></ul></div>
   <p class="carcount" aria-hidden="true"><span>Car <b>1</b> of ${CARS.length}</span><i></i></p>
   </div></div>
 </section>
