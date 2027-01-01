@@ -23,6 +23,14 @@ const CARS = [
   ['Riding along', 'Buy a ticket, find your platform, and give up your seat to a rabbit. All in Japanese.', pic('A rabbit sitting on a train while the town goes by outside', A.scene('train-in', { who: 'rabbit' }))],
 ];
 
+// The friends waiting at the crossing. The station staff say what they say in the app.
+const FRIENDS = [
+  { id: 'ponkotsu', en: 'Ponkotsu No. 3', jp: 'ポンコツ3号', art: A.mascot('ponkotsu'), about: 'A ticket robot that somebody built at home. Tickets come out of its mouth, and the beep is usually the wrong one. Its name means “heap of junk”, and it’s very proud of it.', says: `${rb('私', 'わたし')}は${rb('新', 'あたら')}しいロボットです。${rb('昭和', 'しょうわ')}からいます。`, means: 'I’m a brand-new robot. I’ve been here since the Shōwa era.', job: 'Checking tickets, more or less', loves: 'A beep that comes out right' },
+  { id: 'mimi', en: 'Mimi', jp: 'ミミ', art: A.friend('rabbit'), about: 'Mimi works at the post office, the pharmacy and the station shop, sometimes on the same day. The name sounds just like 耳 (mimi), the word for “ear”.'.replace('耳', ja('耳')), says: `${rb('電車', 'でんしゃ')}の${rb('音', 'おと')}が${rb('大好', 'だいす')}きです。`, means: 'I love the sound of trains.', job: 'Whoever needs a hand today', loves: 'Hearing the train before anyone else' },
+  { id: 'penda', en: 'Section Chief Penda', jp: 'ペン田 係長', art: A.mascot('penda'), about: 'A tired office worker who happens to be a penguin. Penda doesn’t do tickets or cards, only paperwork, and is never seen without a coffee.', says: `ペン${rb('田', 'だ')}です。${rb('飛', 'と')}べませんが、${rb('電車', 'でんしゃ')}は${rb('速', 'はや')}いですよ。`, means: 'I’m Penda. I can’t fly, but the trains are fast.', job: 'Section chief, back office', loves: 'Coffee, and going home on time' },
+  { id: 'kumada', en: 'Kumada', jp: 'くまだ 部長', art: A.friend('bear'), about: 'Your boss in the office side quests. Kumada looks serious, but is kind to anyone who phones ahead when they’re running late. Kuma means “bear”.', says: `はちみつは、${rb('仕事', 'しごと')}のあとで${rb('食', 'た')}べます。`, means: 'I eat my honey after work.', job: 'Department manager', loves: 'Honey, and a good nap in winter' },
+  { id: 'maimai', en: 'Maimai', jp: 'マイマイ', art: A.mascot('maimai'), about: 'A snail who’s devoted to express trains and wears the word 急行 (kyūkō, “express”) with pride. Maimai is always in a hurry. It just doesn’t show.'.replace('急行', ja('急行')), says: `${rb('急', 'いそ')}いで${rb('来', 'き')}ました。${rb('三日', 'みっか')}かかりました。`, means: 'I came in a hurry. It took three days.', job: 'The express train’s biggest fan', loves: 'Skipping stations' },
+];
 export function page({ facts, release, docs, origin }) {
   const c = facts.counts, n = x => x.toLocaleString('en-US'), guide = (f, t) => `<li><a href="${docs}/${f}">${t}</a></li>`;
   const get = release ? `<a class="btn big" href="${release.url}">Download ${release.name}</a>` : `<a class="btn big" href="${GH}">Follow along on GitHub</a>`;
@@ -90,7 +98,9 @@ ${sides}
     <div class="fade"><h3>Help steps back as you improve</h3><p class="sample" id="sample" data-step="0" lang="ja">${rb('電車', 'でんしゃ')}で${rb('学校', 'がっこう')}へ${rb('行', 'い')}きます。</p><p id="sample-en">I go to school by train.</p><label class="js"><span>New to me</span><input type="range" min="0" max="3" value="0" id="fade" aria-label="How well you know these words" aria-valuetext="New: readings and English shown"><span>I know it</span></label></div></div>
 </section>
 
-<div class="crossing" data-ride aria-hidden="true">${A.town}${A.signal('l')}<div class="track">${A.rails}<div class="slot">${A.train('ride')}</div></div>${A.signal('r')}<div class="barrier l"></div><div class="barrier r"></div><div class="road">${A.mascot('ponkotsu')}${A.friend('rabbit')}${A.mascot('penda')}${A.friend('bear')}${A.mascot('maimai')}</div></div>
+<div class="crossing" data-ride><div aria-hidden="true">${A.town}${A.signal('l')}<div class="track">${A.rails}<div class="slot">${A.train('ride')}</div></div>${A.signal('r')}<div class="barrier l"></div></div><p class="hello js" id="hello">Pick a friend to say hello</p><div class="road" role="group" aria-labelledby="hello">${FRIENDS.map(f => `<button type="button" aria-haspopup="dialog" aria-label="Meet ${f.en}" data-bio="${f.id}">${f.art}</button>`).join('')}</div></div>
+<dialog class="bio" id="bio" aria-labelledby="bio-name"><button class="bio-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="bio-body"></div><p class="bio-acts"><button class="btn small" id="bio-next" type="button">Meet the next one</button></p></dialog>
+${FRIENDS.map(f => `<template id="bio-${f.id}"><div class="bio-art">${f.art}</div><div class="bio-words"><h2 id="bio-name" tabindex="-1">${f.en}<span lang="ja">${f.jp}</span></h2><p>${f.about}</p><blockquote><p lang="ja">${f.says}</p><p>“${f.means}”</p></blockquote><dl><div><dt>Job</dt><dd>${f.job}</dd></div><div><dt>Loves</dt><dd>${f.loves}</dd></div></dl></div></template>`).join('\n')}
 
 <section class="band sakura" id="yorimichi" data-stop aria-labelledby="t3">
   <div class="scenic"><div class="scenic-in">

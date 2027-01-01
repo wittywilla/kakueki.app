@@ -71,6 +71,14 @@ const LINES = [['にゃあ！', 'Meow!', 'love'], ['日本語、楽しいよ。'
 function talk([a, b, m]) { $('#mike-says').replaceChildren(jp(a), el('small', {}, b)); mood($('#mike-mood'), 'm-' + m); }
 $('#mike').onclick = () => { talk(LINES[line = (line + 1) % LINES.length]); };
 
+// The friends at the crossing. Each one opens a short bio, and closing it goes back to whoever was picked.
+const bio = $('#bio'), friends = $$('[data-bio]'); let met = 0;
+const meet = i => { met = i; mood($('#bio-body'), 'bio-' + friends[i].dataset.bio); bio.scrollTop = 0; $('#bio-next').textContent = friends[(i + 1) % friends.length].getAttribute('aria-label'); play('good'); if (!bio.open) bio.showModal(); $('#bio-name').focus({ preventScroll: true }); };
+friends.forEach((b, i) => { b.onclick = () => meet(i); });
+$('#bio-next').onclick = () => meet((met + 1) % friends.length); $('.bio-x').onclick = () => bio.close();
+bio.addEventListener('click', e => { if (e.target !== bio) return; const b = bio.getBoundingClientRect(); if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) bio.close(); });
+bio.addEventListener('close', () => friends[met].focus({ preventScroll: true }));
+
 // Three questions
 const QS = [
   { say: 'What does this mean?', word: 'ねこ', read: 'neko', opts: ['Fish', 'Cat', 'Rain'], right: 1, note: 'ねこ is “cat”. Mike is one, so that’s a useful word to have.' },
