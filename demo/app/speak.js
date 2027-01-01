@@ -58,13 +58,15 @@ async function compareWith(l) {
 let ctx = null; const audio = () => (ctx ??= new AudioContext());
 // Records until the speaker stops. It waits for a voice, then for a second of quiet.
 async function hear({ secs, level, ended }) {
-  const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: true, autoGainControl: true } }), c = audio(); c.resume().catch(() => {});
+  const c = audio(); c.resume().catch(() => {}); // straight from the press: Safari won't wake it once the question about the microphone has been answered
+  const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: true, autoGainControl: true } }); if (c.state !== 'running') c.resume().catch(() => {});
   const src = c.createMediaStreamSource(stream), an = c.createAnalyser(), buf = new Float32Array(an.fftSize = 1024), rec = new MediaRecorder(stream), bits = [], t0 = performance.now(); let floor = -70, talked = 0, last = 0, timer = 0, dropped = false; src.connect(an);
   const stop = drop => { dropped ||= !!drop; clearInterval(timer); if (rec.state === 'recording') rec.stop(); };
   rec.ondataavailable = e => bits.push(e.data);
   rec.onstop = () => { clearInterval(timer); stream.getTracks().forEach(t => t.stop()); src.disconnect(); if (!dropped) ended(new Blob(bits, { type: rec.mimeType })); };
   stream.getTracks()[0].onended = () => stop(); rec.start();
   const quiet = []; timer = setInterval(() => {
+    if (c.state !== 'running') { if (performance.now() - t0 > secs * 1000) stop(); return; } // no meter, so it records to the end and is graded from that
     an.getFloatTimeDomainData(buf); let s = 0; for (const x of buf) s += x * x; const db = 10 * Math.log10(s / buf.length + 1e-10), now = performance.now() - t0; level(Math.max(0, Math.min(1, (db + 60) / 45)));
     if (now < 300) { if (now > 80) quiet.push(db); return; } if (quiet.length) { floor = Math.min(-38, Math.max(...quiet)); quiet.length = 0; } floor = Math.min(floor, db + 3);
     if (db > Math.max(floor + 9, -55)) { talked += 60; last = now; } if ((talked > 200 && now - last > 1100) || now > secs * 1000 || (talked <= 200 && now > 8000)) stop();
@@ -97,6 +99,8 @@ function offer(slot) {
 }
 const same = (a, b) => { a = [...normKana(a)]; b = [...normKana(b)]; if (!a.length || !b.length) return 0; let row = Array(b.length + 1).fill(0); for (const x of a) { let d = 0; for (let j = 1; j <= b.length; j++) { const t = row[j]; row[j] = x === b[j - 1] ? d + 1 : Math.max(row[j], row[j - 1]); d = t; } } return 2 * row[b.length] / (a.length + b.length); };
 
+// Browsers built into other apps often refuse the microphone without asking, and have no setting for it.
+const blocked = () => ['The microphone is blocked here. ', h('strong', 'If you weren\'t asked about it'), ', you\'re probably in a browser inside another app. Open this page in Safari, Chrome or Firefox instead. ', h('strong', 'If you said no'), ', allow it for this site in your browser\'s settings, then try again.'];
 // One "Say this" screen, in a lesson or a game. o: { stage, foot, alive(), next(result), rest() }.
 export function sayThis(l, { stage, foot, alive, next, rest }) {
   let stop = null, pcm = null, tries = 0, result = null, playing = null, busy = false; const ready = compareWith(l).catch(() => null), slot = h('div.hearoffer'); wake();
@@ -111,7 +115,7 @@ export function sayThis(l, { stage, foot, alive, next, rest }) {
     try {
       const s = await hear({ secs: Math.min(20, 5 + beatsOf(l.kana).length * .45), level: v => button.style.setProperty('--loud', v.toFixed(2)), ended });
       if (!alive()) return s(true); stop = s; button.classList.add('live'); button.textContent = 'Listening'; button.setAttribute('aria-label', 'Listening. Press to stop.'); msg.textContent = 'Go ahead, I\'m listening.';
-    } catch (e) { msg.textContent = e.name === 'NotAllowedError' || e.name === 'SecurityError' ? 'Your browser is blocking the microphone. Allow it for this site in your browser settings, then try again.' : e.name === 'NotFoundError' ? 'No microphone was found. Plug one in, or skip this one.' : 'The microphone couldn\'t start. Another app may be using it.'; } finally { busy = false; }
+    } catch (e) { fill(msg, e.name === 'NotAllowedError' || e.name === 'SecurityError' ? blocked() : e.name === 'NotFoundError' ? 'No microphone was found. Plug one in, or skip this one.' : 'The microphone couldn\'t start. Another app may be using it.'); } finally { busy = false; }
   }
   async function ended(blob) {
     stop = null; button.classList.remove('live'); button.textContent = 'Again'; button.removeAttribute('aria-label'); button.style.removeProperty('--loud'); if (!alive()) return; busy = true; msg.textContent = 'Comparing…';
