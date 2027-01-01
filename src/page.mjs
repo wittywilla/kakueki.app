@@ -90,7 +90,7 @@ ${sides}
     <div class="fade"><h3>Help steps back as you improve</h3><p class="sample" id="sample" data-step="0" lang="ja">${rb('電車', 'でんしゃ')}で${rb('学校', 'がっこう')}へ${rb('行', 'い')}きます。</p><p id="sample-en">I go to school by train.</p><label class="js"><span>New to me</span><input type="range" min="0" max="3" value="0" id="fade" aria-label="How well you know these words" aria-valuetext="New: readings and English shown"><span>I know it</span></label></div></div>
 </section>
 
-<div class="crossing" data-ride aria-hidden="true">${A.town}${A.signal('l')}<div class="track">${A.rails}<div class="slot">${A.train('ride')}</div></div>${A.signal('r')}<div class="barrier l"></div><div class="barrier r"></div><div class="road">${A.friend('rabbit')}${A.friend('bear')}</div></div>
+<div class="crossing" data-ride aria-hidden="true">${A.town}${A.signal('l')}<div class="track">${A.rails}<div class="slot">${A.train('ride')}</div></div>${A.signal('r')}<div class="barrier l"></div><div class="barrier r"></div><div class="road">${A.mascot('ponkotsu')}${A.friend('rabbit')}${A.mascot('penda')}${A.friend('bear')}${A.mascot('maimai')}</div></div>
 
 <section class="band sakura" id="yorimichi" data-stop aria-labelledby="t3">
   <div class="scenic"><div class="scenic-in">
