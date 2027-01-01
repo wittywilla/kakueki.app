@@ -1,4 +1,5 @@
-import { h, add, fill, go, S, $app, shuffle, pick, card, known, speak, hush, noteGame, sayBtn, jp, toast, face, setting, engine, recognise, silent } from './core.js';
+import { h, add, fill, go, S, $app, shuffle, pick, card, known, speak, hush, noteGame, sayBtn, jp, toast, face, setting, silent, engine } from './core.js';
+import { lineFor, sayThis } from './speak.js';
 import { play, summary, M, buildQ } from './learn.js';
 import { conjugate, FORMS } from './conj.js';
 import { plain } from './text.js';
@@ -143,32 +144,20 @@ function trace() {
     fill(g.stage, h('div.q', h('h1.qtitle', `Write "${k.en}"`), h('p.muted', { lang: 'ja' }, [...k.kun, ...k.on].join('、')), ink, count)); fill(g.foot, msg, buttons); draw();
   }; round();
 }
-// Share of the phrase that was recognised, in order (longest common subsequence).
-export function closeness(a, b) { a = [...normKana(a)]; b = [...normKana(b)]; if (!a.length || !b.length) return 0; let row = Array(b.length + 1).fill(0); for (const x of a) { let d = 0; for (let j = 1; j <= b.length; j++) { const t = row[j]; row[j] = x === b[j - 1] ? d + 1 : Math.max(row[j], row[j - 1]); d = t; } } return 2 * row[b.length] / (a.length + b.length); }
-function shadow() {
-  const g = arena('Echo'), ps = S.content.items.filter(i => i.kind === 'phrase'), set = shuffle(ps.filter(p => known(p.id)).length >= 6 ? ps.filter(p => known(p.id)) : ps).slice(0, 6); let n = 0, rec, url;
-  g.off(() => { try { rec?.state === 'recording' && rec.stop(); } catch {} rec?.stream.getTracks().forEach(t => t.stop()); url && URL.revokeObjectURL(url); });
-  const round = () => {
-    const p = set[n]; if (!p) { g.quit(); return summary({ title: 'Nice speaking', jpTitle: '山びこ', list: [], more: [again(shadow)], back: '#/games' }); } url && URL.revokeObjectURL(url); url = null;
-    const quiet = silent(), player = h('audio'), mine = h('button.btn', { onclick: () => url && player.play(), hidden: true }, 'Hear yourself'), msg = h('p.muted', { role: 'status' }, quiet ? 'There\'s no sound. Say one beat for each block, at your own pace.' : 'Listen, then say it with the same rhythm and melody.');
-    const beats = [...p.kana].reduce((a, c) => { if (/[ゃゅょぁぃぅぇぉャュョァィゥェォ]/.test(c) && a.length) a[a.length - 1] += c; else a.push(c); return a; }, []), rhythm = h('p.beats', { lang: 'ja', role: 'img', 'aria-label': `${beats.length} beats: ${beats.join(' ')}` }, beats.map(b => h('span', b)));
-    const heardBox = h('div', { 'aria-live': 'polite' }), judge = async blob => {
-      fill(heardBox, h('p.muted', 'Listening back…'));
-      try { const heard = await recognise(blob); if (!g.live || set[n] !== p) return; const s = Math.max(closeness(heard, p.phrase), closeness(heard, p.kana)); fill(heardBox, h('p.cue', { lang: 'ja' }, heard || '…'), h('p', !heard ? 'Nothing came through. Try again a little closer to the microphone.' : s > .85 ? 'ばっちり！ Every word was clear.' : s > .55 ? 'Close. Compare this with the phrase, then try once more.' : 'It heard something different. Listen slowly, then try again.')); }
-      catch (e) { fill(heardBox, h('p.muted', e.message)); }
-    };
-    const b = h('button.recbtn', { onclick: async () => {
-      if (rec?.state === 'recording') return rec.stop();
-      try { const stream = await navigator.mediaDevices.getUserMedia({ audio: true }); if (!g.live) return stream.getTracks().forEach(t => t.stop()); const bits = []; hush(); rec = new MediaRecorder(stream); rec.ondataavailable = e => bits.push(e.data); rec.onstop = () => { stream.getTracks().forEach(t => t.stop()); b.textContent = 'Record again'; b.classList.remove('live'); if (!g.live) return; url = URL.createObjectURL(new Blob(bits, { type: rec.mimeType })); player.src = url; mine.hidden = silent(); msg.textContent = silent() ? (engine().listen ? 'Recorded. Kakueki will show what it heard. Your recording stays on your own devices.' : 'Recorded. Your recording stays on your own devices.') : 'Compare the two. Your recording stays on your own devices.'; if (!silent()) player.play(); if (engine().listen) judge(new Blob(bits, { type: rec.mimeType })); }; rec.start(); b.textContent = 'Stop'; b.classList.add('live'); }
-      catch { msg.textContent = navigator.mediaDevices ? "Kakueki couldn't use the microphone. Allow it in your browser settings, then try again." : 'Recording only works on a secure address (https or localhost).'; }
-    } }, 'Record');
-    fill(g.stage, h('div.q', h('h1.qtitle', 'Say it like they do'), h('div.big.long', { lang: 'ja' }, p.phrase, p.phrase !== p.kana && h('span.reading', p.kana)), rhythm, h('p.cue', p.en), h('p.note', p.note), h('div.row', !quiet && h('button.btn', { onclick: () => speak(p.phrase) }, 'Listen'), !quiet && h('button.btn', { onclick: () => speak(p.phrase, { rate: .65 }) }, 'Slowly'), mine), b, msg, heardBox, player)); fill(g.foot, h('button.btn.main.wide', { onclick: () => { g.score(++n); round(); } }, 'Next phrase')); speak(p.phrase);
-  }; round();
+// Say this: pick a level, then say six things aloud.
+function talkGame(level) {
+  const g = arena('Say this'), at = typeof level === 'string' ? level : setting('level'), names = [['KANA', 'Kana'], ['N5', 'N5'], ['N4', 'N4'], ['N3', 'N3'], ['N2', 'N2'], ['N1', 'N1'], ['TK', 'Tokyo speech']], of = l => S.content.items.filter(i => l === 'KANA' ? i.kind === 'vocab' && i.level === 'N5' && i.kana.length < 6 : l === 'TK' ? i.kind === 'phrase' : ['vocab', 'grammar'].includes(i.kind) && i.level === l);
+  const begin = l => { const seen = new Set(), all = shuffle(of(l)).sort((a, b) => !!card(b.id) - !!card(a.id)), some = k => shuffle(all.filter(i => i.kind === k).slice(0, 40)), mix = l === 'KANA' || l === 'TK' ? shuffle(all.slice(0, 60)) : [...some('vocab').slice(0, 12), ...some('grammar').slice(0, 12)], words = { N5: 4, N4: 3, N3: 2 }[l] ?? 1, set = [];
+    for (const want of l === 'KANA' || l === 'TK' ? [null] : ['vocab', 'grammar']) for (const i of mix) { const max = want === 'vocab' ? words : 6; if (set.length >= max) break; if (want && i.kind !== want) continue; const x = lineFor(i); if (x && !seen.has(x.text)) { seen.add(x.text); set.push(x); } }
+    let n = 0, clear = 0, cur = null; const over = () => { g.quit(); summary({ title: clear ? `${clear} of ${set.length} loud and clear` : 'Nice speaking', jpTitle: '山びこ', list: [], more: [again(() => talkGame(l)), h('button.btn.wide', { onclick: () => talkGame(null) }, 'Choose another level')], back: '#/games' }); };
+    const round = () => { if (!set[n]) return over(); cur = sayThis(set[n], { stage: g.stage, foot: g.foot, alive: () => g.live, next: r => { if (r === 'clear') g.score(++clear); n++; round(); }, rest: over }); }; g.off(() => cur?.()); round(); };
+  if (typeof level === 'string') return begin(level);
+  fill(g.stage, h('div.q', h('h1.qtitle', 'Say this'), h('p.muted', navigator.mediaDevices ? 'Say each one aloud, and Kakueki tells you how clear it was. Choose a level.' : 'This needs a microphone and a secure address (https or localhost).'), !engine().voices.length && h('p.muted', 'This needs Kakueki\'s voice, and it isn\'t on this server yet. Its owner can add it in Settings.'), h('div.opts.grid', names.filter(([id]) => of(id).some(i => lineFor(i))).map(([id, t]) => h('button.opt', { disabled: !engine().voices.length || !navigator.mediaDevices, 'aria-current': id === at ? 'true' : null, onclick: () => begin(id) }, h('span', t))))));
 }
 export const GAMES = [
   ['colours', 'Colour trains', '色', 'Catch the train in the colour you hear', colourTrains, 'Start here'], ['particles', 'Switch the track', 'は', 'Set the points to the right particle', particles, 'Start here'], ['couple', 'Couple the cars', '連', 'Link words into a sentence', couple, 'Start here'],
   ['rush', 'Kana rush', 'あ', 'As many kana as you can', kanaRush, 'Start here'], ['transfer', 'Transfer', '換', 'Match words to meanings', transfer, 'Words'], ['workshop', 'Verb workshop', '工', 'Build verb and adjective forms', workshop, 'Words'], ['brush', 'Writing practice', '筆', 'Kana and kanji, stroke by stroke', () => go('#/write'), 'Start here'],
-  ['departures', 'Departures', '発', 'Catch times, platforms and prices', departures, 'Sound natural'], ['pitch', 'Pitch check', '高', 'Pick out the melody of Tokyo speech', pitch, 'Sound natural'], ['echo', 'Echo', '声', 'Record yourself and compare', shadow, 'Sound natural'], ['situations', 'Tokyo situations', '街', 'Pick what a local would say', situations, 'Sound natural'],
+  ['departures', 'Departures', '発', 'Catch times, platforms and prices', departures, 'Sound natural'], ['pitch', 'Pitch check', '高', 'Pick out the melody of Tokyo speech', pitch, 'Sound natural'], ['echo', 'Say this', '声', 'Speak, and hear how clear you were', () => talkGame(), 'Sound natural'], ['situations', 'Tokyo situations', '街', 'Pick what a local would say', situations, 'Sound natural'],
 ];
 export function gamesPage(page) {
   const groups = [...new Set(GAMES.map(g => g[5]))];

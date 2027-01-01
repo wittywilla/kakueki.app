@@ -37,7 +37,7 @@ export const LINES = {
   EK: { name: 'Ekimae', jp: '駅前', about: 'Daily life around the station' }, TK: { name: 'Tokyo Line', jp: '東京線', about: 'How people really talk' },
 };
 export const S = { user: null, settings: {}, cards: new Map(), items: new Map(), content: null, data: null, byWord: new Map() };
-export const setting = k => S.settings[k] ?? { furigana: 'smart', romaji: false, goal: 10, retention: 0.9, level: 'N5', voice: '', rate: 0.9, kanjiKana: false, theme: 'auto', follow: 'fade', typing: 'advanced', course: 1, courseAsked: 0 }[k];
+export const setting = k => S.settings[k] ?? { furigana: 'smart', romaji: false, goal: 10, retention: 0.9, level: 'N5', voice: '', rate: 0.9, kanjiKana: false, theme: 'auto', follow: 'fade', typing: 'advanced', speaking: 'on', course: 1, courseAsked: 0 }[k];
 export const cardKey = (item, skill) => item + '\n' + skill;
 export const card = (item, skill = 'recognise') => S.cards.get(cardKey(item, skill));
 export const known = id => { const c = card(id); return !!c && c.rating > 1; };
@@ -158,7 +158,7 @@ function follow(el, mode) {
   return me;
 }
 export async function speak(text, opt = {}) {
-  reading?.end(); if (muted()) return false;
+  reading?.end(); if (muted() && !opt.asked) return false;
   const me = opt.el && opt.mode && opt.mode !== 'off' ? (reading = follow(opt.el, opt.mode)) : null;
   try { return await speakNow(text, { ...opt, me }); } finally { me?.end(); }
 }
@@ -169,11 +169,15 @@ async function speakNow(text, opt) {
   tell(navigator.onLine ? 'This line can\'t be read aloud yet.' : 'You\'re offline. Only lines you\'ve heard before can be read aloud.'); return false;
 }
 export const hush = () => { reading?.end(); stopPlayer?.(false); };
-// Turns any browser recording into the 16 kHz mono WAV that the recogniser expects.
+// The recording of one line, for comparing with what someone says.
+export async function lineAudio(text) { const v = vox.voices.find(x => x.recorded) || vox.voices[0], r = await fetch(lineAt(new URLSearchParams({ text, voice: v.id }))); if (!r.ok) throw new Error('No recording'); return r.blob(); }
+// Any sound file or browser recording as plain 16 kHz mono numbers.
+export async function toPcm(blob) {
+  const b = await new OfflineAudioContext(1, 1, 16000).decodeAudioData(await blob.arrayBuffer()), out = new Float32Array(b.length); for (let c = 0; c < b.numberOfChannels; c++) b.getChannelData(c).forEach((x, i) => { out[i] += x / b.numberOfChannels; }); return out;
+}
+// The WAV that the speech server expects.
 export async function toWav(blob) {
-  const ctx = new AudioContext(), src = await ctx.decodeAudioData(await blob.arrayBuffer()); ctx.close();
-  const off = new OfflineAudioContext(1, Math.ceil(src.duration * 16000), 16000), node = off.createBufferSource(); node.buffer = src; node.connect(off.destination); node.start();
-  const pcm = (await off.startRendering()).getChannelData(0), v = new DataView(new ArrayBuffer(44 + pcm.length * 2)), str = (o, s) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  const pcm = await toPcm(blob), v = new DataView(new ArrayBuffer(44 + pcm.length * 2)), str = (o, s) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
   str(0, 'RIFF'); v.setUint32(4, 36 + pcm.length * 2, true); str(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, 16000, true); v.setUint32(28, 32000, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); str(36, 'data'); v.setUint32(40, pcm.length * 2, true);
   pcm.forEach((x, i) => v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, x)) * 32767, true)); return new Blob([v], { type: 'audio/wav' });
 }
