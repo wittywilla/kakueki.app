@@ -13,6 +13,7 @@ Like the app, this site is built with heavy use of AI: most of its code, words a
 | | |
 |---|---|
 | `src/` | The pages, pictures, styles, animations and sounds made in code |
+| `src/downloads.mjs` | The Download page's list. It's made from the newest release's files, so new ones appear by themselves |
 | `demo/` | The demo: the real app with a small part of the course, running entirely in the browser |
 | `sounds/` | Train sounds from a public-domain recording |
 | `tools/listening.mjs` | Cuts the app's speech model into pieces for the demo, in `demo/listening/` |

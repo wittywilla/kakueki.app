@@ -2,7 +2,7 @@
 import { voiceKey } from '../demo/voice-key.js';
 import { nextStopText } from '../demo/app/announce.js';
 import * as A from './art.mjs';
-import { shelf } from './downloads.mjs';
+import { platforms, shelf } from './downloads.mjs';
 // Scenery for very wide screens: a park in blossom either side of the page. There's no train here, so nothing competes with the one in the middle.
 const side = (cls, who) => `<div class="side ${cls}" aria-hidden="true">${cls === 'l' ? '<i class="sun"></i>' : ''}${A.cloud('c1')}${A.cloud('c2')}${A.hills}${A.town}<div class="lawn"></div>${A.blossom}${A.blossom}<div class="late">${A.stars}</div>${A.lantern}${A.lantern}${A.picnic(...who)}${'<i class="petal"></i>'.repeat(6)}</div>`;
 const sides = side('l', ['rabbit', 'penguin']) + side('r', ['shiba', 'bear', 'tanuki']);
@@ -42,7 +42,7 @@ const FRIENDS = [
 ];
 export function page({ facts, release, docs, origin }) {
   const c = facts.counts, n = x => x.toLocaleString('en-US'), guide = (f, t) => `<li><a href="${docs}/${f}">${t}</a></li>`;
-  const get = release ? `<a class="btn big" href="${release.url}">Download ${release.name}</a>` : `<a class="btn big" href="${GH}">Follow along on GitHub</a>`;
+  const get = release ? `<a class="btn big" href="/download/">Download Kakueki</a>` : `<a class="btn big" href="${GH}">Follow along on GitHub</a>`;
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -64,7 +64,7 @@ ${sides}
 <header class="top">
   <a class="logo" href="#hajime" aria-label="Kakueki, back to the top"><img src="/favicon.svg" width="40" height="40" alt=""><span class="names"><b lang="ja">各駅</b><span>Kakueki</span></span></a>
   <nav class="stops" aria-label="Stops on this page">${STOPS.slice(1).map(([id, jp, , en]) => `<a href="#${id}" data-say="${voiceKey(nextStopText(jp))}">${en}</a>`).join('')}</nav>
-  <div class="tools"><button id="motion" class="tool js" type="button" aria-pressed="false" aria-label="Pause animations"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8.500 5.500v13M15.500 5.500v13"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg></button><button id="sound" class="tool js" type="button" aria-pressed="false" aria-label="Train sounds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 9.500v5h3.500L11.500 18.500v-13L7 9.500z"/><path class="i-on" d="M15 9a4.200 4.200 0 0 1 0 6M17.500 6.500a8 8 0 0 1 0 11"/><path class="i-off" d="M15.500 9.500l5 5M20.500 9.500l-5 5"/></svg></button><a class="tool words" href="/open/">Open mine</a><a class="btn small" href="/demo/" data-doors>Demo</a></div>
+  <div class="tools"><button id="motion" class="tool js" type="button" aria-pressed="false" aria-label="Pause animations"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8.500 5.500v13M15.500 5.500v13"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg></button><button id="sound" class="tool js" type="button" aria-pressed="false" aria-label="Train sounds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 9.500v5h3.500L11.500 18.500v-13L7 9.500z"/><path class="i-on" d="M15 9a4.200 4.200 0 0 1 0 6M17.500 6.500a8 8 0 0 1 0 11"/><path class="i-off" d="M15.500 9.500l5 5M20.500 9.500l-5 5"/></svg></button><a class="tool words" href="/open/">Open mine</a>${release ? '<a class="btn small pale get" href="/download/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.500l5 5 5-5M5 20h14"/></svg><span>Download</span></a>' : ''}<a class="btn small" href="/demo/" data-doors>Demo</a></div>
   <nav class="line" aria-label="Where you are on this page"><i aria-hidden="true"></i>${STOPS.map(([id, jp, , en], i) => `<a href="#${id}" style="left:${(i / (STOPS.length - 1) * 100).toFixed(2)}%" aria-label="${en}"${i ? ` data-say="${voiceKey(nextStopText(jp))}"` : ''}><b></b><span aria-hidden="true">${en}</span></a>`).join('')}<span class="line-train" aria-hidden="true">${A.tiny}</span></nav>
 </header>
 <main id="main" tabindex="-1">
@@ -73,7 +73,7 @@ ${sides}
   <div class="sun" aria-hidden="true"></div>${A.cloud('c1')}${A.cloud('c2')}${A.cloud('c3')}
   <div class="hero-text"><h1 id="t0">Learn Japanese, one stop at a time</h1>
   <p>Hop on a friendly local train from your first ${ja('あ')} all the way to N1. It’s open source and actually free: no subscription, no ads, nothing locked.</p>
-  <p class="acts"><a class="btn big" href="/demo/" data-doors>Play the demo</a><a class="btn big pale" href="#shuuten">Get the app</a></p><p class="hero-give"><a href="https://github.com/sponsors/wittywilla"><span aria-hidden="true">♥ </span>Support Kakueki</a></p></div>
+  <p class="acts"><a class="btn big" href="/demo/" data-doors>Play the demo</a><a class="btn big pale" href="${release ? '/download/' : '#shuuten'}">Get the app</a></p><p class="hero-give"><a href="https://github.com/sponsors/wittywilla"><span aria-hidden="true">♥ </span>Support Kakueki</a></p></div>
   <div class="stage">${A.hills}${A.town}
     <div class="track">${A.rails}<div class="slot" id="hero-train">${A.train('arrive')}</div></div>
     <div class="platform"><button class="btn toot js" id="toot" type="button">Send the train off</button>
@@ -150,7 +150,7 @@ ${FRIENDS.map(f => `<template id="bio-${f.id}"><div class="bio-art">${f.art}</di
     <p class="lead">${release ? 'This is an early test version, so keep backups and tell us what breaks.' : 'The first test version is almost ready. The demo is open now, and the download will appear here.'}</p>
     <p class="acts">${get}<a class="btn big pale" href="/demo/" data-doors>Play the demo</a></p>
     ${shelf(release?.files || [])}
-    <div class="fare"><div class="fare-yen"><span>${ja('きっぷ')} Ticket</span><b>¥0</b><span>All stops, N5 to N1</span></div><div><h3>Free. Actually free.</h3><p>Every lesson, story, game and test is included for everyone. There’s no paid version, and no feature sits behind a subscription.</p><p>If you ever see something to buy in one of our apps, it’s only an optional way to support the developers. It won’t unlock anything.</p></div></div>
+    ${FARE}
     <div class="give"><h3>Keep the train running</h3><p>If you’d like to help pay for Kakueki’s development, you can give once or support it monthly. It’s completely optional.</p><p class="acts"><a class="btn give-btn" href="https://github.com/sponsors/wittywilla?frequency=one-time"><span aria-hidden="true">♥ </span>Give once</a><a class="btn give-btn" href="https://github.com/sponsors/wittywilla?frequency=recurring"><span aria-hidden="true">♥ </span>Support monthly</a></p></div>
     <p class="note">AI wrote the lessons, and no native speaker has checked them yet. They’re still good practice, but from N2 up, work with a tutor as well. Plenty of online platforms offer one-to-one lessons. If something sounds odd, <a href="${GH}/issues">please tell us</a>.</p>
     <div class="last"><div class="guides"><h3>Guidebooks</h3><ul>${guide('GUIDE.md', 'Using the app')}${guide('INSTALL.md', 'Setting it up')}${guide('SERVER.md', 'Running a server')}${guide('SECURITY.md', 'Accounts and security')}${guide('CONTENT.md', 'Writing lessons')}<li><a href="${GH}">Source code</a></li></ul><p class="mine"><a href="/open/">Already have a server? Open my Kakueki</a></p></div>
@@ -158,7 +158,7 @@ ${FRIENDS.map(f => `<template id="bio-${f.id}"><div class="bio-art">${f.art}</di
   </div>
 </section>
 </main>
-<footer class="foot"><section class="maker" aria-labelledby="plate-h"><p class="maker-top">${ja('製造銘板')}<span>Builder’s plate</span></p><h2 id="plate-h">Built with heavy use of AI</h2><p>AI wrote most of Kakueki’s code, lessons and stories, and drew most of its pictures. It built this website too. The Japanese voices are computer-generated too.</p></section><p>Kakueki (${ja('各駅')}) means “every station”, like the local train that stops at them all.</p><p>Code: <a href="https://mozilla.org/MPL/2.0/">MPL 2.0</a>. Lessons and art: <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <a href="/credits/">Credits</a></p><p><a href="https://github.com/sponsors/wittywilla"><span aria-hidden="true">♥ </span>Support Kakueki on GitHub Sponsors</a></p><p>Kakueki isn’t connected with the JLPT’s organizers or any railway. This site sets no cookies and tracks nobody.</p></footer>
+<footer class="foot"><section class="maker" aria-labelledby="plate-h"><p class="maker-top">${ja('製造銘板')}<span>Builder’s plate</span></p><h2 id="plate-h">Built with heavy use of AI</h2><p>AI wrote most of Kakueki’s code, lessons and stories, and drew most of its pictures. It built this website too. The Japanese voices are computer-generated too.</p></section><p>Kakueki (${ja('各駅')}) means “every station”, like the local train that stops at them all.</p><p>Code: <a href="https://mozilla.org/MPL/2.0/">MPL 2.0</a>. Lessons and art: <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <a href="/credits/">Credits</a></p>${release ? '<p><a href="/download/">Download Kakueki</a></p>' : ''}<p><a href="https://github.com/sponsors/wittywilla"><span aria-hidden="true">♥ </span>Support Kakueki on GitHub Sponsors</a></p><p>Kakueki isn’t connected with the JLPT’s organizers or any railway. This site sets no cookies and tracks nobody.</p></footer>
 ${['happy', 'cheer', 'love', 'surprised', 'proud', 'think', 'oops', 'conductor', 'wave'].map(m => `<template id="m-${m}">${A.mike(m)}</template>`).join('')}
 ${['bow', 'sakura', 'onigiri', 'phones', 'crown', 'kabuto', 'scarf', 'cap'].map(h => `<template id="h-${h}">${A.mike(h === 'cap' ? 'happy' : 'proud', h)}</template>`).join('')}
 <script type="module" src="/site.js"></script>
@@ -180,6 +180,15 @@ export const open = ({ connect }) => plain('Open my Kakueki', `<p><a href="/">�
 <p>No https yet? Add <em>this</em> page to your home screen instead. It opens the last server you visited.</p><p><button class="btn pale" id="install" type="button" hidden>Install this shortcut</button></p>
 <h2>If your server doesn’t open</h2><ul class="how"><li>Check that Kakueki is running, and that this device is on the same Wi-Fi as it.</li><li>At first, only the computer it runs on can open it. On that computer, go to <b>Settings</b>, <b>Manage this server</b>, <b>Connect</b>, and let your home network in.</li><li>Your address is in the window where you started Kakueki.</li></ul>
 <p class="hint">The address stays in this browser. It’s never sent to kakueki.app.</p>`, '<link rel="manifest" href="/open/app.webmanifest"><script src="/early.js"></script><script type="module" src="/open.js"></script>');
+const FARE = `<div class="fare"><div class="fare-yen"><span>${ja('きっぷ')} Ticket</span><b>¥0</b><span>All stops, N5 to N1</span></div><div><h3>Free. Actually free.</h3><p>Every lesson, story, game and test is included for everyone. There’s no paid version, and no feature sits behind a subscription.</p><p>If you ever see something to buy in one of our apps, it’s only an optional way to support the developers. It won’t unlock anything.</p></div></div>`;
+export const download = ({ release, docs }) => { const p = platforms(release, docs, GH); return plain('Download Kakueki', `<p><a href="/">‹ Back to kakueki.app</a></p>
+<div class="kiosk dl-kiosk"><div class="kiosk-head"><div class="kiosk-mike" aria-hidden="true">${A.mike('wave')}</div><div><h1>Download Kakueki</h1><p class="lead">Pick your device, and hop on. It’s free, with everything unlocked.</p><p class="dl-ver">Version ${release.name.replace(/^v/, '')}${release.date ? `, ${release.date}` : ''}. Early test version, so keep backups.</p></div></div>
+<section id="yours" class="dl-yours" aria-labelledby="yours-h" hidden><h2 id="yours-h">For this device</h2><div class="dl-slot"></div><p class="dl-tip"></p><p class="dl-lite" hidden>Already have a Kakueki server? <b>Kakueki Lite</b> is a smaller download. It’s in the list below.</p><p><a class="dl-help" href="#mac">How to open it the first time</a></p></section></div>
+<nav class="dl-nav" aria-label="Devices">${p.nav}</nav>
+<div class="dl-how"><p><b>Installer</b> Best for most people.</p><p><b>Portable</b> Nothing to install. Your progress stays in a folder beside the app, so it fits on a USB stick.</p></div>
+${p.body}
+${FARE}
+<h2>Good to know</h2><ul class="how"><li>The natural voice is a separate 380 MB download. The computer apps and the server fetch it when you press <b>Get the voice</b>.</li><li>Want to look first? <a href="/demo/">Play the demo</a> in your browser.</li>${release.sums ? `<li>To check that a file arrived intact, compare it with our <a href="${release.sums.url}">list of checksums</a>.</li>` : ''}<li><a href="${release.url}">What’s new in this version</a>, and <a href="${GH}/releases">every older version</a>, are on GitHub.</li><li>Stuck? <a href="${GH}/issues">Tell us what happened</a>.</li></ul>`, `<meta name="description" content="Download Kakueki for Mac, Windows, Linux or Android. Free, with no subscription, no ads and nothing locked."><link rel="canonical" href="https://kakueki.app/download/"><script type="module" src="/download.js"></script>`); };
 const plain = (title, body, more = '') => `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title}</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/site.css">${more}</head><body class="plain">${sides}<main class="band">${body}</main></body></html>`;
 export const missing = () => plain('Wrong platform · Kakueki', `<div class="lost">${A.mike('oops')}</div><h1>Wrong platform</h1><p class="lead">There’s no page at this address. It’s easily done in a big station.</p><p class="acts"><a class="btn big" href="/">Back to the first stop</a></p>`);
 export const credits = () => plain('Credits · Kakueki', `<p><a href="/">‹ Back to kakueki.app</a></p><h1>Credits</h1>
