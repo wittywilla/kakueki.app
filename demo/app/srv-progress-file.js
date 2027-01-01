@@ -55,9 +55,9 @@ export function addProgress(mine, file, course, { moves = new Map(), now = Date.
     const rows = [...all].filter(([k, r]) => first.get(k) !== r); put[n] = rows.map(([, r]) => r); was[n] = rows.map(([k]) => first.get(k)).filter(Boolean);
     for (const x of add) up.delete(x); for (const x of [...add, ...up]) same.delete(x); left[n] = out.size; fresh[n] = add.size; better[n] = up.size; kept[n] = same.size;
   }
-  // A stop or line is only taken when nothing is chosen here yet.
-  const ok = { level: v => LEVELS.includes(v), line: v => course.stops.some(s => s.line === v), start: v => course.stops.some(s => s.id === v), ...Object.fromEntries(Object.entries(HELP).map(([k, l]) => [k, v => l.includes(v)])) }, settings = {};
-  for (const k of [...PLACE, ...Object.keys(HELP)]) if (mine.settings[k] === undefined && Object.hasOwn(file.settings, k) && ok[k](file.settings[k])) settings[k] = file.settings[k];
+  // A place on the map is only taken when nothing is chosen here yet. start is the first word or character of a stop, not the stop's own id.
+  const ok = { level: v => LEVELS.includes(v), line: v => course.stops.some(s => s.line === v), start: v => typeof v === 'string' && course.stops.some(s => s.items.includes(to(v))), ...Object.fromEntries(Object.entries(HELP).map(([k, l]) => [k, v => l.includes(v)])) }, settings = {};
+  for (const k of [...PLACE, ...Object.keys(HELP)]) if (mine.settings[k] === undefined && Object.hasOwn(file.settings, k) && ok[k](file.settings[k])) settings[k] = k === 'start' ? to(file.settings[k]) : file.settings[k];
   const before = learned(mine.cards), after = new Set([...before, ...put.cards.map(c => c.item)]), done = set => course.stops.filter(s => s.items.length && s.items.every(i => set.has(i))).length, count = o => ({ words: o.cards, writing: o.writing, stories: o.journeys + o.scenes });
   const changes = TABLES.some(n => put[n].length > 0);
   return { put, was, settings: changes ? settings : {}, marks: ['writing', 'journeys', 'scenes'].flatMap(n => put[n].map(markOf[n])),
