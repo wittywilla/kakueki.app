@@ -4,7 +4,7 @@ const SYSTEMS = [
   ['Mac', 'mac', [[/mac-apple-silicon\.dmg$/, 'Apple silicon'], [/mac-intel\.dmg$/, 'Intel'], [/mac-apple-silicon-portable\.zip$/, 'Portable, Apple silicon'], [/mac-intel-portable\.zip$/, 'Portable, Intel']]],
   ['Windows', 'windows', [[/windows-x64-setup\.exe$/, 'Installer'], [/windows-x64-portable\.exe$/, 'Portable']]],
   ['Linux', 'linux', [[/linux-x64\.deb$/, 'Ubuntu and Debian'], [/linux-x64-portable\.AppImage$/, 'Portable AppImage'], [/linux-arm64\.deb$/, 'ARM, Ubuntu and Debian'], [/linux-arm64-portable\.AppImage$/, 'ARM, portable AppImage']]],
-  ['Android', 'android', [[/android\.apk$/, 'App (.apk)']]],
+  ['Android', 'android', [[/android\.apk$/, 'App (.apk)'], [/android-test\.apk$/, 'Test app (.apk)']]],
 ];
 export function downloads(assets = []) {
   return SYSTEMS.map(([name, id, kinds]) => ({ name, id, files: kinds.map(([re, label]) => { const a = assets.find(x => re.test(x.name) && !/unsigned|debug/i.test(x.name)); return a && OK.test(a.url) ? { label, url: a.url, size: MB(a.size) } : null; }).filter(Boolean) })).filter(s => s.files.length);

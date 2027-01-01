@@ -11,6 +11,8 @@ const LINES = new Set(['KANA', 'N5', 'EK', 'TK']), LEVELS = new Set(['N5']), SKI
 rmSync(out, { recursive: true, force: true }); mkdirSync(join(out, 'strokes'), { recursive: true });
 for (const f of readdirSync(join(from, 'client'))) if (!SKIP.has(f) && !/^manga-n[1-4]\.js$/.test(f) && /\.(js|css|svg)$/.test(f)) cpSync(join(from, 'client', f), join(out, f));
 
+cpSync(join(from, 'client/fonts'), join(out, 'fonts'), { recursive: true }); // for computers with no Japanese letters
+
 // Each change must match exactly once, so a change in the app stops this rather than breaking the demo quietly.
 const edit = (f, ...pairs) => { let s = readFileSync(join(out, f), 'utf8'); for (const [a, b] of pairs) { if (s.split(a).length !== 2) throw new Error(`${f} has changed. Look at: ${a.slice(0, 70)}`); s = s.replace(a, () => b); } writeFileSync(join(out, f), s); };
 edit('app.js',

@@ -45,7 +45,7 @@ put('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap.xml\n`);
 put('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['/', '/demo/', '/open/', '/credits/'].map(u => `<url><loc>${ORIGIN}${u}</loc></url>`).join('')}</urlset>\n`);
 
 const HEADERS = {
-  'Content-Security-Policy': "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self'; manifest-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
+  'Content-Security-Policy': "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob: data:; connect-src 'self'; manifest-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
   'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer', 'Permissions-Policy': 'camera=(), microphone=(self), geolocation=(), payment=()', 'Cross-Origin-Opener-Policy': 'same-origin', 'Cross-Origin-Embedder-Policy': 'require-corp', // together, these let the demo's speech model use several processor cores
 };
 put('.htaccess', `# kakueki.app, for Hostinger (Apache or LiteSpeed). Made by build.mjs.
@@ -65,6 +65,7 @@ RedirectMatch 404 ^/package\\.json$
 <IfModule mod_mime.c>
   AddType application/manifest+json .webmanifest
   AddType image/webp .webp
+  AddType font/woff2 .woff2
   AddType image/svg+xml .svg
   AddType text/javascript .js
   AddCharset utf-8 .html .css .js .json
@@ -102,7 +103,7 @@ if (!args.has('--preview')) try { execFileSync('zip', ['-q', '-r', at('site.zip'
 console.log(`Built ${files(OUT).length} files, ${(files(OUT).reduce((a, f) => a + statSync(f).size, 0) / 1e6).toFixed(1)} MB. Download: ${release ? release.name : 'none yet'}. Guides: ${branch}.`);
 
 if (args.has('--preview')) {
-  const TYPE = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.mp3': 'audio/mpeg', '.webmanifest': 'application/manifest+json', '.xml': 'text/xml', '.txt': 'text/plain' }, port = +process.env.PORT || 4174;
+  const TYPE = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.woff2': 'font/woff2', '.png': 'image/png', '.mp3': 'audio/mpeg', '.webmanifest': 'application/manifest+json', '.xml': 'text/xml', '.txt': 'text/plain' }, port = +process.env.PORT || 4174;
   createServer((q, r) => {
     let f = join(OUT, decodeURIComponent(new URL(q.url, 'http://x').pathname));
     if (f.startsWith(OUT) && existsSync(f) && statSync(f).isDirectory()) f = join(f, 'index.html');
