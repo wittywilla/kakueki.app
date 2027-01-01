@@ -34,7 +34,7 @@ export function parseManga(src) {
     else if (line[0] === '?') { finish(); const [q, ...o] = body.split('|').map(s => s.trim()), turn = (m.asks.length + m.id.length) % o.length; m.asks.push([q, [...o.slice(turn), ...o.slice(0, turn)], (o.length - turn) % o.length]); }
     else if (line[0] === '~') { finish(); m.note = body; }
     else if (/^[^|]+?> /.test(line)) { const i = line.indexOf('> '), who = line.slice(0, i), [jp, en] = line.slice(i + 2).split('|').map(s => s.trim()); p.say.push(who === 'box' ? ['box', '', jp, en] : ['r', who, jp, en, 'talk']); }
-    else for (const part of line.split(';').reduce((a, s) => (/^\w+,/.test(s) ? a.with(-1, a.at(-1) + ';' + s) : [...a, s]), [])) {
+    else for (const part of line.split(';').reduce((a, s) => (/^\w+,/.test(s) ? [...a.slice(0, -1), a.at(-1) + ';' + s] : [...a, s]), [])) {
       const s = part.trim(); if (!s) continue;
       if (s[0] === '+' || p.props) { p.props = 1; const [n, x, y, size, ...f] = s.replace(/^\+\s*/, '').split(/\s+/); p.prop.push([n, +x, +y, +(size || 100), ...(f.includes('back') ? [{ back: 1 }] : [])]); }
       else p.who.push(figure(s));

@@ -15,7 +15,7 @@ const keep = w => { try { localStorage.setItem(key(), JSON.stringify(w)); } catc
 const state = id => waiting()[id] || S.data.writing?.[id] || { stage: 0, clean: 0, tries: 0 };
 const mastered = id => { const s = state(id); return s.stage === 3 && s.clean >= MASTERED; };
 let busy = false;
-async function sync() {
+export async function sync() {
   const w = waiting(), rows = Object.entries(w).map(([item, s]) => ({ item, ...s })); if (busy || !rows.length) return; busy = true;
   try {
     const r = await api('writing', { rows, day: dayId() }), left = waiting(); S.data.writing ??= {};
@@ -34,7 +34,7 @@ export async function writePage(page) {
   sync(); const box = h('div'), head = h('header.phero', h('div', h('h1', 'Writing practice'), h('p.muted', 'Practise as much as you like. Mike will guide your hand at first, then let you go it alone.')), mike('happy', 104));
   fill(page, h('a.backlink', { href: '#/games' }, 'Games'), head, box);
   const draw = async () => {
-    let data; try { data = await load(choice.set); } catch { return fill(box, h('p.panel', 'You need to be online the first time you practise writing. Try again once you\'re connected.')); }
+    let data; try { data = await load(choice.set); } catch { return fill(box, h('p.panel', S.user.inside ? 'The stroke order couldn\'t be opened. Close Kakueki and open it again.' : 'You need to be online the first time you practise writing. Try again once you\'re connected.')); }
     if (!data) return fill(box, h('div.panel', h('h2', 'One more thing to install'), h('p', 'To check your writing, Kakueki needs to know each character\'s stroke order. That comes from KanjiVG, which is free. The README shows you how to add it.')));
     const all = inSet(choice.set).filter(i => data.strokes[i.char]), pool = choice.which === 'mine' ? all.filter(i => card(i.id)) : all, n = all.filter(i => mastered(i.id)).length;
     fill(box, h('div.panel.form', seg('Characters', SETS.map(([v, t]) => [v, t]), 'set', draw), seg('Include', [['all', 'All of them'], ['mine', 'Only ones I\'ve learned']], 'which', draw), seg('How to answer', [['draw', 'Draw'], ['tap', 'Pick the next stroke']], 'how', draw), choice.how === 'tap' ? h('p.muted', 'No drawing needed. You\'ll learn the stroke order by picking each stroke in turn. This doesn\'t count towards writing from memory.') : seg('Help', [['fade', 'Less as I get better'], ['strict', 'None. Be strict!']], 'help', draw),

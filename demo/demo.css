@@ -6,3 +6,4 @@
 @media(min-width:900px){body:has(.tabs) #demo-bar{margin-left:112px}}@media(max-height:480px) and (min-width:560px) and (max-width:899.98px){body:has(.tabs) #demo-bar{margin-left:calc(76px + env(safe-area-inset-left))}}
 /* Choosing where to start */
 .choose{max-width:680px!important;margin-inline:auto!important;text-align:center;padding-top:14px}.choose .mike{margin:0 auto}.choose h1{margin:4px 0}.choose .lead{margin:0 0 16px}.choose .panel{padding:16px}.choose .panel p{margin:4px 0 12px}.choose h2{margin:22px 0 10px}.choose .panel h2{margin:0}.levels{display:grid;gap:10px;text-align:left}.levels .tile{width:100%;font:inherit;color:inherit;cursor:pointer}.levels .tile:disabled{opacity:.6}
+.choose .levels+.panel{margin-top:16px}

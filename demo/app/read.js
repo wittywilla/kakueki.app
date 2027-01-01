@@ -1,5 +1,5 @@
 // Shanai Bunko (stories), Tochū Gesha (side quests) and the stamp book.
-import { h, add, fill, go, S, $app, api, card, known, record, speak, hush, jp, lookup, sheet, toast, wordFace, sayBtn, pct, PARTICLES, helpAt, speedBtn, silent } from './core.js';
+import { h, add, fill, go, S, $app, api, card, known, record, speak, hush, jp, lookup, sheet, toast, unsaved, wordFace, sayBtn, pct, PARTICLES, helpAt, speedBtn, silent } from './core.js';
 import { parseTokens, plain, hasJapanese } from './text.js';
 import { questTiles, stampBook, stampPic, stampTotals } from './scenes.js';
 import { howEarned } from './stamps.js';
@@ -66,7 +66,7 @@ export function reader(id) {
     add(box, h('div.opts', bs)); fill(foot, ); reveal(box);
   }
   async function end() {
-    quit(); const first = !done(id); try { await api('journeys', { id, score: right, total: asked }); S.data = { ...S.data, ...(await api('state')) }; } catch { toast('You finished, but we couldn\'t reach the server to save it.'); }
+    quit(); const first = !done(id); try { await api('journeys', { id, score: right, total: asked }); S.data = { ...S.data, ...(await api('state')) }; } catch { unsaved(); }
     const ws = wordsIn(j), fresh = ws.filter(v => !card(v.id)), nx = j.next && S.content.journeys.find(x => x.id === j.next);
     fill($app(), h('main.page.finish', j.kind === 'quest' ? h('div.stamped', mike('cheer', 130), h('div.slam', stampPic('read', j.id))) : mike(asked && right === asked ? 'love' : 'cheer', 150), h('h1', j.kind === 'quest' ? (first ? 'New stamp!' : 'Quest cleared') : 'You read the whole thing!'), h('p.lead', asked ? `You got ${right} of ${asked} spot on.` : ''), j.kind === 'quest' && h('p', h('strong', 'How you earned it: '), howEarned('read', j.id) + '.'), h('p', `You just read ${ws.length} different Japanese words. You had already learned ${ws.filter(v => known(v.id)).length} of them.`),
       h('div.stack', nx && h('a.btn.main.wide', { href: '#/read/' + nx.id }, `Side quest: ${nx.en}`), fresh.length > 0 && h('button.btn.wide', { onclick: e => { record(fresh.slice(0, 10).map(v => ({ item: v.id, skill: 'recognise', rating: 1, source: 'story' }))); e.currentTarget.replaceWith(h('p.muted', `${Math.min(10, fresh.length)} words added to your reviews.`)); } }, `Add ${Math.min(10, fresh.length)} new words to my reviews`), h('a.btn.wide', { href: back }, 'Back to the library')))); scrollTo(0, 0);

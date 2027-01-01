@@ -1,6 +1,6 @@
 // Plays the animated side quests: a small stage, choices, blanks to fill, a basket, a till and many endings.
 import { stampArt, stampsOf, howEarned } from './stamps.js';
-import { h, fill, go, S, api, card, record, known, pick, shuffle, jp, speak, hush, sheet, sayBtn, toast, dayId, muted, lookup, helpAt } from './core.js';
+import { h, fill, go, S, api, card, record, known, pick, shuffle, jp, speak, hush, sheet, sayBtn, toast, unsaved, dayId, muted, lookup, helpAt } from './core.js';
 import { arena } from './games.js';
 import { plain, parseTokens } from './text.js';
 import { mike } from './mascot.js';
@@ -251,7 +251,7 @@ export function playQuest(id, theme) {
   async function finish(end) {
     const [title, sub, face, text] = q.endings[end], first = !seen(id)[end]; g.quit(); ambience(null); sfx('win');
     S.data.scenes = { ...S.data.scenes, [id]: { ...seen(id), [end]: (seen(id)[end] || 0) + 1 } };
-    try { const r = await api('scenes', { id, ending: end, day: dayId() }); S.data.scenes = r.scenes; S.data.wallet = r.wallet; } catch { toast('You finished, but we couldn\'t reach the server to save it.'); }
+    try { const r = await api('scenes', { id, ending: end, day: dayId() }); S.data.scenes = r.scenes; S.data.wallet = r.wallet; } catch { unsaved(); }
     const got = seen(id), fresh = [...words.values()].filter(v => !known(v.id) && !card(v.id)).slice(0, 10);
     fill(document.getElementById('app'), h('main.page.finish.ending', h('div.stamped', mike(face, 130), h('div.slam', stampPic(id, end))), h('p.kicker', first ? 'New stamp!' : 'You have this stamp already'), h('h1', { lang: 'ja' }, title), h('p.lead', sub), h('p', h('strong', 'How you earned it: '), howEarned(id, end) + '.'), h('p', text), asked > 0 && h('p.muted', `You got ${right} of ${asked} spot on.`),
       h('div.stack', h('button.btn.main.wide', { onclick: () => playQuest(id, theme) }, 'Go again'), fresh.length > 0 && h('button.btn.wide', { onclick: e => { record(fresh.map(v => ({ item: v.id, skill: 'recognise', rating: 1, source: 'story' }))); e.currentTarget.replaceWith(h('p.muted', `${fresh.length} words added to your reviews.`)); } }, `Add ${fresh.length} new word${fresh.length === 1 ? '' : 's'} to my reviews`), h('a.btn.wide', { href: '#/library/quests' }, 'Back to side quests')),

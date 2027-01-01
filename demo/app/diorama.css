@@ -5,7 +5,7 @@ position:relative;overflow:hidden;background:linear-gradient(var(--sky1),var(--s
 .dio[data-time=night],:root[data-theme=dark] .dio{--sky1:#17284B;--sky2:#3C5386;--orb:#F6EFD0;--cloud:#4A5C90;--far:#4B6397;--snow:#C9D6F2;--hill:#2F4B5E;--near:#223B49;--sand:#3A4660;--sea:#2B4A7A;--pink:#A9688A;--leaf:#2F6A60;--pine:#245548;--trunk:#5A4650;--w1:#565B90;--w2:#4B5184;--r1:#8C5878;--r2:#4F6FA8;--r3:#6F5AA0;--win:#FFDF8E;--t1:#34406F;--pole:#6E7699;--red:#B5566A;--door:#6B5560;--platc:#3B3F6B;--plate:#2F3359;--bed:#3E4068;--glass:#FFDF8E}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .dio{--sky1:#17284B;--sky2:#3C5386;--orb:#F6EFD0;--cloud:#4A5C90;--far:#4B6397;--snow:#C9D6F2;--hill:#2F4B5E;--near:#223B49;--sand:#3A4660;--sea:#2B4A7A;--pink:#A9688A;--leaf:#2F6A60;--pine:#245548;--trunk:#5A4650;--w1:#565B90;--w2:#4B5184;--r1:#8C5878;--r2:#4F6FA8;--r3:#6F5AA0;--win:#FFDF8E;--t1:#34406F;--pole:#6E7699;--red:#B5566A;--door:#6B5560;--platc:#3B3F6B;--plate:#2F3359;--bed:#3E4068;--glass:#FFDF8E}}
 .dio-far,.dio-near{position:absolute;left:0;bottom:var(--ground,0px);height:var(--land,120px);width:auto;max-width:none;display:block;pointer-events:none}
-.dio-orb{position:absolute;top:14%;right:16%;width:28px;height:28px;border-radius:50%;background:var(--orb);box-shadow:0 0 0 9px color-mix(in srgb,var(--orb) 26%,transparent)}
+.dio-orb{position:absolute;top:14%;right:16%;width:28px;height:28px;border-radius:50%;background:var(--orb);box-shadow:0 0 0 9px #FFD87342;box-shadow:0 0 0 9px color-mix(in srgb,var(--orb) 26%,transparent)}
 .dio-clouds{position:absolute;inset:0 0 auto;width:100%;height:min(110px,72%);fill:var(--cloud);opacity:.92;pointer-events:none}
 .dio-drift{animation:dio-drift 70s ease-in-out infinite alternate}@keyframes dio-drift{from{transform:translateX(-36px)}to{transform:translateX(36px)}}
 .dio.asleep *{animation-play-state:paused!important}
@@ -15,18 +15,19 @@ position:relative;overflow:hidden;background:linear-gradient(var(--sky1),var(--s
 .dio-pal{display:block;flex:none}.dio-pal svg{display:block;width:100%;height:auto;overflow:visible}
 
 /* the map: Mike on the platform, and the train waiting behind him */
-.dio-home{--ground:34px;--land:118px;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;padding:12px 12px 0;min-height:204px;border-radius:var(--r);border:2px solid var(--edge);box-shadow:0 3px 0 var(--edge);container-type:inline-size}
+/* iOS 17.0 stretches rows left to themselves far past the picture, and Mike and the train go with them. */
+.dio-home{--ground:34px;--land:118px;display:grid;grid-template:1fr auto/auto minmax(0,1fr);align-content:flex-start;align-items:end;padding:12px 12px 0;min-height:204px;border-radius:var(--r);border:2px solid var(--edge);box-shadow:0 3px 0 var(--edge);container-type:inline-size}
 .dio-home>.cat{grid-area:1/1/3/2;position:relative;z-index:2;margin-bottom:5px;border:0;background:none;padding:0;border-radius:40px}
-.dio-home>.bubble{grid-area:1/2;position:relative;z-index:2;align-self:start;justify-self:start;margin:0 0 10px 8px;max-width:100%}
+.dio-home>.bubble{grid-area:1/2;position:relative;z-index:2;align-self:flex-start;justify-self:start;margin:0 0 10px 8px;max-width:100%}
 .dio-home>.bubble::before{top:auto;bottom:12px;translate:0}
 .bubble .tapin{margin:8px 0 2px;width:100%}@media(min-width:360px){.dio-home .tapin{padding-inline:10px;gap:7px;white-space:nowrap}}.bubble>.muted{display:block;margin:4px 0 0;font-size:.9rem}
 .dio-train{grid-area:2/1/3/3;justify-self:end;position:relative;border:0;background:none;padding:0;margin:0 -2px calc(var(--ground) - 6px) 0;cursor:pointer;border-radius:14px}
-.dio-train span{display:block}.dio-train .two{display:none}.dio-train .cattrain{height:min(62px,(100cqw - 120px)/4);max-width:none} /* the train is four times as long as it's tall, and stays clear of Mike's paw */
-@container (min-width:560px){.dio-train .one{display:none}.dio-train .two{display:block}}
+.dio-train span{display:block}.dio-train .two{display:none}.dio-train .cattrain{height:min(62px,(100*var(--cqw,1cqw) - 120px)/4);max-width:none} /* the train is four times as long as it's tall, and stays clear of Mike's paw */
+@container (min-width:560px){.dio-train .one{display:none}.dio-train .two{display:block}}[data-wide] .dio-train .one{display:none}[data-wide] .dio-train .two{display:block}
 .dio-train.off .wheel{animation:roll .7s linear infinite}
 .dio-home>.cat:focus-visible,.dio-train:focus-visible{outline-offset:-3px}
 @media(min-width:680px){.dio-home{--land:140px;min-height:230px}}
-@media(max-width:359.98px){.dio-home{padding-inline:8px}.dio-home>.cat .mike{width:92px!important;height:auto}.dio-train .cattrain{height:min(62px,(100cqw - 96px)/4)}}
+@media(max-width:359.98px){.dio-home{padding-inline:8px}.dio-home>.cat .mike{width:92px!important;height:auto}.dio-train .cattrain{height:min(62px,(100*var(--cqw,1cqw) - 96px)/4)}}
 
 /* a stop: whoever lives there is waiting by the sign */
 .depot{border-radius:var(--r);border:2px solid var(--edge);box-shadow:0 3px 0 var(--edge);background:var(--panel);overflow:hidden;margin:0 0 14px}
@@ -37,21 +38,21 @@ position:relative;overflow:hidden;background:linear-gradient(var(--sky1),var(--s
 
 /* a lesson: the train crosses the view as the answers come in */
 .band{--p:0;position:relative;flex:1;min-width:0;height:56px;border-radius:18px;overflow:hidden;border:2px solid var(--edge);container-type:inline-size}
-.dio-ride{position:absolute;inset:0;--ground:9px;--land:56px}.dio-ride .dio-drift{animation:none}.dio-ride .dio-orb{width:16px;height:16px;top:9px;box-shadow:0 0 0 5px color-mix(in srgb,var(--orb) 26%,transparent)}.dio-ride .dio-clouds{height:44px}
+.dio-ride{position:absolute;inset:0;--ground:9px;--land:56px}.dio-ride .dio-drift{animation:none}.dio-ride .dio-orb{width:16px;height:16px;top:9px;box-shadow:0 0 0 5px #FFD87342;box-shadow:0 0 0 5px color-mix(in srgb,var(--orb) 26%,transparent)}.dio-ride .dio-clouds{height:44px}
 .dio-ride .dio-far{transform:translateX(calc(var(--p)*-150px));transition:transform .7s cubic-bezier(.3,0,.2,1)}.dio-ride .dio-near{transform:translateX(calc(var(--p)*-520px));transition:transform .7s cubic-bezier(.3,0,.2,1)}
 .band-rail{position:absolute;inset:auto 0 0;height:9px;background:linear-gradient(#8E99A3 0 3px,#0000 3px),repeating-linear-gradient(90deg,#7B5B4C 0 6px,#0000 6px 15px),var(--bed)}
 .band-rail::after{content:"";position:absolute;inset:auto 0 0;height:4px;background:var(--amber);transform-origin:left;transform:scaleX(var(--p));transition:transform .7s cubic-bezier(.3,0,.2,1)}
-.band-train{position:absolute;z-index:2;left:6px;bottom:3px;width:142px;height:36px;transform:translateX(calc(var(--p)*(100cqw - 158px)));transition:transform .7s cubic-bezier(.3,0,.2,1)}.band-train .cattrain{display:block;height:100%;width:auto;max-width:none}
+.band-train{position:absolute;z-index:2;left:6px;bottom:3px;width:142px;height:36px;transform:translateX(calc(var(--p)*(100*var(--cqw,1cqw) - 158px)));transition:transform .7s cubic-bezier(.3,0,.2,1)}.band-train .cattrain{display:block;height:100%;width:auto;max-width:none}
 .band-stop,.band-end{position:absolute;bottom:9px;width:4px;height:22px;margin-left:-2px;background:var(--pole);border-radius:2px 2px 0 0}.band-stop{left:50%}.band-end{right:12px}
 .band-stop::before,.band-end::before{content:"";position:absolute;left:-9px;top:-3px;width:22px;height:13px;border-radius:4px;background:#FFFBF5;border:2.5px solid #3B2A30;box-sizing:border-box}
 .band.passed .band-stop::before{background:var(--amber)}.band-end::before{background:linear-gradient(#FFFBF5 0 3px,var(--go) 3px 6px,#FFFBF5 6px)}
 .band>.passing{z-index:3;right:8px;top:6px;transform:none}
-@media(max-height:620px){.band{height:46px;border-radius:14px}.dio-ride{--land:46px}.band-train{width:118px;height:30px;transform:translateX(calc(var(--p)*(100cqw - 134px)))}}
+@media(max-height:620px){.band{height:46px;border-radius:14px}.dio-ride{--land:46px}.band-train{width:118px;height:30px;transform:translateX(calc(var(--p)*(100*var(--cqw,1cqw) - 134px)))}}
 
 /* the end of a lesson: the train pulls in */
 .dio-arrive{--ground:30px;--land:104px;height:156px;max-width:460px;margin:0 auto 12px;border-radius:var(--r);border:2px solid var(--edge);box-shadow:0 3px 0 var(--edge);container-type:inline-size}
 .dio-pull{position:absolute;right:10px;bottom:calc(var(--ground) - 6px);animation:dio-pull 1.7s cubic-bezier(.1,.6,.3,1) both}.dio-pull .cattrain{display:block;height:58px;width:auto;max-width:none}.dio-pull .wheel{animation:roll .8s ease-out 2}
-@keyframes dio-pull{from{transform:translateX(-100cqw)}}
+@keyframes dio-pull{from{transform:translateX(calc(-100*var(--cqw,1cqw)))}}
 .dio-arrive>.mike{position:absolute;z-index:2;left:10px;bottom:5px;animation:yay .5s 1.2s var(--pop) backwards}
 @media(max-height:640px){.dio-arrive{height:112px;--land:78px;--ground:24px}.dio-arrive>.mike{width:78px!important;height:auto}.dio-pull .cattrain{height:46px}}
 
@@ -74,6 +75,6 @@ position:relative;overflow:hidden;background:linear-gradient(var(--sky1),var(--s
 @media(max-height:480px) and (min-width:560px){.dio-welcome{--land:56px;--ground:16px;padding-top:4px}.dio-welcome .wcat .mike{width:52px!important}.dio-parked .cattrain{height:34px}}
 
 /* the top of Games, Read, Tests and Writing: Mike on a platform under a pale sky */
-.phero{position:relative;overflow:hidden;padding:14px 16px 22px;margin:4px 0 14px;border-radius:var(--r);border:2px solid var(--edge);box-shadow:0 3px 0 var(--edge);background:linear-gradient(color-mix(in srgb,#7CC9EF 34%,var(--panel)),var(--panel) 85%)}
+.phero{position:relative;overflow:hidden;padding:14px 16px 22px;margin:4px 0 14px;border-radius:var(--r);border:2px solid var(--edge);box-shadow:0 3px 0 var(--edge);background:linear-gradient(#7CC9EF57,#7CC9EF00 85%),var(--panel);background:linear-gradient(color-mix(in srgb,#7CC9EF 34%,var(--panel)),var(--panel) 85%)}
 .phero::after{content:"";position:absolute;inset:auto 0 0;height:12px;background:linear-gradient(#FFCB4D 0 4px,var(--fill) 4px)}
 .phero>*{position:relative;z-index:1}.phero>.mike{margin-bottom:-12px;align-self:flex-end}.phero h1{margin-bottom:.2rem}.phero p:last-child{margin-bottom:0}.phero .muted{color:var(--ink)}

@@ -1,5 +1,5 @@
 // Conversations at stops: listen first, then read along, then take your part, then hear how it changes with other people. The radio uses the same listening, question and script screens.
-import { h, add, fill, go, S, $app, api, card, known, record, shuffle, jp, speak, hush, silent, toast, dayId, sayBtn, helpAt, setting, engine, PARTICLES, pace } from './core.js';
+import { h, add, fill, go, S, $app, api, card, known, record, shuffle, jp, speak, hush, silent, toast, unsaved, dayId, sayBtn, helpAt, setting, engine, PARTICLES, pace } from './core.js';
 import { arena } from './games.js';
 import { parseTokens, plain, hasJapanese } from './text.js';
 import { mike } from './mascot.js';
@@ -25,7 +25,7 @@ export const J = (src, tap = true) => jp(src, { tap: tap ? tapWord : undefined, 
 const either = (s, tap) => (hasJapanese(s) && !/[a-z]{2}/i.test(s) ? J(s, tap) : s);
 const label = (t, who) => h('p.who', h('span', { lang: 'ja' }, who === 'ミケ' && t.goal ? 'あなた' : who), ' ', h('small', who === 'ミケ' && t.goal ? 'You' : nameOf(t, who)));
 export const wordsOf = t => { const m = new Map(); for (const l of t.lines) for (const k of parseTokens(l.jp)) { const v = !k.punct && !PARTICLES.has(k.surface) && S.byWord.get(k.lemma); if (v) m.set(v.id, v); } return [...m.values()]; };
-export async function finished(id) { try { const r = await api('scenes', { id, ending: 'done', day: dayId() }); S.data.scenes = r.scenes; S.data.wallet = r.wallet; } catch { toast('You finished, but we couldn\'t reach the server to save it.'); } }
+export async function finished(id) { try { const r = await api('scenes', { id, ending: 'done', day: dayId() }); S.data.scenes = r.scenes; S.data.wallet = r.wallet; } catch { unsaved(); } }
 
 // ---- shared screens ----
 // The picture on top. It shows whoever is speaking.

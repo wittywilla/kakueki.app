@@ -45,7 +45,7 @@ export function icCard(design = S.settings.design || 'sky', hat, mood = 'happy')
   const since = S.data.wallet.taps[0], when = since && new Date(since + 'T12:00').toLocaleDateString('en', { month: 'short', year: 'numeric' });
   return h('div', { class: 'ic ic-' + design }, picture(design),
     h('div.ic-top', h('span.ic-name', h('b', 'NyaPass'), h('span', { lang: 'ja' }, 'ニャパス')), svg('ic-waves', '0 0 24 24', WAVES)),
-    h('div.ic-low', h('span.ic-who', h('span', S.user.name), when && h('small', 'since ' + when)), h('strong', h('span.ic-pts', S.data.wallet.points.toLocaleString()), h('small', ' pt'))),
+    h('div.ic-low', h('span.ic-who', S.user.name ? h('span', S.user.name) : null, when && h('small', 'since ' + when)), h('strong', h('span.ic-pts', S.data.wallet.points.toLocaleString()), h('small', ' pt'))),
     h('div.ic-cat', mike(mood, 88, hat)));
 }
 export function goalRing(link = true) {

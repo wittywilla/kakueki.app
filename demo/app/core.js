@@ -63,8 +63,9 @@ const keep = (mode, ask) => new Promise((yes, no) => {
 export async function loadAll() {
   try {
     const [content, data] = await Promise.all([S.content || api('content'), api('state')]);
-    if (content !== S.content) keep('readwrite', s => s.put(content, 'content')).then(() => localStorage.removeItem('kk-content')).catch(() => {});
-    useContent(content); useState(data); store.set('kk-state', data);
+    const mine = data.user.inside; // the app that carries everything has all this already
+    if (content !== S.content && !mine) keep('readwrite', s => s.put(content, 'content')).then(() => localStorage.removeItem('kk-content')).catch(() => {});
+    useContent(content); useState(data); if (!mine) store.set('kk-state', data);
   } catch (e) {
     if (e.status) throw e;
     const c = await keep('readonly', s => s.get('content')).catch(() => null) || store.get('kk-content'), d = store.get('kk-state'); if (!c || !d) throw e;
@@ -115,6 +116,8 @@ export function noteGame(item, skill, ok, source) {
 export const dueCards = () => [...S.cards.values()].filter(c => c.due <= now() && S.items.has(c.item)).sort((a, b) => a.due - b.due);
 export async function saveSettings(patch) { Object.assign(S.settings, patch); document.documentElement.dataset.theme = setting('theme'); try { await api('settings', patch); } catch (e) { toast('Not saved: ' + e.message); } }
 
+export const unsaved = () => toast(S.user?.inside ? 'You finished, but Kakueki couldn\'t save it on this device.' : 'You finished, but we couldn\'t reach the server to save it.');
+
 let toastTimer;
 export function toast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.className = 'on'; clearTimeout(toastTimer); toastTimer = setTimeout(() => (t.className = ''), 4000); }
 export function sheet(title, ...kids) {
@@ -129,6 +132,8 @@ export function sheet(title, ...kids) {
 // One shared player: phones only allow sound from an element the learner has already started.
 const player = new Audio(); let vox = { voices: [{ id: 0, name: 'Kakueki', credit: CREDITS, recorded: true }], listen: false }, stopPlayer = null, turn = null;
 const lineAt = q => { const k = voiceKey(q.get('text') + (q.get('kana') ? '|' + q.get('kana') : ''), Object.hasOwn(CAST, q.get('role') || '') ? q.get('role') : 'n'); return `voice/${k[0]}/${k}.mp3?v=2`; };
+// In the app that carries everything, a line is read out of one big file, so it's fetched whole and played from memory. Only the newest one is held.
+let held = ''; const whole = async url => { const r = await fetch(url); if (!r.ok) throw new Error('No recording'); return r.blob(); };
 export const engine = () => vox;
 export async function findVoices(tries = 3) {
   try { vox = await api('voices'); try { localStorage.setItem('kk-voices', JSON.stringify(vox.voices)); } catch {} }
@@ -159,7 +164,8 @@ function speakVox(text, { rate, pace: fixed, kana, role, me }) {
   return new Promise(done => {
     const fin = r => { if (turn === mineNow) { turn = null; player.onended = player.onerror = player.onplaying = null; stopPlayer = null; document.dispatchEvent(new CustomEvent('kk-voice', { detail: false })); } done(r); };
     stopPlayer = r => { player.pause(); fin(r); }; player.onended = () => fin(true); player.onerror = () => fin('failed');
-    player.src = lineAt(q); player.preservesPitch = true; player.defaultPlaybackRate = player.playbackRate = v.recorded ? speed : 1; player.play().catch(e => fin(e.name === 'AbortError' || e.name === 'NotAllowedError' ? false : 'failed'));
+    const start = src => { player.src = src; player.preservesPitch = player.webkitPreservesPitch = true; player.defaultPlaybackRate = player.playbackRate = v.recorded ? speed : 1; player.play().catch(e => fin(e.name === 'AbortError' || e.name === 'NotAllowedError' ? false : 'failed')); };
+    if (!S.user?.inside) return start(lineAt(q)); whole(lineAt(q)).then(b => { if (turn !== mineNow) return; URL.revokeObjectURL(held); start(held = URL.createObjectURL(b)); }).catch(() => fin('failed'));
   });
 }
 // Kept on the device, not the account: a phone on the train may be silent while the PC is not.
@@ -189,9 +195,9 @@ export async function speak(text, opt = {}) {
 }
 const once = new Set(), tell = t => { if (!once.has(t)) { once.add(t); toast(t); } };
 async function speakNow(text, opt) {
-  if (!vox.voices.length) { tell(S.user?.owner ? `${S.user.desktop ? 'Kakueki\'s voice isn\'t here yet' : 'The voice isn\'t on your server yet'}. You can add it in Settings.` : 'The voice isn\'t on this server yet. Its owner can add it.'); return false; }
+  if (!vox.voices.length) { tell(S.user?.inside ? 'This copy of Kakueki doesn\'t have its voice.' : S.user?.owner ? `${S.user.desktop ? 'Kakueki\'s voice isn\'t here yet' : 'The voice isn\'t on your server yet'}. You can add it in Settings.` : 'The voice isn\'t on this server yet. Its owner can add it.'); return false; }
   if (text.length > 400) return false; const r = await speakVox(text, { rate: 1, ...opt }); if (r !== 'failed') return r; console.warn('No recording for: ' + text);
-  tell(navigator.onLine ? 'This line can\'t be read aloud yet.' : 'You\'re offline. Only lines you\'ve heard before can be read aloud.'); return false;
+  tell(navigator.onLine || S.user?.inside ? 'This line can\'t be read aloud yet.' : 'You\'re offline. Only lines you\'ve heard before can be read aloud.'); return false;
 }
 export const hush = () => { reading?.end(); stopPlayer?.(false); };
 // The recording of one line, for comparing with what someone says.
