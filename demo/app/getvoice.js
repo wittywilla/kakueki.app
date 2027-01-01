@@ -15,6 +15,25 @@ export function voiceBox(onReady) {
   }
   setTimeout(look); return box;
 }
+// Extra voices and speech recognition, where the server can fetch them itself. restart is the page's own way of restarting, if it has one.
+const EXTRA = { voices: ['Extra voices', 'Choose who\'s speaking, and hear lessons you write yourself.'], speech: ['Speech recognition', 'Gives Say this a second opinion.'] };
+export function extrasBox(first, restart) {
+  const box = h('div.stack'), live = h('p.vh', { role: 'status' }), rows = new Map(); let said = '';
+  const size = b => b < 1e9 ? mb(b) : (b / 1e9).toFixed(1) + ' GB', tell = t => { if (t !== said) live.textContent = said = t; };
+  const look = async () => { if (!box.isConnected) return; try { show((await api('admin/voice')).extras); } catch { setTimeout(look, 4000); } };
+  function show(list) {
+    for (const x of list) {
+      const [name, what] = EXTRA[x.part], key = [x.ready, x.busy, x.unpacking, x.error].join(); let r = rows.get(x.part); if (!r) { r = { el: h('div.getvoice'), bar: h('progress', { 'aria-label': `Downloading: ${name}` }), count: h('small') }; rows.set(x.part, r); }
+      r.bar.max = x.bytes; r.bar.value = x.done; r.count.textContent = `${size(x.done)} of ${size(x.bytes)}`; if (r.key === key) continue; r.key = key;
+      const get = t => h('button.btn', { type: 'button', onclick: async () => { try { show((await api('admin/get-extra', { part: x.part })).extras); } catch (e) { tell(e.message); fill(r.el, h('p.err', e.message), get('Try again')); r.key = null; } } }, t);
+      if (x.busy) { tell(x.unpacking ? `Unpacking: ${name}.` : `Downloading: ${name}.`); fill(r.el, h('p', h('strong', name), x.unpacking ? ' Unpacking…' : ' Downloading…'), !x.unpacking && [r.bar, r.count]); }
+      else if (x.ready) { if (x.fresh) tell(`${name}: downloaded.`); fill(r.el, h('p', h('strong', name), x.fresh ? (restart ? ' Downloaded. Restart Kakueki to start using it.' : ' Downloaded. Stop Kakueki and start it again to use it.') : ' Downloaded.'), x.fresh && restart && h('button.btn.main', { type: 'button', onclick: restart }, 'Restart Kakueki')); }
+      else fill(r.el, x.error && h('p.err', { role: 'alert' }, x.error), h('p', h('strong', name), ' ' + what), get(`${x.error ? 'Try again' : 'Get it'} (${size(x.bytes)})`));
+    }
+    if (list.some(x => x.busy)) setTimeout(look, 1000);
+  }
+  show(first); fill(box, [...rows.values()].map(r => r.el), live); return box;
+}
 // Only the owner sees this, and only while nobody on the server can hear anything.
 export function voiceNotice() {
   if (!S.user.owner || engine().voices.length) return null; const box = h('section.panel.voicenote', { hidden: true, 'aria-label': 'Add the voice' });

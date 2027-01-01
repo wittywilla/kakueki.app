@@ -23,7 +23,9 @@ function tidy(rows) {
 export function shape(pcm, shifts = [1]) {
   const n = Math.floor((pcm.length - WIN) / HOP); if (n < 12) return null; const loud = new Float32Array(n); let prev = 0;
   for (let f = 0; f < n; f++) { let s = 0; for (let i = 0; i < WIN; i++) s += pcm[f * HOP + i] ** 2; loud[f] = 10 * Math.log10(s / WIN + 1e-10); }
-  const order = [...loud].sort((a, b) => a - b), top = order[Math.floor(n * .95)], floor = order[Math.floor(n * .1)]; if (top < -50) return null;
+  const order = [...loud].sort((a, b) => a - b), top = order[Math.floor(n * .95)], floor = order[Math.floor(n * .1)];
+  // Some microphones are very quiet. That's fine as long as the voice stands out from the room, so it's turned up first.
+  if (top < -72 || (top < -50 && top - floor < 12)) return null; if (top < -35) { const up = -25 - top, by = 10 ** (up / 20), r = shape(pcm.map(x => x * by), shifts); return r && { ...r, loud: top }; }
   const gate = Math.max(top - 32, Math.min(floor + 8, top - 12)), on = f => loud[f] > gate && loud[Math.min(n - 1, f + 2)] > gate; let a = 0, b = n - 1; while (a < n && !on(a)) a++; while (b > a && !(loud[b] > gate && loud[Math.max(0, b - 2)] > gate)) b--; if (b - a < 12) return null;
   const power = [], notes = [], re = new Float32Array(SIZE), im = new Float32Array(SIZE);
   for (let f = a; f <= b; f++) {

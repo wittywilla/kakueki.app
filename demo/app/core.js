@@ -37,7 +37,7 @@ export const LINES = {
   EK: { name: 'Ekimae', jp: '駅前', about: 'Daily life around the station' }, TK: { name: 'Tokyo Line', jp: '東京線', about: 'How people really talk' },
 };
 export const S = { user: null, settings: {}, cards: new Map(), items: new Map(), content: null, data: null, byWord: new Map() };
-export const setting = k => S.settings[k] ?? { furigana: 'smart', romaji: false, goal: 10, retention: 0.9, level: 'N5', voice: '', rate: 0.9, kanjiKana: false, theme: 'auto', follow: 'fade', typing: 'advanced', speaking: 'on', course: 1, courseAsked: 0 }[k];
+export const setting = k => S.settings[k] ?? { furigana: 'smart', romaji: false, goal: 10, retention: 0.9, level: 'N5', voice: '', rate: 0.75, kanjiKana: false, theme: 'auto', follow: 'fade', typing: 'advanced', speaking: 'on', course: 1, courseAsked: 0 }[k];
 export const cardKey = (item, skill) => item + '\n' + skill;
 export const card = (item, skill = 'recognise') => S.cards.get(cardKey(item, skill));
 export const known = id => { const c = card(id); return !!c && c.rating > 1; };
@@ -123,9 +123,22 @@ export async function findVoices(tries = 3) {
   catch (e) { let last = []; if (!e.status) try { last = JSON.parse(localStorage.getItem('kk-voices')) || []; } catch {} vox = { voices: last.filter(v => v.recorded), listen: false }; } // offline, lines heard before still play
   if (!vox.voices.length && tries > 1) setTimeout(() => S.user && findVoices(tries - 1), 12000); return vox; // an engine may still be starting
 }
-function speakVox(text, { rate, kana, role, me }) {
+// How fast everything is read aloud. One choice for the whole app, kept with the account.
+export const PACES = [[0.6, 'Slow'], [0.75, 'Relaxed'], [0.9, 'Steady'], [1, 'Natural'], [1.15, 'Fast']];
+export const pace = () => PACES.reduce((a, p) => (Math.abs(p[0] - setting('rate')) < Math.abs(a[0] - setting('rate')) ? p : a));
+let lineRate = 1, lineFixed = true; // the line that's playing now: its own speed, and whether the speed button leaves it alone
+export function setPace(v) { if (!lineFixed) player.defaultPlaybackRate = player.playbackRate = Math.max(.5, v * lineRate); return saveSettings({ rate: v }); }
+// The button at the top of everything that's read aloud. The voice changes speed while it's speaking.
+export function speedBtn() {
+  const b = h('button.btn.quiet.speed', { type: 'button', onclick: () => {
+    const row = h('div.opts.speeds', { role: 'group', 'aria-label': 'Reading speed' }, PACES.map(([v, t]) => h('button.opt', { type: 'button', 'aria-pressed': String(v === pace()[0]), onclick: e => { row.querySelectorAll('.opt').forEach(x => x.setAttribute('aria-pressed', String(x === e.currentTarget))); setPace(v); show(); if (!turn) speak('次は、各駅。各駅です。', { asked: true }); } }, h('span', h('strong', t), h('small', v + '×')))));
+    sheet('Reading speed', h('h2', 'Reading speed'), h('p.muted', 'For everything that\'s read aloud, until you change it.'), row);
+  } }), show = () => { const [v, t] = pace(); b.textContent = v + '×'; b.setAttribute('aria-label', `Reading speed: ${t}, ${v} times`); };
+  show(); return b;
+}
+function speakVox(text, { rate, pace: fixed, kana, role, me }) {
   const mine = vox.voices.find(v => v.id === S.settings.vox) || vox.voices[0], by = re => vox.voices.find(v => !v.recorded && re.test(v.name));
-  const v = mine.recorded ? mine : (role === 'A' && by(/四国めたん|春日部つむぎ/)) || (role === 'B' && by(/玄野武宏/)) || mine, speed = setting('rate') * rate;
+  const v = mine.recorded ? mine : (role === 'A' && by(/四国めたん|春日部つむぎ/)) || (role === 'B' && by(/玄野武宏/)) || mine, speed = Math.max(.5, (fixed || pace()[0]) * rate); lineRate = rate; lineFixed = !!fixed || !v.recorded;
   // The recorded voice is sped up or slowed down here. An engine makes the line at the speed asked for.
   const q = new URLSearchParams({ text, voice: v.id }); if (kana) q.set('kana', kana); if (v.recorded) { if (role) q.set('role', role); } else q.set('speed', speed.toFixed(2));
   stopPlayer?.(false); const mineNow = turn = {}; document.dispatchEvent(new CustomEvent('kk-voice', { detail: true })); // background noise drops while someone speaks
@@ -134,7 +147,7 @@ function speakVox(text, { rate, kana, role, me }) {
   return new Promise(done => {
     const fin = r => { if (turn === mineNow) { turn = null; player.onended = player.onerror = player.onplaying = null; stopPlayer = null; document.dispatchEvent(new CustomEvent('kk-voice', { detail: false })); } done(r); };
     stopPlayer = r => { player.pause(); fin(r); }; player.onended = () => fin(true); player.onerror = () => fin('failed');
-    player.src = lineAt(q); player.defaultPlaybackRate = player.playbackRate = v.recorded ? speed : 1; player.play().catch(e => fin(e.name === 'AbortError' || e.name === 'NotAllowedError' ? false : 'failed'));
+    player.src = lineAt(q); player.preservesPitch = true; player.defaultPlaybackRate = player.playbackRate = v.recorded ? speed : 1; player.play().catch(e => fin(e.name === 'AbortError' || e.name === 'NotAllowedError' ? false : 'failed'));
   });
 }
 // Kept on the device, not the account: a phone on the train may be silent while the PC is not.
@@ -200,6 +213,7 @@ export function lookup(tok) {
   const g = S.content.items.find(i => i.kind === 'grammar' && i.title.split('・').includes(tok.surface)); return g ? { grammar: g, word: tok.surface, kana: tok.kana, en: g.en } : null;
 }
 export function jp(text, { tap, more } = {}) {
+  if (!/[\u3040-\u30ff\u3400-\u9fff]/.test(text) && /[a-z] [a-z]/i.test(text)) return h('span', { lang: 'en' }, text); // English keeps its spaces
   // Lines break between phrases: a particle or 。 stays with its word, and an opening bracket with the next one.
   const wrap = h('span.jp', { lang: 'ja' }); let group, size = 0, open = false;
   for (const t of parseTokens(text)) {

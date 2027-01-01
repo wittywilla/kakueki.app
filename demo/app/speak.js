@@ -55,21 +55,35 @@ async function compareWith(l) {
   for (let i = 0; i < list.length && rest.length < NEED; i += 8) for (const r of await Promise.allSettled(list.slice(i, i + 8).map(x => ours(x.text)))) if (r.status === 'fulfilled' && r.value && rest.length < NEED) rest.push(r.value);
   return ref && rest.length >= 12 ? [ref, rest] : null;
 }
-let ctx = null; const audio = () => (ctx ??= new AudioContext());
-// Records until the speaker stops. It waits for a voice, then for a second of quiet.
-async function hear({ secs, level, ended }) {
-  const c = audio(); c.resume().catch(() => {}); // straight from the press: Safari won't wake it once the question about the microphone has been answered
-  const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: true, autoGainControl: true } }); if (c.state !== 'running') c.resume().catch(() => {});
-  const src = c.createMediaStreamSource(stream), an = c.createAnalyser(), buf = new Float32Array(an.fftSize = 1024), rec = new MediaRecorder(stream), bits = [], t0 = performance.now(); let floor = -70, talked = 0, last = 0, timer = 0, dropped = false; src.connect(an);
-  const stop = drop => { dropped ||= !!drop; clearInterval(timer); if (rec.state === 'recording') rec.stop(); };
-  rec.ondataavailable = e => bits.push(e.data);
-  rec.onstop = () => { clearInterval(timer); stream.getTracks().forEach(t => t.stop()); src.disconnect(); if (!dropped) ended(new Blob(bits, { type: rec.mimeType })); };
-  stream.getTracks()[0].onended = () => stop(); rec.start();
+let ctx = null; const audio = () => (ctx && ctx.state !== 'closed' ? ctx : (ctx = new AudioContext()));
+// Asks for the microphone. Some browsers turn down the detailed request, so a plain one goes in after it.
+async function microphone() {
+  try { return await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: true, autoGainControl: true } }); }
+  catch (e) { if (['NotAllowedError', 'SecurityError', 'NotFoundError'].includes(e.name)) throw e; return navigator.mediaDevices.getUserMedia({ audio: true }); }
+}
+// Raw sound at any rate, as plain 16 kHz mono numbers.
+async function to16k(bits, rate) { const n = bits.reduce((a, b) => a + b.length, 0); if (!n) throw new Error('Nothing recorded'); const o = new OfflineAudioContext(1, Math.ceil(n * 16000 / rate), 16000), b = o.createBuffer(1, n, rate), to = b.getChannelData(0); let at = 0; for (const x of bits) { to.set(x, at); at += x.length; } const s = o.createBufferSource(); s.buffer = b; s.connect(o.destination); s.start(); return (await o.startRendering()).getChannelData(0); }
+// How loud something has to be, in dB, to count as speech in this room.
+export const speechAbove = floor => Math.max(floor + 10, -68);
+// Records until the speaker stops. It waits for a voice, then for a second of quiet. The sound is kept twice, by the browser's recorder and as plain numbers, so either can be graded.
+// deaf() is called if the loudness can't be followed. Then it records until the button is pressed again, or the time is up.
+async function hear({ secs, level, ended, deaf }) {
+  let c = audio(); c.resume().catch(() => {}); // straight from the press: Safari won't wake it once the question about the microphone has been answered
+  const stream = await microphone(), track = stream.getTracks()[0]; if (c.state !== 'running') c.resume().catch(() => {});
+  let src = null, an = null, tap = null, rec = null; const bits = [], raw = [], buf = new Float32Array(1024), t0 = performance.now(); let floor = -70, talked = 0, last = 0, timer = 0, over = false, warned = false;
+  // A headset can change the sound rate after the first recording, and Firefox won't join two rates. A new context has the right one.
+  const join = () => { src = c.createMediaStreamSource(stream); an = c.createAnalyser(); an.fftSize = 1024; src.connect(an); try { tap = c.createScriptProcessor(4096, 1, 1); tap.onaudioprocess = e => raw.push(new Float32Array(e.inputBuffer.getChannelData(0))); src.connect(tap); tap.connect(c.destination); } catch { tap = null; } };
+  try { join(); } catch { try { c.close().catch(() => {}); c = ctx = new AudioContext({ sampleRate: track.getSettings?.().sampleRate || undefined }); c.resume().catch(() => {}); join(); } catch { an = null; } }
+  try { rec = new MediaRecorder(stream); rec.ondataavailable = e => e.data.size && bits.push(e.data); rec.start(); } catch { rec = null; }
+  if (!rec && !an) { stream.getTracks().forEach(t => t.stop()); throw new DOMException('Nothing here can record', 'NotSupportedError'); }
+  const finish = drop => { stream.getTracks().forEach(t => t.stop()); src?.disconnect(); if (tap) { tap.disconnect(); tap.onaudioprocess = null; } if (!drop) ended(rec && bits.length ? new Blob(bits, { type: rec.mimeType }) : null, () => to16k(raw, c.sampleRate)); };
+  const stop = drop => { if (over) return; over = true; clearInterval(timer); if (rec?.state === 'recording') { rec.onstop = () => finish(drop); rec.stop(); } else finish(drop); };
+  track.onended = () => stop();
   const quiet = []; timer = setInterval(() => {
-    if (c.state !== 'running') { if (performance.now() - t0 > secs * 1000) stop(); return; } // no meter, so it records to the end and is graded from that
-    an.getFloatTimeDomainData(buf); let s = 0; for (const x of buf) s += x * x; const db = 10 * Math.log10(s / buf.length + 1e-10), now = performance.now() - t0; level(Math.max(0, Math.min(1, (db + 60) / 45)));
+    const now = performance.now() - t0; if (!an || c.state !== 'running') { if (now > 700 && !warned) { warned = true; deaf(); } if (now > secs * 1000) stop(); return; }
+    an.getFloatTimeDomainData(buf); let s = 0; for (const x of buf) s += x * x; const db = 10 * Math.log10(s / buf.length + 1e-10); level(Math.max(0, Math.min(1, (db - Math.min(-60, floor)) / 45)));
     if (now < 300) { if (now > 80) quiet.push(db); return; } if (quiet.length) { floor = Math.min(-38, Math.max(...quiet)); quiet.length = 0; } floor = Math.min(floor, db + 3);
-    if (db > Math.max(floor + 9, -55)) { talked += 60; last = now; } if ((talked > 200 && now - last > 1100) || now > secs * 1000 || (talked <= 200 && now > 8000)) stop();
+    if (db > speechAbove(floor)) { talked += 60; last = now; } if ((talked > 200 && now - last > 1100) || now > secs * 1000 || (talked <= 200 && now > 8000)) stop();
   }, 60); return stop;
 }
 const shiftName = p => p > 1.6 ? 'You took your time, and that\'s fine.' : p < .72 ? 'You were quicker than Kakueki.' : 'Your timing was very close to Kakueki\'s.';
@@ -100,7 +114,8 @@ function offer(slot) {
 const same = (a, b) => { a = [...normKana(a)]; b = [...normKana(b)]; if (!a.length || !b.length) return 0; let row = Array(b.length + 1).fill(0); for (const x of a) { let d = 0; for (let j = 1; j <= b.length; j++) { const t = row[j]; row[j] = x === b[j - 1] ? d + 1 : Math.max(row[j], row[j - 1]); d = t; } } return 2 * row[b.length] / (a.length + b.length); };
 
 // Browsers built into other apps often refuse the microphone without asking, and have no setting for it.
-const blocked = () => ['The microphone is blocked here. ', h('strong', 'If you weren\'t asked about it'), ', you\'re probably in a browser inside another app. Open this page in Safari, Chrome or Firefox instead. ', h('strong', 'If you said no'), ', allow it for this site in your browser\'s settings, then try again.'];
+const mac = () => /Mac/.test(navigator.platform) && !navigator.maxTouchPoints;
+const blocked = () => ['The microphone is blocked here. ', h('strong', 'If you said no'), ', allow it for this site in your browser\'s settings, then try again. ', mac() && [h('strong', 'On a Mac'), ', also check that your browser is turned on in System Settings > Privacy & Security > Microphone. '], h('strong', 'If you weren\'t asked'), ', you may be in a browser inside another app. Open this page in Safari, Chrome or Firefox instead.'];
 // One "Say this" screen, in a lesson or a game. o: { stage, foot, alive(), next(result), rest() }.
 export function sayThis(l, { stage, foot, alive, next, rest }) {
   let stop = null, pcm = null, tries = 0, result = null, playing = null, busy = false; const ready = compareWith(l).catch(() => null), slot = h('div.hearoffer'); wake();
@@ -113,17 +128,17 @@ export function sayThis(l, { stage, foot, alive, next, rest }) {
   async function start() {
     if (busy) return; if (stop) return stop(); busy = true; hush(); quietMine(); fill(shown); foot.className = 'foot'; fill(foot, skip()); msg.textContent = 'Getting the microphone ready…';
     try {
-      const s = await hear({ secs: Math.min(20, 5 + beatsOf(l.kana).length * .45), level: v => button.style.setProperty('--loud', v.toFixed(2)), ended });
+      const s = await hear({ secs: Math.min(20, 5 + beatsOf(l.kana).length * .45), level: v => button.style.setProperty('--loud', v.toFixed(2)), ended, deaf: () => { button.textContent = 'Done'; msg.textContent = 'Go ahead, I\'m recording. Press Done when you\'ve finished.'; } });
       if (!alive()) return s(true); stop = s; button.classList.add('live'); button.textContent = 'Listening'; button.setAttribute('aria-label', 'Listening. Press to stop.'); msg.textContent = 'Go ahead, I\'m listening.';
-    } catch (e) { fill(msg, e.name === 'NotAllowedError' || e.name === 'SecurityError' ? blocked() : e.name === 'NotFoundError' ? 'No microphone was found. Plug one in, or skip this one.' : 'The microphone couldn\'t start. Another app may be using it.'); } finally { busy = false; }
+    } catch (e) { fill(msg, e.name === 'NotAllowedError' || e.name === 'SecurityError' ? blocked() : e.name === 'NotFoundError' ? 'No microphone was found. Plug one in, or skip this one.' : `The microphone couldn't start. Another app may be using it, or your computer may be blocking it. (${e.name || 'Unknown error'})`); } finally { busy = false; }
   }
-  async function ended(blob) {
+  async function ended(blob, spare) {
     stop = null; button.classList.remove('live'); button.textContent = 'Again'; button.removeAttribute('aria-label'); button.style.removeProperty('--loud'); if (!alive()) return; busy = true; msg.textContent = 'Comparing…';
     try {
-      pcm = await toPcm(blob); back.hidden = false; const closely = listenClosely(pcm, l.kana), set = await ready, c = await closely; if (!alive()) return;
+      pcm = await (blob ? toPcm(blob) : Promise.reject()).catch(spare); back.hidden = false; const closely = listenClosely(pcm, l.kana), set = await ready, c = await closely; if (!alive()) return;
       if (!set && !c) { msg.textContent = 'This one couldn\'t be graded, because the voice didn\'t load. Listen to both and compare them yourself.'; fill(foot, h('button.btn.main.wide', { onclick: on }, 'Continue')); return; }
       const g = set ? await grade(pcm, ...set, () => new Promise(r => setTimeout(r))) : { grade: 'quiet' }; let heard = ''; if (c && (g.grade !== 'quiet' || !set)) g.grade = c.grade;
-      if (!c && g.grade !== 'clear' && g.grade !== 'quiet' && engine().listen) { heard = await recognise(blob).catch(() => ''); if (Math.max(same(heard, l.text), same(heard, l.kana)) > .85) g.grade = 'clear'; }
+      if (!c && g.grade !== 'clear' && g.grade !== 'quiet' && blob && engine().listen) { heard = await recognise(blob).catch(() => ''); if (Math.max(same(heard, l.text), same(heard, l.kana)) > .85) g.grade = 'clear'; }
       if (!alive()) return; tries++; const rank = { clear: 2, close: 1 }; if ((rank[g.grade] || 0) >= (rank[result] || 0)) result = g.grade; if (g.grade === 'close' && c?.off.length) fill(shown, beatRow(c)); else if (['clear', 'close'].includes(g.grade) && g.melody) fill(shown, melody(g)); msg.textContent = heard ? `It heard: ${heard}` : '';
       const jpn = t => h('span', { lang: 'ja' }, t);
       if (g.grade === 'clear') { sfx('good'); say([jpn(pick(['いい声！', '伝わるよ！', 'その調子！'])), ' That was clear'], g.pace ? shiftName(g.pace) : 'Every sound came through.', 'ok'); }

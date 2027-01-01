@@ -21,19 +21,19 @@ function picture(t) { const el = h('div.set.npic', { 'aria-hidden': 'true' }), a
 
 // The page itself. It scrolls, and says how far down you are.
 function page(g, t, { button, done }) {
-  const mode = modeFor(t), log = h('article.story.paper'), marks = []; let run = 0, playing = false, slow = false;
+  const mode = modeFor(t), log = h('article.story.paper'), marks = []; let run = 0, playing = false;
   const stop = () => { run++; playing = false; all.textContent = 'Read it to me'; };
   async function play(from) {
     hush(); const me = ++run; playing = true; all.textContent = 'Stop';
-    for (const m of marks.slice(from)) { m.el.scrollIntoView({ block: 'nearest', behavior: calm() ? 'auto' : 'smooth' }); const ok = await speak(plain(m.l.jp), { role: roleOf(t.by), el: m.el, mode, rate: slow ? .75 : 1 }); if (me !== run || !g.live) return; if (!ok) break; await new Promise(r => g.after(r, 250)); if (me !== run) return; }
+    for (const m of marks.slice(from)) { m.el.scrollIntoView({ block: 'nearest', behavior: calm() ? 'auto' : 'smooth' }); const ok = await speak(plain(m.l.jp), { role: roleOf(t.by), el: m.el, mode }); if (me !== run || !g.live) return; if (!ok) break; await new Promise(r => g.after(r, 250)); if (me !== run) return; }
     stop();
   }
-  const all = h('button.btn', { onclick: () => { if (playing) { stop(); hush(); } else play(0); } }, 'Read it to me'), slower = h('button.btn', { 'aria-pressed': 'false', onclick: () => { slow = !slow; slower.setAttribute('aria-pressed', String(slow)); } }, 'Slower'), en = h('button.btn', { 'aria-pressed': 'false', onclick: () => en.setAttribute('aria-pressed', String(log.classList.toggle('en'))) }, 'English');
+  const all = h('button.btn', { onclick: () => { if (playing) { stop(); hush(); } else play(0); } }, 'Read it to me'), en = h('button.btn', { 'aria-pressed': 'false', onclick: () => en.setAttribute('aria-pressed', String(log.classList.toggle('en'))) }, 'English');
   const extras = at => [t.chart?.at === at && chart(t.chart), t.heads.filter(x => x.at === at).map(x => h('h2', J(x.jp), h('span.tr', x.en)))];
   add(log, h('header.nhead', h('p.nmast', h('b', { lang: 'ja' }, '駅前新聞'), h('span', `Ekimae Shimbun · ${t.level} · ${t.section}`)), h('h1', J(t.title)), h('p.nsub' + (easy(t) ? '' : '.tr'), t.en), h('p.muted', 'By ', ja(t.by), ` (${spoken().people[t.by].en.split(',')[0]})`)), picture(t),
     paras(t).map(p => [extras(p[0].i), h('div.npara', h('p.sentence', p.map(({ l, i }) => { const el = h('span.nline', J(l.jp)); marks[i] = { l, el }; return el; })), !silent() && h('button.say', { 'aria-label': 'Hear this paragraph on', onclick: () => play(p[0].i) }, '▶'), h('p.tr', p.map(x => x.l.en).join(' ')))]), extras(t.lines.length), h('p.nsmall', 'Everything in this paper is made up, so you can practise on it.'));
   g.stage.className = 'stage tale'; g.foot.className = 'foot'; g.keys = null;
-  fill(g.stage, log); fill(g.foot, h('div.row.lrowbtns', !silent() && all, !silent() && slower, en), h('button.btn.main.wide', { onclick: () => { stop(); hush(); g.stage.className = 'stage'; done(); } }, button)); g.stage.scrollTop = log.scrollTop = 0; g.foot.querySelector('.main').focus({ preventScroll: true });
+  fill(g.stage, log); fill(g.foot, h('div.row.lrowbtns', !silent() && all, en), h('button.btn.main.wide', { onclick: () => { stop(); hush(); g.stage.className = 'stage'; done(); } }, button)); g.stage.scrollTop = log.scrollTop = 0; g.foot.querySelector('.main').focus({ preventScroll: true });
 }
 // Words from the article with a gap where they stood. Ones already in your reviews come first, and count as a review.
 export function gaps(t, { byWord, has = () => false, most = 4 }) {

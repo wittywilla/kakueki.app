@@ -1,4 +1,4 @@
-import { h, add, fill, go, S, $app, shuffle, pick, card, known, speak, hush, noteGame, sayBtn, jp, toast, face, setting, silent, engine } from './core.js';
+import { h, add, fill, go, S, $app, shuffle, pick, card, known, speak, hush, noteGame, sayBtn, jp, toast, face, setting, silent, engine, speedBtn } from './core.js';
 import { lineFor, sayThis } from './speak.js';
 import { play, summary, M, buildQ } from './learn.js';
 import { conjugate, FORMS } from './conj.js';
@@ -23,7 +23,7 @@ export function arena(title, back = '#/games') {
   const score = h('span.score', { 'aria-live': 'off' }, '0'), stage = h('main.stage'), foot = h('footer.foot');
   const quit = () => { if (!live) return; live = false; timers.forEach(clearTimeout); offs.forEach(f => f()); hush(); document.body.classList.remove('playing'); removeEventListener('hashchange', quit); };
   setTimeout(() => live && addEventListener('hashchange', quit));
-  fill($app(), h('div.player', h('header.phead', h('button.x', { 'aria-label': 'Leave ' + title, onclick: () => { quit(); go(back); } }, '×'), h('strong.gname', title), score), stage, foot));
+  fill($app(), h('div.player', h('header.phead', h('button.x', { 'aria-label': 'Leave ' + title, onclick: () => { quit(); go(back); } }, '×'), h('strong.gname', title), score, !silent() && speedBtn()), stage, foot));
   const api = { stage, foot, quit, get live() { return live; }, score: n => (score.textContent = n), after: (f, ms) => { const t = setTimeout(() => { timers.delete(t); live && f(); }, ms); timers.add(t); return t; }, stop: t => { clearTimeout(t); timers.delete(t); }, off: f => offs.push(f) };
   // A game may set api.keys to use the number keys. Escape always leaves.
   const key = e => { if (document.querySelector('dialog[open]') || e.metaKey || e.ctrlKey || e.altKey) return; if (e.key === 'Escape') { quit(); return go(back); } const n = +e.key; if (n) api.keys?.(n); };

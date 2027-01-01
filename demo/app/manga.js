@@ -1,5 +1,5 @@
 // Reads the manga, from two panels to sixteen: ink drawings, speech bubbles, and Japanese that can be tapped.
-import { h, fill, go, S, $app, api, card, record, known, jp, speak, hush, sayBtn, sheet, toast, dayId, shuffle, helpAt, muted, speaker } from './core.js';
+import { h, fill, go, S, $app, api, card, record, known, jp, speak, hush, sayBtn, sheet, toast, dayId, shuffle, helpAt, muted, speaker, speedBtn, silent } from './core.js';
 import { plain, parseTokens } from './text.js';
 import { MANGA, SFX } from './manga-data.js';
 import { MANGA_WORDS } from './manga-words.js';
@@ -45,7 +45,7 @@ export function readManga(id) {
     const fx = x.sfx && h('button.msfx', { lang: 'ja', style: `rotate:${x.sfx[3]}deg;font-size:${x.sfx[4]}rem`, 'aria-label': `Sound word ${x.sfx[0]}`, onclick: () => sheet(x.sfx[0], h('div.big', { lang: 'ja' }, x.sfx[0]), h('p.cue', SFX[x.sfx[0]]), h('p.muted', 'You\'ll see words like this all over manga, and people use them when they talk, too.')) }, x.sfx[0]);
     const lines = x.say.map(([side, who, text, , kind]) => { const b = h(`div.bub.${side}.${side === 'box' ? 'narr' : kind || 'talk'}`, { role: 'group', 'aria-label': who || 'Narration', onclick: e => { if (!e.target.closest('.word')) { run = 0; listenBtn(); say(b, who, text); } } }, J(text), h('button.bsay', { type: 'button', 'aria-label': who ? `Hear what ${NAMES[who] || who} says` : 'Hear the narration' }, speaker())); queue.push([b, who, text]); return b; });
     const talk = x.say.map(([, who, text, english]) => h('li', sayBtn(plain(text), 'Play audio', () => ({ role: ROLE[who] })), h('span', who && h('b', { lang: 'ja' }, who + ' '), english)));
-    let frame; const out = h('section.koma', { 'aria-label': m.long ? `Panel ${n + 1} of ${m.panels.length}` : `Panel ${n + 1}` }, frame = h('div.frame' + cls, { style: `--room:${room.toFixed(1)}%` }, art, fx, lines), h('ul.gloss', { hidden: !en }, talk));
+    let frame; const out = h('section.koma', { style: `--r:${(room / 100).toFixed(3)}`, 'aria-label': m.long ? `Panel ${n + 1} of ${m.panels.length}` : `Panel ${n + 1}` }, frame = h('div.frame' + cls, { style: `--room:${room.toFixed(1)}%` }, art, fx, lines), h('ul.gloss', { hidden: !en }, talk));
     if (fx) watch.push([frame, () => settle(frame, fx, x, faces)]);
     return out;
   };
@@ -78,10 +78,12 @@ export function readManga(id) {
       stop(); box.querySelectorAll('.opt').forEach(x => (x.disabled = true)); b.classList.add('ok'); fill(tail, o.panels.map((x, i) => panel(x, m.panels.length + i))); place();
       requestAnimationFrame(() => tail.scrollIntoView({ block: 'start', behavior: 'smooth' })); done(true, o.end, o.note); if (!muted()) speak(plain(o.jp), { el: b, mode }).then(ok => ok && b.isConnected && !run && queue.length > start && play(start));
     } }, h('span', jp(o.jp), h('span.mtr', { hidden: !en }, o.en))); return b; })));
-    ask(); page.append(box, tail, after);
+    ask(); beside(box); page.append(tail, after);
   }
-  if (m.pick) branch(); else { question(0); page.append(quiz); }
-  fill(app, h('header.phead.mhead', h('button.x', { 'aria-label': 'Close the manga', onclick: () => { quit(); go('#/library/manga'); } }, '×'), h('strong.gname', 'Manga'), h('div.row.tools', btn('Vertical', up, () => { up = !up; page.classList.toggle('tate', up); try { localStorage.setItem('kk-tate', up ? '1' : '0'); } catch {} return up; }), btn('English', false, () => { en = !en; page.querySelectorAll('.gloss,.mtr').forEach(g => (g.hidden = !en)); return en; }))), page); scrollTo(0, 0);
+  // The last panel and the question share the screen: side by side where there's room, one under the other on a phone.
+  const beside = el => { const last = page.querySelector('.koma:last-child'), box = h('div.mlast'); last.replaceWith(box); box.append(last, el); return box; };
+  if (m.pick) branch(); else { question(0); beside(quiz); }
+  fill(app, h('header.phead.mhead', h('button.x', { 'aria-label': 'Close the manga', onclick: () => { quit(); go('#/library/manga'); } }, '×'), h('strong.gname', 'Manga'), h('div.row.tools', !silent() && speedBtn(), btn('Vertical', up, () => { up = !up; page.classList.toggle('tate', up); try { localStorage.setItem('kk-tate', up ? '1' : '0'); } catch {} return up; }), btn('English', false, () => { en = !en; page.querySelectorAll('.gloss,.mtr').forEach(g => (g.hidden = !en)); return en; }))), page); scrollTo(0, 0);
   place();
   // A long story shows how far through it you are.
   if (m.panels.length > 5) { const bar = h('i'), all = [...page.querySelectorAll('.koma')], at = () => { const n = all.filter(k => k.getBoundingClientRect().top < innerHeight * .6).length; bar.style.width = n / all.length * 100 + '%'; }; app.querySelector('.mhead').append(h('div.mprog', { 'aria-hidden': 'true' }, bar)); addEventListener('scroll', at, { passive: true }); addEventListener('hashchange', () => removeEventListener('scroll', at), { once: true }); at(); }

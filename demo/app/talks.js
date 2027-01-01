@@ -1,5 +1,5 @@
 // Conversations at stops: listen first, then read along, then take your part, then hear how it changes with other people. The radio uses the same listening, question and script screens.
-import { h, add, fill, go, S, $app, api, card, known, record, shuffle, jp, speak, hush, silent, toast, dayId, sayBtn, helpAt, setting, engine, PARTICLES } from './core.js';
+import { h, add, fill, go, S, $app, api, card, known, record, shuffle, jp, speak, hush, silent, toast, dayId, sayBtn, helpAt, setting, engine, PARTICLES, pace } from './core.js';
 import { arena } from './games.js';
 import { parseTokens, plain, hasJapanese } from './text.js';
 import { mike } from './mascot.js';
@@ -36,21 +36,21 @@ export function room(t) {
 }
 // Plays every line in turn. Words stay hidden until they're asked for, or until a line turns out to have no recording.
 export function listen(g, t, { scene, title, cue, done, button, auto = true }) {
-  let at = 0, run = 0, playing = false, slow = false, words = false, over = false; const mode = modeFor(t);
+  let at = 0, run = 0, playing = false, words = false, over = false; const mode = modeFor(t);
   const track = h('div.ldots', { 'aria-hidden': 'true' }, t.lines.map(() => h('i'))), who = h('div.lwho'), text = h('div.lwords'), tell = h('p.vh', { role: 'status' });
-  const play = h('button.btn.main.lplay', { onclick: () => (playing ? pause() : start()) }), back = h('button.btn', { 'aria-label': 'Back one line', onclick: () => { at = Math.max(0, at - 1); start(); } }, '↺ Back'), slower = h('button.btn', { 'aria-pressed': 'false', onclick: () => { slow = !slow; slower.setAttribute('aria-pressed', String(slow)); if (playing) start(); } }, 'Slower'), see = h('button.btn', { 'aria-pressed': 'false', onclick: () => { words = !words; draw(); } }, 'Words');
+  const play = h('button.btn.main.lplay', { onclick: () => (playing ? pause() : start()) }), back = h('button.btn', { 'aria-label': 'Back one line', onclick: () => { at = Math.max(0, at - 1); start(); } }, '↺ Back'), see = h('button.btn', { 'aria-pressed': 'false', onclick: () => { words = !words; draw(); } }, 'Words');
   const draw = () => { const l = t.lines[Math.min(at, t.lines.length - 1)]; [...track.children].forEach((d, i) => (d.className = i < at || over ? 'past' : i === at ? 'now' : '')); fill(who, label(t, l.who)); scene.who(playing ? l.who : ''); scene.el.classList.toggle('playing', playing); play.textContent = playing ? 'Pause' : over ? 'Play again' : at ? 'Carry on' : 'Play'; see.setAttribute('aria-pressed', String(words)); back.disabled = !at; text.hidden = !words; if (words) fill(text, h('p.sentence', J(l.jp))); };
   const wait = ms => new Promise(r => g.after(r, ms)), pause = () => { run++; playing = false; hush(); draw(); };
   async function start() {
     const me = ++run; hush(); playing = true; if (over) { over = false; at = 0; }
     while (at < t.lines.length) {
-      draw(); const l = t.lines[at], ok = await speak(plain(l.jp), { role: roleOf(l.who), el: text.querySelector('.sentence'), mode, rate: slow ? .75 : 1 }); if (me !== run || !g.live) return;
-      if (!ok) { words = true; draw(); await wait(1200 + plain(l.jp).length * 150); if (me !== run) return; } at++; await wait(slow ? 650 : 350); if (me !== run) return;
+      draw(); const l = t.lines[at], ok = await speak(plain(l.jp), { role: roleOf(l.who), el: text.querySelector('.sentence'), mode }); if (me !== run || !g.live) return;
+      if (!ok) { words = true; draw(); await wait(1200 + plain(l.jp).length * 150); if (me !== run) return; } at++; await wait(pace()[0] < .7 ? 650 : 400); if (me !== run) return;
     }
     playing = false; over = true; at = 0; draw(); tell.textContent = 'That\'s the end.'; next.classList.add('main');
   }
   const next = h('button.btn.wide', { onclick: () => { run++; hush(); done(); } }, button); g.foot.className = 'foot'; g.keys = null;
-  fill(g.stage, h('div.q.listenq', h('h1.qtitle', title), scene.el, track, who, text, cue && h('p.cue.lcue', cue), h('div.row.lrowbtns', play, back, slower, see), tell)); fill(g.foot, next); draw(); play.focus({ preventScroll: true }); if (auto) start();
+  fill(g.stage, h('div.q.listenq', h('h1.qtitle', title), scene.el, track, who, text, cue && h('p.cue.lcue', cue), h('div.row.lrowbtns', play, back, see), tell)); fill(g.foot, next); draw(); play.focus({ preventScroll: true }); if (auto) start();
 }
 // A foot with a verdict in it, like the lessons have.
 export function verdict(g, cls, title, text, buttons) { g.foot.className = 'foot ' + cls; fill(g.foot, h('div.peek', mike(cls === 'ok' ? 'cheer' : 'think', 64)), h('div.verdict' + (cls === 'near' ? '.nearly' : ''), { role: 'status' }, h('i.lamp', { 'aria-hidden': 'true' }), h('strong', title), h('p', text)), h('div.row', buttons)); g.foot.querySelector('.btn.main')?.focus({ preventScroll: true }); }
@@ -77,15 +77,15 @@ export function quiz(g, t, { again, done, one = 'What did you hear?', look = 'Li
 }
 // The whole script, to read at your own pace.
 export function script(g, t, { title, sub, button, done, extra, lines = t.lines }) {
-  const mode = modeFor(t), log = h('div.story.talkstory'); let run = 0, slow = false, playing = false;
-  const rows = lines.map(l => { const s = h('p.sentence', J(l.jp)), role = roleOf(l.who), o = () => ({ role, el: s, mode, rate: slow ? .75 : 1 }); return { l, o, el: h('div.line.talk' + (l.who === 'ミケ' && t.goal ? '.me' : ''), l.to ? h('p.who.to', l.to) : label(t, l.who), h('div.lrow', s, sayBtn(plain(l.jp), 'Play audio', () => { stop(); return o(); })), h('p.tr', l.en)) }; });
+  const mode = modeFor(t), log = h('div.story.talkstory'); let run = 0, playing = false;
+  const rows = lines.map(l => { const s = h('p.sentence', J(l.jp)), role = roleOf(l.who), o = () => ({ role, el: s, mode }); return { l, o, el: h('div.line.talk' + (l.who === 'ミケ' && t.goal ? '.me' : ''), l.to ? h('p.who.to', l.to) : label(t, l.who), h('div.lrow', s, sayBtn(plain(l.jp), 'Play audio', () => { stop(); return o(); })), h('p.tr', l.en)) }; });
   const stop = () => { run++; playing = false; all.textContent = 'Play all'; }, all = h('button.btn', { onclick: async () => {
     if (playing) { stop(); return hush(); } const me = ++run; playing = true; all.textContent = 'Stop';
     for (const r of rows) { r.el.scrollIntoView({ block: 'nearest', behavior: calm() ? 'auto' : 'smooth' }); const ok = await speak(plain(r.l.jp), r.o()); if (me !== run || !g.live) return; if (!ok) break; await new Promise(x => g.after(x, 300)); if (me !== run) return; } stop();
   } }, 'Play all');
-  const slower = h('button.btn', { 'aria-pressed': 'false', onclick: () => { slow = !slow; slower.setAttribute('aria-pressed', String(slow)); } }, 'Slower'), en = h('button.btn', { 'aria-pressed': 'false', onclick: () => { const on = log.classList.toggle('en'); en.setAttribute('aria-pressed', String(on)); } }, 'English');
+  const en = h('button.btn', { 'aria-pressed': 'false', onclick: () => { const on = log.classList.toggle('en'); en.setAttribute('aria-pressed', String(on)); } }, 'English');
   add(log, h('header.title', h('h1', { lang: hasJapanese(title) ? 'ja' : null }, either(title, false)), h('p.muted', sub)), rows.map(r => r.el), extra); g.stage.className = 'stage tale'; g.foot.className = 'foot'; g.keys = null;
-  fill(g.stage, log); fill(g.foot, h('div.row.lrowbtns', !silent() && all, !silent() && slower, en), h('button.btn.main.wide', { onclick: () => { stop(); hush(); g.stage.className = 'stage'; done(); } }, button)); log.scrollTop = 0; g.foot.querySelector('.main').focus({ preventScroll: true });
+  fill(g.stage, log); fill(g.foot, h('div.row.lrowbtns', !silent() && all, en), h('button.btn.main.wide', { onclick: () => { stop(); hush(); g.stage.className = 'stage'; done(); } }, button)); log.scrollTop = 0; g.foot.querySelector('.main').focus({ preventScroll: true });
 }
 // The last page, with any new words.
 export function theEnd(g, t, { pic, title, lead, links }) {

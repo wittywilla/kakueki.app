@@ -1,6 +1,6 @@
 // Builds questions for any item and runs lessons, reviews and tests with one player.
 import { tripFor } from './stops.js';
-import { h, add, fill, go, S, $app, shuffle, pick, card, known, record, dueCards, silent, speak, hush, sayBtn, speaker, jp, wordFace, setting, now, say, face, LINES } from './core.js';
+import { h, add, fill, go, S, $app, shuffle, pick, card, known, record, dueCards, silent, speak, hush, sayBtn, speaker, jp, wordFace, setting, now, say, face, LINES, speedBtn } from './core.js';
 import { doors } from './train.js';
 import { rideBar, arrivalScene, friendAt, friendArt } from './diorama.js';
 import { cue } from './sound.js';
@@ -142,7 +142,7 @@ export function play({ title, steps, back = '#/', immediate = false, source = 'l
   const cleanup = () => { clearTimeout(later); talking?.(); talking = null; if (!finished) { pending?.(); save(); } finished = true; hush(); document.body.classList.remove('playing'); removeEventListener('keydown', keys); removeEventListener('hashchange', cleanup); };
   let onKey = null; const keys = e => { if (e.isComposing || document.querySelector('dialog[open]')) return; if (e.key === 'Escape') return leave(); onKey?.(e); };
   addEventListener('keydown', keys); setTimeout(() => !finished && addEventListener('hashchange', cleanup));
-  fill($app(), h('div.player', h('header.phead', h('button.x', { 'aria-label': 'Leave ' + title, onclick: leave }, '×'), bar), stage, foot)); if (ride) wait = cue('depart');
+  fill($app(), h('div.player', h('header.phead', h('button.x', { 'aria-label': 'Leave ' + title, onclick: leave }, '×'), bar, !silent() && speedBtn()), stage, foot)); if (ride) wait = cue('depart');
   const setBar = () => band.set(done);
   const log = (q, ok, almost) => { if (!q.item) return; const k = q.item.id + q.skill, r = results.get(k) || { item: q.item, skill: q.skill, misses: 0, right: 0 }; ok ? r.right++ : r.misses++; if (almost) r.almost = true; results.set(k, r); };
   const cta = (label, fn, cls = '') => h('button.btn.main' + cls, { onclick: fn }, label);
