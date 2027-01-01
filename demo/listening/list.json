@@ -1,0 +1,28 @@
+{
+  "ready": true,
+  "available": true,
+  "busy": false,
+  "version": "1",
+  "files": [
+    {
+      "name": "sounds-1.onnx",
+      "bytes": 45000000,
+      "sha256": "58842520af429939d3e0fd0d3e73bc7c523a10e2ffc41864424a88ba344bfddb"
+    },
+    {
+      "name": "sounds-2.onnx",
+      "bytes": 45000000,
+      "sha256": "b1e1e308d6edeae1c018b400581644ed4edf15ec0121a516fa88244e22a880df"
+    },
+    {
+      "name": "sounds-3.onnx",
+      "bytes": 32970180,
+      "sha256": "f87879f699c21f7b277e18ccd657c604f04e27717baf056d00eb8c32d0289857"
+    },
+    {
+      "name": "runtime.wasm",
+      "bytes": 14848852,
+      "sha256": "4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d"
+    }
+  ]
+}

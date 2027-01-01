@@ -6,6 +6,7 @@ import { plain } from './text.js';
 import { KANA, toKata, normKana } from './kana.js';
 import { mike } from './mascot.js';
 import { sfx } from './sound.js';
+import { colourTrain, FRIENDS } from './train.js';
 
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 // "Take your time" turns every clock off. It is remembered on this device.
@@ -36,8 +37,9 @@ function colourTrains() {
     if (n === N) { g.quit(); return summary({ title: `Colour trains: ${pts} points`, jpTitle: 'いろいろ', list, more: [again(colourTrains)], back: '#/games' }); }
     n++; const phase = n <= 5 || (silent() && n <= 10) ? 1 : n <= 10 ? 2 : 3, set = shuffle(COLOURS).slice(0, 3), goal = pick(set), time = 7500 - n * 230, still = easy() || calm(); let done = false;
     const text = `${goal[0]}電車に乗ってください。`, msg = h('p.gmsg', { role: 'status' });
+    const paint = (c, label) => { const e = h('span.gtrain', { style: `--t:${time}ms` }), who = shuffle(FRIENDS.slice(0, 5)); e.innerHTML = colourTrain(c[2], { dark: c[3] === 'black', sign: !!label, riders: [who[0], '', who[1], who[2]] }); if (label) e.append(h('b', { lang: 'ja' }, label[1])); return e; };
     const lanes = set.map((c, i) => { const label = phase === 3 ? pick(COLOURS.filter(x => x !== c)) : null;
-      return h('button.lane', { 'aria-label': `Platform ${i + 1}, ${c[3]} train`, onclick: () => choose(c) }, h('span.pf', i + 1), h('span.gtrain', { style: `--c:${c[2]};--t:${time}ms;--tk:${['yellow', 'white'].includes(c[3]) ? '#14212B' : '#fff'}` }, h('i'), h('i'), h('b', { lang: 'ja' }, label ? label[1] : ''), h('i'))); });
+      return h('button.lane', { 'aria-label': `Platform ${i + 1}, ${c[3]} train`, onclick: () => choose(c) }, h('span.pf', i + 1), paint(c, label)); });
     const choose = c => { if (done) return; done = true; g.stop(t); const ok = c === goal; list.push({ item: { ...(colourItem(goal) || {}), word: goal[1], en: goal[3] }, misses: ok ? 0 : 1 }); const it = colourItem(goal); if (it) noteGame(it.id, 'recognise', ok, 'game');
       lanes.forEach((l, i) => l.classList.add(set[i] === goal ? 'ok' : 'dim')); if (ok) { pts += 10 * phase; sfx('good'); } g.score(pts); msg.textContent = ok ? '✓ 出発進行！' : `✗ ${goal[1]} is ${goal[3]}.`; if (easy()) { const b = h('button.btn.main.wide', { onclick: round }, n === N ? 'See how you did' : 'Next train'); fill(g.foot, b); b.focus({ preventScroll: true }); } else g.after(round, ok ? 900 : 1900); };
     fill(g.stage, h('div.q', h('h1.qtitle', phase === 1 ? 'Catch the right train' : phase === 2 ? 'Now by ear only' : "Don't trust the sign on the train"), phase === 1 || silent() ? h('p.cue', { lang: 'ja' }, goal[1] + 'でんしゃ') : h('button.btn', { onclick: () => speak(text) }, 'Play again'), h('div.lanes' + (still ? '.calm' : ''), lanes), msg)); fill(g.foot);

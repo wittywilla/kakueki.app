@@ -44,6 +44,7 @@ const API = {
   journeys(b) { const j = db.journeys[b.id], better = !j || b.score * Math.max(j.total, 1) >= j.best * Math.max(b.total, 1); db.journeys[b.id] = { best: better ? b.score : j.best, total: better ? b.total : j.total, times: (j?.times || 0) + 1 }; return { ok: true }; },
   voices: () => ({ voices: [{ id: 0, name: 'Kakueki', credit: CREDITS, recorded: true }], listen: false }), // recorded: see tools/record-voice.mjs
   exam(b, url) { if (!b) return { questions: (exams[url.searchParams.get('level')] || []).map(strip) }; const ids = new Set(b.ids), r = grade(b.level, exams[b.level].filter(x => ids.has(x.id)), b.answers || {}); db.exams.unshift({ id: Date.now(), level: b.level, ts: Date.now(), seconds: b.seconds, right: r.right, count: r.count, estimate: r.estimate, missed: r.detail.filter(x => !x.ok).map(x => x.id) }); return r; },
+  listening: async () => (await real(new URL('./listening/list.json', import.meta.url))).json(), // the speech model, in pieces: see tools/listening.mjs
   export: () => db,
 };
 const files = Promise.all([file('content.json'), file('exams.json')]).then(x => { [content, exams] = x; }); let go; const ready = new Promise(r => { go = r; }); files.then(() => { if ((db = load())) go(); });
@@ -52,7 +53,7 @@ window.fetch = async (input, init = {}) => {
   if (url.pathname.startsWith('/strokes/')) return real(new URL('./app' + url.pathname, import.meta.url));
   if (!url.pathname.startsWith('/api/')) return real(input, init);
   await ready; const name = url.pathname.slice(5), json = (x, status = 200) => new Response(JSON.stringify(x), { status, headers: { 'Content-Type': 'application/json' } });
-  try { if (!Object.hasOwn(API, name)) throw new Fail(404, 'The demo leaves this out. The full app has it.'); const out = json(API[name](init.body ? JSON.parse(init.body) : null, url)); if (init.body) save(); return out; } catch (e) { return json({ error: e.message }, e.status || 500); }
+  try { if (!Object.hasOwn(API, name)) throw new Fail(404, 'The demo leaves this out. The full app has it.'); const out = json(await API[name](init.body ? JSON.parse(init.body) : null, url)); if (init.body) save(); return out; } catch (e) { return json({ error: e.message }, e.status || 500); }
 };
 document.addEventListener('click', e => { const a = e.target.closest?.('a[href^="/api/export"]'); if (!a) return; e.preventDefault(); const l = document.createElement('a'); l.href = URL.createObjectURL(new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' })); l.download = 'kakueki-demo.json'; l.click(); }, true);
 export const reset = () => { try { for (const k of Object.keys(localStorage)) if (k === KEY || k.startsWith('kk-')) localStorage.removeItem(k); } catch {} };

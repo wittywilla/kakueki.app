@@ -20,6 +20,10 @@ edit('app.js',
   ["import { auth, accountButtons } from './account.js';\n", "const auth = () => {}, accountButtons = () => [];\n"],
   ['const picker = h(\'nav.lines\', { \'aria-label\': \'Lines\' }, Object.keys(LINES).map(', 'const picker = h(\'nav.lines\', { \'aria-label\': \'Lines\' }, Object.keys(LINES).filter(l => S.content.stations.some(s => s.line === l)).map('],
   ["'It goes to the owner of this server. You\\'ll see everything that\\'s sent.'", "'Opens GitHub in a new tab.'"]);
+// The speech model is served from this website, in pieces small enough for GitHub. demo/listening/ is made by tools/listening.mjs.
+edit('hearing.js',
+  ["`/api/listening/${f.name}?v=${f.sha256.slice(0, 12)}`", "`listening/${f.name}?v=${f.sha256.slice(0, 12)}`"],
+  ["new Worker('/hearing-worker.js', { type: 'module' })", "new Worker(new URL('./hearing-worker.js', import.meta.url), { type: 'module' })"]);
 // The demo plays its own recordings, and never the device's voice, so it sounds the same everywhere.
 edit('core.js',
   ["const lineAt = q => '/api/tts?' + q;", "const lineAt = q => { const k = voiceKey(q.get('text') + (q.get('kana') ? '|' + q.get('kana') : ''), Object.hasOwn(CAST, q.get('role') || '') ? q.get('role') : 'n'); return `voice/${k[0]}/${k}.mp3`; };"],

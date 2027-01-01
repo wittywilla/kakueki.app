@@ -15,6 +15,7 @@ Like the app, this site is built with heavy use of AI: most of its code, words a
 | `src/` | The pages, pictures, styles, animations and sounds made in code |
 | `demo/` | The demo: the real app with a small part of the course, running entirely in the browser |
 | `sounds/` | Train sounds from a public-domain recording |
+| `tools/listening.mjs` | Cuts the app's speech model into pieces for the demo, in `demo/listening/` |
 | `tools/sync-app.mjs` | Copies a newer version of the app into the demo |
 | `tools/audit.mjs` | Checks pages in Chrome for contrast, names, headings, touch size and more |
 
