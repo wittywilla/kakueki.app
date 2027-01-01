@@ -1,7 +1,7 @@
 import { voiceKey } from '../voice-key.js';
 import { CAST, CREDITS } from './cast.js';
 // Shared state, DOM helper, speech, saving, and Japanese text rendering.
-import { parseTokens, hasKanji } from './text.js';
+import { parseTokens, hasKanji, letter } from './text.js';
 import { toRomaji } from './kana.js';
 
 export function h(tag, ...args) {
@@ -116,7 +116,7 @@ export function sheet(title, ...kids) {
 // The device's own voice is never used: it sounds different everywhere, and on some browsers it's only noise.
 // One shared player: phones only allow sound from an element the learner has already started.
 const player = new Audio(); let vox = { voices: [{ id: 0, name: 'Kakueki', credit: CREDITS, recorded: true }], listen: false }, stopPlayer = null, turn = null;
-const lineAt = q => { const k = voiceKey(q.get('text') + (q.get('kana') ? '|' + q.get('kana') : ''), Object.hasOwn(CAST, q.get('role') || '') ? q.get('role') : 'n'); return `voice/${k[0]}/${k}.mp3`; };
+const lineAt = q => { const k = voiceKey(q.get('text') + (q.get('kana') ? '|' + q.get('kana') : ''), Object.hasOwn(CAST, q.get('role') || '') ? q.get('role') : 'n'); return `voice/${k[0]}/${k}.mp3?v=2`; };
 export const engine = () => vox;
 export async function findVoices(tries = 3) {
   try { vox = await api('voices'); try { localStorage.setItem('kk-voices', JSON.stringify(vox.voices)); } catch {} }
@@ -186,7 +186,7 @@ export const sayBtn = (text, label = 'Play audio', along) => h('button.say', { t
 export function speaker() { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', 'M4 9v6h4l5 4V5L8 9H4zm12.5-.5a5 5 0 0 1 0 7M18.8 6a8.5 8.5 0 0 1 0 12'); s.append(p); return s; }
 
 // ---- Japanese text ----
-export const say = item => item.kind === 'kana' ? item.char : item.kind === 'kanji' ? (item.kun[0] || item.on[0]) : item.kind === 'grammar' ? '' : item.word || item.phrase;
+export const say = item => item.kind === 'kana' ? letter(item.char) : item.kind === 'kanji' ? (item.kun[0] || item.on[0]) : item.kind === 'grammar' ? '' : item.word || item.phrase;
 export const face = item => item.word || item.char || item.phrase || item.title;
 function hideReading(seg, lemma) {
   const mode = setting('furigana'); if (mode === 'always') return false; if (mode === 'never') return true;

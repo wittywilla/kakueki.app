@@ -26,7 +26,7 @@ edit('hearing.js',
   ["new Worker('/hearing-worker.js', { type: 'module' })", "new Worker(new URL('./hearing-worker.js', import.meta.url), { type: 'module' })"]);
 // The demo plays its own recordings, and never the device's voice, so it sounds the same everywhere.
 edit('core.js',
-  ["const lineAt = q => '/api/tts?' + q;", "const lineAt = q => { const k = voiceKey(q.get('text') + (q.get('kana') ? '|' + q.get('kana') : ''), Object.hasOwn(CAST, q.get('role') || '') ? q.get('role') : 'n'); return `voice/${k[0]}/${k}.mp3`; };"],
+  ["const lineAt = q => '/api/tts?' + q;", "const lineAt = q => { const k = voiceKey(q.get('text') + (q.get('kana') ? '|' + q.get('kana') : ''), Object.hasOwn(CAST, q.get('role') || '') ? q.get('role') : 'n'); return `voice/${k[0]}/${k}.mp3?v=2`; };"],
   ['let vox = { voices: [], listen: false }, stopPlayer', "let vox = { voices: [{ id: 0, name: 'Kakueki', credit: CREDITS, recorded: true }], listen: false }, stopPlayer"],
   ["if (r !== 'failed') return r;\n", "if (r !== 'failed') return r; console.warn('No recording for: ' + text);\n"]);
 writeFileSync(join(out, 'core.js'), "import { voiceKey } from '../voice-key.js';\nimport { CAST, CREDITS } from './cast.js';\n" + readFileSync(join(out, 'core.js'), 'utf8'));
