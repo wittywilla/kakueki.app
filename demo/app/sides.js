@@ -3,6 +3,7 @@
 import { h } from './core.js';
 import { animal } from './art.js';
 import { mike } from './mascot.js';
+import { timeOf } from './diorama.js';
 const WIDE = matchMedia('(min-aspect-ratio:14/5) and (min-width:2200px)');
 let n = 0; const INK = '#3B2A30', many = (list, f) => list.map(a => f(...[a].flat())).join('');
 const cloud = (x, y, k) => `<path class="s-cloud" transform="translate(${x} ${y}) scale(${k})" d="M-70 24Q-98 24-98 2Q-98-20-74-22Q-64-52-32-46Q-12-74 20-56Q48-62 56-34Q92-36 94-4Q94 24 68 24z"/>`;
@@ -29,5 +30,5 @@ const right = () => scene(balloon(270, 330), cloud(620, 270, 1.1) + cloud(340, 4
   <path d="M110 924H690L744 996H56z" fill="#E8604C"/><path d="M226 924L196 996M342 924L332 996M458 924L468 996M574 924L604 996M84 960H717" stroke="#FFF1E0" stroke-width="7" opacity=".75"/>${animal('rabbit', 210, 866, 1.25, '', '#DCCFCB')}${animal('bear', 330, 868, 1.3, '', '#7D5335')}${animal('shiba', 590, 866, 1.25, '', '#C28438')}
   <g stroke="${INK}" stroke-width="5" stroke-linejoin="round"><path d="M412 922H508V954H412z" fill="#4B3B36"/></g><path d="M420 929H442V947H420zM449 929H471V947H449zM478 929H500V947H478z" fill="#fff"/><path d="M426 938H436V947H426zM455 938H465V947H455zM484 938H494V947H484z" fill="#2F4536"/>${flowers([[30, 940], [800, 966], [846, 984], [770, 930]])}`);
 let box;
-const draw = () => { if (WIDE.matches && !box) document.body.append(box = h('div.sides', { 'aria-hidden': 'true' }, [left, right].map((f, i) => { const s = h('div.side' + (i ? '.r' : '.l')); s.innerHTML = f(); return s; }))); }; // only ever this file's own drawings
-WIDE.addEventListener('change', draw); draw();
+const draw = () => { if (WIDE.matches && !box) document.body.append(box = h('div.sides', { 'aria-hidden': 'true' }, [left, right].map((f, i) => { const s = h('div.side' + (i ? '.r' : '.l')); s.innerHTML = f(); return s; }))); box?.classList.toggle('late', timeOf() === 'night'); }; // only ever this file's own drawings
+WIDE.addEventListener('change', draw); addEventListener('hashchange', draw); draw(); // after dark it's night here too, like the view on the map

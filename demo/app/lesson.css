@@ -34,8 +34,7 @@
 @media(max-height:480px) and (orientation:landscape){.player>.foot .peek{flex:none}.player>.foot.no .peek{height:40px}.player>.foot.no .peek .mike{width:44px!important;height:auto!important}.player>.foot:is(.no,.near) .verdict strong{font-size:1rem;line-height:1.25}}
 /* After an answer, the story has been read, so the reply gets its room. */
 @media(orientation:portrait){.stage[data-fit="4"]:has(~.foot:is(.ok,.no)) .q>div:has(>.scene-text){display:none}.stage[data-fit="4"]:has(~.foot:is(.ok,.no)) .opts:has(.no) .near{display:none}}
-/* The stop half-way along, which lights up as the train goes by. */
-.track-stop{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px;border-radius:50%;background:var(--bg);border:4px solid var(--rim)}.passed .track-stop{border-color:var(--amber)}
-.phead{position:relative}.passing{position:absolute;right:16px;top:50%;transform:translateY(-50%);margin:0;padding:3px 10px;border-radius:12px;background:var(--ink);color:var(--bg);font-size:.9rem;font-weight:600;line-height:1.3}.passing:empty{padding:0}
+/* Said as the train passes the sign half-way along. */
+.passing{position:absolute;right:8px;top:6px;margin:0;padding:3px 10px;border-radius:12px;background:var(--ink);color:var(--bg);font-size:.9rem;font-weight:600;line-height:1.3}.passing:empty{padding:0}
 .finish h1:focus{outline:none}
 @media(max-width:380px){.passing{font-size:.75rem;padding:2px 7px}}

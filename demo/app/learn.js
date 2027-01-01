@@ -1,7 +1,8 @@
 // Builds questions for any item and runs lessons, reviews and tests with one player.
 import { tripFor } from './stops.js';
 import { h, add, fill, go, S, $app, shuffle, pick, card, known, record, dueCards, silent, speak, hush, sayBtn, speaker, jp, wordFace, setting, now, say, face, LINES } from './core.js';
-import { arrival, doors } from './train.js';
+import { doors } from './train.js';
+import { rideBar, arrivalScene, friendAt, friendArt } from './diorama.js';
 import { cue } from './sound.js';
 import { closeTo, closeOrder } from './near.js';
 import { nextStop as callStop, onBoard } from './board.js';
@@ -129,11 +130,11 @@ export function teach(item) {
 // steps: {goal}, {teach: item}, {speak}, question objects, or { item, make } for a question decided when its turn comes. onDone receives [{item, skill, misses}].
 // ctx is what the run remembers: recent kinds of exercise, what went wrong, and which sentences have been used.
 const mix = text => String(text).split(/([ぁ-ゖァ-ヶー一-龠々、。！？「」]+)/).map((t, n) => (n % 2 ? h('span', { lang: 'ja' }, t) : t));
-export function play({ title, steps, back = '#/', immediate = false, source = 'lesson', onDone, retry = true, rate = true, ctx = { recent: [], miss: new Map(), right: new Map(), used: new Map() } }) {
+export function play({ title, steps, back = '#/', immediate = false, source = 'lesson', onDone, retry = true, rate = true, line = LINES[setting('line')] ? setting('line') : 'N5', ctx = { recent: [], miss: new Map(), right: new Map(), used: new Map() } }) {
   document.body.classList.add('playing'); hush();
-  const total = steps.length, queue = [...steps], results = new Map(); let done = 0, finished = false, pending = null, later = 0, talking = null, row = 0, wait = 0, halfway = false;
+  const total = steps.length, queue = [...steps], results = new Map(); let done = 0, asked = Math.random() * 5 | 0, finished = false, pending = null, later = 0, talking = null, row = 0, wait = 0, halfway = false;
   const ride = (source === 'lesson' || source === 'review') && total > 3, voice = fn => { const ms = wait; wait = 0; if (ms) later = setTimeout(fn, ms); else fn(); }; // words wait for a sound to finish
-  const bar = h('div.track', { role: 'progressbar', 'aria-label': 'Progress', 'aria-valuemin': 0, 'aria-valuemax': total }, h('div.track-fill'), ride && total > 7 && h('i.track-stop'), h('div.track-train')), passing = h('p.passing', { role: 'status' });
+  const passing = h('p.passing', { role: 'status' }), band = rideBar(total, line, ride && total > 7), bar = add(band.el, passing);
   const stage = h('main.stage', { tabindex: -1 }), foot = h('footer.foot');
   const leave = () => { cleanup(); go(back); };
   // A lesson closed early keeps the answers given so far. Reviews save each answer as it is given.
@@ -141,8 +142,8 @@ export function play({ title, steps, back = '#/', immediate = false, source = 'l
   const cleanup = () => { clearTimeout(later); talking?.(); talking = null; if (!finished) { pending?.(); save(); } finished = true; hush(); document.body.classList.remove('playing'); removeEventListener('keydown', keys); removeEventListener('hashchange', cleanup); };
   let onKey = null; const keys = e => { if (e.isComposing || document.querySelector('dialog[open]')) return; if (e.key === 'Escape') return leave(); onKey?.(e); };
   addEventListener('keydown', keys); setTimeout(() => !finished && addEventListener('hashchange', cleanup));
-  fill($app(), h('div.player', h('header.phead', h('button.x', { 'aria-label': 'Leave ' + title, onclick: leave }, '×'), bar, passing), stage, foot)); if (ride) wait = cue('depart');
-  const setBar = () => { const p = Math.min(1, done / total); bar.style.setProperty('--p', p); bar.setAttribute('aria-valuenow', done); };
+  fill($app(), h('div.player', h('header.phead', h('button.x', { 'aria-label': 'Leave ' + title, onclick: leave }, '×'), bar), stage, foot)); if (ride) wait = cue('depart');
+  const setBar = () => band.set(done);
   const log = (q, ok, almost) => { if (!q.item) return; const k = q.item.id + q.skill, r = results.get(k) || { item: q.item, skill: q.skill, misses: 0, right: 0 }; ok ? r.right++ : r.misses++; if (almost) r.almost = true; results.set(k, r); };
   const cta = (label, fn, cls = '') => h('button.btn.main' + cls, { onclick: fn }, label);
   const enter = fn => { onKey = e => { if (e.key === 'Enter' && e.target.tagName !== 'BUTTON') { e.preventDefault(); fn(); } }; };
@@ -188,12 +189,12 @@ export function play({ title, steps, back = '#/', immediate = false, source = 'l
       };
       const main = cta('Continue', () => (ok ? good(3) : bad()), ok ? '.ok' : '.no');
       const why = ok ? '' : explain(q, given).filter(Boolean).join(' ').trim(); foot.className = 'foot ' + (ok ? 'ok' : 'no');
-      fill(foot, h('div.peek', mike(ok ? pick(['happy', 'cheer']) : 'happy', 64)), h('div.verdict', { role: 'status' }, h('i.lamp', { 'aria-hidden': 'true' }), h('strong', ok ? [note || h('span', { lang: 'ja' }, almost ? 'できた！' : pick(['正解！', 'いいね！', 'その通り！'])), almost ? [' ', h('span.nobr', 'You got there')] : shine ? [' ', h('span.nobr', `${shine} in a row`)] : ''] : [h('span', { lang: 'ja' }, 'ドンマイ！'), ' Not this time']), (!ok || q.reveal || ok === 'moved') && h('p', !ok && 'Answer: ', h('span', { lang: 'ja' }, q.brief || q.answer)), q.reveal && h('p.muted', { lang: 'ja' }, q.item.word || q.item.phrase), why ? h('p.why', mix(why)) : q.extra && h('p.muted', q.extra)),
+      fill(foot, h('div.peek', mike(!ok ? pick(['happy', 'oops']) : shine ? 'excited' : almost ? 'proud' : pick(['happy', 'cheer', 'sing']), 64)), h('div.verdict', { role: 'status' }, h('i.lamp', { 'aria-hidden': 'true' }), h('strong', ok ? [note || h('span', { lang: 'ja' }, almost ? 'できた！' : pick(['正解！', 'いいね！', 'その通り！'])), almost ? [' ', h('span.nobr', 'You got there')] : shine ? [' ', h('span.nobr', `${shine} in a row`)] : ''] : [h('span', { lang: 'ja' }, 'ドンマイ！'), ' Not this time']), (!ok || q.reveal || ok === 'moved') && h('p', !ok && 'Answer: ', h('span', { lang: 'ja' }, q.brief || q.answer)), q.reveal && h('p.muted', { lang: 'ja' }, q.item.word || q.item.phrase), why ? h('p.why', mix(why)) : q.extra && h('p.muted', q.extra)),
         h('div.row', immediate && ok && first && !almost && q.item && [h('button.btn.quiet', { onclick: () => good(2) }, 'Hard'), h('button.btn.quiet', { onclick: () => good(4) }, 'Easy')], !ok && override && h('button.btn.quiet', { onclick: () => good(3) }, 'I was right'), main));
       const ms = cue(sound); if (q.after && !q.silent) later = setTimeout(() => speak(q.after), ms); main.focus({ preventScroll: true });
       requestAnimationFrame(() => (stage.querySelector('.opt.no') || stage.querySelector('.opt.ok'))?.scrollIntoView({ block: 'nearest' }));
     };
-    const body = h('div.q' + (q.look ? '.' + q.look : ''), h('h1.qtitle', q.title), q.prompt?.());
+    const body = h('div.q' + (q.look ? '.' + q.look : ''), h('h1.qtitle', h('span.asker', friendArt(friendAt(asked++), 56)), h('span', q.title)), q.prompt?.()); // a different passenger asks each time, and Mike answers
     if (q.options) {
       const bs = q.options.map((o, i) => h('button.opt', { type: 'button', onclick: () => {
         if (answered || bs[i].disabled) return;
@@ -240,9 +241,9 @@ export function play({ title, steps, back = '#/', immediate = false, source = 'l
   next();
 }
 
-export function summary({ title, jpTitle, line, list, more = [], back = '#/', mood, talk = false, sound }) {
+export function summary({ title, jpTitle, line, list, more = [], back = '#/', mood, talk = false, sound, view = LINES[setting('line')] ? setting('line') : 'N5' }) {
   const missed = list.filter(r => r.misses), right = list.filter(r => !r.misses && !r.almost).length, scheduled = missed.some(r => S.items.has(r.item.id)); // made-up game sentences are not in the review schedule
-  fill($app(), h('main.page.finish', mike(mood || (missed.length > list.length / 2 ? 'happy' : list.length && right === list.length ? 'love' : 'cheer'), 150), h('p.arrive', { lang: 'ja' }, jpTitle || '到着'), h('h1', { tabindex: -1 }, title), h('p.lead', !list.length ? '' : right * 2 >= list.length ? `You got ${right} of ${list.length} right first time` : `${list.length} practised.` + (scheduled && missed.length ? ` You'll see ${missed.length} of them again soon.` : '')), arrival(), talk && onBoard(),
+  fill($app(), h('main.page.finish', arrivalScene(view, mike(mood || (missed.length > list.length / 2 ? 'happy' : list.length && right === list.length ? 'love' : 'cheer'), 104)), h('p.arrive', { lang: 'ja' }, jpTitle || '到着'), h('h1', { tabindex: -1 }, title), h('p.lead', !list.length ? '' : right * 2 >= list.length ? `You got ${right} of ${list.length} right first time` : `${list.length} practised.` + (scheduled && missed.length ? ` You'll see ${missed.length} of them again soon.` : '')), talk && onBoard(),
     missed.length ? h('section.panel', h('h2', scheduled ? 'Coming back soon' : 'Worth another look'), h('ul.words', missed.map(r => h('li', h('span', { lang: 'ja' }, face(r.item)), h('span.muted', r.item.en || r.item.romaji))))) : null,
     h('div.stack', more, h('a.btn.wide', { href: back }, 'Back')))); scrollTo(0, 0); if (sound) { cue(sound); $app().querySelector('h1').focus({ preventScroll: true }); }
 }
@@ -260,10 +261,10 @@ export function startLesson(stationId, index, { limit, next } = {}) {
   const st = S.content.stations.find(s => s.id === stationId), info = nextLessons(st), l = info[index ?? Math.max(0, info.findIndex(x => x.left))];
   let items = l.ids.map(id => S.items.get(id)); if (l.left && l.left < items.length) items = items.filter(i => !card(i.id)); if (limit) items = items.slice(0, limit);
   const { steps, ctx, line } = plan(items);
-  doors(() => play({ title: st.name, steps, ctx, back: '#/station/' + st.id, source: 'lesson', onDone: list => {
+  doors(() => play({ title: st.name, steps, ctx, line: st.line, back: '#/station/' + st.id, source: 'lesson', onDone: list => {
     const left = nextLessons(st).some(x => x.left), on = nextStop(st.line), trip = tripFor(st.id);
     const more = next || (left ? h('button.btn.main.wide', { onclick: () => startLesson(st.id) }, 'Next lesson') : on ? h('a.btn.main.wide', { href: '#/station/' + on.id, onclick: () => callStop(on) }, h('span', 'Next stop: ', h('span', { lang: 'ja' }, on.jp))) : null);
-    summary({ title: left ? 'Lesson complete' : `You've finished ${st.name}`, jpTitle: left ? 'つぎは' : '到着', mood: left ? null : 'proud', sound: left ? 'arrived' : 'terminus', list: list.filter(r => r.skill === 'recognise'), more: [canNow(line), more, trip && !next && h('a.btn.wide.trip', { href: trip.href }, h('small', 'Try it out'), trip.about)], back: next ? '#/' : '#/station/' + st.id, talk: true });
+    summary({ title: left ? 'Lesson complete' : `You've finished ${st.name}`, jpTitle: left ? 'つぎは' : '到着', mood: left ? null : 'proud', sound: left ? 'arrived' : 'terminus', list: list.filter(r => r.skill === 'recognise'), more: [canNow(line), more, trip && !next && h('a.btn.wide.trip', { href: trip.href }, h('small', 'Try it out'), trip.about)], back: next ? '#/' : '#/station/' + st.id, talk: true, view: st.line });
   } }));
 }
 // What to ask about a card that's due. Firm grammar and kanji get the harder exercises.
