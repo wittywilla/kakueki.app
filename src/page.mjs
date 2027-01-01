@@ -137,8 +137,8 @@ ${FRIENDS.map(f => `<template id="bio-${f.id}"><div class="bio-art">${f.art}</di
 <section class="band dusk" id="wagaya" data-stop aria-labelledby="t5">
   ${sign(5)}
   <div class="two mid"><div>${A.home}</div>
-    <div><h2 id="t5">It runs at your place</h2><p class="lead">Kakueki lives on a computer you own. Your phone, tablet and laptop connect to it, and your family’s can too.</p>
-      <ul class="ticks"><li>The server runs on Mac, Windows, Linux or Docker</li><li>The app opens on iPhone, iPad, Android and computers</li><li>Your password never leaves your device</li><li>No ads, no tracking and nothing to pay</li></ul><p class="acts"><a class="btn big" href="/open/">Open my Kakueki</a></p></div></div>
+    <div><h2 id="t5">It runs at your place</h2><p class="lead">On a Mac, Windows or Linux computer, the app has everything inside. To study on your phone too, or share with family, run the Kakueki server on a computer you own.</p>
+      <ul class="ticks"><li>Computer apps need no server</li><li>Phones and tablets connect to your server for now</li><li>The server runs on Mac, Windows, Linux or Docker</li><li>Your password never leaves your device</li><li>No ads, no tracking and nothing to pay</li></ul><p class="acts"><a class="btn big" href="/open/">Open my Kakueki</a></p></div></div>
   <figure class="screen"><img src="/images/shots/server-overview.webp" width="2560" height="1720" loading="lazy" decoding="async" alt="Kakueki’s server page, with its status, updates and backups"><figcaption>One page looks after it all: updates, backups, people and lessons.</figcaption></figure>
 </section>
 
