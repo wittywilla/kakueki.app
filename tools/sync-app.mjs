@@ -9,7 +9,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const from = resolve(process.argv[2] || '../Kakueki'), out = join(dirname(fileURLToPath(import.meta.url)), '..', 'demo', 'app'), read = f => readFileSync(join(from, f), 'utf8');
 const LINES = new Set(['KANA', 'N5', 'EK', 'TK']), LEVELS = new Set(['N5']), SKIP = new Set(['sw.js', 'index.html', 'manifest.webmanifest', 'secret.js', 'account.js', 'report.js', 'server.js', 'icon.svg']);
 rmSync(out, { recursive: true, force: true }); mkdirSync(join(out, 'strokes'), { recursive: true });
-for (const f of readdirSync(join(from, 'client'))) if (!SKIP.has(f) && /\.(js|css|svg)$/.test(f)) cpSync(join(from, 'client', f), join(out, f));
+for (const f of readdirSync(join(from, 'client'))) if (!SKIP.has(f) && !/^manga-n[1-4]\.js$/.test(f) && /\.(js|css|svg)$/.test(f)) cpSync(join(from, 'client', f), join(out, f));
 
 // Each change must match exactly once, so a change in the app stops this rather than breaking the demo quietly.
 const edit = (f, ...pairs) => { let s = readFileSync(join(out, f), 'utf8'); for (const [a, b] of pairs) { if (s.split(a).length !== 2) throw new Error(`${f} has changed. Look at: ${a.slice(0, 70)}`); s = s.replace(a, () => b); } writeFileSync(join(out, f), s); };
@@ -30,7 +30,7 @@ edit('core.js',
   ['let vox = { voices: [], listen: false }, stopPlayer', "let vox = { voices: [{ id: 0, name: 'Kakueki', credit: CREDITS, recorded: true }], listen: false }, stopPlayer"],
   ["if (r !== 'failed') return r;\n", "if (r !== 'failed') return r; console.warn('No recording for: ' + text);\n"]);
 writeFileSync(join(out, 'core.js'), "import { voiceKey } from '../voice-key.js';\nimport { CAST, CREDITS } from './cast.js';\n" + readFileSync(join(out, 'core.js'), 'utf8'));
-edit('manga-data.js', ['export const MANGA = ', 'const ALL = '], ['MANGA.push(...parseManga(LONG));', 'ALL.push(...parseManga(LONG));']); writeFileSync(join(out, 'manga-data.js'), readFileSync(join(out, 'manga-data.js'), 'utf8') + "\nexport const MANGA = ALL.filter(m => m.level === 'N5');\n");
+edit('manga-data.js', ['export const MANGA = ', 'const ALL = '], ...[4, 3, 2, 1].map(n => [`import { N${n} } from './manga-n${n}.js';\n`, '']), ['MANGA.push(...parseManga(LONG), ...[N5, N4, N3, N2, N1].flatMap(parseManga));', 'ALL.push(...parseManga(LONG), ...parseManga(N5));']); writeFileSync(join(out, 'manga-data.js'), readFileSync(join(out, 'manga-data.js'), 'utf8') + "\nexport const MANGA = ALL.filter(m => m.level === 'N5');\n");
 
 // What the trips can say is worked out the same way for the website's recordings.
 writeFileSync(join(out, '../../tools/quest-lines.mjs'), '// Copied from the app by sync-app.mjs. Change it there.\n' + read('scripts/quest-lines.js'));

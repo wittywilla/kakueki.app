@@ -12,7 +12,7 @@ haru R shock; mike L proud up-r
 
 # m-l-nanji | N5 | 今[いま] 何時[なんじ] ？ | What time is it?
 [nightroom wide] Haru is asleep in a futon. Mike taps them with a paw.
-haru 110 sleepy pose=lie face=-1 g=188; mike 292 happy; + futon 126 188 115; zzz 90 122 100
+haru 110 sleepy pose=bed face=-1 g=188; mike 292 happy; + futon 126 188 115; zzz 90 122 100
 ミケ> ハル 、 起[お]きて=起きる ください 。|Haru, wake up, please.
 [shock mid] Haru sits up in a panic. Mike points at a clock that says three.
 haru R shock cheek,cheek; mike L happy point; + clock 60 50 60 back
@@ -243,8 +243,8 @@ haru C! puzzled hold,hold hold=onigiri,l;cake,r,26
 mike L shock point; haru R shock; + clock 60 40 70 back
 ! ガーン
 ミケ> ハル ！ 九時[くじ] 五十分[ごじゅっぷん] です ！|Haru! It's ten to ten!
-[speed wide] Haru runs, with Mike holding on behind.
-haru 180 sweat pose=run face=-1; mike 275 shock up; + puff 320 184 90
+[speed wide] Haru runs, with Mike running close behind.
+haru 180 sweat pose=run face=-1; mike 275 shock pose=jump face=-1; + puff 320 184 90
 ! ダダダ
 ハル> 十五[じゅうご]番線[ばんせん] は どこ です か ！|Where's platform fifteen?
 [station mid] They come to a wall of signs pointing every way.
@@ -260,7 +260,7 @@ clerk R happy point,down; haru L happy
 ハル> ありがとう ございます ！|Thank you!
 駅長> 走[はし]らない=走る で ください 。|Please don't run.
 [speed wide] Haru walks, as fast as anyone can walk.
-haru 190 sweat pose=walk face=-1; mike 280 sweat
+haru 190 sweat pose=walk face=-1; mike 280 sweat pose=walk face=-1
 ハル> 走[はし]って=走る いません=いる 。 歩[ある]いて=歩く います=いる 。|I'm not running. I'm walking.
 [station wide] The train is there. Its doors are open.
 haru 270 happy pose=walk face=-1; mike 315 happy k=.9; + train 110 140 90 back
@@ -500,7 +500,7 @@ mei R angry hip,hip; haru 120 shock; mike 40 shock k=1.2
 メイ> まだ 一[ひと]つ しか 運[はこ]んで=運ぶ いない=いる の ？|You've only moved one box?
 ハル> ごめん なさい=なさる ！|Sorry!
 [speed wide] Everyone carries boxes at top speed.
-haru 110 sweat pose=run; mei 215 sweat pose=run face=1; mike 300 sweat; + puff 50 184 100
+haru 110 sweat pose=run; mei 205 sweat pose=run face=1; mike 290 sweat pose=jump face=1; + puff 50 184 100
 ! ダダダ
 メイ> トラック が 四時[よじ] に 来[く]る の ！|The van's coming at four!
 [flash wide] The last box goes out. They cheer.
@@ -676,7 +676,7 @@ gran C! sad
 haru C! sad
 ハル> だから 、 今夜[こんや] も 、 明[あ]かり を …|So that's why, tonight as well, your light…
 [nightroom wide] Night. Haru sleeps. Mike curls up next to the old woman, who is still awake.
-haru 80 sleepy pose=lie g=188; gran 302 happy; mike 244 sleepy k=.95; + futon 98 188 100
+haru 80 sleepy pose=bed face=-1 g=188; gran 302 happy; mike 244 sleepy k=.95; + futon 98 188 100
 ! ゴロゴロ
 おばあさん> 久[ひさ]しぶり に 、 にぎやか な 夜[よる] だ ねえ 。|It's been a long time since we had such a lively night.
 [flash wide] Morning. The sky is clear and the train is ready.
@@ -876,8 +876,8 @@ gran 270 happy; haru 130 happy; mike 44 happy k=1.2; + dandelion 202 166 140
 ~ 一本取られました comes from martial arts: you've scored a point against me. 〜あってこその is "only because of": no space, no flower.
 
 # m-l-bunkazai | N1 | 残[のこ]す べき か | Worth keeping
-[station wide] An old wooden station is to be pulled down. Haru reads the notice.
-haru R sad; mike L sad; + house 150 104 115 back
+[park wide] An old wooden station is to be pulled down. Haru reads the notice.
+haru 268 sad; mike 50 sad; + house 155 104 115 back
 ハル> 老朽化[ろうきゅうか] に つき 、 解体[かいたい] … か 。|"Demolition, owing to age"… I see.
 [office mid] At the public meeting, the official speaks without looking up.
 boss R plain hold,down hold=paper,l,60; haru L puzzled wear=work
@@ -942,7 +942,7 @@ boss 250 shock pose=crouch face=1; haru 90 shock pose=crouch face=-1; + cupboard
 ! ビュン
 金貸し> る 、 留守[るす] だ ！|N-no one's at home!
 [nightroom mid] Mike bows. Haru is already fast asleep.
-mike R proud; haru 90 sleepy pose=lie g=188 k=1.1; + futon 110 188 110; zzz 60 120 100
+mike R proud; haru 90 sleepy pose=bed face=-1 g=188 k=1.1; + futon 110 188 110; zzz 60 120 100
 ミケ> お後[あと] が よろしい よう で 。… おや 。|And there my turn must end… Oh.
 ? 男[おとこ] は 、 取[と]り立[た]て を どう かわそう と しました=する か 。 | 留守[るす] だ と 言[い]い張[は]った=言い張る 。 | 一部[いちぶ] だけ 返[かえ]した=返す 。 | 遠[とお]く=遠い へ 逃[に]げた=逃げる 。
 ? 金貸[かねか]し は なぜ 取[と]り立[た]て を やめました=やめる か 。 | 返事[へんじ] の おかしさ=おかしい に 負[ま]けた=負ける から 。 | 金[かね] が 見[み]つかった=見つかる から 。 | 本当[ほんとう] に 留守[るす] だった から 。

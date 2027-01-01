@@ -1,5 +1,6 @@
 import { LONG } from './manga-long.js';
 import { parseManga } from './manga-text.js';
+import { N5 } from './manga-n5.js';
 // Four-panel manga (四コマ), eight for each JLPT level. The last three of each level branch: `pick` decides the final panel. All original.
 // Order matters, easiest first: words light up as they are read in the first half of a level, only the bubble in the next quarter, and nothing after that.
 // Every panel has an `alt`: one or two plain sentences saying what the picture shows, for people who can't see it.
@@ -283,6 +284,7 @@ const ALL = [
   ] } },
 ];
 // Shorter and longer manga, after the four-panel strips.
-ALL.push(...parseManga(LONG));
+ALL.push(...parseManga(LONG), ...parseManga(N5));
+Object.assign(SFX, { グラグラ: 'gura gura: wobbling, unsteady', グググ: 'gugugu: straining with effort', ゴゴゴ: 'gogogo: a menacing rumble' });
 
 export const MANGA = ALL.filter(m => m.level === 'N5');
