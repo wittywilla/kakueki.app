@@ -44,7 +44,7 @@ const TILL_TALK = {
   },
   coffee: async s => {
     const want = s.pick([{ jp: 'ホット', en: 'hot', no: 'アイス' }, { jp: 'アイス', en: 'iced', no: 'ホット' }]);
-    await s.say('店員', 'コーヒー は ホット と アイス 、 どちら に しますか=:will you have', 'Hot or iced coffee?');
+    await s.say('店員', 'コーヒー は ホット と アイス 、 どちら に なさいますか=:will you have (very polite)', 'Hot or iced coffee?');
     await s.blank(`You'd like it ${want.en}.`, `＿＿ の エム サイズ を お願[ねが]いします 。`, [want.jp, want.no, 'ハット'], want.jp, `A medium ${want.en} coffee, please.|Most konbini hand you a cup, and you fill it at the machine yourself.`);
     await s.say('店員', 'カップ を どうぞ 。 あちら の 機械[きかい] で お願[ねが]いします 。', "Here's your cup. Please use the machine over there."); return { cost: 130, end: 'coffee' };
   },
@@ -56,7 +56,7 @@ const TILL_TALK = {
   },
   receipt: async s => {
     await s.say('店員', 'レシート は ご利用[りよう]ですか=:will you use (very polite)', 'Would you like the receipt?');
-    await s.choose("You don't need it.", [{ jp: 'いえ 、 大丈夫[だいじょうぶ] です 。', en: "No, I'm fine, thanks.", v: 1, tone: 'good' }, { jp: 'いりません=いる 。', en: "I don't need it.", v: 2, tone: 'okay', note: 'Correct, but a little blunt. 大丈夫です is softer.' }]);
+    await s.choose("You don't need it.", [{ jp: 'いえ 、 大丈夫[だいじょうぶ] です 。', en: "No, I'm fine, thanks.", v: 1, tone: 'good' }, { jp: '要[い]りません=要る 。', en: "I don't need it.", v: 2, tone: 'okay', note: 'Correct, but a little blunt. 大丈夫です is softer.' }]);
   },
   toilet: async s => {
     await s.blank('You need the toilet. Ask politely.', 'すみません 、 トイレ を ＿＿ いい です か 。', ['借[か]りても', '買[か]っても', '書[か]いても'], '借[か]りても', "Excuse me, may I use your toilet?|借りる means borrow. In a shop you 'borrow' the toilet.");
@@ -139,7 +139,7 @@ const PLATFORM = {
     const all = s.shuffle([['10分[ぷん]', '10'], ['15分[ふん]', '15'], ['20分[ぷん]', '20'], ['半[はん]', '30'], ['45分[ふん]', '45']].filter(x => x[1] !== r)).slice(0, 2); await s.blank('What time did they say?', '電車[でんしゃ] は ＿＿ に 来[き]ます=来る 。', [`${h}:${r}`, ...all.map(x => `${h}:${x[1]}`)], `${h}:${r}`, `The train comes at ${h}:${r}.|半 means half past.`);
   },
   delay: async s => {
-    const n = s.pick(['5分[ふん]', '10分[ぷん]', '20分[ぷん]']); await s.say('アナウンス', `電車[でんしゃ] は ${n} 遅[おく]れて います=いる 。 申[もう]し訳[わけ]ございません=:we are very sorry 。`, `The train is running ${n.split('分')[0]} minutes late. We're very sorry.`);
+    const n = s.pick(['5分[ふん]', '10分[ぷん]', '20分[ぷん]']); await s.say('アナウンス', `電車[でんしゃ] は ${n} 遅[おく]れて おります=:is (humble) 。 申[もう]し訳[わけ]ございません=:we are very sorry 。`, `The train is running ${n.split('分')[0]} minutes late. We're very sorry.`);
     await s.choose('What do you do?', [{ jp: 'ここ で 待[ま]ちます=待つ 。', en: "I'll wait here.", v: 1, tone: 'good' }, { jp: '友達[ともだち] に 連絡[れんらく] します=する 。', en: "I'll let my friend know.", v: 2, tone: 'good', note: 'For work or school, staff can also give you a 遅延証明書, a slip that says the train was late.' }, { jp: '歩[ある]いて 行[い]きます=行く 。', en: "I'll walk there.", v: 3, tone: 'okay', note: "It's a very long way. You turn back at the stairs." }]);
   },
   lunch: async s => {
@@ -254,7 +254,7 @@ export const QUESTS = [
         const what = { ninjin: 'three carrots', tamago: 'six eggs', sakana: 'two fish', ringo: 'four apples', negi: 'two long onions' }[k], why = ['ninjin', 'negi'].includes(k) ? '本 counts long things, such as carrots, bottles and umbrellas.' : k === 'sakana' ? '匹 counts small animals and fish.' : '個 counts small, compact things such as eggs and apples.';
         await s.say('店員', '何[なに] か お探[さが]しですか=:are you looking for (very polite)', 'Are you looking for something?'); await s.blank(`Ask for ${what}.`, `${name(k)}=:${GOODS[k][1]} を ＿＿ ください 。`, [ok, ...bad], ok, `${cap(what)}, please.|${why}`);
       }
-      await s.act('counter'); await s.scan(b); await s.say('店長', 'レジ袋[ぶくろ]=:plastic bag は お持[も]ちですか=:do you have (very polite)', 'Do you have a shopping bag?');
+      await s.act('counter'); await s.scan(b); await s.say('店長', '袋[ふくろ]=:bag は お持[も]ちですか=:do you have (very polite)', 'Do you have a shopping bag?');
       const bag = await s.choose('You brought your own bag. What do you say?', [
         { jp: 'はい 、 持[も]っています=持つ 。', en: 'Yes, I have one.', v: 'own', tone: 'good' },
         { jp: 'あ 、 あります=ある 。', en: 'Oh, I have one.', v: 'own', tone: 'good', note: 'Short and natural.' },

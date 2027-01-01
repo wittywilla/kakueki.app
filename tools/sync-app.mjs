@@ -30,12 +30,14 @@ edit('core.js',
   ['let vox = { voices: [], listen: false }, stopPlayer', "let vox = { voices: [{ id: 0, name: 'Kakueki', credit: CREDITS, recorded: true }], listen: false }, stopPlayer"],
   ["if (r !== 'failed') return r;\n", "if (r !== 'failed') return r; console.warn('No recording for: ' + text);\n"]);
 writeFileSync(join(out, 'core.js'), "import { voiceKey } from '../voice-key.js';\nimport { CAST, CREDITS } from './cast.js';\n" + readFileSync(join(out, 'core.js'), 'utf8'));
-edit('manga-data.js', ['export const MANGA = ', 'const ALL = ']); writeFileSync(join(out, 'manga-data.js'), readFileSync(join(out, 'manga-data.js'), 'utf8') + "\nexport const MANGA = ALL.filter(m => m.level === 'N5');\n");
+edit('manga-data.js', ['export const MANGA = ', 'const ALL = '], ['MANGA.push(...parseManga(LONG));', 'ALL.push(...parseManga(LONG));']); writeFileSync(join(out, 'manga-data.js'), readFileSync(join(out, 'manga-data.js'), 'utf8') + "\nexport const MANGA = ALL.filter(m => m.level === 'N5');\n");
 
 // What the trips can say is worked out the same way for the website's recordings.
 writeFileSync(join(out, '../../tools/quest-lines.mjs'), '// Copied from the app by sync-app.mjs. Change it there.\n' + read('scripts/quest-lines.js'));
 const { loadContent, REFERENCE } = await import(pathToFileURL(join(from, 'server/content.js')).href), c = loadContent(join(out, 'none')), d = JSON.parse(c.json);
 d.stations = d.stations.filter(s => LINES.has(s.line)); const ids = new Set(d.stations.flatMap(s => s.items)); d.items = d.items.filter(i => ids.has(i.id)); d.journeys = d.journeys.filter(j => j.level <= 1);
+// Conversations, radio, the newspaper and news in brief, for the demo's level only, with just the words they need.
+for (const k of ['talks', 'radio', 'news', 'briefs']) d.spoken[k] = d.spoken[k].filter(x => LEVELS.has(x.level)); const heard = JSON.stringify([d.spoken.talks, d.spoken.radio, d.spoken.news]).replace(/\[[ぁ-ヶー]+\]/g, ''); d.spoken.words = Object.fromEntries(Object.entries(d.spoken.words).filter(([w]) => heard.includes(w)));
 const here = new Set(d.journeys.map(j => j.id)); for (const j of d.journeys) if (j.next && !here.has(j.next)) delete j.next;
 writeFileSync(join(out, 'content.json'), JSON.stringify(d)); writeFileSync(join(out, 'exams.json'), JSON.stringify({ N5: c.exams.N5 }));
 const { strokes, credit } = JSON.parse(read('third_party/kanjivg/strokes.json')), sets = { hiragana: i => i.script === 'hiragana', katakana: i => i.script === 'katakana', N5: i => i.kind === 'kanji' && LEVELS.has(i.level) };

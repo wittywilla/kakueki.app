@@ -3,7 +3,7 @@
 //   node tools/record-voice.mjs [--list] [--engine http://127.0.0.1:50021]
 import { execFile } from 'node:child_process'; import { promisify } from 'node:util';
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, unlinkSync, writeFileSync } from 'node:fs'; import { dirname, join } from 'node:path'; import { fileURLToPath } from 'node:url';
-import { parseTokens, plain } from '../demo/app/text.js'; import { QUESTS, FARES, GOODS } from '../demo/app/quests.js'; import { MANGA } from '../demo/app/manga-data.js'; import { conjugate, FORMS } from '../demo/app/conj.js'; import { LINES_ON_BOARD, nextStopText } from '../demo/app/announce.js'; import { voiceKey } from '../demo/voice-key.js'; import { CAST, ROLE } from '../demo/app/cast.js'; import { questLines } from './quest-lines.mjs';
+import { parseTokens, plain } from '../demo/app/text.js'; import { QUESTS, FARES, GOODS } from '../demo/app/quests.js'; import { MANGA } from '../demo/app/manga-data.js'; import { conjugate, FORMS } from '../demo/app/conj.js'; import { LINES_ON_BOARD, nextStopText } from '../demo/app/announce.js'; import { voiceKey } from '../demo/voice-key.js'; import { CAST, ROLE } from '../demo/app/cast.js'; import { TALKS } from '../demo/app/exchanges.js'; import { questLines } from './quest-lines.mjs';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..'), OUT = join(root, 'demo/voice'), J = f => JSON.parse(readFileSync(join(root, 'demo/app', f), 'utf8')), run = promisify(execFile);
 const args = process.argv.slice(2), engine = args.includes('--engine') ? args[args.indexOf('--engine') + 1] : 'http://127.0.0.1:50021', VOICES = Object.fromEntries(Object.entries(CAST).map(([k, [id]]) => [k, id]));
 const c = J('content.json'), exams = J('exams.json').N5, lines = new Map(), byWord = new Map(c.items.filter(i => i.word).map(i => [i.word, i])), ja = s => /[ぁ-ヶ一-龠]/.test(s || '');
@@ -12,9 +12,14 @@ const put = (text, { read, src, who = 'n', kana } = {}) => { if (!ja(text)) retu
 const marked = (src, who) => { if (!ja(src)) return; src = src.replace(/[{}]/g, ''); const toks = parseTokens(src); put(plain(src), { src, who, read: toks.filter(t => !t.punct).map(t => t.segs.map(s => s.r ?? s.t).join('')).join('') }); for (const t of toks) if (!t.punct && ja(t.lemma)) { const i = byWord.get(t.lemma); put(t.lemma, { read: i?.kana || (t.lemma === t.surface ? t.segs.map(s => s.r ?? s.t).join('') : undefined) }); } };
 for (const i of c.items) {
   if (i.kind === 'kana') put(i.char, { read: i.char }); else if (i.kind === 'kanji') { put(i.kun[0] || i.on[0], {}); }
-  else if (i.kind === 'grammar') for (const e of i.examples) marked(e.jp); else put(i.word || i.phrase, { read: i.kana });
+  else if (i.kind === 'grammar') for (const e of i.examples) marked(e.jp); else { put(i.word || i.phrase, { read: i.kana }); for (const e of i.examples || []) marked(e.jp); }
 }
 for (const j of c.journeys) for (const s of Object.values(j.scenes)) for (const l of s.steps) { if (l.jp) marked(l.jp); for (const o of l.choices || []) marked(o.jp); }
+// Conversations, radio and the newspaper, in each speaker's own voice, and the short exchanges in lessons.
+const voiceOf = who => c.spoken.people[who].voice, tapped = t => { if (!t.punct && ja(t.lemma)) put(t.lemma, { read: byWord.get(t.lemma)?.kana || (t.lemma === t.surface ? t.kana : undefined) }); };
+for (const t of [...c.spoken.talks, ...c.spoken.radio]) { for (const l of t.lines) marked(l.jp, voiceOf(l.who)); for (const a of t.also || []) marked(a.jp); for (const a of t.ask) for (const x of [a.q, a.right, ...a.wrong]) if (ja(x) && !/[a-z]{2}/i.test(x)) for (const k of parseTokens(x)) tapped(k); }
+for (const t of c.spoken.news) { for (const l of t.lines) marked(l.jp, voiceOf(t.by)); for (const x of [t.talk, ...t.talk.say]) marked(x.jp); for (const x of [t.title, ...t.heads.map(x => x.jp), ...(t.chart ? [t.chart.jp, ...t.chart.rows.map(r => r.jp)] : []), ...t.ask.flatMap(a => [a.q, a.right, ...a.wrong])]) for (const k of parseTokens(x)) tapped(k); }
+for (const t of TALKS.filter(t => t.level === 'N5')) { marked(t.a); marked(t.b); }
 for (const m of MANGA) { const all = [...m.panels, ...(m.pick?.options || m.pick || []).flatMap?.(o => o.panels || []) || []]; for (const p of all) for (const l of p.say || []) marked(l[2], ROLE[l[1]]); for (const o of m.pick?.options || (Array.isArray(m.pick) ? m.pick : [])) if (o.jp) marked(o.jp); }
 for (const q of Array.isArray(exams) ? exams : Object.values(exams).flat()) for (const l of q.script || []) put(l.text, { who: l.voice === 'B' ? 'B' : 'n' });
 for (const q of (Array.isArray(exams) ? exams : Object.values(exams).flat()).filter(q => q.spokenOptions)) q.options.forEach((o, i) => put(`${['いち', 'に', 'さん', 'よん'][i]}。${o}`));

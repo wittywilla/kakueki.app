@@ -134,7 +134,7 @@ const post = {
       await s.screen({ goal: `You want ${n} yen.`, line: ['アナウンス', '金額[きんがく] を 選[えら]んで ください 。', 'Please choose the amount.'], keys: [['三千円[さんぜんえん]', '3,000 yen', 3000], ['五千円[ごせんえん]', '5,000 yen', 5000], ['九千円[きゅうせんえん]', '9,000 yen', 9000], ['取[と]り消[け]し', 'Cancel', 0]], answer: n });
       await s.blank('The machine beeps. What do you have to do?', 'カード を ＿＿ ください 。', ['お取[と]り', 'お食[た]べ', 'お飲[の]み'], 'お取[と]り', 'Please take your card.|お…ください is a very polite way to ask.'); return 'cash';
     }
-    await called(s, '郵便局員'); await s.say('郵便局員', 'お待[ま]たせ しました 。 今日[きょう] は 何[なん] でしょう か 。', 'Thank you for waiting. What can I do for you today?');
+    await called(s, '郵便局員'); await s.say('郵便局員', 'お待[ま]たせ しました 。 ご用件[ようけん] は 何[なん] でしょう か 。', 'Thank you for waiting. What can I do for you today?');
     if (job === 'pickup') {
       await s.choose('You have a slip that says you missed a delivery.', [{ jp: '荷物[にもつ] を 取[と]り に 来[き]ました 。', en: "I've come to pick up a parcel.", v: 1, tone: 'good' }, { jp: 'これ 、 お願[ねが]いします 。', en: 'This, please.', v: 1, tone: 'good', note: 'With the slip in your hand, that\'s all you need.' }, { jp: '荷物[にもつ] を 送[おく]り に 来[き]ました 。', en: "I've come to send a parcel.", v: 0, tone: 'oops', note: '送る is to send. To pick something up, use 取りに来ました.' }]);
       await s.say('郵便局員', '身分[みぶん] 証明書[しょうめいしょ] は お持[も]ち です か 。', 'Do you have any ID?'); await s.choose('What do you show?', [{ jp: 'はい 、 在留[ざいりゅう] カード です 。', en: 'Yes, my residence card.', v: 1, tone: 'good' }, { jp: 'はい 、 パスポート です 。', en: 'Yes, my passport.', v: 1, tone: 'good' }, { jp: 'はい 、 ポイント カード です 。', en: 'Yes, my points card.', v: 0, tone: 'oops', note: "It has your name on it, but so does your lunchbox. They'll need photo ID." }]);

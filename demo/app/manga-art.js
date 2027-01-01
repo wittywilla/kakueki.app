@@ -40,6 +40,8 @@ const HAIR = {
   mei: () => inked('M-26 18q-8-52 26-51t26 51q-6 3-9 0q2-15-1-26q-16 2-26-6q-5 7-8 9q-2 12 1 23q-4 3-9 0z', DENSE),
   boss: () => p('M-25-5q0-27 25-27t25 27q-4-3-6-11q-19-3-38 0q-2 8-6 11z', G),
   clerk: () => p('M-25-6q0-25 25-25t25 25z', K, LW * .8) + p('M-29-7h58', 'none', LW * 1.7) + o(0, -19, 4, 4, W, LW * .7),
+  gran: () => o(0, -29, 11, 9, G, LW * .8) + p('M-26 1q-3-28 26-28t26 28q-5-5-8-13q-9-7-18-7t-18 7q-3 8-8 13z', G, LW * .8) + p('M-14-22q5 4 6 9M14-22q-5 4-6 9', 'none', LW * .5),
+  kid: () => p('M-26-1q-3-27 26-27t26 27q-4-4-6-9l-7 4l-5-6l-8 6l-7-6l-6 6l-6-4q-3 5-7 9z', DENSE, LW * .8) + p('M-2-27q0-8 7-10', 'none', LW),
 };
 // Where a hand goes, for the arm on the right of the figure (mirrored for the left). Shoulder is at 16,-90.
 // In a panel, `a: 'down wave'` names the arm on the left of the picture, then the one on the right; `46,-60` gives a spot instead.
@@ -66,7 +68,7 @@ function joint(ax, ay, bx, by, len, score) {
   const c = [1, -1].map(s => [ax + len * Math.cos(a + s * q), ay + len * Math.sin(a + s * q)]).sort((u, v) => score(v) - score(u))[0];
   return [r1(c[0]), r1(c[1]), r1(bx), r1(by)];
 }
-const SLEEVE = { haru: W, mei: W, boss: DENSE, clerk: W }, LEG = { haru: DOTS, mei: W, boss: DENSE, clerk: G };
+const SLEEVE = { gran: DOTS, kid: W, haru: W, mei: W, boss: DENSE, clerk: W }, LEG = { gran: W, kid: W, haru: DOTS, mei: W, boss: DENSE, clerk: G };
 function person(name, mood, q, mirror) {
   const P = POSE[q.pose] || POSE.stand, [hx, hy] = P.hip || [0, 0], lean = (P.lean || 0) + (q.lean || 0) * mirror;
   let names = (q.a || 'down down').split(' '), holds = !q.hold ? [] : typeof q.hold[0] === 'string' ? [q.hold] : q.hold;
@@ -82,9 +84,11 @@ function person(name, mood, q, mirror) {
   const dress = name === 'boss' ? inked(torso, DENSE) + p('M-8-96l8 13l8-13z', W) + p('M-2.5-88h5l2 17l-4.5 5l-4.5-5z', K, LW * .4)
     : name === 'clerk' ? p(torso, W) + inked('M-11-83h22l2 35q-13 3-26 0z', DOTS, LW * .8) + p('M-11-83l3-12M11-83l-3-12M-6-96l6 7l6-7', 'none', LW * .8)
     : name === 'mei' ? p(torso, W) + p('M-8-96q8 9 16 0', 'none', LW * .8) + p('M0-87l-6-3v6zM0-87l6-3v6z', K, LW * .4)
+    : name === 'gran' ? inked(torso, DOTS) + p('M-8-96l8 12l8-12', W, LW * .8) + p('M-13-72h26v22q-13 4-26 0z', W, LW * .8)
+    : name === 'kid' ? p(torso, W) + p('M-17-82h34M-18-73h36M-18-64h36', 'none', LW * 1.3)
     : work ? p(torso, W) + p('M-8-96l8 10l8-10', 'none', LW * .8) + p('M-2.5-87h5l1.5 13l-4 5l-4-5z', K, LW * .4)
     : p(torso, W) + p('M-9-96q9 10 18 0M-3-88v10M3-88v9M-10-61h20', 'none', LW * .8);
-  const skirt = name === 'mei' ? `<g transform="translate(${hx} ${hy})">${inked('M-17-55l-6 27q23 6 46 0l-6-27z', DENSE)}</g>` : '';
+  const skirt = name === 'gran' ? inked('M-18-52l-4 40q22 6 44 0l-4-40z', G) : name === 'mei' ? `<g transform="translate(${hx} ${hy})">${inked('M-17-55l-6 27q23 6 46 0l-6-27z', DENSE)}</g>` : '';
   const look = q.face ? 1 : 0;
   const head = `<g transform="translate(0 -124) rotate(${q.tilt || 0})">${o(-25, 2, 4, 6)}${o(25, 2, 4, 6)}${o(0, 0, 25, 25)}${HAIR[name]()}<g transform="translate(${look * 4.5} 4)">${name === 'boss' ? `<g fill="${W}" fill-opacity=".6" stroke="${K}" stroke-width="${r1(LW * .8)}"><circle cx="-10" cy="-3" r="7.6"/><circle cx="10" cy="-3" r="7.6"/><path d="M-2.400-3h4.800" fill="none"/></g>` : ''}${(name === 'boss' && SPECS[mood] || FACE[mood])()}</g></g>`;
   const upper = `<g transform="translate(${hx} ${hy}) rotate(${lean} 0 -50)">${behind.map(arm).join('')}${b(-5, -102, 10, 9)}${dress}${under}${head}${both}${front.map(arm).join('')}</g>`;
@@ -133,6 +137,15 @@ const burst = (n, r, q) => 'M' + Array.from({ length: n * 2 }, (_, i) => { const
 const tabletop = w => p(`M${-w + 8}-10h${w * 2 - 16}l10 10h${-w * 2 - 4}z`, W, 2.6) + b(-w - 2, 0, w * 2 + 4, 8, W, 1, 2.6);
 const paper = lines => b(-15, -24, 36, 46, W, 1, 2.4) + b(-20, -21, 36, 46, W, 1, 2.4) + (lines ? p('M-14-11h24M-14-3h24M-14 5h24M-14 13h15', 'none', 1.6) : '');
 const PROP = {
+  house: p('M-84-20L0-78L84-20z', DENSE, 3.4) + b(-66, -20, 132, 98, W, 0, 3) + p('M-66 4h132M-66 30h132M-66 56h132', 'none', 1.4) + b(-20, 14, 36, 64, G, 0, 3) + p('M-2 14v64', 'none', 2.4) + b(-56, 2, 26, 26, W, 0, 3) + p('M-43 2v26M-56 15h26', 'none', 2) + b(28, 2, 26, 26, W, 0, 3) + p('M41 2v26M28 15h26', 'none', 2),
+  cupboard: b(-62, -80, 124, 156, W, 2, 3.4) + p('M0-80v156', 'none', 3) + b(-54, -72, 46, 140, W, 0, 2) + b(8, -72, 46, 140, W, 0, 2) + o(-12, 0, 3.5, 6, K, 0) + o(12, 0, 3.5, 6, K, 0),
+  flowers: [[-34, -40], [-16, -62], [4, -46], [22, -66], [38, -42], [-46, -18], [48, -16], [-8, -30], [16, -24]].map(([x, y]) => p(`M0 14L${x} ${y}`, 'none', 2.4)).join('') + [[-34, -40], [-16, -62], [4, -46], [22, -66], [38, -42], [-46, -18], [48, -16], [-8, -30], [16, -24]].map(([x, y], i) => `<g transform="translate(${x} ${y})">${[0, 72, 144, 216, 288].map(a => `<g transform="rotate(${a})">${o(0, -7, 4.6, 6, i % 2 ? G : W, 1.8)}</g>`).join('')}${o(0, 0, 3.6, 3.6, K, 0)}</g>`).join('') + p('M-22 8h44l-8 36h-28z', W, 3),
+  dandelion: p('M1 2Q-3-16 2-34', 'none', 2.6) + `<g transform="translate(2 -38)">${Array.from({ length: 12 }, (_, i) => `<g transform="rotate(${i * 30})">${o(0, -7, 2.2, 6, W, 1.5)}</g>`).join('')}${o(0, 0, 3.4, 3.4, G, 1.6)}</g>` + p('M-10 0h20l-3 24h-14z', W, 2.6),
+  pot: p('M-34-18h68l-4 40q-30 8-60 0z', G, 3) + p('M-38-18h76', 'none', 5) + p('M-34-8h-9v10h8M34-8h9v10h-8', 'none', 3) + p('M-12-30q-6-8 0-15t0-14M10-30q-6-8 0-15t0-14', 'none', 2),
+  box: b(-44, -26, 88, 56, W, 1, 3) + b(-44, -26, 88, 14, G, 1, 2.4) + b(-9, -26, 18, 26, W, 0, 2) + p('M18 16h16M18 22h10', 'none', 2),
+  chair: p('M-24-54v104M-24-6h46v56M-24 20h46', 'none', 6) + b(-28, -8, 54, 9, W, 2, 2.6) + b(-28, -54, 9, 42, W, 2, 2.6),
+  key: o(0, -14, 10, 10, W, 3.4) + o(0, -14, 3.5, 3.5, K) + p('M0-4v28M0 14h9M0 22h7', 'none', 4.4),
+  mop: p('M0-60V30', 'none', 5) + p('M-16 30h32l5 22q-21 8-42 0z', DOTS, 3),
   clock: o(0, 0, 40, 40, W, 4) + p('M0-33v5M0 33v-5M33 0h-5M-33 0h5', 'none', 3) + p('M0 0v-24M0 0h18', 'none', 5) + o(0, 0, 3, 3, K),
   fridge: b(-28, -48, 56, 104, W, 5, 3) + p('M-28-12h56', 'none', 3) + p('M18-36v14M18-2v20', 'none', 4),
   fridgeopen: b(-28, -48, 56, 104, W, 5, 3) + b(-22, -42, 44, 92, G, 2, 2) + p('M-22-14h44M-22 16h44', 'none', 2.4) + p('M28-46l26 9v92l-26 7z', W, 3) + p('M33-30l15 5v18l-15-3zM33 6l15 3v18l-15 2z', 'none', 2) + spark(-1, 0, .7) + spark(-11, -28, .4) + spark(10, 32, .45),
@@ -175,13 +188,14 @@ const PROP = {
   fork: p('M0 12V-6M-3-6v-8M0-6v-8M3-6v-8M-3-6h6', 'none', 1.8),
   spoon: p('M0 12V-5', 'none', 2.2) + o(0, -9, 3.6, 5, W, 2),
 };
-const GRIP = { phone: [0, 22, 38, 6], umbrella: [0, 58, 100, -9], cake: [0, 44, 42, 0], camera: [0, 4, 46, 0], clock: [0, 0, 34, 0], photo: [-38, 34, 60, 0], pudding: [0, 16, 100, 0], onigiri: [0, 12, 100, 0], jug: [16, 2, 100, 0], bill: [0, 14, 100, 0], paper: [0, 20, 64, 8], blank: [0, 20, 64, 8], book: [0, 20, 100, 0], club: [1, 30, 100, 24], fork: [0, 10, 100, -20], spoon: [0, 10, 100, -20] };
+const GRIP = { box: [0, 30, 50, 0], key: [0, 24, 100, 14], mop: [0, -10, 80, 6], phone: [0, 22, 38, 6], umbrella: [0, 58, 100, -9], cake: [0, 44, 42, 0], camera: [0, 4, 46, 0], clock: [0, 0, 34, 0], photo: [-38, 34, 60, 0], pudding: [0, 16, 100, 0], onigiri: [0, 12, 100, 0], jug: [16, 2, 100, 0], bill: [0, 14, 100, 0], paper: [0, 20, 64, 8], blank: [0, 20, 64, 8], book: [0, 20, 100, 0], club: [1, 30, 100, 24], fork: [0, 10, 100, -20], spoon: [0, 10, 100, -20] };
 
 // ---------- Backgrounds. `fl` is true in a wide shot, where the floor is in view (it meets the wall at 152). ----------
 const full = (f, extra = '') => `<rect x="-5" y="-260" width="440" height="465" fill="${f}" ${extra}/>`;
 const rays = (n, inner, w, cx, cy) => Array.from({ length: n }, (_, i) => { const a = i / n * 6.283, q = inner + (i * 37 % 23), c = Math.cos(a), s = Math.sin(a), t = w * (.6 + (i * 13 % 7) / 7); return `<path d="M${r1(cx + c * q * 1.25)} ${r1(cy + s * q)}L${r1(cx + c * 560 - s * t)} ${r1(cy + s * 560 + c * t)}L${r1(cx + c * 560 + s * t)} ${r1(cy + s * 560 - c * t)}z" fill="${K}"/>`; }).join('');
 const wall = fl => fl ? p('M-10 152H440', 'none', 2.4) + p('M-10 157H440', 'none', 1.2) : '';
 const BG = {
+  snow: fl => BG.night(fl) + Array.from({ length: 70 }, (_, i) => `<circle cx="${(i * 67) % 350}" cy="${(i * 43) % 440 - 250}" r="${1.8 + i % 3}" fill="${W}"/>`).join('') + (fl ? p('M-10 176Q60 166 130 174T280 172T450 176V210H-10z', W, 2.4) : ''),
   room: fl => b(214, 20, 98, 80, W, 0, 2.4) + p('M263 20v80M214 60h98', 'none', 2) + p('M206 100h114', 'none', 4) + wall(fl),
   tone: () => full(DOTS, 'opacity=".8"'),
   focus: (fl, cx, cy) => rays(64, 96, 3.2, cx, cy),
@@ -203,7 +217,7 @@ const BG = {
 
 // ---------- Putting a panel together ----------
 const CAM = { wide: [1.1, 190], mid: [1.5, 278], close: [2.3, 391] }, CATCAM = { wide: [1.1, 190], mid: [1.5, 178], close: [2.6, 214] };
-const figs = x => (x.who || []).map(([n, at, mood, q = {}]) => { const c = (n === 'mike' ? CATCAM : CAM)[q.cam || x.cam || 'mid']; return { n, at, mood, q, k: q.k || c[0], g: q.g ?? c[1], mirror: n !== 'mike' && q.face < 0 ? -1 : 1 }; });
+const figs = x => (x.who || []).map(([n, at, mood, q = {}]) => { const c = (n === 'mike' ? CATCAM : CAM)[q.cam || x.cam || 'mid']; return { n, at, mood, q, k: (q.k || c[0]) * (n === 'kid' ? .74 : 1), g: q.g ?? c[1], mirror: n !== 'mike' && q.face < 0 ? -1 : 1 }; });
 // Where a point of a figure's upper body lands on the stage.
 const stage = (f, x, y) => { const P = POSE[f.q.pose] || POSE.stand, h = P.hip || [0, 0]; [x, y] = turn(x, y, (P.lean || 0) + (f.q.lean || 0) * f.mirror, 0, -50); x += h[0]; y += h[1]; if (P.flat) [x, y] = [-y - 61, x - 17]; return [f.at + f.k * x * f.mirror, f.g + f.k * y]; };
 const headBox = f => { if (f.n === 'mike') return { left: f.at - 26 * f.k, right: f.at + 26 * f.k, top: f.g - 71 * f.k, bottom: f.g - 18 * f.k }; const [x, y] = stage(f, 0, -124); return { left: x - 27 * f.k, right: x + 27 * f.k, top: y - 33 * f.k, bottom: y + 26 * f.k }; };
