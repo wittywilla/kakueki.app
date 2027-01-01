@@ -1,5 +1,5 @@
 // Shanai Bunko (stories), Tochū Gesha (side quests) and the stamp book.
-import { h, add, fill, go, S, $app, api, card, known, record, speak, hush, jp, lookup, sheet, toast, wordFace, sayBtn, pct, PARTICLES, helpAt } from './core.js';
+import { h, add, fill, go, S, $app, api, card, known, record, speak, hush, jp, lookup, sheet, toast, wordFace, sayBtn, pct, PARTICLES, helpAt, speedBtn, silent } from './core.js';
 import { parseTokens, plain, hasJapanese } from './text.js';
 import { questTiles, stampBook, stampPic, stampTotals } from './scenes.js';
 import { howEarned } from './stamps.js';
@@ -46,7 +46,7 @@ export function reader(id) {
   setTimeout(() => live && addEventListener('hashchange', quit)); add(stage, h('header.title', h('h1', { lang: 'ja' }, j.title), h('p.muted', `${j.en} · ${j.place}`)), log);
   const key = e => { if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest?.('button,a,dialog')) { e.preventDefault(); foot.querySelector('.main')?.click(); } }; addEventListener('keydown', key);
   const mode = helpFor(j), along = el => ({ el, mode }), back = '#/library/' + (j.kind === 'quest' ? 'quests' : 'stories');
-  fill($app(), h('div.player', h('header.phead', h('button.x', { 'aria-label': 'Close the story', onclick: () => { quit(); go(back); } }, '×'), h('strong.gname', j.kind === 'quest' ? 'Side quest' : 'Story'), h('button.btn.quiet', { 'aria-pressed': 'false', onclick: e => { showEn = !showEn; e.currentTarget.setAttribute('aria-pressed', String(showEn)); log.classList.toggle('en', showEn); } }, 'English')), stage, foot));
+  fill($app(), h('div.player', h('header.phead', h('button.x', { 'aria-label': 'Close the story', onclick: () => { quit(); go(back); } }, '×'), h('strong.gname', j.kind === 'quest' ? 'Side quest' : 'Story'), !silent() && speedBtn(), h('button.btn.quiet', { 'aria-pressed': 'false', onclick: e => { showEn = !showEn; e.currentTarget.setAttribute('aria-pressed', String(showEn)); log.classList.toggle('en', showEn); } }, 'English')), stage, foot));
   const reveal = el => { add(log, el); el.scrollIntoView({ block: 'end', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
   const line = s => { const ja = hasJapanese(s.jp), en = h('p.tr', s.en), text = ja && h('p.sentence', jp(s.jp, { tap: tapWord })); return h('div.line' + (s.who ? '.talk' : ''), s.who && h('span.who', { lang: 'ja' }, s.who), ja ? h('div.lrow', text, sayBtn(plain(s.jp), 'Play audio', () => along(text))) : h('p.mission', s.jp), ja && s.en && en); };
   function next() {

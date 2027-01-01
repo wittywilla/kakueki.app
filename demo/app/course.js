@@ -1,5 +1,5 @@
 // Course updates and the refresher that finds your stop.
-import { h, fill, add, go, S, $app, api, loadAll, card, record, setting, saveSettings, toast, LINES, pick, hush, now } from './core.js';
+import { h, fill, add, go, S, $app, api, loadAll, card, record, setting, saveSettings, toast, LINES, pick, hush, now, speedBtn, silent } from './core.js';
 import { M, nextStop } from './learn.js';
 import { stopsOf, begin, answer, nextStopToAsk, verdict, settled } from './placement.js';
 import { mike } from './mascot.js';
@@ -25,7 +25,7 @@ export function placement() {
   const quit = () => { live = false; document.body.classList.remove('playing'); removeEventListener('hashchange', quit); removeEventListener('keydown', key); }; setTimeout(() => live && addEventListener('hashchange', quit));
   const stage = h('main.stage', { tabindex: -1 }), foot = h('footer.foot'), bar = h('i'), score = h('strong.score', '');
   const key = e => { const n = +e.key; if (n) stage.querySelectorAll('.opt')[n - 1]?.click(); }; addEventListener('keydown', key);
-  fill($app(), h('div.player', h('header.phead', h('button.x', { 'aria-label': 'Leave the quiz', onclick: () => { quit(); go('#/'); } }, '×'), h('span.bar', { 'aria-hidden': 'true' }, bar), score), stage, foot));
+  fill($app(), h('div.player', h('header.phead', h('button.x', { 'aria-label': 'Leave the quiz', onclick: () => { quit(); go('#/'); } }, '×'), h('span.bar', { 'aria-hidden': 'true' }, bar), score, !silent() && speedBtn()), stage, foot));
   const known = [...S.cards.values()].filter(c => c.skill === 'recognise').length;
   fill(stage, h('div.q.place', mike('conductor', 140), h('h1', 'Find my stop'), h('p', known ? `Mike already knows what you've studied, so this won't take long: 8 to 25 questions.` : 'Mike will ask you 8 to 25 questions. They\'ll get easier or harder depending on how you do.'), h('p.muted', 'If you don\'t know one, just say so. It works better than guessing.')));
   fill(foot, h('button.btn.main.wide', { onclick: next }, 'Start'));

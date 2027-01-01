@@ -41,7 +41,7 @@ const TYPE = { 'kanji-reading': 'How is the underlined word read?', orthography:
 function rich(text) { const el = h('span', { lang: 'ja' }); for (const p of String(text).split(/(<u>.*?<\/u>)/)) add(el, p.startsWith('<u>') ? h('u', p.slice(3, -4)) : p); return el; }
 async function playScript(q, alive) {
   hush(); const vs = { N: {}, A: { pitch: 1.12, role: 'A' }, B: { pitch: .78, role: 'B' } };
-  for (const l of q.script) { if (!alive()) return; await speak(l.text, { ...vs[l.voice], rate: 1.05, keep: true }); }
+  for (const l of q.script) { if (!alive()) return; await speak(l.text, { ...vs[l.voice], pace: .95, keep: true }); }
   if (q.spokenOptions) for (let i = 0; i < q.options.length; i++) { if (!alive()) return; await speak(`${['いち', 'に', 'さん', 'よん'][i]}。${q.options[i]}`, { keep: true }); }
 }
 export function examSetup(page, level) {
