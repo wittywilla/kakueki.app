@@ -107,7 +107,7 @@ export function useMachine(k, m, { purse = [], card = null, items = [], on = () 
   const label = s => (s.id ? [name(s.id), say(s.hot ? 'hot' : 'cold'), ja ? `${s.price}円` : `${s.price} yen`, s.state && say(s.state)] : [ja ? '空いている所' : 'Empty', say(s.hot ? 'hot' : 'cold')]).filter(Boolean).join(ja ? '、' : ', ');
   const slots = m.slots.map((s, i) => h('button.vmhit', { type: 'button', style: at(slotSpot(i)), onclick: () => push(i) }));
   const part = (id, name, fn) => h('button.vmhit', { type: 'button', 'data-part': id, style: at(SPOT[id]), 'aria-label': say(name), onclick: () => !off && fn() });
-  const best = () => cards.find(c => !c.kind) || cards.find(c => c.kind === 'ic') || wallet[0];
+  const best = () => cards.find(c => !c.kind) || cards.find(c => c.kind === 'ic') || cards[0];
   const parts = [m.reader ? part('reader', 'reader', () => touch(best())) : m.ways.length > 0 && part('reader', m.ways.includes('scan') ? 'code' : 'marks', () => look()), m.cash && part('lever', 'lever', lever), part('address', 'address', () => read('address')), part('contact', 'contact', () => read('contact')), part('marks', 'marks', () => look()), part('flap', 'flap', takeDrink), m.cash && part('tray', 'tray', takeChange)].filter(Boolean);
   const glass = h('span.vmglass', { 'aria-hidden': 'true' }); glass.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22"><circle cx="10" cy="10" r="6.500" fill="none" stroke="currentColor" stroke-width="2.8"/><path d="M15 15l6 6" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>';
   const lookBtn = h('button.btn.vmlook', { type: 'button', onclick: () => look() }, glass, h('span', t('look')));
