@@ -9,7 +9,7 @@ import { LINE } from './stamp-list.js';
 import { bare, isOwnId } from './stamp-format.js';
 const n_ = n => n.toLocaleString('en'), s = (n, one, many = one + 's') => `${n_(n)} ${n === 1 ? one : many}`;
 export const WORDS = {
-  book: ['Stamp book', 'スタンプ 帳[ちょう]'], cover: ['Cover', '表紙[ひょうし]'], frontpage: ['Front page', '最初[さいしょ] の ページ'], find: ['Find a stamp', 'スタンプ を 探[さが]す'], parts: ['Parts of the book', '本[ほん] の 中[なか]'],
+  toread: ['Read', '読[よ]む'], book: ['Stamp book', 'スタンプ 帳[ちょう]'], cover: ['Cover', '表紙[ひょうし]'], frontpage: ['Front page', '最初[さいしょ] の ページ'], find: ['Find a stamp', 'スタンプ を 探[さが]す'], parts: ['Parts of the book', '本[ほん] の 中[なか]'],
   inside: n => [n ? `${s(n, 'stamp')} inside.` : 'Empty for now, and every stop on the map has a stamp for it.', n ? `スタンプ が ${n_(n)} 個[こ] あります 。` : 'まだ スタンプ は ありません 。 地図[ちず] の 駅[えき] で もらえます 。'],
   open: ['Open the book', '本[ほん] を 開[ひら]く'], change: ['Change the cover', '表紙[ひょうし] を 変[か]える'], nameon: ['Name on the cover', '表紙[ひょうし] の 名前[なまえ]'], save: ['Save', '保存[ほぞん]'], shut: ['Close', '閉[と]じる'], onlyja: ['Japanese only', '日本語[にほんご] だけ'],
   navy: ['Night train', '夜[よる] の 電車[でんしゃ]'], red: ['Red lacquer', '赤[あか]い うるし'], green: ['Pine', '松[まつ]'], plum: ['Plum', '梅[うめ]'], gold: ['Mustard', 'からし'], teal: ['Sea', '海[うみ]'],

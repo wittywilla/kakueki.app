@@ -21,7 +21,7 @@ const who_ = v => (Object.hasOwn(built, v) ? built[v] : from('FIGURES', 'charact
 const number = (v, what, lo, hi) => { if (!NUM.test(v)) no(`${what} should be a number, but it says "${String(v).slice(0, 30)}".`); const n = +v; if (n < lo || n > hi) no(`${what} should be between ${lo} and ${hi}, but it's ${v}.`); return n; };
 // The English of a spoken line, with the parts that go with a Japanese word marked: "{帽子 My hat} {ありません is gone}." They light up together while the line is spoken.
 // Two words are joined with +, and 駅#2 is the second 駅 in the line. Comes back as the plain English, and the same in pieces, each with the places of its words.
-const paired = (s, jp, max) => {
+export const paired = (s, jp, max) => {
   const src = (s || '').trim(); if (!/[{}]/.test(src)) return { en: text(src, 'The English', max) };
   const words = parseTokens(jp).map(t => t.surface), at = []; let last = 0; const put = t => { if (/[{}]/.test(t)) no('Each { in the English needs its own }, like {帽子 My hat}.'); if (t) at.push([t]); };
   for (const m of src.matchAll(/\{([^{}]*)\}/g)) {

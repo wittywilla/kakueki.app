@@ -1,0 +1,16 @@
+// The direct English of the anime "hello-mike": every word that's spoken has its own English here, so it has something to light up. The player shows this first, and the natural English of the episode when somebody asks for it.
+// One line each: the Japanese without readings | the English, marked as in an episode. Words the Japanese leaves out are in parentheses. docs/ANIME.md explains it.
+
+// hello-mike-01
+こ … | {こ H}...
+ミケ さん です か ？ | {です Are} (you) {ミケ+さん Mike-san}{か ?}
+こんにちは 、 ミケ さん ！ | {こんにちは Hello}, {ミケ+さん Mike-san}!
+こんにちは 、 ハル さん ！ | {こんにちは Hello}, {ハル+さん Haru-san}!
+えっ ？ ハル です か ？ | {えっ Huh}? {です Is} (that) {ハル Haru}{か ?}
+
+// hello-mike-03
+ミケ さん 、 さむい ？ | {ミケ+さん Mike-san}, {さむい cold}?
+… ミケ さん ？ | ...{ミケ+さん Mike-san}?
+
+// hello-mike-04
+おはよう 、 ミケ さん 。 | {おはよう Good morning}, {ミケ+さん Mike-san}.

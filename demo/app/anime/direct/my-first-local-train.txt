@@ -1,0 +1,147 @@
+// The direct English of the anime "my-first-local-train": every word that's spoken has its own English here, so it has something to light up. The player shows this first, and the natural English of the episode when somebody asks for it.
+// One line each: the Japanese without readings | the English, marked as in an episode. Words the Japanese leaves out are in parentheses. docs/ANIME.md explains it.
+
+// new-01
+これ 、 何 ？ | {何 What} (is) {これ this}?
+本 です 。 | (It) {です is} (a) {本 book}.
+猫 の 本 ？ | (A) {本 book} {の of} {猫 cats}?
+いいえ 。 駅 の 本 です 。 | {いいえ No}. (It) {です is} (a) {本 book} {の of} {駅 stations}.
+電車 です 。 どうぞ ！ | (It) {です is} (the) {電車 train}. {どうぞ Go ahead}!
+本 … | (The) {本 book}...
+ミケ さん … | {ミケ+さん Mike-san}...
+
+// n5-01
+ピー ！ | {ピー Beep}!
+四回目 です ね 。 | (It) {です is} (the) {四回目 fourth time}, {ね right}?
+えっ 。 | {えっ Huh}.
+月曜日 、 火曜日 、 水曜日 。 いつも ここ で 帰ります 。 | {月曜日 Monday}, {火曜日 Tuesday}, {水曜日 Wednesday}. (You) {いつも always} {帰ります go home} {で from} {ここ here}.
+… 見て いました か 。 | ...{いました Were} (you) {見て watching}{か ?}
+駅 の 猫 です から 。 | {から Because} (I) {です am} (the) {駅 station}{の 's} {猫 cat}.
+ハル 、 これ 、 見て 。 | {ハル Haru}, {見て look at} {これ this}.
+スタンプ の 本 ？ | (A) {本 book} {の of} {スタンプ stamps}?
+駅 の スタンプ よ 。 全部 で 、 十二 の 駅 。 | {スタンプ Stamps} {の of} (the) {駅 stations}, {よ you know}. {で In} {全部 all}, {十二+の twelve} {駅#2 stations}.
+おばあちゃん 。 最後 の ページ に 、 スタンプ が ありません よ 。 | {おばあちゃん Grandma}. {に On} (the) {最後+の last} {ページ page}, {ありません there isn't} (a) {スタンプ stamp}, {よ you know}.
+… 五十年前 、 この 駅 へ は 、 行かなかった 。 | ...{五十年前 Fifty years ago}, (I) {行かなかった didn't go} {へ to} {この this} {駅 station}.
+お茶 、 飲む ？ | (Will you) {飲む drink} {お茶 tea}?
+ハル 。 この 本 を 持って 、 電車 に 乗って ください 。 | {ハル Haru}. {ください Please} {持って take} {この this} {本 book} {に+乗って and get on} (the) {電車 train}.
+一人 で ？ ！ | {一人+で By myself}?!
+いつも 、 おばあちゃん と 一緒 でした 。 | (I) {でした was} {いつも always} {と+一緒 together with} {おばあちゃん Grandma}.
+一人 は 、 初めて です 。 | {一人 Being alone} {です is} (a) {初めて first}.
+そう です か 。 いい 本 です ね 。 | {そう+です+か Is that so}. (It) {です#2 is} (a) {いい good} {本 book}, {ね isn't it}?
+あ 、 はい 。 これ は … | {あ Oh}, {はい yes}. {これ This} is...
+ミケ さん ！ わたし の 本 ！ | {ミケ+さん Mike-san}! {わたし+の My} {本 book}!
+ピー 。 猫 は 、 無料 です 。 | {ピー Beep}. {猫 Cats} {です are} {無料 free}.
+どこ へ 行きます か 。 | {どこ+へ To where} {行きます are} (you) {行きます going}{か ?}
+急いで ください 。 電車 は 、 あと 一分 です 。 | {ください Please} {急いで hurry}. (The) {電車 train} {です is} {一分 one minute} {あと from now}.
+ドア が 閉まります 。 | (The) {ドア doors} {閉まります are closing}.
+一人 で 、 乗りました ！ | (I) {乗りました got on} {一人+で by myself}!
+一人 と 、 一匹 です 。 | (It) {です is} {一人 one person} {と and} {一匹 one animal}.
+すみません 。 これ は 、 急行 です か 。 | {すみません Excuse me}. {です Is} {これ this} (an) {急行 express}{か ?}
+いいえ 。 各駅停車 です 。 | {いいえ No}. (It) {です is} (a) {各駅停車 local train}.
+また です か ！ | {です Is} (it) {また again}{か ?}!
+毎日 です 。 | (It) {です is} {毎日 every day}.
+一番目 の 駅 は 、 公園前 … | (The) {一番目+の first} {駅 station} (is) {公園前 Kōen-mae}...
+あれ ？ これ 、 猫 の 手 です か 。 | {あれ Huh}? {です Is} {これ this} (a) {猫 cat}{の 's} {手 paw}{か ?}
+… もうすぐ 、 次 の 駅 です よ 。 | ...{もうすぐ Soon} (it) {です is} (the) {次+の next} {駅 station}, {よ you know}.
+次 は 、 公園前 。 公園前 です 。 | {次 Next} (is) {公園前 Kōen-mae}. (It) {です is} {公園前#2 Kōen-mae}.
+一緒 に 、 終点 まで 行きませんか 。 | {行きませんか Won't} (you) {行きませんか go} {一緒+に together} {まで as far as} (the) {終点 last stop}?
+… あれ 。 簡単 でした ね 。 | ...{あれ Oh}. (It) {でした was} {簡単 easy}, {ね wasn't it}?
+はい 。 三日 と 、 五分 でした 。 | {はい Yes}. (It) {でした was} {三日 three days} {と and} {五分 five minutes}.
+公園 … | (The) {公園 park}...
+きれい です ね 。 | (It) {です is} {きれい beautiful}, {ね isn't it}?
+ここ は 、 どこ です か 。 | {どこ Where} {です is} {ここ this place}{か ?}
+海 です 。 | (It) {です is} (the) {海 sea}.
+わたし は 、 ここ で 急行 を 待ちます 。 | {わたし I} {待ちます will wait} {で at} {ここ this place} for (an) {急行 express}.
+… 次 の 電車 で 、 公園前 へ 行きましょう 。 | ...{行きましょう Let's go} {へ to} {公園前 Kōen-mae} {で by} (the) {次+の next} {電車 train}.
+インク だけ です 。 | (It) {です is} {だけ only} {インク ink}.
+… はあ 。 | ...{はあ Sigh}.
+同じ です ！ | (It) {です is} (the) {同じ same}!
+ミケ さん 。 この 本 は 、 五十年前 の 本 です よ 。 | {ミケ+さん Mike-san}. {この This} {本 book} {です is} (a) {本#2 book} {の from} {五十年前 fifty years ago}, {よ you know}.
+ミケ さん は 、 何歳 です か 。 | {何歳 How old} {です are} (you), {ミケ+さん Mike-san}{か ?}
+あれ ？ 最後 の ページ … | {あれ Huh}? (The) {最後+の last} {ページ page}...
+待って います 。 | (I) {います am} {待って waiting}.
+… 誰 です か 。 | ...{誰 Who} {です is} (it){か ?}
+次 の 駅 は 、 とても 静か です 。 | (The) {次+の next} {駅 station} {です is} {とても very} {静か quiet}.
+しー ！ | {しー Shh}!
+
+// n5-02
+ポンコツ さん が いません ね 。 | {ポンコツ+さん Ponkotsu-san} {いません isn't here}, {ね right}?
+昼休み です 。 | (It) {です is} (the) {昼休み lunch break}.
+… さあ 。 | ...{さあ Who knows}.
+わあ ！ | {わあ Whoa}!
+わたし も 、 図書館 へ 行きたい です 。 | {わたし I}, {も too}, {です am} {行きたい wanting to go} {へ to} (the) {図書館 library}.
+図書館 は 、 とても 静か です よ 。 | (The) {図書館 library} {です is} {とても very} {静か quiet}, {よ you know}.
+大丈夫 です 。 わたし も 、 とても しず … | (It) {です is} {大丈夫 all right}. {わたし I}, {も too}, am {とても very} {しず qui}...
+ここ で 、 話さない で ください 。 | {ください Please} {話さない+で don't talk} {で in} {ここ this place}.
+静か です ね 。 | (It) {です is} {静か quiet}, {ね isn't it}?
+しー ！ ！ | {しー Shhh}!
+スタンプ は 、 どこ です か 。 | {どこ Where} {です is} (the) {スタンプ stamp}{か ?}
+お腹 が 、 痛い です か 。 | {です Is} (your) {お腹 stomach} {痛い hurting}{か ?}
+あ 、 魚 です ね ！ | {あ Oh}, (it) {です is} (a) {魚 fish}, {ね isn't it}!
+でも 、 いい 本 です ね 。 | {でも But} (it) {です is} (a) {いい good} {本 book}, {ね isn't it}?
+しー ！ ！ ！ | {しー Shhhh}!
+ピー 。 | {ピー Beep}.
+ハル 、 何 を 書きます か 。 | {ハル Haru}, {何 what} {書きます will} (you) {書きます write}{か ?}
+しー … ？ | {しー Sh}...?
+ここ で は 、 話して も いい です よ 。 | {で In} {ここ this place}, {話して+も talking} {です is} {いい good}, {よ you know}.
+どうして 、 話しません でした か 。 | {どうして Why} {話しません+でした didn't} (you) {話しません+でした talk}{か ?}
+とても 、 楽しかった です ！ | (It) {楽しかった+です was fun}, {とても very}!
+わたし は 、 ずっと 話して いました よ 。 | {わたし I} {いました was} {話して talking} {ずっと the whole time}, {よ you know}.
+ピー 。 ここ で 、 歌って も いい です か 。 | {ピー Beep}. {です Is} {歌って+も singing} {で in} {ここ this place} {いい good}{か ?}
+上手 です ね 。 | (You) {です are} {上手 good at it}, {ね aren't you}?
+かわいい 歌 です 。 | (It) {です is} (a) {かわいい cute} {歌 song}.
+本 です 。 五十冊 あります よ ！ | (They) {です are} {本 books}. {あります There are} {五十冊 fifty books}, {よ you know}!
+あ 、 また 魚 の 本 です 。 | {あ Oh}, (it) {です is} {また again} (a) {本 book} {の of} {魚 fish}.
+二階 の 皆さん 、 すみません 。 | {皆さん Everyone} {の on} (the) {二階 second floor}, {すみません sorry}.
+スタンプ です 。 どうぞ 。 | (It) {です is} (the) {スタンプ stamp}. {どうぞ Here you are}.
+「 静か に ！ 」 「 はーい ！ 」 … 。 | "{静か+に Quietly}!" "{はーい Okaaay}!"...
+あれ ？ 二人 の 字 です 。 | {あれ Huh}? (It) {です is} {二人 two people}{の 's} {字 handwriting}.
+これ は 、 おばあちゃん の 字 です 。 でも 、 これ は … 。 | {これ This} {です is} {おばあちゃん Grandma}{の 's} {字 handwriting}. {でも But} {これ#2 this} is...
+おばあちゃん 。 図書館 へ 、 誰 と 行きました か 。 | {おばあちゃん Grandma}. {と With} {誰 whom} {行きました did} (you) {行きました go} {へ to} (the) {図書館 library}{か ?}
+わたし は 、 一人 で 電車 に 乗りました ！ | {わたし I} {に+乗りました got on} (a) {電車 train} {一人+で by myself}!
+でも 、 最後 の ページ に … | {でも But} {に on} (the) {最後+の last} {ページ page}...
+
+// n5-03
+三百円 だけ です 。 | (It) {です is} {だけ only} {三百円 three hundred yen}.
+切符 は 、 ありますか 。 | {ありますか Is there} (a) {切符 ticket}?
+はい 。 切符 は 、 もう 買いました 。 | {はい Yes}. (The) {切符 ticket}, (I) {もう already} {買いました bought}.
+ミケ さん ？ ！ | {ミケ+さん Mike-san}?!
+ミケ さん 。 それ は 、 魚 じゃない です よ 。 | {ミケ+さん Mike-san}. {それ That} {じゃない+です is not} (a) {魚 fish}, {よ you know}.
+お菓子 です 。 中 は 、 甘い です 。 | (It) {です is} (a) {お菓子 sweet snack}. (The) {中 inside} {です#2 is} {甘い sweet}.
+… 甘い 、 魚 ？ | ...(A) {甘い sweet} {魚 fish}?
+食べたい です ！ | (I) {です am} {食べたい wanting to eat} (it)!
+二百円 と 、 二百円 。 四百円 です 。 | {二百円 Two hundred yen} {と and} {二百円#2 two hundred yen}. (It) {です is} {四百円 four hundred yen}.
+三百円 だけ です ね 。 | (It) {です is} {だけ only} {三百円 three hundred yen}, {ね right}?
+… 一つ だけ です ね 。 | ...(It) {です is} {だけ only} {一つ one}, {ね right}?
+パー です 。 | (It) {です is} {パー paper}.
+ミケ さん 。 … グー だけ です か 。 | {ミケ+さん Mike-san}. ...{です Is} (it) {だけ only} {グー rock}{か ?}
+… 猫 です から 。 | ...{から Because} (I) {です am} (a) {猫 cat}.
+ハル が 、 食べて ください 。 コロッケ 。 | {ハル Haru}, {ください please} {食べて eat} (it). (The) {コロッケ croquette}.
+… いい です か 。 | ...{です Is} (it) {いい good}{か ?}
+何 に します か 。 | {何+に On what} {します will} (you) {します decide}{か ?}
+五十年前 、 ここ は 、 父 の 店 でした 。 | {五十年前 Fifty years ago}, {ここ this place} {でした was} (my) {父 father}{の 's} {店 shop}.
+父 は 、 いつも 話して いました 。 毎週 土曜日 に 、 子供 が 二人 、 来ました 。 | (My) {父 father} {いました was} {いつも always} {話して telling} (this). {に On} {毎週 every} {土曜日 Saturday}, {子供 children}, {二人 two of them}, {来ました came}.
+いつも 、 コロッケ を 一つ 。 二人 で 、 一つ でした 。 | {いつも Always} {一つ one} {コロッケ croquette}. {で Between} {二人 two people}, (it) {でした was} {一つ#2 one}.
+あの 、 コロッケ を 、 半分 に して ください ！ | {あの Um}, {ください please} {して make} (the) {コロッケ croquette} {に into} {半分 halves}!
+はい ！ はんぶんこ です ね ！ | {はい Yes}! (It) {です is} {はんぶんこ half each}, {ね right}!
+おばあちゃん も 、 コロッケ が 好き です 。 | {おばあちゃん Grandma}, {も too}, {です is} {好き fond of} {コロッケ croquettes}.
+一つ は 、 ハル さん の です ね 。 | {一つ One} {です is} {ハル+さん Haru-san}{の 's}, {ね right}?
+もう 一つ は 、 誰 の です か 。 | {です Is} (the) {もう other} {一つ one} {誰+の whose}{か ?}
+ミケ さん 。 はんぶんこ の 、 はんぶんこ です 。 | {ミケ+さん Mike-san}. (It) {です is} {はんぶんこ#2 half} {の of} (the) {はんぶんこ half}.
+… 小さい です 。 でも 、 とても おいしい です 。 | ...(It) {です is} {小さい small}. {でも But} (it) {です#2 is} {とても very} {おいしい delicious}.
+全部 で 、 六千円 です 。 | {で In} {全部 all}, (it) {です is} {六千円 six thousand yen}.
+三百円 だけ です … 。 | (It) {です is} {だけ only} {三百円 three hundred yen}...
+じゃあ 、 一緒 に 売りましょう ！ | {じゃあ Then} {売りましょう let's sell} (them) {一緒+に together}!
+… もう 、 食べました か 。 | ...{食べました Did} (you) {もう already} {食べました eat} (it){か ?}
+もう 一つ 、 どうぞ 。 サービス です ！ | {もう+一つ One more}, {どうぞ here you are}. (It) {です is} (a) {サービス free extra}!
+あの 、 駅 の スタンプ は 、 どこ です か 。 | {あの Um}, {どこ where} {です is} (the) {駅 station}{の 's} {スタンプ stamp}{か ?}
+五十年 、 ここ に ありました ！ | {五十年 Fifty years}, (it) {ありました was} {に in} {ここ this place}!
+あ ！ 油 が … 。 | {あ Oh}! (The) {油 oil}...
+おいしい スタンプ です ね 。 | (It) {です is} (a) {おいしい delicious} {スタンプ stamp}, {ね isn't it}?
+おばあちゃん の 、 半分 です 。 | (It) {です is} {おばあちゃん Grandma}{の 's}, {半分 half}.
+… いつも 、 大きい方 を 、 くれた 。 | ...(They) {いつも always} {くれた gave me} (the) {大きい方 bigger one}.
+お茶 は 、 ここ です 。 | (The) {お茶 tea} {です is} {ここ here}.
+コロッケ は 、 おいしかった です か 。 | {おいしかった+です Was} (the) {コロッケ croquette} {おいしかった+です delicious}{か ?}
+おばあちゃん は 、 図書館 へ 、 誰 と 行きました か 。 | {と With} {誰 whom} {行きました did} {おばあちゃん Grandma} {行きました go} {へ to} (the) {図書館 library}{か ?}
+スタンプ は 、 あそこ です ！ | (The) {スタンプ stamp} {です is} {あそこ over there}!
+… 水 です 。 | ...(It) {です is} {水 water}.
