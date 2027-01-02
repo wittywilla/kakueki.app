@@ -1,5 +1,5 @@
 // "Today": one button for a balanced session of about 5, 10 or 20 minutes, and practice for whatever keeps going wrong.
-import { S, h, fill, dueCards, now, dayId, shuffle, silent, setting, LINES, noteGame } from './core.js';
+import { S, era, ours, h, fill, dueCards, now, dayId, shuffle, silent, setting, LINES, noteGame } from './core.js';
 import { startLesson, startReview, practise, play, summary, nextStop, stationState } from './learn.js';
 import { halves, reply, scene, pickForm } from './drills.js';
 import { sayable, canTalk } from './speak.js';
@@ -13,8 +13,8 @@ const DAY = 86400000;
 export const SIZES = { 5: { reviews: 8, fresh: 4, lines: 2, fun: 'quick' }, 10: { reviews: 20, fresh: 0, lines: 2, fun: 'manga' }, 20: { reviews: 40, fresh: 0, lessons: 2, lines: 3, fun: 'quest' } };
 // Kept on this device, and fresh each morning.
 const key = () => 'kk-today-' + (S.user?.name || '').toLowerCase();
-const load = () => { try { const t = JSON.parse(localStorage.getItem(key())); if (t?.day === dayId()) return t; if (t) return { day: dayId(), size: t.size, done: [] }; } catch {} return { day: dayId(), size: 10, done: [] }; };
-const save = t => { try { localStorage.setItem(key(), JSON.stringify(t)); } catch {} };
+const load = () => { try { const t = JSON.parse(localStorage.getItem(key())); if (t?.day === dayId() && ours(t)) return t; if (t) return { day: dayId(), size: t.size, done: [] }; } catch {} return { day: dayId(), size: 10, done: [] }; };
+const save = t => { try { localStorage.setItem(key(), JSON.stringify({ ...t, era: era() })); } catch {} };
 
 // Missed last time, or forgotten again and again and still shaky. The worst come first.
 export function trickyCards(at = now()) {
@@ -27,7 +27,8 @@ export function startTricky(next) {
   practise(shuffle(list), { title: 'Tricky ones', source: 'lesson', rate: false, onDone: done => { for (const r of done) if (!r.almost) noteGame(r.item.id, r.skill, !r.misses, 'tricky'); summary({ title: 'That\'s the tricky ones faced', jpTitle: 'よくがんばりました', sound: 'arrived', list: done, more: [next] }); } });
 }
 
-const lineNow = () => { const l = setting('line') || (S.data.progress.other.hiragana.learned ? setting('level') : 'KANA'); return LINES[l] ? l : 'N5'; };
+// A beginner stays on the Kana line until they know their hiragana, unless they've already started on their level.
+export const lineNow = () => { const { other: { hiragana: h }, levels } = S.data.progress, level = setting('level'), l = setting('line') || (h.learned && (h.learned >= h.total || levels[level]?.learned) ? level : 'KANA'); return LINES[l] ? l : 'N5'; };
 const recent = n => [...S.cards.values()].filter(c => c.skill === 'recognise' && S.items.has(c.item)).sort((a, b) => b.last - a.last).slice(0, n).map(c => S.items.get(c.item));
 // The stops of today's trip, in order.
 export function today(size) {
@@ -36,7 +37,7 @@ export function today(size) {
   else if (hard >= 3) out.push({ id: 'review', jp: '苦手', name: 'Tricky ones', about: `${Math.min(hard, 12)} to face again`, run: next => startTricky(next) });
   if (stop) for (let n = 0; n < (z.lessons || 1); n++) out.push({ id: 'lesson' + (n || ''), jp: '学習', name: stop.name, about: n ? 'One more lesson' : z.fresh ? 'A short lesson' : 'Your next lesson', run: next => startLesson((nextStop(stop.line) || stop).id, undefined, { limit: z.fresh, next }) });
   out.push({ id: 'talk', jp: canTalk() ? '話す' : silent() ? '会話' : '聞く', name: canTalk() ? 'Say it aloud' : silent() ? 'A conversation' : 'Listen', about: 'Lines from what you\'ve studied', run: next => startTalk(z.lines, next) });
-  const level = { KANA: 'N5', EK: 'N4', TK: 'N3' }[lineNow()] || lineNow(), turn = [...dayId()].reduce((a, c) => a * 31 + c.charCodeAt(0) >>> 0, 7), fresh = (list, seen) => { const l = list.filter(x => !seen(x)), from = l.length ? l : list; return from[turn % from.length]; }, game = stop && fresh(choicesAt(S.content, stop).filter(c => c.type === 'Play'), () => false), manga = fresh(MANGA.filter(m => m.level === level).length ? MANGA.filter(m => m.level === level) : MANGA.filter(m => m.level === 'N5'), m => S.data.scenes?.[m.id]), rank = Math.min(3, 6 - +level[1]), quest = fresh(counted(QUESTS).filter(q => (q.level || 1) <= rank), q => S.data.scenes?.[q.id]);
+  const level = { KANA: 'N5', EK: 'N4', TK: 'N3' }[lineNow()] || lineNow(), turn = [...dayId()].reduce((a, c) => a * 31 + c.charCodeAt(0) >>> 0, 7), fresh = (list, seen) => { const l = list.filter(x => !seen(x)), from = l.length ? l : list; return from[turn % from.length]; }, game = stop && fresh(choicesAt(S.content, stop).filter(c => c.type === 'Play'), () => false), manga = fresh(MANGA.filter(m => m.level === level && (!S.content.most || m.level >= S.content.most)).length ? MANGA.filter(m => m.level === level) : MANGA.filter(m => m.level === 'N5'), m => S.data.scenes?.[m.id]), rank = Math.min(3, 6 - +level[1]), quest = fresh(counted(QUESTS).filter(q => (q.level || 1) <= rank), q => S.data.scenes?.[q.id]);
   out.push(z.fun === 'quick' && game ? { id: 'fun', jp: '遊ぶ', name: game.name, about: 'A quick game', href: game.href } : z.fun !== 'quest' ? { id: 'fun', jp: '漫画', name: manga.en, about: 'A short manga', href: '#/manga/' + manga.id } : { id: 'fun', jp: '寄道', name: quest.en, about: 'A side quest', href: '#/play/' + quest.id });
   return out;
 }

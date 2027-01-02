@@ -1,0 +1,237 @@
+# a-n5-12 | N5 | 終点[しゅうてん] | The Last Stop
+@ kind anime
+@ series my-first-local-train 12
+@ subtitles on
+@ about Haru, alone on the train. No Mike to ask. And then somebody asks Haru.
+@ stamp round dotted #2F3E8A #8A5A00 | 一人で | HITORI DE | door 50 56 130; star 76 34 50 ink=2; star 24 38 36 ink=2
+@ cast ハル haru B Haru
+@ cast みお hina M Mio
+@ cast 車掌 boss U Conductor
+@ cast けんぞう jii J Kenzō
+@ cast ミケ mike n Mike
+@ word 車掌[しゃしょう] | the conductor of a train
+@ word みお | Mio, a name
+@ word ミケ | Mike, the station cat
+@ word けんぞう | Kenzō, a man's first name
+@ word 終点[しゅうてん] | the last stop
+@ word 星見台[ほしみだい] | Hoshimidai, "Star-Viewing Hill", a station
+@ word マフラー | a scarf
+@ word ニャー | meow
+@ word 星[ほし] | a star
+[n5hilltrain wide] On the train. Haru, in a long scarf, sits alone on the long green seat. There's nobody else.
+* noise train
+haru 130 plain wear=scarf pose=sit g=170
+* wait 1.6
+haru happy
+ハル> ミケ さん 、 次[つぎ] の 駅[えき] は … 。 | {ミケ Mike}, {次 the next} {駅 station}...
+* wait 1
+haru sad
+ハル> … あ 。 | ...{あ Oh}.
+* wait 1.2
+* titles
+% 海[うみ] は 、 どちら です か | Which Way Is the Sea?
+[n5snow wide cut=wipe] Yuki-no-hara, a ten-minute stop. Haru stands in the snow by the yellow train. Far off there's a blue one. Mio comes running, very small and very worried.
+* noise wind
++ n5localfar 20 128 290 back
++ n5seatrain 300 120 120 back
+haru 90 plain wear=scarf
+hina 250 shock wear=parka from=right by=run in=1
+みお> すみません ！ | {すみません Excuse me}!
+* wait .5
+haru shock
+ハル> … わたし … ？ | ...{わたし Me}...?
+[n5snow mid] Mio looks up at Haru with wet eyes.
++ n5localfar 10 142 330 back
++ n5seatrain 296 136 150 back
+haru 100 shock wear=scarf
+hina 244 cry wear=parka
+みお> 海[うみ] の 駅[えき] に 、 行[い]きたい=行く です 。 お母[かあ]さん が 、 待[ま]っています=待つ 。 | (I) {行きたい want to go} to {海 the sea} {駅 station}. {お母さん Mom} is {待っています waiting}.
+* wait .6
+ハル> あの … ミケ さん … 。 | {あの Um}... {ミケ Mike}...
+haru sad
+* wait 1.2
+haru plain
+* wait .6
+haru happy
+* mark ask
+ハル> … 大丈夫[だいじょうぶ] です 。 わたし に 、 聞[き]いて=聞く ください 。 | ...(It) {です is} {大丈夫 all right}. {ください Please} {聞いて ask} {わたし me}.
+hina plain
+?> みお | この 電車[でんしゃ] は 、 海[うみ] に 行[い]きますか=行く 。 | Does {この this} {電車 train} {行きますか go} to {海 the sea}? | ハル
+- right | いいえ 、 行[い]きません=行く 。 あの 電車[でんしゃ] です 。 | No, (it) doesn't go. That train.
+- near | いいえ 、 行[い]きません=行く 。 あれ の 電車[でんしゃ] です 。 | No, (it) doesn't go. That one's train. | あれ の … ？ 「 あの 電車[でんしゃ] 」 、 です か 。 | "{あれ That one's}"...? "{あの That} {電車 train}"?
+- wrong | はい 、 行[い]きます=行く 。 | Yes, (it) goes. | … 本当[ほんとう] です か 。 でも 、 次[つぎ] は 、 「 終点[しゅうてん] 」 です よ 。 | ...{本当 Really}? {でも But} {次 next} {です is} "{終点 the last stop}", {よ you know}.
+[n5snow wide cut=fade] Mio waves from far off, smiling. Haru waves back.
++ n5localfar 20 128 290 back
++ n5seatrain 300 120 120 back
+* noise wind
+haru 92 happy wear=scarf down,wave
+hina 262 happy wear=parka wave,down
+みお> ありがとう ございました ！ | {ありがとう Thank you}!
+* wait .5
+ハル> 気[き] を つけて=つける ！ | {つけて Take care}!
+hina offR by=run
+* wait 1
+haru laugh
+* mark helped
+ハル> … わたし に 、 聞[き]きました=聞く 。 わたし に ！ | ...(They) {聞きました asked} {わたし me}. {わたし#2 Me}!
+* wait .8
+% 一人[ひとり] で | By Myself
+[n5startrain wide cut=wipe] Night. Haru sits on the train alone. Behind the window there are stars.
+* noise train
+haru 130 plain wear=scarf pose=sit g=170
+* wait 2
+車掌> 次[つぎ] は 、 終点[しゅうてん] 、 星見台[ほしみだい] です 。 | {次 Next}, {終点 the last stop}, {星見台 Hoshimidai}. | off
+haru shock
+* wait 1
+ハル> 大丈夫[だいじょうぶ] です 。 … 大丈夫[だいじょうぶ] です 。 | (I) {です am} {大丈夫 all right}. ...(I) {です#2 am} {大丈夫#2 all right}.
+* sound train-brake
+* wait .8
+[n5starstop wide cut=fade] A small platform under more stars than Haru has ever seen. There's one lamp, and a sign.
+* noise crickets
++ n5starsign 222 104 90 back
+haru 90 shock wear=scarf from=left by=walk in=1.6
+* wait 1.8
+ハル> わあ … 。 | {わあ Wow}...
+* wait 1
+[n5starstop mid] The conductor comes up to Haru and lifts a hand to the cap.
+haru 100 happy wear=scarf
+boss 240 happy head,down wear=uniform hat=rail
+車掌> お客[きゃく] さん 。 ここ が 、 終点[しゅうてん] です 。 | {お客 Passenger}. {ここ This} {です is} {終点 the last stop}.
+boss puzzled down,down
+?> 車掌 | 今日[きょう] は 、 誰[だれ] と 来[き]ました=来る か 。 | {誰 Who} did (you) {来ました come} with {今日 today}? | ハル
+- right | 一人[ひとり] で 来[き]ました=来る 。 | (I) came by myself.
+- near | 一[ひと]つ で 来[き]ました=来る 。 | (I) came by one thing. | 一[ひと]つ … ？ お客[きゃく] さん は 、 人[ひと] です ね 。 | "{一つ One thing}"...? {お客 Passenger}, (you) {です are} a {人 person}, {ね right}?
+- wrong | 猫[ねこ] と 来[き]ました=来る 。 | (I) came with a cat. | 猫[ねこ] … 。 … どこ です か 。 | {猫 A cat}... ...{どこ Where} {です is} (it)?
+[n5starstop wide] It's very quiet now. Haru stands alone under the stars.
+* noise crickets
+* sound leave
++ n5starsign 222 104 90 back
+haru 100 plain wear=scarf
+* wait 1.6
+haru happy
+* wait 1
+&= before
+[platform wide] The platform on a clear afternoon. Haru, in the long scarf, looks at Mike, who stays sitting.
+* noise platform
+haru 110 sad wear=scarf
+mike 230 plain
+ミケ> わたし は 、 ここ まで です 。 | {ここ This} {です is} {まで as far as} {わたし I} (go).
+* wait .6
+ハル> 一人[ひとり] で … ？ | {一人 By myself}...?
+mike happy
+ミケ> はい 。 一人[ひとり] で 。 | {はい Yes}. {一人 By yourself}.
+* wait 1
+&= good | 一人[ひとり] で 来[き]ました=来る | Came by Myself | あの goes with a noun: あの電車. あれ stands alone. And 一人で is "by myself", which Haru can say now.
+^ 「 あの 」 の 後[あと] に は 、 いつも 物[もの] の 名前[なまえ] が あります=ある 。 「 あの 電車[でんしゃ] 」 。 「 あれ 」 の 後[あと] に は 、 ありません=ある 。
+[n5starstop wide cut=fade] The conductor bows to Haru, and Haru bows back. Then they both stand up straight.
+* noise crickets
+boss 254 happy wear=uniform hat=rail pose=bow
+haru 76 happy wear=scarf pose=bow
+* wait 1
+boss pose=none
+haru pose=none
+車掌> … いつも の 駅[えき] で も 、 見[み]ました=見る 。 三回[さんかい] 、 帰[かえ]りました=帰る ね 。 | ...(I) {見ました saw} (you) at the {いつも usual} {駅 station}, {も too}. {帰りました Went home} {三回 three times}, {ね right}?
+haru shock
+車掌> 今日[きょう] は 、 終点[しゅうてん] です 。 | {今日 Today}, {終点 the last stop}.
+haru laugh
+* wait .8
+&= oops | 猫[ねこ] は 、 どこ です か | Where Is the Cat? | この is for what's here, and あの is for what's over there. And one person is 一人. Cats only count if they came.
+^ 「 この 電車[でんしゃ] 」 は 、 ここ の 電車[でんしゃ] です 。 「 あの 電車[でんしゃ] 」 は 、 向[む]こう の 電車[でんしゃ] です 。
+[n5snow wide missed=1 cut=fade] The conductor points at the blue train, and Haru bows to Mio.
+* noise wind
++ n5localfar 20 128 290 back
++ n5seatrain 300 120 120 back
+boss 176 plain down,point wear=uniform hat=rail
+hina 250 happy wear=parka
+haru 70 sweat wear=scarf pose=bow
+車掌> 海[うみ] は 、 あの 電車[でんしゃ] です 。 | For {海 the sea}, {あの that} {電車 train}.
+ハル> すみません ！ | {すみません Sorry}!
+みお> 大丈夫[だいじょうぶ] です 。 一緒[いっしょ] に 、 聞[き]きました=聞く ね 。 | (It) {です is} {大丈夫 all right}. (We) {聞きました asked} {一緒 together}, {ね right}?
+[n5starstop wide missed=2 cut=fade] The conductor looks around for a cat. By the edge of the platform sits a small gray one, with a red bag round its neck.
+* noise crickets
+boss 210 puzzled wear=uniform hat=rail
+haru 90 shock wear=scarf
++ n5othercat 300 160 80
+* sound cat-meow
+* wait .8
+車掌> … ああ 。 いました=いる ね 。 | ...{ああ Ah}. (It) {いました was here}, {ね right}?
+ハル> え ！ ？ | {え What}?!
+&= always
+% 待[ま]っています=待つ | Waiting
+[n5stars wide cut=wipe] A hill under the stars. At the top there's a small house with a light in its window. A gray cat with a red bag sits by the door, and Haru comes up the path.
+* noise crickets
++ n5house 226 158 92 back
++ n5othercat 300 166 80
+haru 60 plain wear=scarf from=left by=walk in=2.4
+* wait 1
+* sound cat-meow
+* wait .8
+ハル> … あなた が 、 終点[しゅうてん] の 猫[ねこ] です か 。 | ...{です Are} {あなた you} {終点 the last stop's} {猫 cat}?
+box> ニャー 。 | {ニャー Meow}.
+* wait 1
+[tabletop close cut=fade] The last page, very near. A ring with no stamp in it, only words: I'm waiting. Under that, the question about the croquette.
++ n5waiting 170 100 130
+* wait 2
+[n5stars wide] Haru stands in front of the door of the small house, and lifts one hand.
+* noise crickets
++ n5house 250 158 92 back
+haru 222 plain wear=scarf down,up back=1 k=.8 g=172
+* wait 1.4
+* sound knock
+* noise none
+* wait 1.6
+けんぞう> はい 。 | {はい Yes}? | off
+* wait .8
+haru shock down,down back=0
+けんぞう> … どなた です か 。 | ...{どなた Who} {です is} (it)? | off
+* wait 1
+ハル> わ … わたし は … 。 | I... {わたし I}...
+* sound door-open
+[n5stars wide] The door is open, and light falls on the ground. In it stands Kenzō, an old man. Haru looks up.
++ n5houseopen 250 158 92 back
+jii 238 plain g=164 k=.8
+haru 110 shock wear=scarf g=188
+* wait 2
+[n5stars mid] Kenzō looks at the long scarf round Haru's neck.
++ n5houseopen 262 168 150 back
+haru 96 shock wear=scarf
+jii 244 puzzled
+* wait 1.4
+jii shock
+* mark scarf
+けんぞう> … その マフラー は … 。 | ...{その That} {マフラー scarf}...
+* wait 1.6
+* camera in to=haru zoom=1.7 in=1.2
+* wait .8
+ハル> … 。 | ...
+* wait 2
+* camera in to=jii zoom=1.7 in=0
+jii cry
+* wait 1.2
+jii happy
+* wait .8
+* mark waiting
+けんぞう> … 待[ま]っていました=待つ 。 | ...(I) {待っていました have been waiting}.
+* wait 2.4
+&= next | 鍵[かぎ] の 人[ひと] | The Person with the Key
+[room wide time=evening] A small warm room at night. Kenzō and Haru sit at a low table. Neither of them says anything.
+* noise none
+* sound clock-tick
++ lowtable 170 198 84
+jii 92 plain pose=seiza
+haru 248 sweat pose=seiza
+* wait 2
+けんぞう> … お茶[ちゃ] 、 飲[の]む ？ | ...Will (you) {飲む have} {お茶 some tea}?
+haru shock
+ハル> … おばあちゃん と 、 同[おな]じ です … 。 | ...{同じ The same} as {おばあちゃん Grandma}...
+? みお は 、 どこ に 行[い]きたかった=行く です か 。 | 海[うみ] の 駅[えき] です 。 | 雪[ゆき] の 駅[えき] です 。 | 終点[しゅうてん] です 。
+= ask | Mio's mother was waiting at the sea station, so Mio asked Haru the way. | Where did Mio want to go?
+^ みお の お母[かあ]さん は 、 海[うみ] の 駅[えき] で 待[ま]っていました=待つ 。
+? ハル は 、 どうして 、 「 わたし に ！ 」 と 言[い]いました=言う か 。 | みお が 、 ハル に 聞[き]きました=聞く から 。 | みお が 、 電車[でんしゃ] を 止[と]めました=止める から 。 | ミケ が 、 来[き]ました=来る から 。
+= helped | Haru always asked Mike everything. This time somebody asked Haru. | Why did Haru say "Me!"?
+^ いつも は 、 ハル が ミケ に 聞[き]きます=聞く 。 今日[きょう] は 、 みお が ハル に 聞[き]きました=聞く 。
+? けんぞう は 、 何[なに] を 見[み]ました=見る か 。 | おばあちゃん の マフラー です 。 | ミケ の かばん です 。 | 赤[あか]い りんご です 。
+= scarf | Haru was wearing Grandma's scarf. Kenzō looked at it before anything else. | What did Kenzō look at?
+^ ハル の マフラー は 、 おばあちゃん の です 。 けんぞう は 、 それ を 見[み]ました=見る 。
+~ この, その and あの need a noun after them: この電車, そのマフラー, あの電車. 一人で is "by myself".
+^ 「 この 電車[でんしゃ] 」 、 「 その マフラー 」 、 「 あの 電車[でんしゃ] 」 。 「 一人[ひとり] で 行[い]きます=行く 」 。

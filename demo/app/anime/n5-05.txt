@@ -1,0 +1,277 @@
+# a-n5-5 | N5 | ハル 先生[せんせい] | Haru the Teacher
+@ kind anime
+@ series my-first-local-train 5
+@ subtitles on
+@ about Haru goes to a school to find a stamp. The children think Haru is their new teacher, and Mike doesn't help.
+@ stamp shield double #8A4B12 #2F6B5E | 学校前 | GAKKOMAE | bell 50 50 150
+@ cast ハル haru B Haru
+@ cast ミケ mike n Mike
+@ cast りく kid P Riku
+@ cast もり mei T Ms. Mori
+@ cast おばあちゃん gran G Grandma
+@ word スタンプ | a stamp, the kind you collect
+@ word りく | Riku, a name
+@ word もり | Mori, a family name
+@ word けんぞう | Kenzō, a man's first name
+@ word やった | hooray
+@ word ニャー | meow
+@ word ポンコツ | Ponkotsu, the robot at the gate. It means "piece of junk"
+@ word 友[とも]だち | a friend
+@ word 四回目[よんかいめ] | the fourth time
+@ word 門[もん] | a gate
+@ word 三回[さんかい] | three times
+@ word 一時間[いちじかん] | one hour
+@ word ごめん | sorry, to a friend
+@ word す | s..., the start of "sorry" when you're nervous
+[tabletop close time=dawn] Morning. The next page, one of the blank ones for notes, and there's an answer in black ink and crooked letters.
+* noise birds
++ n5last5 170 100 155
+* sound page-turn
+* wait .8
+box> 友[とも]だち です 。 | A {友だち friend}. | write
+* wait .8
+[room wide time=dawn] Haru sits at the low table with the book, and tilts their head.
++ lowtable 170 198 84
+haru 220 puzzled pose=seiza hold=openbook,both
+ハル> … 誰[だれ] の 友[とも]だち です か 。 | ...{誰 Whose} {友だち friend}?
+* wait 1
+[street wide cut=wipe] In front of the station by the school. There's a desk with a notice on it, but no stamp.
+* noise birds
++ n5atschool 176 196 92 back
+haru 70 plain from=left by=walk in=1.6
+mike 276 plain
+ハル> 「 スタンプ は 、 学校[がっこう] に あります=ある 」 。 | "The {スタンプ stamp} {あります is} at {学校 the school}."
+mike happy
+ミケ> 今日[きょう] は 、 船[ふね] じゃない=だ です ね 。 | {今日 Today} (it) {じゃない isn't} {船 a boat}, {ね right}?
+haru happy
+ハル> はい 。 今日[きょう] は 、 簡単[かんたん] です 。 | {はい Yes}. {今日 Today} {です is} {簡単 easy}.
+* wait .6
+[n5school wide] A school gate, and behind it a school with a big clock. Haru and Mike stand at the gate.
+haru 104 happy
+mike 176 plain
+ハル> すみません … 。 | {すみません Excuse me}...
+* sound running
+kid 262 love from=right by=run in=1
+りく> あ ！ 先生[せんせい] ！ | {あ Oh}! {先生 Teacher}!
+haru puzzled
+* wait .8
+haru shock
+ハル> … 先生[せんせい] ？ | ...{先生 Teacher}?
+kid laugh up,up
+りく> 新[あたら]しい 先生[せんせい] です ね ！ 早[はや]く 、 早[はや]く ！ | (You) {です are} the {新しい new} {先生 teacher}, {ね right}? {早く Hurry}, {早く#2 hurry}!
+mike proud
+* react mike nod
+* titles
+% 新[あたら]しい 先生[せんせい] | The New Teacher
+[class wide cut=wipe] A classroom. Haru stands at the blackboard in slippers, in front of five children. Mike sits beside Haru as if they work here.
+* sound already
++ n5class 170 186 100
+haru 170 sweat feet=slippers g=176
+mike 262 proud g=172
+box> 先生[せんせい] 、 おはよう ございます ！ | {おはよう Good morning}, {先生 teacher}!
+haru shock
+ミケ> こちら は 、 ハル 先生[せんせい] です 。 | {こちら This} {です is} {ハル Haru}, the {先生 teacher}.
+* camera in to=haru zoom=1.6 in=0
+haru shock
+ハル> ミケ さん ！ ？ | {ミケ Mike}?!
+[class mid] Haru whispers to Mike. Mike looks very pleased.
+haru 110 sweat
+mike 236 proud
+ハル> わたし は 、 先生[せんせい] じゃない=だ です 。 | {わたし I} {じゃない am not} a {先生 teacher}.
+haru sad
+* wait .5
+[class mid cut=cut] Riku stands up at the front, with both eyes shining.
+kid 110 happy
+haru 244 sweat
+?> りく | 先生[せんせい] 、 今日[きょう] は 、 何[なに] を しますか=する 。 | {先生 Teacher}, {何 what} are (we) {しますか doing} {今日 today}? | ハル
+- right | 電車[でんしゃ] を 勉強[べんきょう] しましょう=する 。 | Let's study trains.
+- near | 電車[でんしゃ] が 勉強[べんきょう] しましょう=する 。 | Let's have the trains study. | 電車[でんしゃ] 「 が 」 ？ 電車[でんしゃ] は 、 勉強[べんきょう] しません=する よ 。 | "The {電車 trains}"? {電車#2 Trains} {しません don't} {勉強 study}, {よ you know}!
+- wrong | うち へ 帰[かえ]りましょう=帰る 。 | Let's go home. | やった ！ … でも 、 先生[せんせい] 、 今[いま] 、 九時[くじ] です 。 | {やった Hooray}! ...{でも But}, {先生 teacher}, (it) {です is} {九時 nine o'clock} {今 now}.
+[class mid] Riku looks at the floor. Haru stops smiling too.
+kid 110 plain
+haru 244 plain
+りく> … 先生[せんせい] 。 電車[でんしゃ] は 、 怖[こわ]い です 。 | ...{先生 Teacher}. {電車 Trains} {です are} {怖い scary}.
+haru shock
+[class wide] Five children with their hands up, seen from behind. Haru and Mike look at all the hands.
++ n5hands 170 186 100
+haru 170 shock feet=slippers g=176
+mike 262 plain g=172
+box> わたし も ！ わたし も ！ | {わたし Me} {も too}! {わたし#2 Me} {も#2 too}!
+* wait 1
+haru plain
+* camera in to=haru zoom=1.5 in=1
+* wait .8
+ハル> … わたし も 、 怖[こわ]かった=怖い です 。 | ...{わたし I} {怖かった was scared}, {も too}.
+% 四回目[よんかいめ] | The Fourth Time
+[class wide cut=fade] On the blackboard there are four days: Monday, Tuesday and Wednesday, each with a cross, and Thursday, with a circle.
+* sound tap
++ n5board 170 73 105 back
++ n5class 170 186 100
+haru 308 plain feet=slippers g=176 point,down
+mike 32 plain g=172
+ハル> 月曜日[げつようび] 、 わたし は 、 駅[えき] から 帰[かえ]りました=帰る 。 | On {月曜日 Monday}, {わたし I} {帰りました went home} {から from} the {駅 station}.
+ハル> 火曜日[かようび] も 、 水曜日[すいようび] も 、 帰[かえ]りました=帰る 。 | On {火曜日 Tuesday} and {水曜日 Wednesday}, {も too}, (I) {帰りました went home}.
+[class mid] Riku leans forward with wide eyes.
++ n5boardnear 170 93 116 back
+kid 198 shock
+haru 72 happy
+りく> 木曜日[もくようび] は ？ | What about {木曜日 Thursday}?
+* sound drum-roll
+* wait 1
+* mark fourth
+haru proud
+ハル> 乗[の]りました=乗る ！ | (I) {乗りました got on}!
+* sound applause
+kid love up,up
+box> わあ ！ | {わあ Wow}!
+[class mid] Riku has one more question. Haru listens carefully.
++ n5boardnear 170 93 116 back
+kid 198 puzzled
+haru 72 happy
+?> りく | でも 、 駅[えき] で 、 電車[でんしゃ] が 分[わ]かりません=分かる 。 どう します=する か 。 | {でも But} {駅 at the station}, (I) {分かりません don't know} the {電車 train}. {どう What} should (I) {します do}? | ハル
+- right | 駅[えき] の 人[ひと] に 聞[き]いて=聞く ください 。 | Please ask the station staff.
+- near | 駅[えき] の 人[ひと] を 聞[き]いて=聞く ください 。 | Please listen to the station staff. | 駅[えき] の 人[ひと] 「 を 」 ？ 音楽[おんがく] です か 。 | "Listen to" the {駅 station} {人 staff}? {です Are} (they) {音楽 music}?
+- wrong | 全部[ぜんぶ] の 電車[でんしゃ] に 乗[の]って=乗る ください 。 | Please get on all the trains. | 全部[ぜんぶ] ！ ？ … 分[わ]かりました=分かる ！ | {全部 All of them}?! ...{分かりました Understood}!
+[n5hall wide cut=cut] The school corridor. Somebody hurries along it with a bag, and with no breath left.
+* noise none
+* sound running
+mei 236 dizzy from=left by=run in=1.8 wear=overcoat hold=bag,r feet=slippers
+* sound door-slide
+* wait .4
+[class wide] The classroom. The children are seen from behind. Haru and Mike stand by the blackboard, and a young woman hurries in.
++ n5board 170 73 105 back
++ n5class 170 186 100
+haru 110 plain feet=slippers g=176
+mike 36 plain g=172
+mei 258 sweat from=right by=run in=1 wear=overcoat hold=bag,r feet=slippers g=176
+もり> す 、 すみません ！ | {すみません S-sorry}!
+もり> わたし が … 新[あたら]しい 先生[せんせい] です ！ | {わたし I}... {です am} the {新しい new} {先生 teacher}!
+haru shock
+* sound record-scratch
+* wait .7
+りく> … 先生[せんせい] が 、 二人[ふたり] います=いる 。 | ...{います There are} {二人 two teachers}. | off
+* camera in to=mike zoom=1.6 in=0
+mike sweat
+* wait 1
+ミケ> … ニャー 。 | ...{ニャー Meow}.
+[n5hall mid cut=fade] Haru and Ms. Mori talk in the corridor. Her hands are in front of her, and she looks at the floor.
+haru 92 sad
+mei 250 sad front,front wear=overcoat
+ハル> すみません でした=です 。 わたし は 、 先生[せんせい] じゃない=だ です 。 | {すみません+でした Sorry}. {わたし I} {じゃない am not} a {先生 teacher}.
+もり> いいえ … 。 わたし は 、 一時間[いちじかん] 、 学校[がっこう] の 後[うし]ろ に いました=いる 。 | {いいえ No}... {わたし I} {いました was} {後ろ behind} {学校 the school} for {一時間 an hour}.
+haru puzzled
+もり> 怖[こわ]かった=怖い です 。 三回[さんかい] 、 門[もん] から 帰[かえ]りました=帰る 。 | (I) {怖かった was scared}. (I) {帰りました turned back} {から from} the {門 gate} {三回 three times}.
+* camera in to=haru zoom=1.5 in=0
+haru shock
+* wait .5
+haru happy
+* mark mori
+ハル> じゃあ 、 今[いま] は 、 四回目[よんかいめ] です ね 。 | {じゃあ Then} {今 now} {です is} {四回目 the fourth time}, {ね right}?
+* camera home in=0
+mei shock
+* wait .8
+ハル> 四回目[よんかいめ] は 、 大丈夫[だいじょうぶ] です 。 | {四回目 The fourth time} {です is} {大丈夫 all right}.
+* wait .8
+mei happy
+* react mei nod
+[class wide] Ms. Mori stands at the blackboard. The children's hands are all up.
++ n5hands 170 186 100
++ n5board 170 73 105 back
+mei 170 happy wear=overcoat feet=slippers g=176
+もり> おはよう ございます 。 もり です ！ | {おはよう Good morning}. (I) {です am} {もり Mori}!
+&= before
+[tabletop close] The last page of the old book. In pink, Haru has written back to somebody.
++ n5last4 170 100 155
+ハル> 誰[だれ] です か 。 | {誰 Who} {です are} (you)? | off
+[nightroom wide time=night] The middle of the night. Haru is asleep on a futon. In the dark window there are two shining eyes.
+* noise crickets
++ n5eyes 244 74 70 back
++ n5futon 150 188 112 back
++ n5quilt 112 172 100
+haru 130 sleepy pose=bed
+* wait .8
+&= good | 一人[ひとり] で 、 乗[の]ります=乗る ！ | Riding by Myself! | You taught the class something useful. を marks what you study, and に marks the person you ask: 駅の人に聞いてください.
+^ 勉強[べんきょう] する 物[もの] は 「 を 」 、 聞[き]く 人[ひと] は 「 に 」 です 。 「 駅[えき] の 人[ひと] に 聞[き]いて=聞く ください 」 と 言[い]いました=言う 。
+[station wide cut=fade] The station platform after school. Riku holds up a ticket. Ms. Mori and Haru stand behind, smiling.
+* noise platform
+haru 60 happy
+mei 136 happy wear=overcoat
+kid 250 proud down,up hold=ticket,r
+りく> 駅[えき] の 人[ひと] に 、 聞[き]きました=聞く ！ | (I) {聞きました asked} the {駅 station} {人 staff}!
+りく> 今日[きょう] 、 一人[ひとり] で 乗[の]ります=乗る ！ | {今日 Today}, (I) will {乗ります ride} {一人 by myself}!
+haru love
+* react haru happy
+* wait .8
+&= oops | とても いい 先生[せんせい] | A Very Good Teacher | 帰りましょう is "let's go home", and 全部 is "all". The children listen very well. That's the problem.
+^ 「 帰[かえ]りましょう=帰る 」 は 、 一緒[いっしょ] に 帰[かえ]る 、 です 。 「 全部[ぜんぶ] 」 は 、 みんな 、 です 。 子供[こども] たち は 、 先生[せんせい] の 話[はなし] を よく 聞[き]きます=聞く 。
+[class wide missed=1 cut=fade] An empty classroom. Haru is alone at the blackboard. Then Riku runs back in.
+haru 120 dizzy feet=slippers
+* wait 1
+* sound door-slide
+kid 250 happy from=right by=run in=1 feet=slippers
+りく> うち へ 、 帰[かえ]りました=帰る ！ | (I) {帰りました went} {うち home}!
+りく> 次[つぎ] は 、 何[なに] を しますか=する ！ | {次 Next}, {何 what} will (we) {しますか do}?!
+haru shock
+* wait .6
+[station wide missed=2 time=evening cut=fade] The platform at sunset. Riku jumps up and down. Ms. Mori can hardly stand.
+* noise platform
+haru 60 sweat
+mei 150 dizzy wear=overcoat
+kid 258 laugh up,up
+りく> 全部[ぜんぶ] 、 乗[の]りました=乗る ！ 楽[たの]しかった=楽しい です ！ | (We) {乗りました rode} {全部 them all}! (It) {楽しかった was fun}!
+もり> … 先生[せんせい] も 、 乗[の]りました=乗る … 。 | ...The {先生 teacher} {乗りました rode} (them), {も too}...
+&= always
+% けんぞう | Kenzō
+[tabletop close cut=wipe] The page for the school station, with a new stamp of a bell. In small, neat letters: Kenzō, you're late! Under it, big and crooked: sorry!
+* noise birds
++ n5page5 170 100 155
+* sound stamp-thud
+! ポン | right
+* wait 1.4
+* mark name
+ハル> 「 けんぞう 、 遅[おそ]い ！ 」 「 ごめん ！ 」 … 。 | "{けんぞう Kenzō}, (you) {遅い are late}!" "{ごめん Sorry}!"... | off
+* wait .6
+ハル> けんぞう … 。 名前[なまえ] です ！ | {けんぞう Kenzō}... A {名前 name}! | off
+[room wide time=evening cut=fade] That evening. Grandma and Haru sit at the low table. There's nothing on it.
+* noise crickets
++ lowtable 170 198 84
+gran 92 happy pose=seiza
+haru 248 plain pose=seiza
+ハル> おばあちゃん 。 けんぞう さん は 、 誰[だれ] です か 。 | {おばあちゃん Grandma}. {誰 Who} {です is} {けんぞう Kenzō}?
+* noise none
+* camera in to=gran zoom=2.3 in=0
+gran shock
+* wait 1.4
+gran sad
+* wait .8
+おばあちゃん> … お茶[ちゃ] が 、 ない=ある ね 。 | ...{ない There's no} {お茶 tea}.
+* camera home in=0
+haru shock
+* wait .8
+[tabletop close cut=fade] The back of the book. Under the black answer there are two new lines in pink.
+* noise crickets
+* sound paper
++ n5last5b 170 100 155
+* wait .6
+ハル> 「 けんぞう さん です か 。 」 | "{です Are} (you) {けんぞう Kenzō}?" | write
+* wait 1.2
+&= next | 熱[あつ]い お湯[ゆ] | Hot Water
+[street wide] A town of hot springs. Ponkotsu, the robot, waits by the road with a small towel on their head. Haru and Mike stare.
++ n5towel 250 78 80
+ponkotsu 250 love lcd=ゆ
+haru 70 shock
+mike 150 puzzled
+* sound robot-beep
+ハル> ポンコツ さん ！ ？ | {ポンコツ Ponkotsu}?!
+ミケ> 今日[きょう] は 、 休[やす]み です か 。 | {です Is} {今日 today} a {休み day off}?
+? ハル は 、 いつ 電車[でんしゃ] に 乗[の]りました=乗る か 。 | 木曜日[もくようび] です 。 | 月曜日[げつようび] です 。 | 水曜日[すいようび] です 。
+= fourth | Haru went home on Monday, Tuesday and Wednesday. The fourth time, on Thursday, Haru got on. | When did Haru get on the train?
+^ ハル は 、 月曜日[げつようび] と 火曜日[かようび] と 水曜日[すいようび] に 帰[かえ]りました=帰る 。 木曜日[もくようび] は 、 乗[の]りました=乗る 。
+? もり 先生[せんせい] は 、 どうして 遅[おそ]かった=遅い です か 。 | 怖[こわ]かった=怖い です から 。 | 電車[でんしゃ] が 遅[おそ]かった=遅い です から 。 | 学校[がっこう] が 嫌[きら]い です から 。
+= mori | She was behind the school for an hour, and turned back at the gate three times. It was her first day. | Why was Ms. Mori late?
+^ もり 先生[せんせい] は 、 学校[がっこう] の 後[うし]ろ に 一時間[いちじかん] いました=いる 。 怖[こわ]かった=怖い です から 、 三回[さんかい] 帰[かえ]りました=帰る 。
+? 古[ふる]い 本[ほん] の 男[おとこ]の子[こ] の 名前[なまえ] は 、 何[なん] です か 。 | けんぞう です 。 | りく です 。 | もり です 。
+= name | Somebody wrote けんぞう、遅い！ in neat letters, and the crooked writing says ごめん！, "Sorry!" So the boy with the crooked writing is Kenzō. | What's the name of the boy in the old book?
+^ 「 けんぞう 、 遅[おそ]い ！ 」 と あります=ある 。 男[おとこ]の子[こ] は 、 「 ごめん ！ 」 と 書[か]きました=書く 。 だから 、 名前[なまえ] は けんぞう です 。
+~ 〜しましょう is "let's": 勉強しましょう. Days of the week go without a small word, or with に: 木曜日に乗りました.
+^ 「 勉強[べんきょう] しましょう=する 」 は 、 みんな で 一緒[いっしょ] に します=する 。 「 木曜日[もくようび] に 乗[の]りました=乗る 」 と 言[い]います=言う 。

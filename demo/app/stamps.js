@@ -9,6 +9,7 @@ import { foodArt, foodShapes } from './food-stamps.js';
 import { gesturesArt, gesturesShapes } from './gestures-stamps.js';
 import { rideStamps, rideShapes } from './ride-stamps.js';
 import { outingArt, outingShapes } from './outing-stamps.js';
+import { heartArt, heartShapes } from './heart-stamps.js';
 import { vendingArt, vendingShapes } from './vending-stamps.js';
 const P = 'var(--stamp-paper,#FFFBF0)', I = 'currentColor';
 const mode = m => (m === 'ink' ? `fill="${I}"` : m === 'wash' ? `fill="${P}" stroke="${I}" stroke-width="1.8" stroke-linejoin="round"` : m === 'cut' ? `fill="${P}"` : `fill="${P}" stroke="${I}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"`);
@@ -39,6 +40,19 @@ const pair = (a, b, y = 50, m1 = 'joy', m2 = 'joy', k = .95) => who(a, 35, y, k,
 
 // [what you did to earn it, the picture]. Pictures stay inside a circle of radius 36 around 50,50, so they fit every outline.
 const ART = {
+  // Graded tests taken against the clock: for finishing, for a pass and for an A at each level, and one for the overall test.
+  graded: {
+    'N5-finish': ['Finished a timed N5 test', at(50, 49, 1, EARS.kitten, E(0, 0, 13, 11), MOOD.joy) + at(50, 60, 1.5, D('M-13-1l4 4l4.500-4l4.500 4l4.500-4l4.500 4l4-4q1.500 15-13 15t-13-15z', 'wash')) + C(42, 60, 2.8) + C(58, 60, 2.8) + at(25, 38, .5, star) + at(75, 38, .5, star)], 'N5-pass': ['Passed a timed N5 test', L('M50 62V42', 2.6) + D('M50 47q-3-14-19-13q3 14 19 13zM50 43q1-13 15-14q0 14-15 14z', 'ink') + at(50, 66, 1.3, D('M-11-4h22l-3 14h-16z', 'wash'), D('M-12.500-7h25v4h-25z', 'wash')) + at(74, 49, .5, sun)],
+    'N5-top': ['Got an A in a timed N5 test', at(50, 50, 1.15, who('kitten', 0, 0, 1, 'joy'), D('M-7-9l-2.500-10l5.500 4l4-7l4 7l5.500-4l-2.500 10z'), C(0, -12.5, 1.5, 'ink')) + at(23, 46, .42, heart()) + at(77, 46, .42, heart())],
+    'N4-finish': ['Finished a timed N4 test', at(50, 60, 1.25, bike) + L('M20 40h12M16 48h12M22 32h10', 2.2) + at(62, 34, .8, clock(12, 10))], 'N4-pass': ['Passed a timed N4 test', L('M42 53q-8-1-10-9M58 53q8-1 10-9', 2.4) + C(32, 43, 2.2) + C(68, 43, 2.2) + E(45, 62, 4.2, 2.8) + E(55, 62, 4.2, 2.8) + who('bunny', 50, 40, .82, 'joy') + L('M28 72h44M34 72v8M66 72v8', 2.6)], 'N4-top': ['Got an A in a timed N4 test', who('pup', 50, 43, 1.25, 'joy') + L('M44 55l6 9l6-9', 3) + C(50, 68, 7) + T(50, 71.200, 'A', 9)],
+    'N3-finish': ['Finished a timed N3 test', at(41, 60.500, 1, bus) + L('M70 42V74', 2.6) + at(70, 35, .65, clock(9, 5)) + L('M26 75h48', 2)], 'N3-pass': ['Passed a timed N3 test', L('M36 36v40M64 36v40M30 45h40M25 33q25 7 50 0', 5) + who('kitten', 50, 61, .64, 'joy') + at(24, 62, .5, star) + at(76, 62, .5, star)],
+    'N3-top': ['Got an A in a timed N3 test', L('M62 60V29', 2) + D('M62 29l13 5l-13 5z', 'ink') + who('mike', 46, 41, .85, 'joy') + D('M25 76l11-16h28l11 16z', 'wash') + D('M36 60h28l3.500 5l-5.500-1l-4 4l-5-4l-4 4l-5-4l-4 4l-4-4l-3.500 1z')],
+    'N2-finish': ['Finished a timed N2 test', D('M37 29h26q0 14-10 22q10 8 10 22h-26q0-14 10-22q-10-8-10-22z', 'wash') + D('M39.800 38h20.400q-2.500 7.500-10.200 13q-7.700-5.500-10.200-13zM38.600 72.400q1.400-7 11.400-11q10 4 11.400 11z', 'ink') + L('M50 50v14', 1.3) + L('M34 27.200h32M34 74.800h32', 4)], 'N2-pass': ['Passed a timed N2 test', D('M50 24q25 0 25 27q0 26-25 26t-25-26q0-27 25-27z', 'ink') + E(50, 46, 18, 14.5, 'cut') + L('M37.500 40.500q5-5 10 0M52.500 40.500q5-5 10 0', 2.6) + C(43, 47, 3.6, 'ink') + C(57, 47, 3.6, 'ink') + L('M45.500 54q4.500 3.500 9 0', 1.8) + T(50, 73, '福', 11, P)],
+    'N2-top': ['Got an A in a timed N2 test', who('bear', 50, 37, .95, 'joy') + L('M39 55q-10-1-7 7q2.500 5 9 5M61 55q10-1 7 7q-2.500 5-9 5', 2) + D('M38 52h24q0 18-9 20v4h7v4h-20v-4h7v-4q-9-2-9-20z', 'wash') + C(44, 52, 2.5) + C(56, 52, 2.5) + T(50, 66, 'A', 10)],
+    'N1-finish': ['Finished a timed N1 test', tilt(51, 49, 1.25, 30, D('M-5 5h10l-5 13z'), D('M-8-3l-8 12h8zM8-3l8 12h-8z', 'ink'), D('M0-24q11 9 9 30h-18q-2-21 9-30z', 'wash'), C(0, -7, 4)) + at(27, 34, .5, star) + at(73, 68, .5, star) + at(78, 44, .35, star)], 'N1-pass': ['Passed a timed N1 test', C(67, 35, 9, 'ink') + D('M25 70q13-8 18-33h14q5 25 18 33z', 'wash') + D('M43 37h14q1.500 7.500 3.700 13.500l-4-2.500l-3.700 4.500l-3-4.500l-3 4.500l-3.700-4.500l-4 2.500q2.200-6 3.700-13.500z') + at(28, 36, .7, D('M-13 2q7-9 13-1q6-8 13 1q-7-4-13 3q-6-7-13-3z', 'ink')) + L('M33 76h13M52 76h15', 2)],
+    'N1-top': ['Got an A in a timed N1 test', who('mike', 50, 52, 1.05, 'joy') + [[25, 38], [50, 22], [75, 38]].map(([x, y]) => at(x, y, .52, L('M0-5v-6M3.500-3.500l4.300-4.300M5 0h6M3.500 3.500l4.300 4.300M0 5v6M-3.500 3.500l-4.300 4.300M-5 0h-6M-3.500-3.500l-4.300-4.300', 2.2), C(0, 0, 1.6, 'ink'))).join('')],
+    'ALL-finish': ['Finished the timed overall test', L('M27 66L38 59H50L62 47L74 35', 3) + [[27, 66], [38, 59], [50, 59], [62, 47], [74, 35]].map(([x, y], i) => C(x, y, i > 3 ? 5.5 : 3.8, i > 3 ? 'ink' : '')).join('') + who('mike', 38, 37, .8, 'joy', 0) + at(66, 66, .55, train)],
+  },
   'a-konbini': {
     perfect: ['Bought everything on the list', who('mike', 36, 47, 1, 'joy') + at(65, 56, 1, bag) + at(68, 31, .9, tick)], forgot: ['Left something on the list behind', who('mike', 38, 50, 1, 'gasp') + at(66, 61, .8, bag) + at(66, 34, 1, ask())],
     sweets: ['Filled the basket with sweets', at(50, 62, 1.5, R(-10, -4, 20, 12, 2, 'wash'), D('M-11-4q11-9 22 0l-2 3q-3 3-5 0q-4 4-7 0q-4 3-6 0z'), C(0, -10, 3, 'ink')) + at(28, 50, .8, D('M-7 0h14l-7 16z', 'wash'), C(0, -5, 7)) + at(73, 50, .8, C(0, 0, 9, 'wash'), L('M-6-6L6 6M6-6L-6 6M0 9v12', 1.6)) + at(50, 25, .7, heart())],
@@ -138,17 +152,18 @@ const fit = (k, art) => (k ? `<g transform="translate(${50 - 50 * k} ${50 - 50 *
 Object.assign(ART, outingArt({ D, C, E, R, L, T, P, at, tilt, who, pair, heart, star, tick, note, mic, phone, door, clock, cup, brolly, sun, moon, bowl, say, paper, ask, rice }));
 // Outlines, as the distance from the middle at each angle.
 const poly = n => a => 43 / Math.cos(((a + Math.PI / n) % (2 * Math.PI / n)) - Math.PI / n) * Math.cos(Math.PI / n) * 1.1, wavy = (n, d) => a => 46 - d + d * Math.cos(n * a), soft = p => a => 43.5 / (Math.abs(Math.cos(a)) ** p + Math.abs(Math.sin(a)) ** p) ** (1 / p);
-const SHAPE = { 'a-bus': ['#1E6A48', wavy(10, 1.8)], 'a-konbini': ['#1F7A4A', soft(5)], 'a-supa': ['#B3352B', wavy(18, 1.6)], 'a-densha': ['#0B6291', () => 46], 'a-maps': ['#2F6B3A', poly(8)], 'a-manners': ['#8A3F78', wavy(5, 3)], 'a-koban': ['#2B4A9B', poly(6)], 'a-copy': ['#3F5560', soft(9)], 'a-shokudo': ['#A3421A', wavy(12, 2)], 'a-post': ['#C0282D', a => soft(8)(a) - 1.2 + 1.2 * Math.cos(36 * a)], 'a-clinic': ['#0F6E6E', wavy(4, 3)], 'a-hall': ['#6B4A9E', poly(10)], 'a-office': ['#34495E', soft(4)], 'a-friends': ['#B02F63', wavy(8, 2.500)], 'a-neighbours': ['#7A5212', wavy(6, 2.500)], express: ['#A3271F', wavy(24, 1.4)], read: ['#B3352B', () => 46] };
+const SHAPE = { graded: ['#0B6291', wavy(10, 2.4)], 'a-bus': ['#1E6A48', wavy(10, 1.8)], 'a-konbini': ['#1F7A4A', soft(5)], 'a-supa': ['#B3352B', wavy(18, 1.6)], 'a-densha': ['#0B6291', () => 46], 'a-maps': ['#2F6B3A', poly(8)], 'a-manners': ['#8A3F78', wavy(5, 3)], 'a-koban': ['#2B4A9B', poly(6)], 'a-copy': ['#3F5560', soft(9)], 'a-shokudo': ['#A3421A', wavy(12, 2)], 'a-post': ['#C0282D', a => soft(8)(a) - 1.2 + 1.2 * Math.cos(36 * a)], 'a-clinic': ['#0F6E6E', wavy(4, 3)], 'a-hall': ['#6B4A9E', poly(10)], 'a-office': ['#34495E', soft(4)], 'a-friends': ['#B02F63', wavy(8, 2.500)], 'a-neighbours': ['#7A5212', wavy(6, 2.500)], express: ['#A3271F', wavy(24, 1.4)], read: ['#B3352B', () => 46] };
 Object.assign(SHAPE, dailyShapes({ poly, wavy, soft }));
 for (const s of SETS) if (s.stamps) { Object.assign(ART, s.stamps.art({ D, C, E, R, L, T, P, at, tilt, who, pair, heart, star, tick, cross, ask, coin, say, burst, steam, bag, bin, moon, sun })); Object.assign(SHAPE, s.stamps.shapes({ poly, wavy, soft })); }
 Object.assign(ART, rideStamps({ D, C, E, R, L, T, P, at, tilt, who, heart, star, tick, cross, rain, zzz, ask, coin, burst, card, clock, phone, paper, sign, bus, hill, box, waves, brolly })); Object.assign(SHAPE, rideShapes({ wavy, soft, poly }));
 Object.assign(SHAPE, lifeShapes({ poly, wavy, soft }));
 Object.assign(SHAPE, outingShapes({ poly, wavy, soft }));
+Object.assign(ART, heartArt({ D, C, E, R, L, T, P, at, tilt, who, pair, heart, star, note, door, clock, cup, brolly, rain, sun, say, paper, steam, tick })); Object.assign(SHAPE, heartShapes({ poly, wavy, soft }));
 Object.assign(ART, vendingArt({ D, C, E, R, L, T, at, tilt, who, heart, tick, cross, phone, paper, train, cup, brolly, bowl, clock, star, steam, coin, burst, ask, rain }));
 Object.assign(SHAPE, vendingShapes({ poly, wavy, soft }));
 Object.assign(ART, abroadArt({ P, D, C, E, R, L, T, at, tilt, who, heart, star, tick, cross, zzz, ask, coin, say, burst, bag, cup, bowl, fish, apple, rice, box, paper, phone, brolly, letter, gift, train, car, bus, house, door, tree, hill, waves, sun, moon, book, clock, sign, pin, tower, bike, bin, rain, steam, note }));
 Object.assign(SHAPE, abroadShapes({ poly, wavy, soft }));
-const INKS = ['#B3352B', '#0B6291', '#7A4FB0', '#1F7A4A'], outline = (f, k) => { let d = ''; for (let i = 0; i < 288; i++) { const a = i * Math.PI / 144, r = f(a) * k; d += `${i ? 'L' : 'M'}${(50 + r * Math.sin(a)).toFixed(1)} ${(50 - r * Math.cos(a)).toFixed(1)}`; } return d + 'z'; };
+const LEVEL_INKS = { N5: '#0B6291', N4: '#1F7A4A', N3: '#7A4FB0', N2: '#B0306A', N1: '#B3352B', AL: '#2B4A9B' }, INKS = ['#B3352B', '#0B6291', '#7A4FB0', '#1F7A4A'], outline = (f, k) => { let d = ''; for (let i = 0; i < 288; i++) { const a = i * Math.PI / 144, r = f(a) * k; d += `${i ? 'L' : 'M'}${(50 + r * Math.sin(a)).toFixed(1)} ${(50 - r * Math.cos(a)).toFixed(1)}`; } return d + 'z'; };
 const seed = s => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
 Object.assign(ART, mannersArt({ D, C, E, R, L, T, P, at, tilt, who, heart, tick, say, phone, sign, letter, train, car, clock, cup, brolly, bowl, fish, gift, house, note, zzz, star, steam, cross, ask, paper, door, pair }));
 Object.assign(SHAPE, mannersShapes({ poly, wavy, soft }));
@@ -160,7 +175,7 @@ export const stampsOf = quest => ART[quest] || {};
 export const howEarned = (quest, key) => ART[quest]?.[key]?.[0] || '';
 // The print itself. Without `got`, only an empty outline shows, so nothing is given away.
 export function stampArt(quest, key, got = true) {
-  const [ink, f] = SHAPE[quest], n = seed(quest + key), colour = quest === 'read' ? INKS[n % 4] : ink;
+  const [ink, f] = SHAPE[quest], n = seed(quest + key), colour = quest === 'read' ? INKS[n % 4] : quest === 'graded' ? LEVEL_INKS[key.slice(0, 2)] : ink;
   if (!got) return `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="${outline(f, .97)}" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4"/>${T(50, 61, '?', 30)}</svg>`;
   const specks = Array.from({ length: 9 }, (_, i) => { const a = (n % 360 + i * 137) * Math.PI / 180, r = 30 + (n >>> i) % 15; return `<circle cx="${(50 + r * Math.sin(a)).toFixed(1)}" cy="${(50 - r * Math.cos(a)).toFixed(1)}" r="${.4 + (n >>> (i + 3)) % 3 * .25}" fill="${P}"/>`; }).join('');
   return `<svg viewBox="0 0 100 100" aria-hidden="true" style="color:${colour}"><path d="${outline(f, 1.04)}" fill="${P}"/><path d="${outline(f, .97)}" fill="none" stroke="currentColor" stroke-width="3"/><path d="${outline(f, .895)}" fill="none" stroke="currentColor" stroke-width="1"/>${fit(SMALL[quest]?.[key], ART[quest][key][1])}${specks}</svg>`;

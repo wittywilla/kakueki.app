@@ -1,0 +1,287 @@
+# a-can-swim-5 | N5 | 新聞[しんぶん] の 女[おんな] の 子[こ] | The Girl in the Newspaper
+@ kind anime
+@ series can-you-swim 5
+@ subtitles on
+@ about A woman is at the pool, and she's looking for the fastest girl in the prefecture. Penda has to hide one. Penda is very bad at it.
+@ stamp soft rails #C2402E #F0A93B | 新聞の 女の 子 | ゆっくり、泳ぎます | xn5cnoaswim 62 66 62
+@ person shizu hair=pixie,white skin=3 looks=feminine age=older top=blouse,pink legs=wide,beige shoes=brown
+@ person kaisen hair=crop,black skin=5 looks=masculine body=broad top=polo,yellow legs=shorts,navy shoes=sky
+@ person mori hair=ponytail,black skin=3 looks=feminine top=jacket,red,white legs=pants,red shoes=sky
+@ cast ペンダ penda C Penda
+@ cast ノア noa F Noa
+@ cast 森コーチ mori I Coach Mori
+@ cast カイ先生 kaisen B Coach Kai
+@ cast シズさん shizu G Shizu
+@ word ポスター | a poster
+@ word コーチ | a coach
+@ word シズ | Shizu (a name)
+@ word クラス | a class
+@ word 先生[せんせい] | a teacher, a coach
+@ word 県[けん] | a prefecture
+@ word 十一歳[じゅういっさい] | eleven years old
+@ word 三十秒[さんじゅうびょう] | thirty seconds
+@ word 四十秒[よんじゅうびょう] | forty seconds
+@ word 三[さん]メートル | three meters
+@ word 二十五[にじゅうご]メートル | twenty-five meters
+@ word はあ | (the sound of a long breath)
+@ word はじめて | for the first time
+@ word 何[なん]メートル | how many meters
+@ word 怖[こわ]く | scared, scary (in front of another word)
+@ word 嬉[うれ]しく | happy (in front of another word)
+@ word 速[はや]く | fast
+@ word 開[あ]けて | open (please)
+@ word ゆっくり | slowly
+@ word 笛[ふえ] | a whistle
+@ word 泳[およ]げません | can't swim
+@ word もらいます | to get, to be given
+@ word 一匹[いっぴき] | one (small animal)
+@ word 二匹[にひき] | two (small animals)
+[xn5cpoolin wide] There's nothing next to Penda now but a few bubbles. Penda stands very still in the water, and a woman in red is on the far side of the pool.
+* noise none
+mori 250 plain g=89 k=.5
+penda 96 sweat out,out empty=1 hat=swim
++ xn5cbubbles 214 138 56 back
++ xn5cwater 170 196 100
+* sound water-drops
+* wait .8
+ペンダ> ノア さん は 、 いません=いる ！ | {ノア Noa} {いません isn't here}!
+mori puzzled
+森コーチ> … でも 、 今[いま] 、 そこ に … 。 | ...{でも But} {今 just now}, {そこ there}...
+ペンダ> 誰[だれ] も いません=いる 。 | {誰+も Nobody} {いません is here}.
+* sound water-drops
+* wait 1
+森コーチ> … 水[みず] の 中[なか] から 、 何[なに] か 、 出[で]て=出る います=いる よ 。 | ...{何+か Something} {出て+います is coming out} {から from} {中 under} the {水 water}, {よ you know}.
+penda shock
+* mark bubbles
+* wait .8
+mori plain
+?> 森コーチ | 水[みず] の 中[なか] に 、 誰[だれ] か います=いる か 。 | {います Is} {誰+か somebody} {中 in} the {水 water}? | ペンダ
+- right | いいえ 、 誰[だれ] も いません=いる 。 | {いいえ No}, {誰+も nobody} {いません is there}.
+- near | いいえ 、 誰[だれ] か いません=いる 。 | {いいえ No}, {誰+か somebody} {いません isn't there}. | … 「 誰[だれ] か 」 ？ 誰[だれ] か います=いる か 。 | ..."{誰+か Somebody}"? {います Is} {誰#2+か#2 somebody} there?
+- wrong | 魚[さかな] が 、 二人[ふたり] います=いる 。 | There {います are} {二人 two people} (who are) {魚 fish}. | … 「 二人[ふたり] 」 ？ 魚[さかな] は 、 一匹[いっぴき] 、 二匹[にひき] です よ 。 | ..."{二人 Two people}"? {魚 Fish} {です are} "{一匹 one fish}, {二匹 two fish}," {よ you know}.
+* wait .4
+penda sweat
+ペンダ> … 大[おお]きい 魚[さかな] です 。 | ...(It) {です is} a {大きい big} {魚 fish}.
+* wait 1
+* titles
+% 四十秒[よんじゅうびょう] | Forty Seconds
+[xn5cunder wide] Under the water, Noa sits on the bottom with her cheeks full of air. Next to her are two big coral feet.
+* noise none
+noa 196 sweat pose=crouch wear=swim hat=swim g=190
++ xn5cpendafeet 92 196 120
++ xn5cbubbles 196 118 50
+* wait 1
+森コーチ> … 三十秒[さんじゅうびょう] 。 | ...{三十秒 Thirty seconds}. | off
+* wait 1
+ペンダ> 魚[さかな] さん ！ もう 、 いい です よ ！ | {魚 Fish}! (That) {です is} {いい enough} {もう now}! | off
+* wait .8
+森コーチ> … 四十秒[よんじゅうびょう] 。 | ...{四十秒 Forty seconds}. | off
+noa shock
+* mark forty
+* wait .6
+[xn5cpoolin wide] Noa is up again, gasping for air. Penda has both wings over their beak. The woman on the far side hasn't moved.
+* noise none
+* sound splash
+mori 284 plain g=89 k=.5
+penda 92 cry mouth,mouth empty=1 hat=swim
+noa 200 tired wear=swim hat=swim
++ xn5csplash 200 140 60 back
++ xn5cwater 170 196 100
+* wait .8
+ノア> はあ … はあ … 。 こんばんは 、 コーチ 。 | *puff*... *puff*... {こんばんは Good evening}, {コーチ Coach}.
+mori happy
+森コーチ> こんばんは 、 魚[さかな] さん 。 | {こんばんは Good evening}, {魚 Fish}.
+* mark caught
+* wait 1.2
+% 新聞[しんぶん] の 顔[かお] | The Face in the Newspaper
+[xn5cpool wide] By the pool. Coach Mori holds out a newspaper. Penda stands in front of Noa with both wings out.
+* noise stream
+noa 62 sad wear=swim hat=swim
+penda 138 angry out,out empty=1 hat=swim
+mori 288 plain hold,hold hold=xn5cnewspage,both,38 feet=slippers
+* wait .6
+森コーチ> ノア は 、 県[けん] で いちばん 速[はや]い です 。 | {ノア Noa} {です is} the {速い fast}{いちばん est} in the {県 prefecture}.
+penda sweat
+ペンダ> それ は 、 … 新聞[しんぶん] の 人[ひと] です 。 この ノア さん は 、 全然[ぜんぜん] 、 泳[およ]げません=泳ぐ ！ | {それ That} {です is}... the {人 person} in the {新聞 newspaper}. {この This} {ノア Noa} {泳げません can't swim} {全然 at all}!
+noa shock
+* wait .8
+noa happy
+* mark bodyguard
+* wait .8
+[tabletop close] The newspaper, close up. Noa is wearing a medal. Next to her stands Coach Mori, in red, with a whistle around her neck. Only one of them is smiling.
+* noise none
++ xn5cnewspage 170 104 165
+* sound paper
+* wait 1
+ペンダ> 「 十一歳[じゅういっさい] 、 ノア さん 、 いちばん 」 … 。 | "{十一歳 Eleven years old}, {ノア Noa}, {いちばん number one}"... | off
+* wait 1
+ペンダ> … でも 、 嬉[うれ]しい 顔[かお] じゃ ない です ね 。 | ...{でも But} (that) {じゃ+ない+です isn't} a {嬉しい happy} {顔 face}, {ね is it}? | off
+* mark face
+* wait 1.4
+[xn5cpool mid] Noa looks at the floor. Penda has put their wings down. Coach Mori is listening.
+* noise stream
+penda 60 sad empty=1 hat=swim
+noa 170 sad wear=swim hat=swim
+mori 280 plain feet=slippers
+* wait .6
+ノア> … 笛[ふえ] の 音[おと] が 、 怖[こわ]く なりました=なる 。 | ...(I) {なりました got} {怖く scared} of the {音 sound} of the {笛 whistle}.
+ノア> 朝[あさ] も 、 夜[よる] も 、 笛[ふえ] 。 いちばん の 次[つぎ] も 、 また 、 いちばん 。 | {朝 Morning} and {夜 night}, {笛 whistles}. {次 After} {いちばん number one}, {いちばん#2 number one} {また again}.
+mori sad
+* wait 1
+森コーチ> … わたし は 、 その 顔[かお] を 、 見[み]て=見る いました=いる 。 毎日[まいにち] 、 見[み]て=見る いました=いる 。 | ...{わたし I} {見て+いました was seeing} {その that} {顔 face}. (I) {見て#2+いました#2 was seeing} (it) {毎日 every day}.
+森コーチ> でも 、 何[なに] も 、 言[い]いません=言う でした 。 … ごめんなさい 。 | {でも But} (I) {言いません+でした didn't say} {何+も anything}. ...{ごめんなさい I'm sorry}.
+noa shock
+* mark sorry
+* wait 1.6
+% いつも 、 外[そと] | Always Outside
+[xn5cpool wide] Nobody speaks. Then Penda steps in front of Noa again, just in case.
+* noise stream
+noa 44 plain wear=swim hat=swim
+penda 150 angry out,out empty=1 hat=swim
+mori 290 sad feet=slippers
+* wait .6
+ペンダ> ノア さん は 、 帰[かえ]りません=帰る よ ！ | {ノア Noa} {帰りません isn't going back}!
+mori shock
+森コーチ> え ？ … いいえ 。 わたし は 、 ポスター を 見[み]ました=見る 。 | {え What}? ...{いいえ No}. {わたし I} {見ました saw} the {ポスター poster}.
+penda puzzled
+mori sweat
+森コーチ> … この クラス は 、 大人[おとな] も 、 いい です か 。 | ...{です Is} {この this} {クラス class} {いい okay} for {大人 grown-ups}, {も too}?
+* mark signup
+* wait 1.4
+noa puzzled
+ノア> … コーチ が 、 です か ？ はじめて の クラス です よ ？ | ...(You), {コーチ Coach}? (It) {です#2 is} a {クラス class} for {はじめて first-timers}, {よ you know}?
+* wait .8
+?> ノア | コーチ は 、 いつも プール の 外[そと] に いました=いる ね 。 どうして です か 。 | {コーチ Coach}, (you) {いました were} {いつも always} {外 outside} the {プール pool}. {どうして Why}? | 森コーチ
+- right | … 泳[およ]げません=泳ぐ から 。 | ...{から Because} (I) {泳げません can't swim}.
+- near | … 泳[およ]ぎません=泳ぐ から 。 | ...{から Because} (I) {泳ぎません don't swim}. | 「 泳[およ]ぎません=泳ぐ 」 ？ … でも 、 泳[およ]げます=泳ぐ か 。 | "{泳ぎません Don't swim}"? ...{でも But} (you) {泳げます can swim}?
+- wrong | … 水[みず] が ありません=ある から 。 | ...{から Because} there {ありません isn't any} {水 water}. | … あります=ある よ 。 たくさん 。 | ...{あります There is}. {たくさん Lots}.
+mori sweat
+森コーチ> … 全然[ぜんぜん] 、 泳[およ]げません=泳ぐ 。 | ...(I) {泳げません can't swim} {全然 at all}.
+noa shock
+* wait 1.6
+penda love up,up
+ペンダ> わたし も です ！！！ | {わたし Me} {も neither}!!! | shout
+* mark metoo
+* wait .6
+[xn5cpool wide] Coach Kai has walked in at just the wrong moment. Everybody looks at him. Penda's wings are still up in the air.
+* noise stream
+noa 34 shock wear=swim hat=swim
+penda 128 shock up,up empty=1 hat=swim
+mori 232 puzzled feet=slippers
+kaisen 306 puzzled from=right by=walk in=1 feet=slippers
+* wait .5
+カイ先生> ペンダ さん ！！ 何[なに] が 、 「 わたし も 」 です か ！！ | {ペンダ PENDA}!! {何 WHAT} {です IS} "{わたし ME} {も NEITHER}"?!
+penda sweat down,down
+* wait 1.4
+ペンダ> … お腹[なか] が 、 空[す]きました=空く 。 | ...(I) am {空きました hungry}.
+* mark hungry
+* wait 1.2
+シズさん> おにぎり 、 あります=ある よ 。 | There {あります are} {おにぎり rice balls}, {よ you know}. | off
+* wait 1
+% 目[め] を 開[あ]けて | Open Your Eyes
+[xn5cpoolin wide] Coach Mori stands in the pool in a cap, with both eyes shut tight. Noa holds out a hand to her. Penda nods, like an expert.
+* noise stream
+penda 62 proud empty=1 hat=swim
+noa 176 happy out,down wear=swim hat=swim
+mori 276 cry up,up wear=swim hat=swim
++ xn5cwater 170 196 100
+* wait .8
+ノア> コーチ 。 目[め] を 、 開[あ]けて=開ける ください=くださる 。 | {コーチ Coach}. {ください Please} {開けて open} (your) {目 eyes}.
+mori shock down,down
+森コーチ> … 開[あ]けました=開ける 。 | ...(I) {開けました opened} (them).
+ペンダ> 最初[さいしょ] は 、 みんな 、 怖[こわ]い です よ 。 | {みんな Everybody} {です is} {怖い scared} at {最初 first}, {よ you know}.
+* wait .6
+mori happy
+森コーチ> … ノア は 、 いい 先生[せんせい] です ね 。 | ...{ノア Noa}, (you) {です are} a {いい good} {先生 teacher}.
+noa love
+* wait .8
+mori plain
+?> 森コーチ | … また 、 速[はや]く 、 泳[およ]ぎます=泳ぐ か 。 | ...Will (you) {泳ぎます swim} {速く fast} {また again}? | ノア
+- right | いいえ 。 ゆっくり 、 泳[およ]ぎたい=泳ぐ です 。 | {いいえ No}. (I) {泳ぎたい want to swim} {ゆっくり slowly}.
+- near | はい 、 少[すこ]し 、 速[はや]く 。 | {はい Yes}, {少し a little} {速く fast}. | … ノア の 「 少[すこ]し 」 は 、 とても 速[はや]い です 。 | ...{ノア+の Your} "{少し a little}" {です is} {とても very} {速い fast}.
+- wrong | はい 。 また 、 いちばん に なります=なる 。 | {はい Yes}. (I) {なります will be} {いちばん number one} {また again}. | … ノア 。 新聞[しんぶん] の 顔[かお] です よ 。 | ...{ノア Noa}. (That) {です is} the {新聞 newspaper} {顔 face}.
+&= before
+[xn5cpoolin wide] The pool, just before the class. Noa stands with the water up to her waist, and Penda is in front of her. They both look toward the door.
+* noise none
+penda 110 shock down,down empty=1 hat=swim
+noa 226 love out,down wear=swim hat=swim
++ xn5cwater 170 196 100
+* wait .6
+森コーチ> … ノア ？ | ...{ノア Noa}? | off
+noa shock
+* wait .8
+&= good | ゆっくり | Slowly | ゆっくり、泳ぎたいです: she wants to swim, and she wants to do it slowly. Nobody timed her, and she smiled all the way across.
+^ ノア さん は 、 ゆっくり 泳[およ]ぎました 。 誰[だれ] も 、 時間[じかん] を 見[み]ません でした 。
+[xn5cpoolin wide] Noa swims across the pool, very slowly, with a smile on her face. Nobody is timing her.
+* noise stream
++ xn5cnoaswim 120 168 110 id=noa
++ xn5cwater 170 212 100
+* move noa 250 168 in=3
+* wait 1.5
+ノア> … 楽[たの]しい です 。 | ...(This) {です is} {楽しい fun}. | off
+* wait 1.4
+&= oops for=3 | だめ です ！ | No! | いちばんに なります is "I'll be number one". It's a fine thing to say with a different face. Two people who can't swim stopped the best swimmer in the prefecture.
+^ 「 いちばん に なります 」 は 、 いい 言葉[ことば] です 。 でも 、 ノア さん の 顔[かお] は 、 嬉[うれ]しく ない です 。
+[xn5cpoolin wide] Penda has both wings out, and Coach Mori has her arms crossed. Between them, Noa is laughing.
+* noise stream
+penda 66 angry out,out empty=1 hat=swim
+noa 180 laugh wear=swim hat=swim
+mori 280 angry cross,cross wear=swim hat=swim
++ xn5cwater 170 196 100
+* wait .6
+ペンダ> だめ です ！ ゆっくり です ！ | {だめ No}! {ゆっくり Slowly}! | shout
+ノア> … はい 、 はい 。 ゆっくり 、 ね 。 | ...{はい Okay}, {はい#2 okay}. {ゆっくり Slowly}, {ね right}?
+* wait 1
+&= always
+% 笛[ふえ] | The Whistle
+[xn5cpool wide] After class. Coach Mori has a small orange whistle in her hand, and Noa stands in front of her.
+* noise stream
+mori 236 plain hold,down hold=xn5cwhistle,l,70 feet=slippers
+noa 110 plain wear=swim hat=swim
+* wait .6
+森コーチ> これ は 、 もう 、 使[つか]いません=使う 。 捨[す]てます=捨てる 。 | (I) {使いません won't use} {これ this} {もう anymore}, and {捨てます will throw} (it) away.
+noa puzzled
+* wait 1.2
+ノア> … わたし が 、 もらいます=もらう 。 | ...{わたし I} {もらいます will take} (it).
+mori shock
+森コーチ> 怖[こわ]く ない です か ？ | {ない+です Aren't} (you) {怖く scared}?
+noa proud
+ノア> 自分[じぶん] で 吹[ふ]きます=吹く から 。 | {から Because} (I) {吹きます will blow} (it) {自分+で myself}.
+* mark whistle
+* wait 1.6
+[xn5cwall wide time=night] August 29th, at night. Penda and Noa stand in town under the biggest poster, looking very small.
+* noise crickets
++ xn5cswimposter 170 158 132 back
+penda 62 tired empty=1 k=.5
+noa 280 plain k=.66
+* wait .8
+ペンダ> ノア さん 。 今日[きょう] 、 わたし は 、 何[なん]メートル でした=だ か 。 | {ノア Noa}. {何メートル How many meters} (did) {わたし I} (do) {今日 today}?
+ノア> … 三[さん]メートル です 。 | ...{三メートル Three meters}.
+penda sad
+ペンダ> 明日[あした] は 、 二十五[にじゅうご]メートル です ね 。 | {明日 Tomorrow} {です is} {二十五メートル twenty-five meters}, {ね right}?
+ノア> … はい 。 | ...{はい Yes}.
+* wait 1.6
+penda plain
+ペンダ> … 明日[あした] 、 みんな に 、 言[い]います=言う 。 | ...{明日 Tomorrow}, (I) {言います will tell} {みんな everybody}.
+noa shock
+* mark tell
+* wait 1.6
+&= next | 二十五[にじゅうご]メートル | Twenty-Five Meters
+[xn5cpoolday wide] The whole town stands by the pool. Penda faces them all, alone, with the water right behind, and is very quiet.
+* noise crowd
+penda 170 shock empty=1 hat=swim g=170
++ xn5ctownbacks 170 206 100
+* wait 1
+ペンダ> … わたし は … 。 | ...{わたし I}...
+* wait 1
+? 水[みず] の 中[なか] の 「 大[おお]きい 魚[さかな] 」 は 、 誰[だれ] でした=だ か 。 | ノア さん です 。 | シズ さん です 。 | 森[もり] コーチ です 。
+= bubbles | Bubbles, and then forty seconds. Coach Mori knew all along whose they were. She said good evening to the fish. | Who was the "big fish"?
+^ ペンダ さん は 、 「 誰[だれ] も いません=いる 」 と 言[い]いました=言う 。 でも 、 水[みず] の 中[なか] に 、 ノア さん が いました=いる 。
+? 新聞[しんぶん] の ノア さん は 、 どんな 顔[かお] です か 。 | 嬉[うれ]しく ない 顔[かお] です 。 | とても 嬉[うれ]しい 顔[かお] です 。 | 怒[おこ]った=怒る 顔[かお] です 。
+= face | First place and a medal, and no smile. Coach Mori is the one smiling. | What kind of face does Noa have in the newspaper?
+^ ノア さん は 、 いちばん でした=だ 。 でも 、 笛[ふえ] が 怖[こわ]くて 、 嬉[うれ]しく ありません でした 。
+? 森[もり] コーチ は 、 どうして プール に 来[き]ました=来る か 。 | 泳[およ]ぎたい=泳ぐ から です 。 | ノア さん と 帰[かえ]りたい=帰る から です 。 | 新聞[しんぶん] を 売[う]りたい=売る から です 。
+= signup | She saw the poster, just like the twelve others who called. She'd stood next to pools her whole life. | Why did Coach Mori come to the pool?
+^ 森[もり] コーチ は 、 いつも プール の 外[そと] に いました=いる 。 泳[およ]げません=泳ぐ から です 。
+~ 怖い becomes 怖く in front of なる: 怖く なりました is "I got scared". The same happens in 怖くない, "not scared".
+^ 「 怖[こわ]い 」 と 「 怖[こわ]く なりました=なる 」 。 前[まえ] は 、 怖[こわ]く なかった です 。

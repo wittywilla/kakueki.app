@@ -74,9 +74,11 @@ position:relative;overflow:hidden;background:linear-gradient(var(--sky1),var(--s
 
 /* first visit: Mike on the platform of the Kana line */
 .dio-welcome{--ground:22px;--land:96px;display:flex;justify-content:center;align-items:flex-end;flex:none;min-height:150px;padding:12px 0 3px;border-radius:var(--r);border:2px solid var(--edge);box-shadow:0 3px 0 var(--edge)}
-.dio-welcome>.wcat{position:relative;z-index:2}.dio-parked{position:absolute;left:-92px;bottom:calc(var(--ground) - 5px);animation:dio-pull 1.7s cubic-bezier(.1,.6,.3,1) both}.dio-welcome{container-type:inline-size}.dio-parked .cattrain{display:block;height:54px;width:auto;max-width:none}
-@media(max-height:640px){.dio-welcome{min-height:0;--land:70px;padding-top:6px}.dio-welcome .wcat .mike{width:76px!important}.dio-parked .cattrain{height:42px}}
-@media(max-height:480px) and (min-width:560px){.dio-welcome{--land:56px;--ground:16px;padding-top:4px}.dio-welcome .wcat .mike{width:52px!important}.dio-parked .cattrain{height:34px}}
+.dio-welcome>.wcat{position:relative;z-index:2}.dio-welcome .dio-far{left:calc(var(--land)*-1.67)} /* the mountain stands to the left, clear of Mike and the sun */
+.dio-parked{position:absolute;left:min(-92px,calc(50% - 276px));bottom:calc(var(--ground) - 5px);animation:dio-pull 1.7s cubic-bezier(.1,.6,.3,1) both}.dio-welcome{container-type:inline-size}.dio-parked .cattrain{display:block;height:54px;width:auto;max-width:none}
+@media(max-height:640px){.dio-welcome{min-height:0;--land:70px;padding-top:6px}.dio-welcome .wcat .mike{width:76px!important}.dio-parked{left:-92px}.dio-parked .cattrain{height:42px}}
+@media(max-height:480px) and (min-width:560px){.dio-welcome{--land:46px;--ground:16px;padding-top:4px;width:100%;max-width:360px;align-self:center}.dio-welcome .dio-far{left:-25px}.dio-welcome .wcat .mike{width:52px!important}.dio-parked{left:-64px}.dio-parked .cattrain{height:34px}}
+@media(min-width:2400px) and (min-height:1200px){.dio-welcome{--ground:33px;--land:144px;min-height:225px}.dio-welcome .wcat .mike{width:176px!important}.dio-parked{left:-138px;bottom:calc(var(--ground) - 7px)}.dio-parked .cattrain{height:81px}.dio-welcome .dio-orb{width:42px;height:42px}}
 
 /* the top of Games, Read, Tests and Writing: Mike on a platform under a pale sky */
 .phero{position:relative;overflow:hidden;padding:14px 16px 22px;margin:4px 0 14px;border-radius:var(--r);border:2px solid var(--edge);box-shadow:0 3px 0 var(--edge);background:linear-gradient(#7CC9EF57,#7CC9EF00 85%),var(--panel);background:linear-gradient(color-mix(in srgb,#7CC9EF 34%,var(--panel)),var(--panel) 85%)}

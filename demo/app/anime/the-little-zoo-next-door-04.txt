@@ -14,7 +14,7 @@
 @ word レオ | Leo (a name)
 @ word しーっ | shh
 @ word 何[なん]びき | how many (animals)
-@ word 六[むっ]つ | six
+@ word 六[むっ]つ目[め] | the sixth
 @ word 四[よん]ひき | four (animals)
 @ word 三[さん]びき | three (animals)
 @ word 鍵[かぎ] | a key
@@ -36,18 +36,18 @@ ponkotsu 76 happy from=left by=slide in=1.4
 * sound robot-beep
 haru shock
 * wait .5
-ポンコツ3号> こんばんは 。 鍵[かぎ] 、 一[ひと]つ 。 百円[ひゃくえん] です 。 | {こんばんは Good evening}. {一つ One} {鍵 key}. That'll be {百円 100 yen}.
+ポンコツ3号> こんばんは 。 鍵[かぎ] 、 一[ひと]つ 。 百円[ひゃくえん] です 。 | {こんばんは Good evening}. {一つ One} {鍵 key}. (That) {です is} {百円 100 yen}.
 haru puzzled
-タク> … ライオン の 部屋[へや] の 鍵[かぎ] です か 。 | ...Is that the {鍵 key} to the lion's {部屋 room}?
+タク> … ライオン の 部屋[へや] の 鍵[かぎ] です か 。 | ...{です Is} (that) the {鍵 key} to the {ライオン lion's} {部屋 room}?
 ポンコツ3号> はい 。 子供[こども] 、 一枚[いちまい] 。 | {はい Yes}. {一枚 One} {子供 child}.
 haru sweat
-タク> … 大人[おとな] です 。 | ...I'm an {大人 adult}.
+タク> … 大人[おとな] です 。 | ...(I) {です am} an {大人 adult}.
 * sound coin
 * wait .4
 haru plain hold=key,l,36
 * wait .8
 * titles
-% 中[なか] に いる 人[ひと] | Somebody Inside
+% 中[なか] に いる 人[ひと] | The Person Inside
 [xn5clionroom wide] The lion's room, with a cushion far too big and a wall full of pictures. Somebody in a suit and a huge woolly mane has both arms stretched out.
 * noise crickets
 boss 216 proud out,out
@@ -62,9 +62,9 @@ haru 90 puzzled from=left by=walk in=1
 boss shock down,down
 haru shock
 * wait .9
-タク> うわあ ！ | Aah!
+タク> うわあ ！ | {うわあ Aah}!
 * camera shake
-園長> うわあ ！ | Aah!
+園長> うわあ ！ | {うわあ Aah}!
 * wait .9
 [xn5clionroom wide] The mane is on the floor. The director sits on the big cushion and looks at his hands. Taku stands by the door.
 * noise crickets
@@ -72,14 +72,14 @@ haru shock
 boss 258 sad pose=sit face=-1
 haru 96 puzzled
 * wait .8
-タク> … 園長[えんちょう] 。 ライオン は 、 どこ です か 。 | ...Sir, {どこ where's} the {ライオン lion}?
+タク> … 園長[えんちょう] 。 ライオン は 、 どこ です か 。 | ...{園長 Director}. {どこ Where} {です is} the {ライオン lion}?
 * wait 1
 boss tired
-園長> … いません=いる 。 二年[にねん] 前[まえ] から 、 いません=いる 。 | ...Gone. He's been gone for {二年 two years}.
+園長> … いません=いる 。 二年[にねん] 前[まえ] から 、 いません=いる 。 | ...(The lion) {いません is gone}. {いません#2 Gone} {から since} {二年 two years} {前 ago}.
 haru shock
 * wait .9
-園長> ライオン が いない=いる どうぶつえん に 、 お客[きゃく]さん は 来[き]ません=来る 。 | {いない Nobody} comes to a {どうぶつえん zoo} without a {ライオン lion}.
-園長> だから 、 「 今日[きょう] は お休[やす]み 」 と 言[い]いました=言う 。 毎日[まいにち] 、 言[い]いました=言う 。 | {だから So} I {言いました said} it was his {お休み day off}. I {言いました#2 said} it {毎日 every day}.
+園長> ライオン が いません=いる 。 だから 、 お客[きゃく]さん も 来[き]ません=来る 。 | {いません There is no} {ライオン lion}. {だから So} {お客さん visitors} {来ません don't come}, {も either}.
+園長> だから 、 「 今日[きょう] は お休[やす]み 」 と 言[い]いました=言う 。 毎日[まいにち] 、 言[い]いました=言う 。 | {だから So} (I) {言いました said}, "{今日 Today} is a {お休み day off}," and {言いました#2 said} (it) {毎日 every day}.
 * camera in to=haru zoom=1.8 in=0
 haru sad
 * wait 1
@@ -87,23 +87,23 @@ haru sad
 * noise crickets
 boss 258 plain pose=sit face=-1
 haru 120 plain pose=seiza face=1
-園長> レオ は 、 言[い]いました=言う 。 「 疲[つか]れました=疲れる 。 休[やす]みたい=休む です 。 」 | {レオ Leo} {言いました said}, "I'm {疲れました tired}. I {休みたい want to rest}."
+園長> レオ は 、 言[い]いました=言う 。 「 疲[つか]れました=疲れる 。 休[やす]みたい=休む です 。 」 | {レオ Leo} {言いました said}, "(I) {疲れました am tired}. (I) {休みたい want to rest}."
 * wait .6
-タク> 園長[えんちょう] は 、 何[なん] と 言[い]いました=言う か 。 | {何 What} did you say?
+タク> 園長[えんちょう] は 、 何[なん] と 言[い]いました=言う か 。 | {何 What} did {園長 you} {言いました say}?
 * wait .8
 boss happy
-園長> 「 ゆっくり 休[やす]んで=休む ください=くださる 。 」 … 友達[ともだち] です から 。 | "Have a good, long {休んで rest}." ...He's my {友達 friend}.
+園長> 「 ゆっくり 休[やす]んで=休む ください=くださる 。 」 … 友達[ともだち] です から 。 | "{ください Please} {ゆっくり+休んで have a good rest}." ...{から Because} (we) {です are} {友達 friends}.
 * wait .9
-[tabletop close] One of the postcards, front and back. On the front there's water, rocks and steam. On the back there's just one word.
+[tabletop close] One of the postcards, front and back. On the front there's water, rocks and steam. On the back there's one word, and his name.
 * noise crickets
 + xn5cpostcard 170 100 165
 * sound paper
 * wait .8
-園長> でも 、 毎月[まいつき] 、 葉書[はがき] が 来[き]ます=来る 。 | {でも But} I get a {葉書 postcard} from him {毎月 every month}. | off
+園長> でも 、 毎月[まいつき] 、 葉書[はがき] が 来[き]ます=来る 。 | {でも But} {毎月 every month}, a {葉書 postcard} {来ます comes}. | off
 * wait .5
 タク> 「 あつい 。 」 | "{あつい Hot}." | off
 * wait .9
-園長> … いつも 、 これ だけ です 。 | ...That's {だけ all} he ever writes. | off
+園長> … いつも 、 これ だけ です 。 | ...(It) {です is} {いつも always} {だけ only} {これ this}. | off
 * mark card
 * wait .5
 [xn5clionroom mid] The director looks up, and there's nearly a smile on his face. Taku is looking at the postcards on the wall.
@@ -111,12 +111,12 @@ boss happy
 boss 236 plain
 haru 104 puzzled
 * wait .5
-?> 園長 | レオ は 、 どこ に いる と 思[おも]います=思う か 。 | {どこ Where} do you {思います think} {レオ Leo} is? | タク
-- right | 温泉[おんせん] です か 。 | At a {温泉 hot spring}?
-- near | 暑[あつ]い 国[くに] です か 。 | In a {暑い hot} {国 country}? | いいえ 、 日本[にほん] です 。 絵[え] を 、 よく 見[み]て=見る ください=くださる 。 | {いいえ No}, he's in {日本 Japan}. Take a good {見て look} at the {絵 picture}.
-- wrong | 台所[だいどころ] です か 。 | In a {台所 kitchen}? | 台所[だいどころ] ？ そこ で 、 誰[だれ] が 何[なに] を 作[つく]ります=作る か ！ | A {台所 kitchen}? And {誰 who's} cooking {何 what} in {そこ there}?!
+?> 園長 | レオ は 、 どこ に いる と 思[おも]います=思う か 。 | {どこ Where} do (you) {思います think} {レオ Leo} {いる is}? | タク
+- right | 温泉[おんせん] です か 。 | {です Is} (it) a {温泉 hot spring}?
+- near | 暑[あつ]い 国[くに] です か 。 | {です Is} (it) a {暑い hot} {国 country}? | いいえ 、 日本[にほん] です 。 絵[え] を 、 よく 見[み]て=見る ください=くださる 。 | {いいえ No}, (it) {です is} {日本 Japan}. {ください Please} take a {よく good} {見て look} at the {絵 picture}.
+- wrong | 台所[だいどころ] です か 。 | {です Is} (it) a {台所 kitchen}? | 台所[だいどころ] ？ そこ で 、 誰[だれ] が 何[なに] を 作[つく]ります=作る か ！ | A {台所 kitchen}? {誰 Who} {作ります makes} {何 what} {そこ there}?!
 boss happy
-園長> そう です 。 レオ は 、 今[いま] 、 とても 元気[げんき] です 。 | {そう That's right}. And he's doing {とても very} {元気 well}.
+園長> 温泉[おんせん] です よ 。 レオ は 、 今[いま] 、 とても 元気[げんき] です 。 | (It) {です is} a {温泉 hot spring}. {レオ Leo} {です#2 is} {とても very} {元気 well} {今 now}.
 * wait .5
 % ドア の 紙[かみ] | The Sign on the Door
 [xn5clionroom wide] The director has the mane on again. Taku looks at him from top to toe.
@@ -125,21 +125,21 @@ boss 226 sweat
 + xn5cmane 226 58 106
 haru 96 plain
 * wait .7
-園長> だから 、 明日[あした] から 、 わたし が ライオン です 。 | {だから So}, {から from} {明日 tomorrow}, {わたし I'll} be the {ライオン lion}.
+園長> だから 、 明日[あした] から 、 わたし が ライオン です 。 | {だから So} {から from} {明日 tomorrow}, {わたし I} {です am} the {ライオン lion}.
 haru sweat
 * wait .9
-園長> … ガオー 。 どう です か 。 | ...{ガオー Roar}. What do you think?
+園長> … ガオー 。 どう です か 。 | ...{ガオー Roar}. {どう How} {です is} (that)?
 * wait .9
 haru happy
-タク> 園長[えんちょう] は 、 ライオン じゃない=だ です 。 園長[えんちょう] です 。 | You're {じゃない not} a {ライオン lion}, sir. You're the {園長 director}.
+タク> 園長[えんちょう] は 、 ライオン じゃない=だ です 。 園長[えんちょう] です 。 | {園長 You} {じゃない aren't} a {ライオン lion}. (You) {です#2 are} the {園長#2 director}.
 * wait .5
-タク> そして 、 お客[きゃく]さん は 、 今[いま] 、 たくさん 来[き]ます=来る よ 。 | {そして And} you get plenty of {お客さん visitors} {今 now}.
+タク> そして 、 お客[きゃく]さん は 、 今[いま] 、 たくさん 来[き]ます=来る よ 。 | {そして And} {たくさん lots of} {お客さん visitors} {来ます come} {今 now}.
 * camera in to=boss zoom=1.7 in=0
 boss shock
 * wait .9
-園長> … それ は … 。 | ...Well, {それ that's}...
+園長> … それ は … 。 | ...{それ That} is...
 haru puzzled
-タク> どうして です か 。 | {どうして Why} is that?
+タク> どうして です か 。 | {どうして Why} {です is} (that)?
 boss sweat
 * mark why
 * wait 1.2
@@ -149,36 +149,33 @@ boss sweat
 boss 300 plain pose=sit face=-1
 haru 238 sad pose=sit face=-1
 * wait .6
-タク> … わたし の 仕事[しごと] は 、 今年[ことし] 、 六[むっ]つ です 。 いつも 、 すぐ 終[お]わります=終わる 。 | ...This is {わたし my} sixth {仕事 job} {今年 this year}. They never last.
+タク> … これ は 、 今年[ことし] 、 六[むっ]つ目[め] の 仕事[しごと] です 。 いつも 、 すぐ 終[お]わります=終わる 。 | ...{これ This} {です is} (my) {六つ目 sixth} {仕事 job} {今年 this year}. (They) {いつも always} {終わります end} {すぐ soon}.
 * wait 1
-園長> … ここ の 仕事[しごと] は 、 終[お]わりません=終わる よ 。 | ...This one will.
+園長> … ここ の 仕事[しごと] は 、 終[お]わりません=終わる よ 。 | ...The {仕事 job} {ここ here} {終わりません won't end}.
 haru shock
 * wait .8
 haru love
 * wait .8
-[xn5czoopath wide time=night] Outside the lion's house. The director holds a pen. Taku points at the empty place on the door.
+[xn5czoopath wide time=night] Outside the lion's house. There's nothing on the door now. The director holds a pen, and Taku points at the empty place.
 * noise crickets
 boss 182 plain down,hold hold=pen,r
 haru 90 happy down,out face=1
 * wait .6
-?> 園長 | ドア に 、 何[なん] と 書[か]きますか=書く 。 | {何 What} should I write on the {ドア door}? | タク
+?> 園長 | ドア に 、 何[なん] と 書[か]きます=書く か 。 | {何 What} do (we) {書きます write} on the {ドア door}? | タク
 - right | 「 ライオン は 、 温泉[おんせん] に います=いる 。 」 | "The {ライオン lion} {います is} at a {温泉 hot spring}."
-- near | 「 ライオン は 、 いません=いる 。 」 | "There's {いません no} {ライオン lion}." | 子供[こども] は 、 心配[しんぱい] します=する よ 。 レオ は 、 どこ です か 。 | The {子供 children} will {心配 worry}. {どこ Where} is he?
-- wrong | 「 ライオン は 、 今[いま] 、 寝[ね]ています=寝る 。 」 | "The {ライオン lion} is {寝ています asleep} {今 right now}." | 二年[にねん] も ？ … でも 、 静[しず]か で 、 いい です ね 。 | For {二年 two years}? ...Still, that does sound peaceful.
+- near | 「 ライオン は 、 いません=いる 。 」 | "The {ライオン lion} {いません isn't here}." | 子供[こども] は 、 心配[しんぱい] します=する よ 。 レオ は 、 どこ です か 。 | {子供 Children} will {心配 worry}. {どこ Where} {です is} {レオ Leo}?
+- wrong | 「 ライオン は 、 今[いま] 、 寝[ね]ています=寝る 。 」 | "The {ライオン lion} {寝ています is sleeping} {今 now}." | 二年[にねん] も ？ … でも 、 静[しず]か で 、 いい です ね 。 | For {も a whole} {二年 two years}? ...{でも But} (that) {です is} {静か quiet} and {いい nice}, {ね isn't it}?
 &= before
 [xn5czoonight wide] The dark path. In the door of the lion's house, a light goes out. Taku jumps.
 * noise crickets
 + xn5cdoorlight 262 126 100 id=light
 haru 90 puzzled
 * wait .6
-タク> … 誰[だれ] か いますか=いる ？ | ...Is somebody there?
+タク> … 誰[だれ] か います=いる か ？ | ...Is {誰+か somebody} {います there}?
 * hide light
 * light night
 haru shock
 * wait .6
-[xn5clionroom wide] There's nobody in the lion's room, just a big cushion, and a wall full of pictures.
-* noise crickets
-* wait 1
 &= good | レオ へ | To Leo | います tells you where somebody is. 温泉にいます is true, and nobody cried. They wrote to him instead.
 ^ 「 温泉[おんせん] に います 」 は 、 本当[ほんとう] の こと です 。 子供[こども] は 、 レオ に 手紙[てがみ] を 書[か]きました 。
 [xn5czoopath wide] The next day. There's a new sign on the lion's door, and a red mailbox next to it. Two visitors stand in front, and the director beams.
@@ -189,9 +186,9 @@ haru shock
 boss 120 love
 * sound paper
 * wait .9
-園長> … 手紙[てがみ] です ！ レオ に 、 手紙[てがみ] が 来[き]ました=来る ！ | ...A {手紙 letter}! Somebody wrote to {レオ Leo}!
+園長> … 手紙[てがみ] です ！ レオ に 、 手紙[てがみ] が 来[き]ました=来る ！ | ...(It) {です is} a {手紙 letter}! A {手紙#2 letter} {来ました came} for {レオ Leo}!
 * wait .8
-&= oops | 静[しず]か な どうぶつえん | A Quiet Zoo | 寝ています is "is sleeping". So for a whole day, nobody at the zoo made a sound. Mimi said it was the best day of the year.
+&= oops for=2 | 静[しず]か な どうぶつえん | A Quiet Zoo | 寝ています is "is sleeping". So for a whole day, nobody at the zoo made a sound. Mimi said it was the best day of the year.
 ^ 「 寝[ね]ています 」 を 読[よ]んで 、 みんな は とても 静[しず]か でした 。 ミミ さん は 、 うれしかった です 。
 [xn5czoopath wide] The next day. There's a new sign on the lion's door. Two visitors stand in front of it, and nobody makes a sound. The director puts a finger to his lips.
 * noise none
@@ -207,33 +204,33 @@ haru 140 puzzled wear=work
 * wait .8
 &= always
 % 何[なん]びき ？ | How Many?
-[xn5czoogate wide time=evening] A week later, in the evening. At the ticket window sits the robot, Ponkotsu. Taku counts on his fingers.
+[xn5czoogate wide time=evening] A month later, in the evening. At the ticket window sits the robot, Ponkotsu. Taku counts on his fingers.
 * noise evening
 + xn5cbooth 252 192 100
 ponkotsu 252 happy
 haru 110 happy
 * wait .5
-タク> ライオン は いません=いる 。 だから 、 くま 、 うさぎ 、 かたつむり 。 三[さん]びき です ね 。 | There's {いません no} {ライオン lion}. {だから So}: {くま bear}, {うさぎ rabbit}, {かたつむり snail}. That's {三びき three}, {ね right}?
+タク> ライオン は いません=いる 。 だから 、 くま 、 うさぎ 、 かたつむり 。 三[さん]びき です ね 。 | {いません There is no} {ライオン lion}. {だから So}, {くま bear}, {うさぎ rabbit}, {かたつむり snail}. (That) {です is} {三びき three}, {ね right}?
 * sound robot-beep
 ポンコツ3号> いいえ 。 四[よん]ひき です 。 | {いいえ No}. {四ひき Four}.
 haru puzzled
 * mark four
 * wait 1.2
-タク> … いつも 、 一[ひと]つ 多[おお]い です ね 。 | ...You're {いつも always} {一つ one} over.
+タク> … いつも 、 一[ひと]つ 多[おお]い です ね 。 | ...(It) {です is} {いつも always} {一つ one} {多い too many}, {ね isn't it}?
 * wait .8
 [xn5czoogate wide time=evening] Kumada comes along with his blue coat on and a postcard in one hand. Taku turns to him.
 * noise evening
 haru 84 happy face=1
 kumada 236 happy wear=overcoat hold=xn5ccard,l,62 from=right by=walk in=1.2
 * wait .4
-くまだ> タク さん ！ レオ の 葉書[はがき] です ！ | {タク Taku}! A {葉書 postcard} from {レオ Leo}!
+くまだ> タク さん ！ レオ の 葉書[はがき] です ！ | {タク Taku}! (It) {です is} a {葉書 postcard} from {レオ Leo}!
 * wait .5
 [tabletop close] The new postcard, front and back. The picture is the same hot water and steam. The back has three lines on it.
 * noise evening
 + xn5cpostcardtwo 170 100 165
 * sound paper
 * wait .8
-タク> 「 あつい 。 人[ひと] は 、 元気[げんき] です か 。 」 | "{あつい Hot}. How's the {人 person}?" | off
+タク> 「 あつい 。 人[ひと] は 、 元気[げんき] です か 。 」 | "{あつい Hot}. {です Is} the {人 person} {元気 well}?" | off
 * mark person
 * wait 1
 タク> … 人[ひと] ？ | ...{人 Person}? | off
@@ -243,7 +240,7 @@ kumada 236 happy wear=overcoat hold=xn5ccard,l,62 from=right by=walk in=1.2
 haru 84 puzzled face=1
 kumada 236 sweat back,back wear=overcoat
 * wait 1.2
-くまだ> … いい 天気[てんき] です ね 。 | ...{いい Nice} {天気 weather} we're having.
+くまだ> … いい 天気[てんき] です ね 。 | ...(It) {です is} {いい nice} {天気 weather}, {ね isn't it}?
 * sound thunder
 * wait .5
 * weather rain
@@ -252,10 +249,10 @@ kumada 236 sweat back,back wear=overcoat
 &= next | 雨[あめ] の どうぶつえん | A Zoo in the Rain
 [xn5cstaffrain wide] Rain on the big window. Nobody is outside. Taku sits on his chair and looks out.
 * noise rain
-+ chair 130 190 100 back
-haru 130 sad pose=sit wear=work
++ chair 130 170 100 back
+haru 130 sad pose=sit wear=work g=187
 * wait .7
-タク> … 今日[きょう] は 、 誰[だれ] も 来[き]ません=来る ね 。 | ...Nobody's {来ません coming} {今日 today}, are they?
+タク> … 今日[きょう] は 、 誰[だれ] も 来[き]ません=来る ね 。 | ...{誰+も Nobody} {来ません is coming} {今日 today}, {ね right}?
 * wait .6
 ? 園長[えんちょう] は 、 ライオン の 部屋[へや] で 、 何[なに] を しています=する か 。 | ライオン の 練習[れんしゅう] です 。 | ライオン の ご飯[はん] を 作[つく]っています=作る 。 | 葉書[はがき] を 書[か]いています=書く 。
 = | He's wearing a mane and roaring quietly, with the door shut. He wants to be ready by tomorrow. | What's the director doing in the lion's room?
@@ -263,8 +260,8 @@ haru 130 sad pose=sit wear=work
 ? レオ の 葉書[はがき] は 、 どうして 「 あつい 」 です か 。 | 温泉[おんせん] に いる から です 。 | 夏[なつ] だ から です 。 | 台所[だいどころ] に いる から です 。
 = card | Rocks, water, steam. He's sitting in it. He's been sitting in it for two years. | Why do Leo's postcards say "Hot"?
 ^ 絵[え] に は 、 水[みず] と 石[いし] が あります 。 レオ は 、 毎日[まいにち] 温泉[おんせん] に 入[はい]って います 。
-? タク さん は 、 何[なに] を まだ 知[し]りません=知る か 。 | 四[よん]ひき 目[め] の 動物[どうぶつ] です 。 | レオ が いる 所[ところ] です 。 | 園長[えんちょう] の 名前[なまえ] です 。
-= four | Bear, rabbit, snail: three. The robot says four, and the robot hasn't been wrong yet. | What doesn't Taku know yet?
+? タク さん は 、 何[なに] を まだ 知[し]りません=知る か 。 | 四[よん]ひき 目[め] の 動物[どうぶつ] です 。 | レオ の 名前[なまえ] です 。 | くまだ さん の 家[いえ] です 。
+= four | Bear, rabbit, snail: three. The robot says four. When Taku counted four, it said five. It's always one more than Taku. | What doesn't Taku know yet?
 ^ くま と 、 うさぎ と 、 かたつむり で 、 三[さん]びき です 。 ロボット は 、 「 四[よん]ひき 」 と 言[い]いました 。
-~ 人は、元気ですか is how you ask after somebody: 元気ですか with は after the person. Most people would use the person's name.
-^ 「 … は 元気[げんき] です か 」 は 、 人[ひと] の こと を 聞[き]く 時[とき] に 使[つか]います 。 いつも は 、 名前[なまえ] を 言[い]います 。
+~ あつい can be 暑い (hot weather) or 熱い (hot to the touch, like bath water). Leo wrote it in kana, so you have to look at the picture.
+^ 「 あつい 」 は 、 二[ふた]つ あります 。 「 暑[あつ]い 日[ひ] 」 と 「 熱[あつ]い お湯[ゆ] 」 です 。

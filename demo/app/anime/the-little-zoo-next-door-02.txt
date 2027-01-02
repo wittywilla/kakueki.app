@@ -10,6 +10,7 @@
 @ cast マイマイ maimai T Maimai
 @ cast 園長 boss U The director
 @ cast 子供 kid F A child
+@ cast お客さん - V A visitor
 @ word どうぶつえん | a zoo
 @ word 隣[となり] | next door, next to
 @ word 怖[こわ]い | scary
@@ -23,7 +24,6 @@
 @ word 歯医者[はいしゃ] | a dentist
 @ word 静[しず]かに | quietly
 @ word 二日目[ふつかめ] | the second day
-@ word とおり | the way (いつものとおり: the way you always do)
 @ word 先生[せんせい] | a teacher
 @ word うさぎ | a rabbit
 @ word 悲[かな]しい | sad
@@ -43,19 +43,19 @@ haru happy
 タク> おはようございます 。 | {おはようございます Good morning}.
 * wait .5
 kumada sweat
-くまだ> 昨日[きのう] の 夜[よる] 、 何[なに]か 聞[き]きました=聞く か 。 | Did you hear {何か anything} last {夜 night}?
+くまだ> 昨日[きのう] の 夜[よる] 、 何[なに]か 聞[き]きました=聞く か 。 | Did (you) {聞きました hear} {何か anything} {昨日 last} {夜 night}?
 * camera in to=haru zoom=1.8 in=0
 haru sweat
 * wait 1
 タク> … いいえ 。 何[なに]も 。 | ...{いいえ No}. {何も Nothing}.
 * camera home in=0
 kumada happy
-くまだ> よかった=いい 。 | Oh, {よかった good}.
+くまだ> よかった=いい 。 | {よかった Good}.
 * wait .4
 mimi 196 tired from=right by=walk in=1.4
 * wait .5
 mimi angry hip,hip
-ミミ> わたし は 、 全部[ぜんぶ] 聞[き]きました=聞く 。 がおー 、 がおー 、 がおー 。 十二時[じゅうにじ] まで 。 | {わたし I} {聞きました heard} {全部 all of it}. {がおー Roar}, {がおー#2 roar}, {がおー#3 roar}. {まで Until} {十二時 midnight}.
+ミミ> わたし は 、 全部[ぜんぶ] 聞[き]きました=聞く 。 がおー 、 がおー 、 がおー 。 十二時[じゅうにじ] まで 。 | {わたし I} {聞きました heard} {全部 everything}. {がおー Roar}, {がおー#2 roar}, {がおー#3 roar}. {まで Until} {十二時 twelve o'clock}.
 kumada shock
 haru shock
 * wait .9
@@ -67,9 +67,9 @@ haru shock
 maimai 236 tired
 haru 90 happy from=left by=walk in=1.2
 * wait .4
-マイマイ> … 門[もん] です 。 やっと 、 家[いえ] に 帰[かえ]ります=帰る 。 | ...The {門 gate}. I'm {やっと finally} going {家 home}.
+マイマイ> … 門[もん] です 。 やっと 、 家[いえ] に 帰[かえ]ります=帰る 。 | ...(It) {です is} the {門 gate}. {やっと Finally}, (I) {帰ります am going} {家 home}.
 haru puzzled
-タク> … マイマイ さん 。 もう 、 朝[あさ] です 。 | ...{マイマイ Maimai}, it's {もう already} {朝 morning}.
+タク> … マイマイ さん 。 もう 、 朝[あさ] です 。 | ...{マイマイ Maimai}. (It) {です is} {もう already} {朝 morning}.
 * camera in to=maimai zoom=1.6 in=0
 maimai shock
 * wait 1.2
@@ -79,32 +79,31 @@ maimai sweat
 * wait .6
 [xn5cstaff wide] The staff room. Taku sits on his chair, and the director stands beside him. Outside the big window, people wave.
 * noise birds
-+ chair 130 190 100 back
++ chair 130 170 100 back
 + xn5cvisitors 218 92 110 back
-haru 130 plain pose=sit wear=work
+haru 130 plain pose=sit wear=work g=187
 boss 290 happy
 * wait .5
-タク> 園長[えんちょう] 。 わたし も 、 掃除[そうじ] を しましょうか=する 。 | Sir, shall {わたし I} do some {掃除 cleaning}, {も too}?
+タク> 園長[えんちょう] 。 わたし も 、 掃除[そうじ] を しましょう=する か 。 | {園長 Director}. Shall {わたし I} {しましょう do} (some) {掃除 cleaning}, {も too}?
 boss shock
-園長> だめ です ！ … いつも の とおり で 、 いい です 。 | {だめ No}! ...Just do what you {いつも always} do.
+園長> だめ です ！ … いつも と 同[おな]じ で 、 いい です 。 | {だめ No}! ...{同じ The same} as {いつも always} {です#2 is} {いい fine}.
 haru puzzled
-タク> いつも ？ まだ 、 二日目[ふつかめ] です 。 | {いつも Always}? It's only my {二日目 second day}.
+タク> いつも ？ まだ 、 二日目[ふつかめ] です 。 | {いつも Always}? (It) {です is} {まだ still} (my) {二日目 second day}.
 * wait .9
 boss sweat
 * wait .5
-[xn5cbearyard wide] The bear's yard. Kumada roars with both arms up. A child outside the fence laughs, and Taku watches.
+[xn5cbearyard wide] The bear's yard. Kumada roars with both arms up. Two visitors outside the fence laugh, and Taku watches.
 * noise birds
 + xn5cpen 156 198 100
 kumada 236 plain
-kid 52 happy
++ xn5cfamily 52 192 170
 haru 108 plain wear=work
 * wait .5
 kumada angry up,up
 くまだ> ガオー ！ | {ガオー ROAR}! | shout
 * wait .5
 * sound laugh
-kid happy
-子供> かわいい ！ | So {かわいい cute}!
+お客さん> かわいい ！ | {かわいい Cute}!
 * camera in to=kumada zoom=1.9 in=0
 kumada shock down,down
 * sound record-scratch
@@ -117,20 +116,20 @@ haru sweat
 kumada 232 sad wear=overcoat hold=bag,r
 haru 104 plain
 * wait .6
-くまだ> … タク さん 。 今日[きょう] 、 うち で 練習[れんしゅう] を します=する 。 | ...{タク Taku}, I'm going to {練習 practice} at {うち home} {今日 tonight}.
-くまだ> 一緒[いっしょ] に 、 どう です か 。 | Would you like to join me?
+くまだ> … タク さん 。 今日[きょう] 、 うち で 練習[れんしゅう] を します=する 。 | ...{タク Taku}. {今日 Today}, (I) will {練習 practice} at {うち home}.
+くまだ> 一緒[いっしょ] に 、 どう です か 。 | {どう How about} (doing it) {一緒+に together}?
 haru happy
-タク> いい です よ 。 何時[なんじ] が いい です か 。 | Sure. {何時 What time} is {いい good}?
+タク> いい です よ 。 何時[なんじ] が いい です か 。 | {いい Sure}. {何時 What time} {です#2 is} {いい#2 good}?
 * camera in to=kumada zoom=1.7 in=0
 kumada plain
-くまだ> 七時[しちじ] から 八時[はちじ] まで 、 ご飯[はん] を 作[つく]ります=作る 。 | {から From} {七時 seven} to {八時 eight}, I'll be {作ります making} {ご飯 dinner}.
-くまだ> そして 、 ミミ さん は 、 九時[くじ] に 寝[ね]ます=寝る 。 | {そして And} {ミミ Mimi} goes to bed at {九時 nine}.
+くまだ> 七時[しちじ] から 八時[はちじ] まで 、 ご飯[はん] を 作[つく]ります=作る 。 | {から From} {七時 seven} {まで to} {八時 eight}, (I) will {作ります make} {ご飯 dinner}.
+くまだ> そして 、 ミミ さん は 、 九時[くじ] に 寝[ね]ます=寝る 。 | {そして And} {ミミ Mimi} {寝ます goes to bed} at {九時 nine}.
 * wait .5
 kumada happy
-?> くまだ | 何時[なんじ] に 来[き]ますか=来る 。 | So {何時 what time} will you {来ますか come}? | タク
-- right | 八時[はちじ] に 行[い]きます=行く 。 | I'll {行きます come} at {八時 eight}.
-- near | 七時[しちじ] に 行[い]きます=行く 。 | I'll {行きます come} at {七時 seven}. | 七時[しちじ] は 、 ご飯[はん] を 作[つく]ります=作る 。 その 後[あと] は どう です か 。 | At {七時 seven}, I'll be cooking. {どう How about} {後 after} {その that}?
-- wrong | 十時[じゅうじ] に 行[い]きます=行く 。 | I'll {行きます come} at {十時 ten}. | 十時[じゅうじ] ！ … ミミ さん は 、 怖[こわ]い です よ 。 | {十時 Ten}! ...You don't want to make {ミミ Mimi} angry.
+?> くまだ | 何時[なんじ] に 来[き]ます=来る か 。 | {何時 What time} will (you) {来ます come}? | タク
+- right | 八時[はちじ] に 行[い]きます=行く 。 | (I) will {行きます go} (over) at {八時 eight}.
+- near | 七時[しちじ] に 行[い]きます=行く 。 | (I) will {行きます go} (over) at {七時 seven}. | 七時[しちじ] は 、 ご飯[はん] を 作[つく]ります=作る 。 その 後[あと] は どう です か 。 | At {七時 seven}, (I) will {作ります make} {ご飯 dinner}. {どう How about} {後 after} {その that}?
+- wrong | 八時[はちじ] に 来[き]ます=来る 。 | (I) will {来ます come} at {八時 eight}. | 「 来[き]ます=来る 」 ？ タク さん は 、 「 行[い]きます=行く 」 です よ 。 | "{来ます Come}"? For {タク you}, (it) {です is} "{行きます go}."
 % 夜[よる] の 練習[れんしゅう] | Night Practice
 [xn5cbearroom wide time=evening] Kumada's room is small and very tidy. He sits on the floor with a big white pillow. Taku sits across from him.
 * noise crickets
@@ -138,21 +137,21 @@ kumada happy
 kumada 226 plain pose=seiza face=-1 hold=xn5cpillow,both,80 feet=slippers
 haru 120 plain pose=seiza face=1 feet=slippers
 * wait .7
-タク> 怖[こわ]い 物[もの] は 、 何[なん] です か 。 | {何 What} are you {怖い scared} of?
+タク> 怖[こわ]い 物[もの] は 、 何[なん] です か 。 | {何 What} {物 things} {です are} (you) {怖い scared} of?
 kumada puzzled
 * wait .7
 くまだ> … 歯医者[はいしゃ] です 。 | ...The {歯医者 dentist}.
 haru happy
-タク> じゃあ 、 わたし は 、 歯医者[はいしゃ] です 。 どうぞ ！ | {じゃあ Okay}, {わたし I'm} the {歯医者 dentist}. {どうぞ Go ahead}!
+タク> じゃあ 、 わたし は 、 歯医者[はいしゃ] です 。 どうぞ ！ | {じゃあ Then} {わたし I} {です am} the {歯医者 dentist}. {どうぞ Go ahead}!
 * camera in to=kumada zoom=1.7 in=0
 kumada shock
 * sound heartbeat
 * wait 1
 kumada cry
-くまだ> い 、 痛[いた]い です ！ | I-It {痛い hurts}!
+くまだ> い 、 痛[いた]い です ！ | (It) h-{痛い hurts}!
 * camera home in=0
 haru sweat
-タク> まだ 、 何[なに]も して いません=いる 。 | I haven't done {何も anything} {まだ yet}.
+タク> まだ 、 何[なに]も して いません=いる 。 | (I) {して+いません haven't done} {何も anything} {まだ yet}.
 * clock none
 * wait .5
 [xn5cbearroom wide time=evening] Kumada is on his feet, roaring at the ceiling. Taku is on his feet too, with one arm up.
@@ -161,8 +160,8 @@ kumada 226 angry up,up feet=slippers
 haru 110 happy up,down feet=slippers
 くまだ> ガオー ！ | {ガオー ROAR}! | shout
 * camera shake
-タク> いい です よ ！ もう 一度[いちど] ！ | That's {いい good}! {もう One more} {一度 time}!
-くまだ> ガオー ！ | ROOOAR! | shout
+タク> いい です よ ！ もう 一度[いちど] ！ | (That) {です is} {いい good}! {もう One more} {一度 time}!
+くまだ> ガオー ！ | {ガオー ROAR}! | shout
 * camera shake
 * wait .4
 * sound knock
@@ -184,7 +183,7 @@ kumada 112 shock
 * camera home in=0
 haru sweat
 kumada sweat
-タク> … は 、 はい 。 | ...Y-Yes, ma'am. | whisper
+タク> … は 、 はい 。 | ...Y-{はい Yes}. | whisper
 mimi offR by=walk in=1.4
 * wait .8
 kumada love
@@ -205,11 +204,11 @@ kumada angry
 * sound heartbeat
 * camera in to=haru zoom=1.8 in=0
 haru shock
-タク> … すごい 。 怖[こわ]い です 。 | ...{すごい Wow}. That's {怖い scary}. | think
+タク> … すごい 。 怖[こわ]い です 。 | ...{すごい Wow}. (That) {です is} {怖い scary}. | think
 * camera home in=0
 * wait .7
 kid sad down,down
-子供> … はい 、 どうぞ 。 | ...{はい Here}. This is for you.
+子供> … はい 、 どうぞ 。 | ...{はい+どうぞ Here you go}.
 * sound paper
 kid sad hold=xn5cdrawbear,both,64
 haru puzzled
@@ -219,7 +218,7 @@ kumada puzzled
 * noise birds
 + xn5cdrawbear 170 100 300
 * wait .7
-子供> 一昨日[おととい] 、 くまさん は 泣[な]いていました=泣く 。 | The {くまさん bear} was {泣いていました crying} {一昨日 the day before yesterday}. | off
+子供> 一昨日[おととい] 、 くまさん は 泣[な]いていました=泣く 。 | {くまさん Mr. Bear} {泣いていました was crying} {一昨日 the day before yesterday}. | off
 * wait .6
 [xn5cbearyard wide] The child looks up at Taku. Behind the fence Kumada has both hands over his mouth, because the animals don't talk before five.
 * noise birds
@@ -228,25 +227,25 @@ kumada 236 shock mouth,mouth
 kid 52 sad hold=xn5cdrawbear,both,64
 haru 108 sweat wear=work
 * wait .6
-?> 子供 | くまさん は 、 今日[きょう] も 悲[かな]しい です か 。 | Is the {くまさん bear} still {悲しい sad} {今日 today}? | タク
-- right | いいえ 、 今日[きょう] は 元気[げんき] です 。 | {いいえ No}, he's {元気 fine} {今日 today}.
-- near | 一昨日[おととい] は 、 悲[かな]しかった です 。 | He was {悲しかった sad} {一昨日 the day before yesterday}. | 今日[きょう] は ？ 今日[きょう] は 、 どう です か 。 | What about {今日 today}? {どう How} is he {今日#2 today}?
-- wrong | はい 、 とても 眠[ねむ]い です 。 | {はい Yes}, he's {とても very} {眠い sleepy}. | 眠[ねむ]い ！ じゃあ 、 一緒[いっしょ] に 寝[ね]ましょう=寝る 。 | {眠い Sleepy}! {じゃあ Then} let's put him to bed.
+?> 子供 | くまさん は 、 今日[きょう] も 悲[かな]しい です か 。 | {です Is} {くまさん Mr. Bear} {悲しい sad} {今日 today}, {も too}? | タク
+- right | いいえ 、 今日[きょう] は 元気[げんき] です 。 | {いいえ No}, (he) {です is} {元気 fine} {今日 today}.
+- near | 一昨日[おととい] は 、 悲[かな]しかった です 。 | (He) {悲しかった was sad} {一昨日 the day before yesterday}. | 今日[きょう] は ？ 今日[きょう] は 、 どう です か 。 | What about {今日 today}? {どう How} {です is} (he) {今日#2 today}?
+- wrong | はい 、 とても 眠[ねむ]い です 。 | {はい Yes}, (he) {です is} {とても very} {眠い sleepy}. | 眠[ねむ]い ！ じゃあ 、 一緒[いっしょ] に 寝[ね]ましょう=寝る 。 | {眠い Sleepy}! {じゃあ Then} {寝ましょう let's sleep} {一緒+に together}.
 &= before
 [xn5cbearyard wide time=evening] Kumada has his coat on behind the fence. Taku stares at him.
 * noise evening
 + xn5cpen 156 198 100
 haru 84 shock wear=work
 kumada 236 happy wear=overcoat
-くまだ> 五時[ごじ] です から 。 | It's {五時 five o'clock}, after all.
+くまだ> 五時[ごじ] です から 。 | {から Because} (it) {です is} {五時 five o'clock}.
 * wait .4
 [xn5cflats wide time=night] Kumada and Taku stand at the doors of 102 and 103.
 * noise crickets
 kumada 104 love wear=overcoat
 haru 290 shock
-くまだ> 隣[となり] です ！ | We're neighbors!
+くまだ> 隣[となり] です ！ | (You) {です are} {隣 next door}!
 * wait .4
-&= good | 元気[げんき] な くま | A Happy Bear | 今日も asks "today, too?", so the answer has to be about today. The child walked all the way back to find out.
+&= good | 元気[げんき] な くま | A Cheerful Bear | 今日も asks "today, too?", so the answer has to be about today. The child walked all the way back to find out.
 ^ 「 今日[きょう] も 」 は 、 「 一昨日[おととい] と 今日[きょう] 」 です 。 子供[こども] は 、 くまさん の こと が 心配[しんぱい] でした 。
 [xn5cbearyard wide] The child beams and waves at the bear. Kumada waves back, very slowly, and doesn't say a word.
 * noise birds
@@ -255,13 +254,13 @@ kumada 236 love down,wave
 kid 52 happy up,down
 haru 108 happy wear=work
 * wait .6
-子供> よかった=いい ！ くまさん 、 また 来[き]ます=来る ね ！ | Oh, {よかった good}! I'll {来ます come} {また again}, {くまさん Mr. Bear}!
+子供> よかった=いい ！ くまさん 、 また 来[き]ます=来る ね ！ | {よかった Good}! {くまさん Mr. Bear}, (I) will {来ます come} {また again}!
 kid offL by=run
 * sound running
 * wait .5
 kumada cry down,down
 * wait .9
-&= oops | おやすみ 、 くまさん | Good Night, Bear | 眠い means "sleepy". So the bear got a lullaby, and then the bear had to sleep. It was two in the afternoon.
+&= oops for=2 | おやすみ 、 くまさん | Good Night, Bear | 眠い means "sleepy". So the bear got a lullaby, and then the bear had to sleep. It was two in the afternoon.
 ^ 「 眠[ねむ]い 」 は 、 寝[ね]たい 時[とき] に 言[い]います 。 くまだ さん は 、 五時[ごじ] まで 寝[ね]て いました 。
 [xn5cbearyard wide] Kumada sits on the ground with his eyes shut. The child puts a finger to their lips. Taku stands very still.
 * noise birds
@@ -272,7 +271,7 @@ haru 108 sweat wear=work
 * wait .6
 子供> しーっ 。 … おやすみ 、 くまさん 。 | {しーっ Shh}. ...{おやすみ Good night}, {くまさん Mr. Bear}. | whisper
 * wait .6
-タク> … 五時[ごじ] まで 、 あと 三時間[さんじかん] です 。 | ...{三時間 Three hours} {まで until} {五時 five}. | think
+タク> … 五時[ごじ] まで 、 あと 三時間[さんじかん] です 。 | ...(There) {です are} {三時間 three hours} {あと left} {まで until} {五時 five}. | think
 * wait .8
 &= always
 % 絵[え] の 裏[うら] | The Back of the Drawing
@@ -281,11 +280,11 @@ haru 108 sweat wear=work
 kumada 216 happy hold=xn5cdrawbear,both,80 feet=slippers
 haru 112 happy feet=slippers
 * wait .6
-くまだ> 怖[こわ]い くま は 、 もう いい です 。 | I don't need to be a {怖い scary} {くま bear} {もう anymore}.
-くまだ> 優[やさ]しい くま の 方[ほう] が 、 好[す]き です 。 | I {好き like} being a {優しい kind} one better.
+くまだ> 怖[こわ]い くま は 、 もう いい です 。 | (I) have {もう+いい had enough} of (being) a {怖い scary} {くま bear}.
+くまだ> 優[やさ]しい くま の 方[ほう] が 、 好[す]き です 。 | (I) {好き like} a {優しい kind} {くま bear} {方 better}.
 * wait .6
 haru puzzled
-タク> あ 。 裏[うら] に も 、 絵[え] が あります=ある よ 。 | {あ Oh}, {あります there's} a {絵 picture} on the {裏 back}, {も too}.
+タク> あ 。 裏[うら] に も 、 絵[え] が あります=ある よ 。 | {あ Oh}. {あります There is} a {絵 drawing} on the {裏 back}, {も too}.
 * sound page-turn
 kumada shock hold=xn5cdrawman,both,80
 * wait .9
@@ -294,31 +293,31 @@ kumada shock hold=xn5cdrawman,both,80
 + xn5cdrawman 170 100 300
 * mark back
 * wait .9
-タク> 窓[まど] と 、 人[ひと] と 、 お弁当[べんとう] … 。 誰[だれ] です か 。 | A {窓 window}, a {人 person}, a boxed {お弁当 lunch}... {誰 Who} is it? | off
+タク> 窓[まど] と 、 人[ひと] と 、 お弁当[べんとう] … 。 誰[だれ] です か 。 | A {窓 window}, and a {人 person}, and a {お弁当 boxed lunch}... {誰 Who} {です is} (it)? | off
 * wait .6
 [xn5cbearroom mid time=evening] Kumada has put both hands behind his back, and he smiles too much. Taku looks at him.
 * noise crickets
 kumada 226 sweat back,back feet=slippers
 haru 112 puzzled feet=slippers
 * wait 1
-くまだ> … や 、 優[やさ]しい 人[ひと] です ね 。 おやすみなさい ！ | ...S-Someone nice, I think. {おやすみなさい Good night}!
+くまだ> … や 、 優[やさ]しい 人[ひと] です ね 。 おやすみなさい ！ | ...(They) {です are} a k-{優しい kind} {人 person}, {ね right}? {おやすみなさい Good night}!
 * wait .8
-[room wide time=evening] Taku sits in his own room with his notebook. It's quiet. Then, very softly, somebody on the other side of the wall says good night.
+[room wide time=night] Taku sits in his own room with his notebook. It's quiet. Then, very softly, somebody on the other side of the wall says good night.
 * noise crickets
 + xn5cboxes 60 190 90 back
 haru 190 plain pose=seiza hold=xn5clog,both,80 feet=slippers
 * wait 1
-タク> … 今日[きょう] は 、 静[しず]か です ね 。 | ...It's {静か quiet} {今日 tonight}. | think
+タク> … 今日[きょう] は 、 静[しず]か です ね 。 | ...(It) {です is} {静か quiet} {今日 tonight}, {ね isn't it}? | think
 * wait 1
 くまだ> … おやすみなさい 、 くまさん 。 | ...{おやすみなさい Good night}, {くまさん Mr. Bear}. | off
 haru happy
 * wait 1.2
-&= next | うさぎ は お休[やす]み です | The Rabbit Is Off Today
+&= next | うさぎ は お休[やす]み です | The Rabbit Has the Day Off
 [xn5cflats wide] Morning. Mimi stands outside in the sun with a bag. She isn't wearing her work jacket.
 * noise birds
 mimi 180 happy wear=scarf hold=bag,r
 * wait .6
-ミミ> 今日[きょう] 、 わたし は 休[やす]みます=休む 。 | {わたし I'm} taking the day {休みます off}.
+ミミ> 今日[きょう] 、 わたし は 休[やす]みます=休む 。 | {今日 Today}, {わたし I} {休みます am taking the day off}.
 * wait .6
 ? 子供[こども] は 、 どうして 絵[え] を 持[も]ってきました=持ってくる か 。 | くまさん が 泣[な]いていた=泣く から です 。 | くまさん が かわいい から です 。 | 怖[こわ]い くま が 好[す]き だ から です 。
 = | 一昨日、くまさんは泣いていました. The child saw the tears, went home, and worried about them. | Why did the child bring a drawing?
@@ -326,7 +325,7 @@ mimi 180 happy wear=scarf hold=bag,r
 ? この どうぶつえん で 、 一番[いちばん] 怖[こわ]い の は 誰[だれ] です か 。 | うさぎ の ミミ さん です 。 | くま の くまだ さん です 。 | 歯医者[はいしゃ] です 。
 = | She said one word, quietly. Kumada calls her 先生 for a reason, and it's how he roars the next day. | Who's the scariest one at this zoo?
 ^ ミミ さん の 声[こえ] は 、 小[ちい]さい です 。 でも 、 一番[いちばん] 怖[こわ]い です 。
-? くまだ さん は 、 どうして 絵[え] を 見[み]せたくない=見せる です か 。 | 裏[うら] の 人[ひと] が 、 誰[だれ] か 知[し]っている=知る から です 。 | 自分[じぶん] の 顔[かお] が 嫌[きら]い だ から です 。 | 絵[え] が 下手[へた] だ から です 。
+? くまだ さん は 、 どうして 絵[え] を 見[み]せたくない=見せる です か 。 | 裏[うら] の 人[ひと] を 、 知[し]っている=知る から です 。 | 自分[じぶん] の 顔[かお] が 嫌[きら]い だ から です 。 | 絵[え] が 下手[へた] だ から です 。
 = back | A white shirt, a big window, a boxed lunch at noon. Kumada knows who that is, and he's a terrible liar. | Why does Kumada hide the drawing?
 ^ 大[おお]きい 窓[まど] 、 白[しろ]い シャツ 、 お弁当[べんとう] 。 タク さん は 、 まだ わかりません 。
 ~ 何も goes with a "not" sentence, so a short 何も on its own means "nothing". 静かに on its own, said softly, is an order.

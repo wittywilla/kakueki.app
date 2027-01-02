@@ -3,6 +3,9 @@ import { bookLink } from './my-stamps.js';
 import { h, S, $app, api, toast, sheet, dayId, speak } from './core.js';
 import { mike } from './mascot.js';
 import { sfx } from './sound.js';
+import { DESIGNS, CASES, CHARMS, beep, gateBits } from './card-more.js';
+import { goodPic } from './good-pic.js';
+import { costLine } from './collect.js';
 import { SHOP, EARN, MILESTONES, GOAL, GOAL_POINTS } from './shop.js';
 export const today = dayId;
 export const tapped = () => S.data.wallet.taps.includes(today());
@@ -38,13 +41,16 @@ const ART = {
   fuji: () => `<path d="M0 58H340V150H0z" fill="#B5453F"/><path d="M0 92H340V150H0z" fill="#DB6B3E"/><path d="M0 118H340V150H0z" fill="#F09A4C"/><circle cx="268" cy="54" r="34" fill="#FFD479"/><path d="M96 150Q168 118 202 46H238Q272 118 344 150z" fill="#40285E"/><path d="M202 46H238Q246 64 256 80L246 74 238 86 228 72 219 88 210 74 198 82 187 76Q196 60 202 46z" fill="#FFF6EC"/><path d="M0 138Q60 122 130 138T340 134V150H0z" fill="#2A1838"/><g fill="#FFE6C4"><rect x="96" y="70" width="58" height="6" rx="3"/><rect x="122" y="80" width="46" height="5" rx="2.5"/><rect x="286" y="100" width="60" height="5" rx="2.5"/></g>`,
   gold: () => `<g fill="none" stroke="#EBC965" stroke-width="1.3">${seq(24, i => `<ellipse cx="254" cy="72" rx="108" ry="40" transform="rotate(${i * 7.5} 254 72)"/>`)}</g><g fill="none" stroke="#FFF0C2" stroke-width="1.6">${seq(12, i => `<ellipse cx="254" cy="72" rx="38" ry="15" transform="rotate(${i * 15} 254 72)"/>`)}</g>`,
 };
-const art = {}, picture = id => svg('ic-art', '0 0 340 214', art[id] ??= (ART[id] || ART.sky)());
+const art = {}, picture = id => svg('ic-art', '0 0 340 214', art[id] ??= Object.hasOwn(DESIGNS, id) ? DESIGNS[id].svg : (ART[id] || ART.sky)());
 const WAVES = '<path d="M7 8.5a5 5 0 0 1 0 7M11 5.5a9.5 9.5 0 0 1 0 13M15 2.5a14 14 0 0 1 0 19" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>';
 const GIFT = '<path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7C7 7 6 2.5 9 2.5S12 7 12 7s0-4.5 3-4.5S17 7 12 7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>';
-const mini = id => h('span', { class: 'ic-mini ic-' + id }, picture(id));
-export function icCard(design = S.settings.design || 'sky', hat, mood = 'happy') {
+// A design from card-more.js brings its own colours. The case is a frame around the edge, and the charm hangs in front of everything.
+const tint = id => { const d = Object.hasOwn(DESIGNS, id) && DESIGNS[id]; return d ? `--c:${d.c};--b:${d.b};--ct:${d.t || '#fff'};--bt:${d.bt || '#fff'}` : null; };
+const trim = ({ case: a, charm: b } = {}) => [Object.hasOwn(CASES, a || '') && svg('ic-case', '0 0 340 214', CASES[a]), Object.hasOwn(CHARMS, b || '') && svg('ic-charm', '-34 -8 68 78', CHARMS[b])];
+export const mini = (id, more) => h('span', { class: 'ic-mini ic-' + id, style: tint(id) }, picture(id), trim(more));
+export function icCard(design = S.settings.design || 'sky', hat, mood = 'happy', more = S.settings) {
   const since = S.data.wallet.taps[0], when = since && new Date(since + 'T12:00').toLocaleDateString('en', { month: 'short', year: 'numeric' });
-  return h('div', { class: 'ic ic-' + design }, picture(design),
+  return h('div', { class: 'ic ic-' + design, style: tint(design) }, picture(design), trim(more),
     h('div.ic-top', h('span.ic-name', h('b', 'NyaPass'), h('span', { lang: 'ja' }, 'ニャパス')), svg('ic-waves', '0 0 24 24', WAVES)),
     h('div.ic-low', h('span.ic-who', S.user.name ? h('span', S.user.name) : null, when && h('small', 'since ' + when)), h('strong', h('span.ic-pts', S.data.wallet.points.toLocaleString()), h('small', ' pt'))),
     h('div.ic-cat', mike(mood, 88, hat)));
@@ -56,7 +62,7 @@ export function goalRing(link = true) {
 }
 // Tapping in only happens here, at the reader. The map sends people to this page.
 async function tapIn() {
-  try { S.data.wallet = await api('tap', { day: today() }); sfx('tap'); return true; }
+  try { S.data.wallet = await api('tap', { day: today() }); beep(S.settings.beep); return true; }
   catch (e) { toast(e.status ? e.message : 'You need to be online to tap in. Try again once you\'re connected.'); return false; }
 }
 // The card leans toward the pointer, like something you could pick up. A finger has no hover, so there it leans the way it's being dragged.
@@ -87,7 +93,7 @@ function countUp(from, to, els, ms = 800) {
   requestAnimationFrame(step); setTimeout(() => show(to), ms + 60); // a hidden tab gets no frames
 }
 // The points pill in the page header belongs to app.js; this keeps it true after a tap or a purchase.
-const syncPill = () => { const p = $app().querySelector('.pts'), n = S.data.wallet.points; if (p) { p.lastChild.textContent = n.toLocaleString() + ' pt'; p.setAttribute('aria-label', `IC card, ${n} points`); } };
+export const syncPill = () => { const p = $app().querySelector('.pts'), n = S.data.wallet.points; if (p) { p.lastChild.textContent = n.toLocaleString() + ' pt'; p.setAttribute('aria-label', `IC card, ${n} points`); } };
 
 function giftLine() {
   const n = streak(), next = MILESTONES.find(m => m.days > n), stops = [];
@@ -116,21 +122,22 @@ function calendar(view, move) {
 }
 export function cardPage() {
   const page = $app().querySelector('.page'); let view = new Date(), news = null, mood = 'happy'; view = new Date(view.getFullYear(), view.getMonth(), 1);
-  const using = type => S.settings[type] || (type === 'hat' ? 'cap' : 'sky');
+  const using = type => S.settings[type] || { design: 'sky', beep: 'beep-pi' }[type] || 'bare-' + type;
   async function take(x, close) {
     try { const had = S.data.wallet.owned.includes(x.id) || x.price === 0, r = await api('buy', { id: x.id }); S.data.wallet = r.wallet; S.settings = r.settings; mood = x.type === 'hat' ? 'love' : 'happy'; close?.(); syncPill(); render(); page.querySelector(`[data-id="${x.id}"]`)?.focus({ preventScroll: true }); if (!had) toast(`${x.name} is yours! You're using it now.`); }
     catch (e) { toast(e.status ? e.message : 'You need to be online to use the shop. Try again once you\'re connected.'); }
   }
   // Something not owned yet opens at full size first, so nobody spends points by brushing the screen.
   function look(x) {
-    const need = x.days ? x.days - streak() : x.price - S.data.wallet.points, word = x.days ? `A gift for studying ${days(x.days)}. Only ${days(Math.max(0, need))} to go, and there's no rush.` : need > 0 ? `${x.price} pt. You need ${need} more, which is about ${Math.ceil(need / EARN.answer)} answers.` : `${x.price} pt. You have ${S.data.wallet.points.toLocaleString()}.`;
-    let close; const buy = !x.days && need <= 0 && h('button.btn.main.wide', { onclick: () => take(x, close) }, `Get it for ${x.price} pt`);
-    close = sheet(x.name, h('h2', x.name), tilted(x.type === 'design' ? icCard(x.id) : icCard(undefined, x.id)), h('p.look', word), buy);
+    const need = x.days ? x.days - streak() : x.price - S.data.wallet.points, word = x.days ? `A gift for studying ${days(x.days)}. Only ${days(Math.max(0, need))} to go, and there's no rush.` : need > 0 ? `${x.price} points. You need ${need} more, which is about ${Math.ceil(need / EARN.answer)} answers.` : `${x.price} points. You have ${S.data.wallet.points.toLocaleString()}.`;
+    let close; const buy = !x.days && need <= 0 && h('button.btn.main.wide', { onclick: () => take(x, close) }, `Get it for ${x.price} points`);
+    const show = x.type === 'design' ? tilted(icCard(x.id)) : x.type === 'case' || x.type === 'charm' ? tilted(icCard(undefined, undefined, 'happy', { ...S.settings, [x.type]: x.id })) : goodPic(x, 'cl-big', true);
+    close = sheet(x.name, h('h2', x.name), show, x.type === 'beep' && h('button.btn.wide', { onclick: () => beep(x.id) }, 'Hear it'), h('p.look', x.earn ? [costLine(x), '. There\'s no time limit.'] : word), !x.earn && buy);
   }
   const shelf = (type, title) => h('section', h('h2', title), h('div', { class: 'shelf shelf-' + type }, SHOP.filter(x => x.type === type).map(x => {
     const own = x.price === 0 || S.data.wallet.owned.includes(x.id), on = using(type) === x.id;
-    return h('button.good', { type: 'button', 'data-id': x.id, 'aria-pressed': String(on), onclick: () => on ? null : own ? take(x) : look(x) },
-      type === 'hat' ? mike(own ? (on && mood === 'love' ? 'love' : 'happy') : 'think', 84, x.id) : mini(x.id), h('strong', x.name), h('small', on ? 'In use' : own ? 'Use this' : x.days ? `Gift at ${x.days} days` : x.price + ' pt'));
+    return h('button.good', { type: 'button', 'data-id': x.id, 'aria-pressed': String(on), onclick: () => { if (own && type === 'beep') beep(x.id); return on ? null : own ? take(x) : look(x); } },
+      type === 'design' ? mini(x.id) : goodPic(x, 'cl-slot'), h('strong', x.name), h('small', on ? 'In use' : own ? 'Use this' : x.days ? `Gift at ${x.days} days` : x.earn ? costLine(x) : x.price.toLocaleString('en') + ' pt'));
   })));
   function gate() {
     const done = tapped(), c = icCard(undefined, undefined, mood), read = h('span.rd-big', done ? { lang: 'ja' } : null, done ? '済' : `+${EARN.tap}`), line = h('span', { role: 'status' }, done ? 'You\'ve tapped in today' : 'Drag your card to the reader');
@@ -147,9 +154,9 @@ export function cardPage() {
       if (!held) box.classList.add('go'); const [ok] = await Promise.all([tapIn(), wait(still() || held ? 0 : 300)]);
       if (!ok) { box.classList.remove('go'); btn.disabled = false; busy = false; return; }
       const w = S.data.wallet, got = w.points - w0.points, stop = MILESTONES.find(m => m.days > n0 && m.days <= streak()), gift = stop?.gift && thing(stop.gift);
-      navigator.vibrate?.(25); box.classList.add('lit', 'beeping'); mood = stop ? 'proud' : 'conductor'; c.querySelector('.ic-cat').replaceChildren(mike(mood, 88)); line.textContent = 'Beep! Have a good trip.'; read.textContent = `+${got}`; countUp(w0.points, w.points, [c.querySelector('.ic-pts')]); syncPill(); setTimeout(() => speak('いってらっしゃい'), 450);
+      navigator.vibrate?.(25); box.classList.add('lit', 'beeping'); mood = stop ? 'proud' : 'conductor'; if (gateBits(S.settings.gate)) { const fx = h('div.gate-fx', { 'aria-hidden': 'true' }); fx.innerHTML = gateBits(S.settings.gate); box.append(fx); } c.querySelector('.ic-cat').replaceChildren(mike(mood, 88)); line.textContent = 'Beep! Have a good trip.'; read.textContent = `+${got}`; countUp(w0.points, w.points, [c.querySelector('.ic-pts')]); syncPill(); setTimeout(() => speak('いってらっしゃい'), 450);
       news = stop ? `${stop.name}! +${stop.points} pt${gift ? `, and the ${gift.name} is yours. Find it in the shop below.` : ' for reaching this stop.'}` : `+${got} points on your card. You've studied for ${days(streak())} now.`;
-      await wait(still() ? 900 : 950); box.classList.remove('go'); await wait(still() ? 0 : 650);
+      await wait(still() ? 900 : 950); box.classList.remove('go'); await wait(still() ? 0 : gateBits(S.settings.gate) ? 1300 : 650);
       const mine = document.activeElement === btn || [page, document.body].includes(document.activeElement); render(); if (mine && page.isConnected) page.querySelector('.lead')?.focus({ preventScroll: true });
     };
     const btn = h('button.btn.quiet.wide', { onclick: () => go(false) }, 'Tap in without dragging'), away = gap(); draggable(c, reader, go); c.classList.add('ready');
@@ -158,9 +165,10 @@ export function cardPage() {
   const cal = () => calendar(view, step => { view = new Date(view.getFullYear(), view.getMonth() + step, 1); const old = page.querySelector('.calhead').parentNode, fresh = cal(); old.replaceWith(fresh); const b = fresh.querySelector(`[data-step="${step}"]`); (b.disabled ? fresh.querySelector('.calnav:not(:disabled)') : b)?.focus({ preventScroll: true }); });
   function render() {
     const n = streak(), [box, ...below] = gate();
-    page.replaceChildren(h('h1', 'IC card'), h('div.cardrow', box, h('div.cardside', below, goalRing(false), h('ul.earn', [[EARN.answer, 'Every answer, right or wrong'], [EARN.journey, 'A new story or side quest'], [EARN.ending, 'A new ending in an animated quest'], [EARN.exam, 'A JLPT practice test']].map(([p, t]) => h('li', h('b', `+${p}`), h('span', t)))), h('p.muted', 'Points never expire, and you don\'t lose anything for taking a day off.'), bookLink(), h('a.btn.wide', { href: '#/play/l-tap' }, 'New to IC cards? See how one works'))),
+    page.replaceChildren(h('h1', 'IC card'), h('div.cardrow', box, h('div.cardside', below, goalRing(false), h('ul.earn', [[EARN.answer, 'Every answer, right or wrong'], [EARN.journey, 'A new story or side quest'], [EARN.ending, 'A new ending in an animated quest'], [EARN.exam, 'A JLPT practice test']].map(([p, t]) => h('li', h('b', `+${p}`), h('span', t)))), h('p.muted', 'Points are earned by studying, never bought. They don\'t expire, and you don\'t lose anything for taking a day off.'), bookLink(), h('a.btn.wide', { href: '#/play/l-tap' }, 'New to IC cards? See how one works'))),
       h('section.panel', h('h2', `${days(n)} of study`), h('p.muted', 'This number only ever goes up. If you take a break, that\'s just a transfer (', h('span', { lang: 'ja' }, h('ruby', '乗', h('rt', 'の')), 'り', h('ruby', '換', h('rt', 'か')), 'え'), '), and we\'ll be here when you get back.'), giftLine()),
-      cal(), shelf('design', 'Card designs'), shelf('hat', "Mike's wardrobe"));
+      cal(), shelf('design', 'Card designs'), shelf('case', 'Cases'), shelf('charm', 'Charms'), shelf('beep', 'The sound it makes'), shelf('gate', 'As you go through the gate'),
+      h('section.panel.card-more', mike('wave', 104), h('div', h('h2', 'More for your points'), h('p', h('a', { href: '#/room/wear' }, 'Mike\'s wardrobe'), ' has hats, clothes, glasses, scarves and bags. ', h('a', { href: '#/room/things' }, 'The collection'), ' has everything else, for My Room and the station.'))));
   }
   render();
 }

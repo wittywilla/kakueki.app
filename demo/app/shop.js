@@ -1,3 +1,5 @@
+import { THINGS } from './things.js';
+import { WORDS } from './goods.js';
 export const EARN = { answer: 1, tap: 10, journey: 30, exam: 20, ending: 15 };
 export const SHOP = [
   { id: 'cap', type: 'hat', name: 'Stationmaster cap', price: 0 }, { id: 'bow', type: 'hat', name: 'Red ribbon', price: 60 }, { id: 'sakura', type: 'hat', name: 'Cherry blossom', price: 100 },
@@ -9,7 +11,10 @@ export const SHOP = [
   { id: 'night', type: 'design', name: 'Last train', price: 160 }, { id: 'yabane', type: 'design', name: 'Arrow feathers', price: 180 }, { id: 'asanoha', type: 'design', name: 'Hemp leaf', price: 200 },
   { id: 'wave', type: 'design', name: 'Seigaiha waves', price: 240 }, { id: 'fuji', type: 'design', name: 'Evening Fuji', price: 300 },
   { id: 'gold', type: 'design', name: 'Green Car gold', days: 30 },
-];
+].map(x => { const [ja, note, ex] = WORDS[x.id]; return { ...x, ja, note, ex }; }).concat(THINGS); // and everything for My Room, Mike, the card and My Station
+// What's put on or switched to as soon as it's chosen, and kept in the settings under its type. Everything else is only owned.
+export const WORN = ['hat', 'outfit', 'glasses', 'neck', 'bag', 'design', 'case', 'charm', 'beep', 'gate'];
+export const isFree = x => x.price === 0;
 // Streak gifts: reached by the number of study days in the current streak. A gap pauses the streak, so none can be missed.
 export const MILESTONES = [
   { days: 3, points: 30, name: 'First transfer' }, { days: 7, points: 70, gift: 'scarf', name: 'One week' }, { days: 14, points: 100, name: 'Two weeks' },

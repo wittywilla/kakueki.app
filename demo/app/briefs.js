@@ -1,4 +1,5 @@
 // News in brief: a stop's own words in a few short items. Read or listen, then put the words back.
+import { here } from './where.js';
 import { h, fill, go, S, card, record, shuffle, speak, hush, silent, sayBtn, now } from './core.js';
 import { arena } from './games.js';
 import { parseTokens, plain } from './text.js';
@@ -20,7 +21,7 @@ export function briefGaps(b, words, { rank = () => 0, mix = shuffle } = {}) {
 const face = v => (v.kana && v.kana !== v.word ? h('ruby', v.word, h('rt', v.kana)) : v.word);
 export function playBrief(id) {
   const b = all().find(x => x.id === id), stop = b && stopOf(b); if (!stop) return void go('#/library/news');
-  const g = arena('News in brief', '#/station/' + stop.id); g.score(b.level); const words = stop.items.map(i => S.items.get(i)).filter(i => i?.kind === 'vocab');
+  const g = arena('News in brief', '#/station/' + stop.id); here({ title: 'News in brief, ' + stop.name, level: b.level }); g.score(b.level); const words = stop.items.map(i => S.items.get(i)).filter(i => i?.kind === 'vocab');
   const list = briefGaps(b, words, { rank: v => { const c = card(v.id); return !c ? 0 : c.due <= now() || c.rating === 1 ? 2 : 1; } }); let right = 0;
   function read() {
     const mode = modeFor(b), log = h('article.story.paper.brief'), rows = []; let run = 0, on = false;

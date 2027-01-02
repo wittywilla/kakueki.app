@@ -7,7 +7,7 @@ export function pieces(content) {
   if (made.has(content)) return made.get(content);
   const sp = content.spoken || {}, words = list => { const has = new Set(); for (const s of list) if (s) for (const t of parseTokens(s)) if (!t.punct && !t.gloss) { has.add(t.lemma); has.add(t.surface); } return has; };
   const out = [
-    ...MANGA.map(m => ({ id: 's:' + m.id, kind: 'manga', level: N(m.level), en: m.en, href: '#/manga/' + m.id, jp: '漫', branch: !!m.pick, has: words([...m.panels, ...(m.pick?.options.flatMap(o => o.panels) || [])].flatMap(p => p.say.map(l => l[2]))) })),
+    ...MANGA.filter(m => !content.most || m.level >= content.most).map(m => ({ id: 's:' + m.id, kind: 'manga', level: N(m.level), en: m.en, href: '#/manga/' + m.id, jp: '漫', branch: !!m.pick, has: words([...m.panels, ...(m.pick?.options.flatMap(o => o.panels) || [])].flatMap(p => p.say.map(l => l[2]))) })),
     ...(sp.news || []).map(n => ({ id: 's:' + n.id, kind: 'news', level: N(n.level), en: n.en, href: '#/news/' + n.id, jp: '新', has: words(n.lines.map(l => l.jp)) })),
     ...(sp.briefs || []).map(b => ({ id: 's:' + b.id, kind: 'brief', level: N(b.level), en: b.en, href: '#/brief/' + b.id, jp: '短', stop: b.stop, has: words(b.lines.map(l => l.jp)) })),
     ...(sp.radio || []).map(t => ({ id: 's:' + t.id, kind: 'radio', level: N(t.level), en: t.en, href: '#/radio/' + t.id, jp: '聞', has: words(t.lines.map(l => l.jp)) })),

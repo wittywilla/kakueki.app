@@ -1,4 +1,5 @@
 // Plays the animated side quests: a small stage, choices, blanks to fill, a basket, a till and many endings.
+import { here } from './where.js';
 import { stampArt, howEarned } from './stamps.js';
 import { h, fill, go, S, send, card, record, known, pick, shuffle, jp, speak, hush, sheet, sayBtn, toast, unsaved, dayId, muted, lookup, helpAt } from './core.js';
 import { arena } from './games.js';
@@ -67,7 +68,7 @@ export function playQuest(id, theme) {
   // On the phone, Mike keeps holding it. In an emergency Mike looks concerned the whole time.
   const mood = m => { const at = set.dataset.frame; fill(cat, mike(at === 'call-room' ? 'phone' : ['sos-room', 'blaze-room', 'police-room'].includes(at) ? 'call' : m, 92)); };
   const HEARD = { 'rail-room': 'crossing', 'crossing-room': 'crosswalk', 'crossing-red-room': 'car-pass' };
-  const show = (name, cls = '') => { if (HEARD[name] && set.dataset.frame !== name) sfx(HEARD[name]); [art.innerHTML, fore.innerHTML] = layers(name, view); set.className = 'set ' + cls; set.dataset.frame = name; stand(PINS[name]?.at, PINS[name]?.w); };
+  const show = (name, cls = '') => { if (HEARD[name] && set.dataset.frame !== name) sfx(HEARD[name]); here({ scene: name }); [art.innerHTML, fore.innerHTML] = layers(name, view); set.className = 'set ' + cls; set.dataset.frame = name; stand(PINS[name]?.at, PINS[name]?.w); };
   // Some drawings say exactly where Mike's feet are, in the drawing's own units, so Mike is in the same spot on every screen.
   const stand = (at, w) => { const c = crop(set.dataset.frame); if (at) { set.dataset.pin = ''; for (const [k, v] of Object.entries({ x: at[0], y: at[1], w: at[2] || w || 76, h: c[1], mid: c[0] + c[1] / 2 })) set.style.setProperty('--' + k, v); } else delete set.dataset.pin; };
   const live = v => (g.live ? v : new Promise(() => {})); // Leaving the quest simply stops the script here.

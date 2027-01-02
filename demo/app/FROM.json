@@ -1,12 +1,12 @@
 {
   "version": "0.2.0-alpha",
-  "commit": "e059f2be085b034211375466302b96bdf8be61e3",
+  "commit": "53bec453a122e1527e49d7a74d6d98194a142234",
   "counts": {
     "words": 4167,
     "kanji": 1120,
     "grammar": 585,
     "stops": 329,
-    "manga": 153,
+    "manga": 156,
     "stories": 47,
     "questions": 1915,
     "talks": 215,

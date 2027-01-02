@@ -145,3 +145,166 @@
 おばあちゃん は 、 図書館 へ 、 誰 と 行きました か 。 | {と With} {誰 whom} {行きました did} {おばあちゃん Grandma} {行きました go} {へ to} (the) {図書館 library}{か ?}
 スタンプ は 、 あそこ です ！ | (The) {スタンプ stamp} {です is} {あそこ over there}!
 … 水 です 。 | ...(It) {です is} {水 water}.
+
+// n5-04
+… 川 です 。 橋 が 、 ありません 。 | ...(It) {です is} (a) {川 river}. {ありません There is no} {橋 bridge}.
+ミケ さん ！ | {ミケ+さん Mike-san}!
+はい 。 二人 です 。 | {はい Yes}. (It) {です is} {二人 two people}.
+一人 です 。 | (It) {です is} {一人 one person}.
+… 水 が 、 嫌い です 。 | ...(I) {です am} {嫌い not fond} (of) {水 water}.
+向こう まで 、 五分 です 。 | {まで To} (the) {向こう other side}, (it) {です is} {五分 five minutes}.
+あ ！ 魚 です ！ | {あ Oh}! (It) {です is} (a) {魚 fish}!
+同じ 字 です ！ | (It) {です is} (the) {同じ same} {字 writing}!
+あの 男の子 です ね ！ | (It) {です is} {あの that} {男の子 boy}, {ね right}!
+五十年前 、 毎週 、 来ました 。 船 が 、 大好き でした 。 | {五十年前 Fifty years ago}, (he) {来ました came} {毎週 every week}. (He) {でした was} {大好き very fond} (of) (the) {船 boat}.
+… この 下 です か 。 | ...{です Is} (it) {下 under} {この this}{か ?}
+ミケ さん 、 もう 怖くない です ね 。 | {ミケ+さん Mike-san}, (you) {です are} {怖くない not scared} {もう anymore}, {ね right}?
+海 です ！ | (It) {です is} (the) {海 sea}!
+大きい 川 です ね 。 | (It) {です is} (a) {大きい big} {川 river}, {ね isn't it}?
+十二回 です ！ | (It) {です is} {十二回 twelve times}!
+もう … いい です … 。 | {もう Already}... (it) {です is} {いい enough}...
+先生 、 おはよう ございます ！ | {先生 Teacher}, {おはよう+ございます good morning}!
+
+// n5-05
+友だち です 。 | (A) {友だち friend}, (it) {です is}.
+… 誰 の 友だち です か 。 | ...{誰+の Whose} {友だち friend} {です is} (it){か ?}
+今日 は 、 船 じゃない です ね 。 | {今日 Today} {です is} {じゃない not} (a) {船 boat}, {ね right}?
+ミケ さん ！ ？ | {ミケ+さん Mike-san}?!
+わたし は 、 先生 じゃない です 。 | {わたし I} {です am} {じゃない not} (a) {先生 teacher}.
+… わたし も 、 怖かった です 。 | ...{わたし I} {も too} {です was} {怖かった scared}.
+す 、 すみません ！ | {す S-}{すみません sorry}!
+… 先生 が 、 二人 います 。 | ...{先生 Teachers}, {います there are} {二人 two}.
+すみません でした 。 わたし は 、 先生 じゃない です 。 | {すみません+でした I was wrong, sorry}. {わたし I} {です am} {じゃない not} (a) {先生 teacher}.
+怖かった です 。 三回 、 門 から 帰りました 。 | (I) {です was} {怖かった scared}. {三回 Three times}, (I) {帰りました went home} {から from} (the) {門 gate}.
+おはよう ございます 。 もり です ！ | {おはよう+ございます Good morning}. (I) {です am} {もり Mori}!
+全部 、 乗りました ！ 楽しかった です ！ | (We) {乗りました rode} {全部 all} (of them)! (It) {です was} {楽しかった fun}!
+けんぞう … 。 名前 です ！ | {けんぞう Kenzō}... (It) {です is} (a) {名前 name}!
+おばあちゃん 。 けんぞう さん は 、 誰 です か 。 | {おばあちゃん Grandma}. {誰 Who} {です is} {けんぞう+さん Kenzō-san}{か ?}
+「 けんぞう さん です か 。 」 | "{です Are} (you) {けんぞう+さん Kenzō-san}{か ?}"
+ポンコツ さん ！ ？ | {ポンコツ+さん Ponkotsu-san}?!
+
+// n5-06
+ここ は 、 駅 じゃない です よ 。 | {ここ This place} {です is} {じゃない not} (the) {駅 station}, {よ you know}.
+はい 。 でも 、 十分 、 休んで ください 。 それから 、 スタンプ です 。 | {はい Yes}. {でも But} {休んで+ください please rest} {十分 ten minutes}. {それから Then}, (it) {です is} (the) {スタンプ stamp}.
+十分 ？ 簡単 です 。 | {十分 Ten minutes}? (That) {です is} {簡単 easy}.
+ああ … 気持ち が いい です 。 | {ああ Ahh}... (The) {気持ち feeling} {です is} {いい good}.
+一分 です 。 | (It) {です is} {一分 one minute}.
+本 を 、 見たい です 。 スタンプ は 、 あと … 。 | (I) {見たい+です want to look at} (the) {本 book}. {スタンプ Stamps}, {あと left}...
+もう 一度 、 十分 です ！ | {もう+一度 Once more}, (it) {です is} {十分 ten minutes}!
+ピー ！ お客 さん 、 切符 を ！ | {ピー Beep}! {お客+さん Passenger-san}, (the) {切符 ticket}!
+ハル さん は 、 休み の 日 に 、 何 を しますか 。 | {ハル+さん Haru-san}, {何 what} {しますか do} (you) {しますか do} (on) {休み+の+日 days off}?
+わたし も 、 お湯 に 入って も いい です か 。 | {わたし I} {も too}, {です is} (it) {いい all right} {入って+も#2 to go} {に into} (the) {お湯 hot water}{か ?}
+… ポンコツ さん 。 | ...{ポンコツ+さん Ponkotsu-san}.
+… ここ は 、 ミケ さん の 所 です 。 | ...{ここ This place} {です is} {ミケ+さん+の Mike-san's} {所 spot}.
+今日 は 、 ポンコツ さん の 所 です 。 | {今日 Today}, (it) {です is} {ポンコツ+さん+の Ponkotsu-san's} {所 spot}.
+… ハル さん 。 | ...{ハル+さん Haru-san}.
+十分 です ！ … あれ ？ | (It) {です is} {十分 ten minutes}! ...{あれ Huh}?
+… もう 一度 、 十分 です ね 。 | ...{もう+一度 Once more}, (it) {です is} {十分 ten minutes}, {ね right}?
+休み は 、 気持ち が いい です 。 | {休み Days off}, (the) {気持ち feeling} {です is} {いい good}.
+ミケ さん 、 仕事 は … ？ | {ミケ+さん Mike-san}, (your) {仕事 work}...?
+ピー 。 切符 、 ありがとう ございます ！ | {ピー Beep}. (Your) {切符 ticket}, {ありがとう+ございます thank you}!
+ピ … 気持ち が … ピ … いい … 。 | {ピ B-}... (the) {気持ち feeling}... {ピ#2 b-}... {いい good}...
+いい 人 です ね 。 | (That) {です is} (a) {いい good} {人 person}, {ね right}?
+
+// n5-07
+各駅 です 。 | (It) {です is} (a) {各駅 local}.
+ポンコツ さん は 、 今日 も 休み です か 。 | {ポンコツ+さん Ponkotsu-san}, {です are} (you) {休み off} {今日 today} {も too}{か ?}
+次 は 、 トンネル です 。 とても 長い トンネル です 。 | {次 Next} {です is} {トンネル Tonneru}. (It) {です#2 is} (a) {とても very} {長い long} {トンネル#2 tunnel}.
+全部 で 、 四人 です ね 。 | {全部+で All together}, (it) {です is} {四人 four people}, {ね right}?
+… 人 は 、 一人 です 。 | ...{人 People}, (it) {です is} {一人 one person}.
+… 一人 と 、 二匹 と 、 一台 です 。 | ...(It) {です is} {一人 one person}, {と and} {二匹 two animals}, {と#2 and} {一台 one machine}.
+… ミケ さん 。 今 、 「 ニャー 」 と 言いました か 。 | ...{ミケ+さん Mike-san}. {今 Just now}, {言いました did} (you) {言いました say} "{ニャー meow}"{か ?}
+言いません でした 。 | (I) {言いません+でした did not say} (it).
+本当 です か 。 | {です Is} (that) {本当 true}{か ?}
+… 本当 です 。 | ...(It) {です is} {本当 true}.
+… 二匹 … じゃない です 。 三匹 です … ！ | ...(It) {です is} {じゃない not}... {二匹 two animals}. (It) {です#2 is} {三匹 three animals}...!
+ミケ さん ！ 猫 です ！ 首 に 、 かばん が ありました ！ | {ミケ+さん Mike-san}! (It) {です is} (a) {猫 cat}! {に On} (its) {首 neck}, {ありました there was} (a) {かばん bag}!
+一人 と 、 二匹 と 、 一台 です 。 | (It) {です is} {一人 one person}, {と and} {二匹 two animals}, {と#2 and} {一台 one machine}.
+ポンコツ さん は 、 明日 も 休み です 。 | {ポンコツ+さん Ponkotsu-san} {です is} {休み off} {明日 tomorrow} {も too}.
+… 友だち から です 。 | ...(It) {です is} {から from} (a) {友だち friend}.
+… どこ です か 、 ポンコツ さん ！ | ...{どこ Where} {です are} (you){か ?!} {ポンコツ+さん Ponkotsu-san}!
+痛い です ！ | (It) {です is} {痛い painful}!
+さようなら … 。 名前 を 、 聞きたかった です 。 | {さようなら Goodbye}... (I) {聞きたかった+です wanted to ask} (its) {名前 name}.
+「 けんぞう さん の 猫 です か 。 」 | "{です Is} (it) {けんぞう+さん+の Kenzō-san's} {猫 cat}{か ?}"
+いいえ 。 みんな の 猫 です 。 | {いいえ No}. (It) {です is} {みんな+の everyone's} {猫 cat}.
+
+// n5-08
+くまだ さん 。 二回目 です よ 。 | {くまだ+さん Kumada-san}. (This) {です is} (the) {二回目 second time}, {よ you know}.
+くまだ さん ！ いつも の りんご を ください 。 | {くまだ+さん Kumada-san}! {ください Please give me} {いつも+の the usual} {りんご apples}.
+メイ さん … 。 メイ さん … 。 | {メイ+さん Mei-san}... {メイ#2+さん#2 Mei-san}...
+メイ さん 。 酸っぱい りんご 、 二つ ！ | {メイ+さん Mei-san}. {酸っぱい Sour} {りんご apples}, {二つ two}!
+そう です ！ ありがとう ございます 。 | (It) {です is} {そう so}! {ありがとう+ございます Thank you}.
+その 前 に 、 ハル さん の りんご です 。 | {前+に Before} {その that}, (it) {です is} {ハル+さん+の Haru-san's} {りんご apple}.
+ハル さん は 、 どんな りんご が 好き です か 。 | {ハル+さん Haru-san}, {どんな what kind of} {りんご apples} {です are} (you) {好き fond} (of){か ?}
+… くまだ さん 、 すみません 。 見ます よ 。 | ...{くまだ+さん Kumada-san}, {すみません sorry}. (I) {見ます will look}, {よ you know}.
+「 水曜日 。 けんぞう さん 。 りんご 、 三つ 。 」 | "{水曜日 Wednesday}. {けんぞう+さん Kenzō-san}. {りんご Apples}, {三つ three}."
+くまだ さん 。 けんぞう さん は 、 どんな 人 です か 。 | {くまだ+さん Kumada-san}. {どんな What kind of} {人 person} {です is} {けんぞう+さん#2 Kenzō-san}{か ?}
+ハル さん も 、 わたし を 忘れますか 。 | {ハル+さん Haru-san} {も too}, {忘れますか will} (you) {忘れますか forget} {わたし me}?
+… けんぞう さん は 、 どこ に いますか 。 | ...{けんぞう+さん Kenzō-san}, {どこ+に where} {いますか are} (you)?
+ハル さん 。 甘い りんご 、 一つ 。 | {ハル+さん Haru-san}. {甘い Sweet} {りんご apples}, {一つ one}.
+ありがとう ございます 。 また 、 春 に 来ます 。 | {ありがとう+ございます Thank you}. (I) {来ます will come} {また again} {に in} {春 spring}.
+… おいしい ！ りんご が 、 好き です ！ | ...{おいしい Delicious}! (I) {です am} {好き fond} (of) {りんご apples}!
+… 百回目 です 。 | ...(It) {です is} (the) {百回目 hundredth time}.
+おばあちゃん 、 海 です よ ！ 聞いて ください ！ | {おばあちゃん Grandma}, (it) {です is} (the) {海 sea}, {よ you know}! {聞いて+ください Please listen}!
+
+// n5-09
+この りんご は 、 けんぞう さん から です 。 | {この This} {りんご apple} {です is} {から from} {けんぞう+さん Kenzō-san}.
+水 です 。 | (It) {です is} {水 water}.
+おばあちゃん に 、 電話 を します 。 | {に To} {おばあちゃん Grandma}, (I) {します will make} (a) {電話 phone call}.
+… どうして です か 。 | ...{どうして Why} {です is} (that){か ?}
+先生 じゃない です よ 、 りく さん ！ | (I) {です am} {じゃない not} (a) {先生 teacher}, {よ you know}, {りく+さん Riku-san}!
+わたし の 電車 です 。 乗って ください ！ | (It) {です is} {わたし+の my} {電車 train}. {乗って+ください Please get on}!
+お客 さん 、 どこ まで 行きますか 。 | {お客+さん Passenger-san}, {まで to} {どこ where} {行きますか are} (you) {行きますか going}?
+ここ が 、 海 です 。 ここ まで です 。 | {ここ This} {です is} (the) {海 sea}. (It) {です#2 is} {まで as far as} {ここ#2 here}.
+ハル は 、 次 の 駅 に 行きたい です か 。 | {ハル Haru}, {行きたい+です do} (you) {行きたい+です want to go} {に to} (the) {次 next} {駅 station}{か ?}
+貝 です ！ 海 の 音 が します よ 。 | (It) {です is} (a) {貝 shell}! (It) {します makes} (the) {音 sound} {の of} (the) {海 sea}, {よ you know}.
+おばあちゃん に 、 あげたい です 。 | {に To} {おばあちゃん Grandma}, (I) {あげたい+です want to give} (it).
+ハル 。 駅 の 猫 は 、 小さい 物 を 持って 行きます 。 | {ハル Haru}. {猫 Cats} {の of} (the) {駅 station} {持って+行きます carry} {小さい small} {物 things}.
+ミケ さん ？ 帰りますよ 。 | {ミケ+さん Mike-san}? (We) {帰りますよ are going home}.
+「 けんぞう さん は 、 どこ です か 。 」 | "{けんぞう+さん Kenzō-san}, {どこ where} {です are} (you){か ?}"
+終点 です 。 | (It) {です is} (the) {終点 last stop}.
+… マイマイ さん は ？ | ...{マイマイ+さん Maimai-san}?
+
+// n5-10
+暖かい マフラー です ね 。 | (It) {です is} (a) {暖かい warm} {マフラー scarf}, {ね isn't it}?
+おばあちゃん の です 。 | (It) {です is} {おばあちゃん+の Grandma's}.
+えっ 。 何時 まで です か 。 | {えっ What}? {まで Until} {何時 what time} {です is} (it){か ?}
+… マイマイ さん は 、 どこ です か 。 | ...{どこ Where} {です is} {マイマイ+さん Maimai-san}{か ?}
+電車 と マイマイ さん と 、 どちら が 速い です か 。 | {電車 Train} {と and} {マイマイ+さん Maimai-san}, {どちら which} {です is} {速い faster}{か ?}
+いつも は 、 電車 です ね 。 | {いつも Usually}, (it) {です is} (the) {電車 train}, {ね right}?
+お客 さん ！ 風 が 、 弱く なりました ！ | {お客+さん Passenger-san}! (The) {風 wind} {なりました became} {弱く weaker}!
+言わない で ください ！ | {ください Please} {言わない+で don't say} (it)!
+マイマイ さん ！ ？ | {マイマイ+さん Maimai-san}?!
+風 は 、 大丈夫 です 。 わたし は 、 背 が 、 とても 低い です から 。 | (The) {風 wind} {です is} {大丈夫 all right}. {から Because} {わたし my} {背 height} {です#2 is} {とても very} {低い low}.
+ハル さん 。 わたし は 、 今日 、 早い です か 。 | {ハル+さん Haru-san}. {です Am} {わたし I} {早い early} {今日 today}{か ?}
+すみません ！ 今日 だけ です ！ | {すみません Sorry}! (It) {です is} {だけ only} {今日 today}!
+マイマイ さん 。 … 一番 早い です よ 。 | {マイマイ+さん Maimai-san}. ...(You) {です are} (the) {一番+早い earliest}, {よ you know}.
+けんぞう さん 。 … わたし も です 。 | {けんぞう+さん Kenzō-san}. ...(It) {です is} {わたし me} {も too}.
+あと 二つ です 。 | (It) {です is} {二つ two} {あと more}.
+「 待って いて ください 。 」 | "{待って+いて+ください Please be waiting}."
+「 ちよ さん は 、 元気 です か 。 」 | "{です Is} {ちよ+さん Chiyo-san} {元気 well}{か ?}"
+… ちよ さん ？ 誰 です か 。 | ...{ちよ+さん Chiyo-san}? {誰 Who} {です is} (that){か ?}
+
+// n5-11
+ああ 、 お客 さん 。 今日 は 、 風 じゃない です 。 雪 です 。 | {ああ Ah}, {お客+さん passenger-san}. {今日 Today} {です is} {じゃない not} {風 wind}. (It) {です#2 is} {雪 snow}.
+この 下 です 。 … この 下 、 か 、 あの 下 、 です 。 | (It) {です is} {下 under} {この this}. ...{下#2 Under} {この#2 this} {か or} {下#3 under} {あの that}, (it) {です#2 is}.
+… けんか です ね 。 | ...(It) {です is} (an) {けんか argument}, {ね right}?
+ちよ さん は 、 誰 です か 。 | {誰 Who} {です is} {ちよ+さん Chiyo-san}{か ?}
+ミケ さん 、 ごめんなさい ！ わたし でした ！ | {ミケ+さん Mike-san}, {ごめんなさい sorry}! (It) {でした was} {わたし me}!
+… たい焼き 、 二つ です 。 | ...{たい焼き Taiyaki}, (it) {です is} {二つ two}.
+おばあちゃん ！ 時間 の こと です ！ おばあちゃん は 、 遅くない です ！ | {おばあちゃん Grandma}! (It) {です is} {こと about} {時間+の the time}! {おばあちゃん#2 Grandma}, (you) {です#2 are} {遅くない not late}!
+あと 一つ です ！ ミケ さん 、 行きましょう ！ | (It) {です is} {一つ one} {あと more}! {ミケ+さん Mike-san}, {行きましょう let's go}!
+次 は 、 終点 です 。 | {次 Next} {です is} (the) {終点 last stop}.
+
+// n5-12
+ミケ さん 、 次 の 駅 は … 。 | {ミケ+さん Mike-san}, (the) {次 next} {駅 station}...
+海 の 駅 に 、 行きたい です 。 お母さん が 、 待っています 。 | (I) {行きたい+です want to go} {に to} (the) {駅 station} {の of} (the) {海 sea}. {お母さん Mom} {待っています is waiting}.
+あの … ミケ さん … 。 | {あの Um}... {ミケ+さん Mike-san}...
+ありがとう ございました ！ | {ありがとう+ございました Thank you}!
+気 を つけて ！ | {気+を+つけて Take care}!
+次 は 、 終点 、 星見台 です 。 | {次 Next} {です is} (the) {終点 last stop}, {星見台 Hoshimidai}.
+お客 さん 。 ここ が 、 終点 です 。 | {お客+さん Passenger-san}. {ここ This} {です is} (the) {終点 last stop}.
+今日 は 、 終点 です 。 | {今日 Today}, (it) {です is} (the) {終点 last stop}.
+海 は 、 あの 電車 です 。 | (For) (the) {海 sea}, (it) {です is} {あの that} {電車 train}.
+わ … わたし は … 。 | {わ I}... {わたし I}...
+… おばあちゃん と 、 同じ です … 。 | ...(It) {です is} (the) {同じ same} {と as} {おばあちゃん Grandma}...

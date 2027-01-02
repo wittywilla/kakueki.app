@@ -1,0 +1,332 @@
+# a-can-swim-6 | N5 | 二十五[にじゅうご]メートル | Twenty-Five Meters
+@ kind anime
+@ series can-you-swim 6
+@ subtitles on
+@ about August 30th, two o'clock. The whole town has come to see a penguin swim. There's just one problem, and Penda is going to tell them.
+@ stamp wavy thick #2A7FA5 #F2C14E | 二十五メートル | 十一分 | xn5cpendafloatjoy 52 66 64
+@ person shizu hair=pixie,white skin=3 looks=feminine age=older top=blouse,pink legs=wide,beige shoes=brown
+@ person kaisen hair=crop,black skin=5 looks=masculine body=broad top=polo,yellow legs=shorts,navy shoes=sky
+@ person mori hair=ponytail,black skin=3 looks=feminine top=jacket,red,white legs=pants,red shoes=sky
+@ cast ペンダ penda C Penda
+@ cast ノア noa F Noa
+@ cast シズさん shizu G Shizu
+@ cast カイ先生 kaisen B Coach Kai
+@ cast エミさん emi O Emi
+@ cast 社長 boss U The president
+@ cast 子供 kid Y A child
+@ word プール | a swimming pool
+@ word みなさん | everybody
+@ word ペンギン | a penguin
+@ word シズ | Shizu (a name)
+@ word コーチ | a coach
+@ word 速[はや]く | fast
+@ word 痛[いた]く | sore (in front of なる)
+@ word 五人[ごにん] | five people
+@ word 十[じゅう]メートル | ten meters
+@ word 泳[およ]げます | can swim
+@ word カイ | Kai (a name)
+@ word 先生[せんせい] | a teacher, a coach
+@ word 島[しま] | an island
+@ word 天井[てんじょう] | a ceiling
+@ word 浮[う]いて | floating
+@ word 浮[う]きます | to float
+@ word 背中[せなか] | one's back
+@ word 壁[かべ] | a wall
+@ word 百個[ひゃっこ] | a hundred (things)
+@ word 二百人[にひゃくにん] | two hundred people
+@ word 二時[にじ] | two o'clock
+@ word 十一分[じゅういっぷん] | eleven minutes
+@ word 一[いち]メートル | one meter
+@ word 五[ご]メートル | five meters
+@ word 二十四[にじゅうよん]メートル | twenty-four meters
+@ word 二十五[にじゅうご]メートル | twenty-five meters
+@ word 何[なん]メートル | how many meters
+@ word 見[み]て | looking at
+@ word なら | if (it's)
+@ word ついて | on (a light)
+@ word つけて | turning on (a light)
+@ word ぴっ | (the sound of a short whistle)
+[xn5clobbyday wide] August 30th, just before two. Emi and the president of the company are here, too. Penda's feathers are standing on end.
+* noise crowd
+* clock 13:50
+penda 66 shock empty=1
+emi 188 love up,up
+boss 286 happy
+* wait .6
+エミさん> ペンダ さん ！！ 町[まち] の 人[ひと] が 、 二百人[にひゃくにん] 、 来[き]ました=来る よ ！ | {ペンダ Penda}!! {二百人 Two hundred} {人 people} from {町 town} {来ました came}!
+penda sweat
+ペンダ> … 二百人[にひゃくにん] 。 | ...{二百人 Two hundred}.
+社長> 楽[たの]しみ です ね 。 わたし は 、 いちばん 前[まえ] です 。 | (This) {です is} {楽しみ exciting}, {ね isn't it}? {わたし I} {です#2 am} at the {いちばん very} {前 front}.
+emi happy down,down
+* mark crowd
+* wait .8
+[xn5clobbyday mid] Shizu hands Penda a rice ball. She has made rather a lot of them.
+* noise crowd
+penda 92 cry empty=1
+shizu 240 happy hold,down hold=xn5conigiri,l
+* wait .5
+シズさん> 百個[ひゃっこ] 、 作[つく]りました=作る 。 一[ひと]つ 、 どうぞ 。 | (I) {作りました made} {百個 a hundred}. {どうぞ Please have} {一つ one}.
+penda sad
+ペンダ> … 泳[およ]ぐ 前[まえ] は 、 食[た]べません=食べる 。 | ...(I) {食べません don't eat} {前 before} {泳ぐ swimming}.
+shizu plain
+シズさん> 泳[およ]ぎます=泳ぐ か 。 | Will (you) {泳ぎます swim}?
+* wait 1.2
+shizu happy down,down hold=none
+penda plain mouth,down hold=xn5conigiri,l,56
+ペンダ> … いただきます 。 | ...{いただきます Thank you for the food}.
+* sound munch
+penda eat down,down hold=none
+* mark eat
+* wait 1
+* titles
+% 二時[にじ] | Two O'Clock
+[xn5cpoolside wide] The whole town stands by the pool, under a yellow banner. Coach Kai throws both arms up. Penda and Noa stand by the water.
+* noise crowd
+* clock 14:00
++ xn5cbanner 160 30 78 back
++ xn5ctownwatch 164 128 112 back
+penda 62 shock empty=1 hat=swim
+noa 176 plain wear=swim hat=swim
+kaisen 286 love up,up feet=slippers
+* wait .5
+カイ先生> みなさん ！！！ ペンギン の 、 ペンダ さん です ！！！ | {みなさん EVERYBODY}!!! (THIS) {です IS} {ペンダ PENDA} THE {ペンギン PENGUIN}!!!
+* sound applause
+* wait 1
+noa happy
+ノア> … 笛[ふえ] 、 吹[ふ]きます=吹く ね 。 | ...(I) {吹きます will blow} the {笛 whistle}, {ね okay}? | whisper
+* wait .6
+noa plain mouth,down hold=xn5cwhistle,l,56
+* wait .6
+ノア> … ぴっ 。 | ...{ぴっ Peep}. | whisper
+* mark peep
+* wait 1.4
+[xn5cpoolday wide] Silence. Penda stands with the pool behind them, and faces everybody. Coach Kai waits beside them, smiling.
+* noise none
+penda 150 sad empty=1 hat=swim g=170
+kaisen 262 happy g=170 feet=slippers
++ xn5ctownbacks 170 206 100
+* wait 1.6
+ペンダ> … みなさん 。 | ...{みなさん Everybody}.
+* wait 1
+penda plain
+ペンダ> わたし は 、 ペンギン です 。 でも … 。 | {わたし I} {です am} a {ペンギン penguin}. {でも But}...
+* wait 1.4
+?> カイ先生 | 「 でも 」 … 何[なん] です か ！！ | "{でも BUT}"... {何 WHAT} {です IS} (IT)?! | ペンダ
+- right | 全然[ぜんぜん] 、 泳[およ]げません=泳ぐ 。 | (I) {泳げません can't swim} {全然 at all}.
+- near | 今日[きょう] は 、 泳[およ]ぎません=泳ぐ 。 | (I) {泳ぎません won't swim} {今日 today}. | 「 今日[きょう] は 」 … ？ 明日[あした] は 、 泳[およ]ぎます=泳ぐ か ！！ | "{今日 TODAY}"...? WILL (YOU) {泳ぎます SWIM} {明日 TOMORROW}?!
+- wrong | とても 速[はや]く 、 泳[およ]ぎます=泳ぐ 。 | (I) {泳ぎます swim} {とても very} {速く fast}. | はい ！！ 知[し]って=知る います=いる ！！ | {はい YES}!! (I) {知って+います KNOW}!!
+* wait 2
+penda sweat
+ペンダ> … すみません 。 わたし は 、 全然[ぜんぜん] 、 泳[およ]げません=泳ぐ 。 | ...{すみません I'm sorry}. {わたし I} {泳げません can't swim} {全然 at all}.
+* mark truth
+kaisen shock
+* wait 1.6
+% わたし も です | Me Neither
+[xn5cpoolside wide] Nobody makes a sound. Coach Kai's mouth hangs open. Emi and the president look at each other.
+* noise none
++ xn5ctownquiet 164 128 112 back
+emi 74 shock feet=slippers
+boss 168 shock feet=slippers
+kaisen 274 shock feet=slippers
+* wait 1.6
+子供> … ぼく も です ！ | ...{ぼく Me} {も neither}! | off
+* wait 1
+emi sweat
+エミさん> … わたし も です 。 | ...{わたし Me} {も neither}.
+* wait .8
+boss sweat
+社長> … わたし も 、 です 。 海[うみ] へ 行[い]った=行く 日[ひ] は 、 いつも 、 お腹[なか] が 痛[いた]く なりました=なる 。 | ...{わたし Me} {も neither}. On {日 days} (we) {行った went} to {海 the sea}, (my) {お腹 stomach} {いつも always} {なりました started} {痛く hurting}.
+* mark me
+emi shock
+* wait 1.2
+kaisen puzzled
+カイ先生> … え ？ ペンダ さん は 、 泳[およ]げません=泳ぐ か ！？ | ...{え WHAT}? {ペンダ PENDA} {泳げません CAN'T SWIM}?!
+* mark kai
+* wait .8
+ペンダ> … カイ 先生[せんせい] 。 毎週[まいしゅう] 、 見[み]て=見る いました=いる ね ？ | ...{先生 Coach} {カイ Kai}. (You) {見て+いました were watching} {毎週 every week}, {ね right}? | off
+* wait 1
+[xn5cpoolday wide] Penda stands at the very edge of the pool, with the water right behind them, and beams at everybody.
+* noise crowd
+penda 170 happy empty=1 hat=swim g=164
++ xn5ctownbacks 170 206 100
+* wait .6
+ペンダ> みなさん 、 ありがとう ございます ！ | {みなさん Everybody}, {ありがとう thank you}!
+penda happy pose=bow
+* wait .8
+penda shock up,up pose=none
+ペンダ> … あ 。 | ...{あ Oh}.
+* mark slip
+* wait .6
+[xn5cpoolday wide] Penda has gone in backward. All that shows is a splash, and two feet.
+* noise none
+* sound splash
++ xn5cfeetup 170 132 100 back
++ xn5ctownbacks 170 206 100
+* wait 1.2
+[xn5cunder wide] Under the water. Penda sinks slowly, with both eyes shut. Bubbles go up. Everything is quiet and blue.
+* noise none
+penda 150 cry pose=fall hat=swim empty=1
++ xn5cbubbles 92 150 80
++ xn5cbubbles 262 166 70
+* wait 1.8
+ペンダ> … 目[め] を 、 開[あ]けて=開ける ください=くださる 。 … はい 。 開[あ]けました=開ける 。 | ...{ください Please} {開けて open} (your) {目 eyes}. ...{はい Okay}. {開けました Opened} (them). | think
+penda shock
+* wait 1.2
+% 上[うえ] を 見[み]て | Looking Up
+[xn5cpoolinday wide] Something round and white comes up near one end of the pool. It's Penda, flat on their back, and they aren't sinking. Noa stands in the water beside them.
+* noise none
++ xn5ctownquiet 170 88 100 back
+noa 300 shock wear=swim hat=swim
++ xn5cpendafloat 126 156 96 id=boat
++ xn5cwater 170 206 100
+* sound water-drops
+* wait 1.2
+ノア> … ペンダ さん 。 浮[う]いて います=いる ！ | ...{ペンダ Penda}. (You) {浮いて+います are floating}!
+ペンダ> … え ？ わたし が ？ | ...{え What}? {わたし Me}? | off
+noa happy
+ノア> ペンギン は 、 浮[う]きます ！ 本[ほん] で 読[よ]みました=読む ！ | {ペンギン Penguins} {浮きます float}! (I) {読みました read} (it) in a {本 book}!
+* mark float
+* wait .8
+ペンダ> … もっと 早[はや]く 、 言[い]って=言う ください=くださる ！ | ...{ください Please} {言って tell} (me) {もっと+早く sooner}! | off
+noa laugh
+* wait .8
+noa happy
+ノア> 足[あし] を 、 動[うご]かして=動かす 。 ゆっくり 、 ゆっくり 。 | {動かして Move} (your) {足 feet}. {ゆっくり Slowly}, {ゆっくり#2 slowly}.
+* sound splash
+* move boat 138 156 in=1.4
+* wait 1.4
+noa plain
+?> ノア | 今[いま] 、 何[なに] が 見[み]えます=見える か 。 | {何 What} can (you) {見えます see} {今 now}? | ペンダ | off
+- right | 天井[てんじょう] です 。 とても 、 きれい です 。 | The {天井 ceiling}. (It) {です#2 is} {とても very} {きれい pretty}.
+- near | 何[なに] も 見[み]えません=見える 。 | (I) {見えません can't see} {何+も anything}. | 目[め] を 、 開[あ]けて=開ける ください=くださる 。 | {ください Please} {開けて open} (your) {目 eyes}.
+- wrong | プール の 下[した] が 見[み]えます=見える 。 | (I) {見えます can see} the {下 bottom} of the {プール pool}. | え ？ 背中[せなか] が 下[した] です よ 。 | {え What}? (Your) {背中 back} {です is} {下 down}, {よ you know}.
+* wait .6
+[xn5cpoolinday wide] Penda moves along the pool, feet first and very slowly. The whole town counts out loud.
+* noise crowd
++ xn5ctowncheer 170 88 100 back
++ xn5cpendafloatjoy 60 160 80 id=boat
++ xn5cwater 170 206 100
+* sound splash
+* move boat 130 160 in=3
+子供> 五[ご]メートル ！ | {五メートル Five meters}! | off
+* wait 1.6
+* sound splash
+* move boat 250 160 in=4
+エミさん> 十[じゅう]メートル ！ | {十メートル Ten meters}! | off
+* wait 2.2
+カイ先生> ペンダ さん ！！ 素敵[すてき] です ！！ とても 、 遅[おそ]い です ！！ | {ペンダ PENDA}!! (THAT) {です IS} {素敵 WONDERFUL}!! {とても VERY} {遅い SLOW}!! | off
+* mark slow
+* wait 2
+[xn5cpoolside wide] Nine minutes later. Coach Kai has lost his voice, and holds a stopwatch. Noa crouches at the edge of the pool, close to the water.
+* noise crowd
++ xn5ctowncheer 164 128 112 back
+kaisen 250 cry down,hold hold=xn5cstopwatch,r feet=slippers
+noa 104 love pose=crouch wear=swim hat=swim
+* wait .5
+noa happy
+ノア> 二十四[にじゅうよん]メートル ！ | {二十四メートル Twenty-four meters}!
+kaisen shock
+?> カイ先生 | … あと 、 何[なん]メートル です か 。 | ...{何メートル How many meters} {あと left}? | ノア
+- right | あと 、 一[いち]メートル です ！ | {一メートル One meter} {あと left}!
+- near | あと 、 少[すこ]し です ！ | {少し A little} {あと left}! | 「 少[すこ]し 」 は 、 何[なん]メートル です か ！ | {何メートル How many meters} {です is} "{少し a little}"?!
+- wrong | 二十四[にじゅうよん]メートル です 。 | {二十四メートル Twenty-four meters}. | … それ は 、 もう 、 終[お]わりました=終わる ！ | ...{それ Those} {終わりました are done} {もう already}!
+&= before
+[xn5cwall wide time=night] Night, under the biggest poster in town. Penda and Noa look very small.
+* noise crickets
++ xn5cswimposter 170 158 132 back
+penda 62 plain empty=1 k=.5
+noa 280 shock k=.66
+* wait .6
+ペンダ> … 明日[あした] 、 みんな に 、 言[い]います=言う 。 | ...{明日 Tomorrow}, (I) {言います will tell} {みんな everybody}.
+* wait .8
+&= good | あと 、 一[いち]メートル | One More Meter | あと counts what's left. Twenty-four down, one to go: two hundred people said あと 一メートル together, and one pair of feet touched the wall.
+^ ペンダ さん は 、 二十五[にじゅうご]メートル 、 泳[およ]ぎました=泳ぐ 。 上[うえ] を 見[み]て=見る 、 泳[およ]ぎました=泳ぐ 。
+[xn5cpoolinday wide] Penda's feet touch the end of the pool. They're still on their back, and they're laughing. The town goes wild.
+* noise crowd
+* sound applause
++ xn5ctowncheer 170 88 100 back
++ xn5cpoolend 340 200 100
++ xn5cpendafloatjoy 206 160 90
++ xn5cwater 170 206 100
+* wait 1
+ペンダ> … 壁[かべ] です か ？ これ 、 壁[かべ] です か ！ | ...{です Is} (it) the {壁 wall}? {です#2 Is} {これ this} the {壁#2 wall}?! | off
+* wait 1.4
+&= oops for=3 | もう 一度[いちど] ？ | Once More? | 二十四メートル is how far Penda had come, not how far was left. Coach Kai wanted to start counting again. Penda's feet hit the wall just in time.
+^ 「 二十四[にじゅうよん]メートル 」 は 、 もう 泳[およ]いだ=泳ぐ 所[ところ] です 。 あと は 、 一[いち]メートル だけ です 。
+[xn5cpoolinday wide] Penda has hit the end of the pool, and stays there on their back, feet against the wall, looking puzzled.
+* noise crowd
++ xn5ctownwatch 170 88 100 back
++ xn5cpoolend 340 200 100
++ xn5cpendafloat 206 160 90
++ xn5cwater 170 206 100
+* sound thump
+* wait 1
+ペンダ> … すみません 。 これ 、 終[お]わり です か ？ | ...{すみません Excuse me}. {です Is} {これ this} the {終わり end}? | off
+* wait 1.4
+&= always
+% 十一分[じゅういっぷん] | Eleven Minutes
+[xn5cpoollobby wide] That evening, in the front hall. There's a new notice on the board. Coach Kai points at it with a shaking hand.
+* noise evening
++ xn5cnewclass 76 76 72
+kaisen 172 cry point,down
+penda 270 happy empty=1
+* wait .6
+カイ先生> 十一分[じゅういっぷん] です … 。 この プール で 、 いちばん 、 遅[おそ]い です … 。 | (It) {です is} {十一分 eleven minutes}... (It) {です#2 is} the {いちばん number one} {遅い slowest} in {この this} {プール pool}... | whisper
+penda proud
+ペンダ> 「 いちばん 」 です か 。 | "{いちばん Number one}"?
+* mark slowest
+* wait 1
+kaisen love
+カイ先生> 新[あたら]しい 生徒[せいと] が 、 三十人[さんじゅうにん] です … ！ | There {です are} {三十人 thirty} {新しい new} {生徒 students}...! | whisper
+penda puzzled
+ペンダ> … 先生[せんせい] 。 声[こえ] は 、 どこ です か 。 | ...{先生 Coach}. {どこ Where} {です is} (your) {声 voice}?
+カイ先生> … ありません=ある 。 | ...(It) {ありません is gone}. | whisper
+* wait 1.2
+% 島[しま] から | From the Island
+[xn5cshallow wide time=dawn] The next morning, at the sea. Shizu stands in the water up to her waist. Noa is on one side of her, and Penda is on the other. The two coaches are in a small boat, farther out.
+* noise waves
+penda 62 happy empty=1
+shizu 168 plain wear=swim hat=sun
+noa 272 happy wear=swim
++ xn5cfarboat 116 104 60 back
++ xn5cankle 170 160 100
+* wait .8
+シズさん> … 今日[きょう] は 、 何人[なんにん] です か 。 | ...{何人 How many} (of us) {です are} there {今日 today}?
+ノア> 五人[ごにん] です 。 先生[せんせい] も 、 コーチ も 、 船[ふね] に います=いる 。 | {五人 Five}. {も Both} {先生 Coach} (Kai) {も#2 and} {コーチ Coach} (Mori) {います are} in the {船 boat}.
+shizu happy
+シズさん> じゃあ 、 今日[きょう] は 、 島[しま] まで 。 | {じゃあ Then} {今日 today}, {まで all the way to} {島 the island}.
+* mark five
+* wait 1.2
+[xn5cfromisland wide] The little island. Shizu stands under the trees in her straw hat, and looks back across the water. Far away on a hill, there's one yellow window.
+* noise waves
++ xn5cbackhat 170 196 100
+* wait 2
+シズさん> … 小[ちい]さい です ね 。 うち の 窓[まど] 。 | ...(It) {です is} {小さい small}, {ね isn't it}? (My) {うち+の house's} {窓 window}. | off
+* wait 1.4
+ノア> 電気[でんき] が 、 ついて=つく います=いる よ 。 | The {電気 light} {ついて+います is on}, {よ you know}. | off
+シズさん> はい 。 つけて=つける 来[き]ました=来る 。 … 四十年[よんじゅうねん] 、 ここ から 、 見[み]たかった=見る です 。 | {はい Yes}. {つけて Turned} (it) on before {来ました coming}. ...For {四十年 forty years}, (I) {見たかった wanted to see} (it) {から from} {ここ here}. | off
+* mark window
+* wait 2.4
+&= next | 泳[およ]げます か | Can You Swim?
+[xn5cpoolin wide] A Wednesday in fall. Emi and the president stand in the pool with their eyes shut. Penda is on their back beside them, quite at home.
+* noise stream
+emi 190 cry up,up wear=swim hat=swim
+boss 286 cry out,out wear=swim hat=swim
++ xn5cpendafloatjoy 86 160 70
++ xn5cwater 170 206 100
+* wait .8
+子供> ペンダ さん は 、 泳[およ]げます=泳ぐ か 。 | {ペンダ Penda}, can (you) {泳げます swim}? | off
+* wait 1
+ペンダ> … はい 。 ゆっくり 、 なら 。 | ...{はい Yes}. {なら If} (I go) {ゆっくり slowly}. | off
+* wait 1.6
+? ペンダ さん が 「 泳[およ]げません=泳ぐ 」 と 言[い]いました=言う 。 町[まち] の 人[ひと] は 、 何[なん] と 言[い]いました=言う か 。 | 「 わたし も です 」 。 | 「 帰[かえ]りましょう=帰る 」 。 | 「 うそ は だめ です 」 。
+= me | A child said it first. Then Emi, and then the president, who'd had a stomachache at the sea every summer. | What did the people of the town say?
+^ 泳[およ]げない=泳ぐ 人[ひと] は 、 ペンダ さん だけ じゃ ありません でした 。
+? ペンダ さん は 、 どう やって=やる 二十五[にじゅうご]メートル 行[い]きました=行く か 。 | 上[うえ] を 見[み]て=見る 、 ゆっくり 。 | 船[ふね] で 、 ゆっくり 。 | 歩[ある]いて=歩く 、 速[はや]く 。
+= float | On their back, feet first, in eleven minutes. Penguins float. | How did Penda go twenty-five meters?
+^ ペンギン は 、 浮[う]きます 。 ペンダ さん は 、 足[あし] を 動[うご]かして 、 ゆっくり 行[い]きました=行く 。
+? シズ さん は 、 どうして 電気[でんき] を つけて=つける 来[き]ました=来る か 。 | 島[しま] から 、 窓[まど] を 見[み]たかった=見る から 。 | 家[いえ] に 、 誰[だれ] か いた=いる から 。 | 朝[あさ] は 、 まだ 暗[くら]かった=暗い から 。
+= window | She'd looked at the island for forty years. She wanted to find out what the island saw. | Why did Shizu leave her light on?
+^ 四十年[よんじゅうねん] 、 シズ さん は 窓[まど] から 島[しま] を 見[み]ました=見る 。 今日[きょう] は 、 島[しま] から 窓[まど] を 見[み]ました=見る 。
+~ あと 一メートル: あと in front of a number is what's left. あと 五分 is "five more minutes", which is useful in the mornings.
+^ 「 あと 一[ひと]つ 」 「 あと 五分[ごふん] 」 。 終[お]わり まで の 数[かず] です 。

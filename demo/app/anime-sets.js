@@ -130,6 +130,6 @@ SET_PLACES.lake = wide => all('#F9D5B4') + o(250, 52, 15, 15, '#FFF3C4', 0) + p(
 Object.assign(SET_PROPS, N2_PROPS); Object.assign(SET_GRIPS, N2_GRIPS); Object.assign(SET_DIMS, N2_DIMS); Object.assign(SET_PLACES, N2_PLACES);
 Object.assign(SET_PROPS, N5C_PROPS); Object.assign(SET_GRIPS, N5C_GRIPS); Object.assign(SET_DIMS, N5C_DIMS); Object.assign(SET_PLACES, N5C_PLACES);
 // How the new N2 things are held: the flag and the broom like a pole, and the bag by its handle.
-Object.assign(SET_HOLDS, { xn2flag: 'long', xn2broom: 'long', xn2bagenv: 'hang', mn1jacket: 'hang' });
+Object.assign(SET_HOLDS, { xn2flag: 'long', xn2broom: 'long', xn2bignet: 'long', xn2bagenv: 'hang', mn1jacket: 'hang' });
 Object.assign(SET_TURNED, N2_TURNED);
 Object.assign(SET_HOLDS, { n2newopen: 'umbrella', n2oldopen: 'umbrella', xn5cyellowup: 'umbrella', xn5cnavyup: 'umbrella', xn5cblackup: 'umbrella', xn5cfishbox: 'level', xn5cfishboxshut: 'level', xn5ctin: 'level', xn5ctinopen: 'level', xn5ctinempty: 'level', xn5cteacup: 'level' });

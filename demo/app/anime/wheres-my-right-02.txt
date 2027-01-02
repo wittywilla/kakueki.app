@@ -1,4 +1,4 @@
-# a-right-2 | N5 | 雨[あめ] が 入[はい]ります | Rain Gets In
+# a-right-2 | N5 | 雨[あめ] が 入[はい]りました | Rain Got In
 @ kind anime
 @ series wheres-my-right 2
 @ subtitles on
@@ -20,7 +20,7 @@
 @ word 一[ひと]つ | one (thing)
 @ word 二[ふた]つ | two (things)
 @ word 船[ふね] | a boat
-@ word 入[はい]ります | to get in
+@ word 入[はい]りました | got in
 @ word 最初[さいしょ] | the first, the start
 @ word 寂[さび]しい | lonely
 @ word 匂[にお]い | a smell
@@ -28,14 +28,15 @@
 @ word 誰[だれ]か | somebody
 @ word 探[さが]して | looking for
 @ word ナオ | Nao (a name)
-@ word 置[お]きます | to put
-@ word 帰[かえ]ります | to go home
+@ word 置[お]く | to put, to leave
+@ word 帰[かえ]る | to go home
+@ word わからない | don't know (casual)
 @ word 忘[わす]れ物[もの] | something left behind
-[xn5ccurb wide weather=rain] It's pouring. The shoe sits at the curb with its mouth open to the sky.
+[xn5ccurbrain wide weather=rain] It's pouring. The shoe sits at the curb with its mouth open to the sky.
 * noise rain
 shoe 120 sweat
 * wait .8
-ヒダリ> … 水[みず] が 、 入[はい]ります=入る 。 | ...I'm {入ります filling up}.
+ヒダリ> … 水[みず] が 、 入[はい]りました=入る 。 | ...{水 Water} {入りました got in}.
 * wait .8
 shoe shock
 ヒダリ> あ 。 あ 、 あ 、 あ … ！ | {あ Oh}. {あ#2 Oh}, {あ#3 oh}, {あ#4 oh}...!
@@ -46,64 +47,66 @@ shoe 40 shock g=188
 + xn5cgutterwater 170 186 100
 * sound splash
 shoe 196 by=walk in=3
-ヒダリ> わたし は 、 船[ふね] じゃ ありません ！！ | {わたし I} am {ありません NOT} a {船 boat}!!
+ヒダリ> わたし は 、 船[ふね] じゃ ありません ！！ | {わたし I} {じゃ+ありません am NOT} a {船 boat}!!
 * mark boat
 * wait 1
 * titles
 % 長靴[ながぐつ] さん | Boot
-[xn5cshelterlow mid weather=rain] It's dry under the bench of the shelter. The shoe has washed up next to a shiny yellow boot.
+[xn5cshelterlow mid weather=rain] It's dry under the bench of the shelter. The shoe has washed up next to a shiny yellow boot. Above them, a foot in a yellow sock is swinging.
 * noise rain
 shoe 96 dizzy
++ xn5csockleg 176 92 62 back
 + xn5cboot 230 192 130
 * wait 1
-長靴さん> 船[ふね] です か 。 | Are you a {船 boat}?
+長靴さん> 船[ふね] です か 。 | {です Are} (you) a {船 boat}?
 shoe angry
-ヒダリ> 靴[くつ] です ！ | I'm a {靴 shoe}!
+ヒダリ> 靴[くつ] です ！ | (I) {です am} a {靴 shoe}!
 * wait .6
-長靴さん> わたし も です 。 今[いま] は 、 休[やす]み です 。 | {わたし+も Me too}. I'm on a {休み break} {今 right now}.
+長靴さん> わたし も です 。 今[いま] は 、 休[やす]み です 。 | {わたし+も Me too}. (I) {です#2 am} on a {休み break} {今 right now}.
 shoe plain
-ヒダリ> … 長靴[ながぐつ] さん 。 あなた の 右[みぎ] は 、 どこ です か 。 | ...{長靴 Boot}. {どこ Where's} {あなた your} {右 right}?
-長靴さん> いません=いる 。 | I {いません haven't got} one.
+ヒダリ> … 長靴[ながぐつ] さん 。 あなた の 右[みぎ] は 、 どこ です か 。 | ...{長靴 Boot}. {どこ Where} {です is} {あなた+の your} {右 right}?
+長靴さん> いません=いる 。 | {いません There isn't} (one).
 shoe shock
 * wait .8
-ヒダリ> わたし と 、 同[おな]じ です ！ いつ から ？ | {同じ Just like} {わたし me}! {から Since} {いつ when}?
-長靴さん> 最初[さいしょ] から です 。 | {から Since} {最初 the start}.
+ヒダリ> わたし と 、 同[おな]じ です ！ いつ から ？ | (You) {です are} the {同じ same} {と as} {わたし me}! {から Since} {いつ when}?
+長靴さん> 最初[さいしょ] から です 。 | {から From} the {最初 start}.
 * mark start
 * wait 1
 shoe puzzled
-ヒダリ> … 最初[さいしょ] から ？ | ...{から Since} {最初 the start}?
-長靴さん> はい 。 わたし は 、 一[ひと]つ で 、 一[ひと]つ です 。 | {はい Yes}. {わたし I'm} {一つ one}, and that makes {一つ#2 one}.
+ヒダリ> … 最初[さいしょ] から ？ | ...{から From} the {最初 start}?
+長靴さん> はい 。 わたし は 、 一[ひと]つ で 、 一[ひと]つ です 。 | {はい Yes}. With {わたし me}, {一つ one} {です is} {一つ#2 one}.
 shoe dizzy
 * wait 1
 % 楽[たの]しい です | It's Fun
 [xn5cshelterlow wide weather=rain] The rain drums on the roof. The boot stands as straight as a soldier, and the shoe leans in closer.
 * noise rain
 shoe 72 sad
++ xn5csockleg 168 92 62 back
 + xn5cbootjoy 140 190 100
 * wait .5
-ヒダリ> … 寂[さび]しい です よ ね ？ | ...You must be {寂しい lonely}.
-長靴さん> どうして ？ 毎日[まいにち] 、 とても 楽[たの]しい です よ 。 | {どうして Why}? It's {とても so much} {楽しい fun}, {毎日 every day}.
+ヒダリ> … 寂[さび]しい です よ ね ？ | ...(You) {です are} {寂しい lonely}, {よ+ね right}?
+長靴さん> どうして ？ 毎日[まいにち] 、 とても 楽[たの]しい です よ 。 | {どうして Why}? {毎日 Every day} {です is} {とても so much} {楽しい fun}.
 shoe puzzled
-長靴さん> 学校[がっこう] へ 行[い]きます=行く 。 公園[こうえん] へ 行[い]きます=行く 。 水[みず] の 中[なか] を 、 歩[ある]きます=歩く ！ | I {行きます go} to {学校 school}. I {行きます#2 go} to the {公園 park}. I {歩きます walk} {中 in} the {水 water}!
+長靴さん> 学校[がっこう] へ 行[い]きます=行く 。 公園[こうえん] へ 行[い]きます=行く 。 水[みず] の 中[なか] を 、 歩[ある]きます=歩く ！ | (I) {行きます go} to {学校 school}, {行きます#2 go} to the {公園 park}, and {歩きます walk} {中 in} the {水 water}!
 shoe love
 ヒダリ> 水[みず] の 中[なか] を ！？ | {中 In} the {水 water}?!
 * wait .6
 長靴さん> あなた は 、 昨日[きのう] 、 どこ を 歩[ある]きました=歩く か 。 | {どこ Where} did {あなた you} {歩きました walk} {昨日 yesterday}?
 shoe plain
 * wait 1.2
-ヒダリ> … わたし は 、 歩[ある]きません=歩く 。 待[ま]ちます=待つ 。 | ...{わたし I} {歩きません don't walk}. I {待ちます wait}.
-長靴さん> … 靴[くつ] です よ ね ？ | ...You ARE a {靴 shoe}?
+ヒダリ> … わたし は 、 歩[ある]きません=歩く 。 待[ま]ちます=待つ 。 | ...{わたし I} {歩きません don't walk}. (I) {待ちます wait}.
+長靴さん> … 靴[くつ] です よ ね ？ | ...(You) {です are} a {靴 shoe}, {よ+ね right}?
 * mark walk
 * wait .8
 長靴さん> 一緒[いっしょ] に 、 歩[ある]きましょう=歩く 。 一[いち] 、 一[いち] 、 一[いち] ！ | {歩きましょう Let's walk} {一緒+に together}. {一 One}, {一#2 one}, {一#3 one}!
 shoe puzzled
-ヒダリ> … 二[に] は ？ | ...What about {二 two}?
-長靴さん> 二[に] は 、 ありません=ある 。 | {ありません There's no} {二 two}.
+ヒダリ> … 二[に] は ？ | ...(What about) {二 two}?
+長靴さん> 二[に] は 、 ありません=ある 。 | {ありません There is no} {二 two}.
 * wait .7
 shoe 44 happy by=hop in=1.2
 ヒダリ> 一[いち] ！ … 一[いち] ！ … 一[いち] ！ | {一 One}! ...{一#2 One}! ...{一#3 One}!
 shoe love
-ヒダリ> わたし 、 歩[ある]いて=歩く います=いる ！！ | {わたし I'm} {歩いて walking}!!
+ヒダリ> わたし 、 歩[ある]いて=歩く います=いる ！！ | {わたし I} {歩いて+います am walking}!!
 * mark steps
 * wait .8
 ナオさん> あ 、 靴[くつ] ！ | {あ Oh}, a {靴 shoe}! | off
@@ -114,124 +117,128 @@ shoe shock
 shoe 44 shock
 + xn5cnaolegs 250 194 94
 * wait 1.4
-ヒダリ> … 一[いち] 、 二[に] 、 三[さん] 。 … 靴[くつ] は 、 一[ひと]つ ？ | ...{一 One}, {二 two}, {三 three}. ...But only {一つ one} {靴 shoe}?
+ヒダリ> … 一[いち] 、 二[に] 、 三[さん] 。 … 靴[くつ] は 、 一[ひと]つ ？ | ...{一 One}, {二 two}, {三 three}. ...{一つ One} {靴 shoe}?
 長靴さん> はい 。 一[ひと]つ です よ 。 | {はい Yes}. {一つ One}.
 * mark legs
 * wait 1.2
-% 左[ひだり] だけ | Just the Left
+% 左[ひだり] だけ | Only the Left
 [xn5cshelter mid weather=rain] Nao sits on the bench, pours the water out of the shoe, and holds it in both hands. Nao's crutches lean close by.
 * noise rain
 * sound pour
-nao 122 love pose=sit hold=xn5csneaker,both,58
+nao 132 love hold,hold g=206 hold=xn5csneaker,both,52
++ xn5cnaolap 132 160 130
 + xn5ccrutches 36 190 130
-naomom 244 plain
+naomom 224 plain
 * wait .8
-ナオさん> お母[かあ]さん 、 見[み]て=見る ！ 赤[あか]い 靴[くつ] 。 左[ひだり] だけ ！ | {お母さん Mom}, {見て look}! A {赤い red} {靴 shoe}. {だけ Just} {左 the left}!
+ナオさん> お母[かあ]さん 、 見[み]て=見る ！ 赤[あか]い 靴[くつ] 。 左[ひだり] だけ ！ | {お母さん Mom}, {見て look}! A {赤い red} {靴 shoe}. {だけ Only} the {左 left}!
 naomom happy
-お母さん> 本当[ほんとう] だ 。 ナオ と 、 同[おな]じ です ね 。 | So it {本当 is}. {同じ Just like} {ナオ you}.
+お母さん> 本当[ほんとう] だ 。 ナオ と 、 同[おな]じ だ ね 。 | (That) {だ is} {本当 true}. (It) {だ#2 is} {同じ+と just like} (you), {ナオ Nao}.
 nao happy
 * mark same
 * wait 1
-?> お母さん | その 靴[くつ] は 、 誰[だれ] の です か 。 | {誰 Whose} {靴 shoe} is {その that}? | ナオさん
-- right | わかりません=わかる 。 誰[だれ]か の 、 忘[わす]れ物[もの] です 。 | I {わかりません don't know}. {誰か Somebody} {忘れ物 left it behind}.
-- near | わたし の じゃ ありません 。 | It's {ありません not} {わたし mine}. | そう です ね 。 じゃあ 、 誰[だれ] の です か 。 | {そう That's right}. {じゃあ So} {誰 whose} is it?
-- wrong | お母[かあ]さん の です 。 | It's {お母さん yours}. | えっ 。 わたし の 靴[くつ] は 、 ここ です よ 。 二[ふた]つ 、 あります=ある 。 | {えっ Huh}? {わたし My} {靴 shoes} are {ここ here}. {二つ Both} of them.
+?> お母さん | その 靴[くつ] 、 誰[だれ] の ？ | {誰+の Whose} (is) {その that} {靴 shoe}? | ナオさん
+- right | わからない=わかる 。 誰[だれ]か の 、 忘[わす]れ物[もの] 。 | (I) {わからない don't know}. (It's) {誰か+の somebody's} {忘れ物 lost item}.
+- near | わたし の じゃ ない 。 | (It) {じゃ+ない isn't} {わたし+の mine}. | そう だ ね 。 じゃあ 、 誰[だれ] の ？ | (That) {だ is} {そう true}. {じゃあ Then} {誰+の whose} (is it)?
+- wrong | お母[かあ]さん の 。 | (It's) {お母さん+の Mom's}. | えっ 。 お母[かあ]さん の 靴[くつ] は 、 ここ 。 二[ふた]つ 、 ある よ 。 | {えっ Huh}? {お母さん+の Mom's} {靴 shoes} (are) {ここ here}. {ある There are} {二つ two}.
 * wait .5
 nao plain
-ナオさん> … 赤[あか]い 靴[くつ] 、 いい です ね 。 | ...{赤い Red} {靴 shoes} are {いい nice}.
+ナオさん> … 赤[あか]い 靴[くつ] 、 いい なあ 。 | ...{赤い Red} {靴 shoes} (are so) {いい nice}.
 * wait .9
 ヒダリ> わたし も 、 あなた が 好[す]き です ！ | {わたし I} {好き like} {あなた you}, {も too}! | off
 * wait .8
-?> お母さん | その 靴[くつ] 、 どう します=する か 。 | What should we {します do} with {その that} {靴 shoe}? | ナオさん
-- right | ここ に 置[お]きます=置く 。 誰[だれ]か が 、 探[さが]して=探す います=いる から 。 | I'll {置きます leave} it {ここ here}, {から because} {誰か somebody's} {探して looking for} it.
-- near | 置[お]きます=置く 。 | I'll {置きます leave} it. | どこ に 置[お]きます=置く か 。 下[した] は 、 雨[あめ] です よ 。 | {置きます Leave} it {どこ where}? There's {雨 rain} all over the ground.
-- wrong | 家[いえ] へ 持[も]って=持つ 帰[かえ]ります=帰る ！ | I'll {持って take} it {家 home}! | … でも 、 誰[だれ]か が 、 探[さが]して=探す います=いる よ 。 | ...{でも But} {誰か somebody's} {探して looking for} it.
+?> お母さん | その 靴[くつ] 、 どう する ？ | {どう What} will (you) {する do} with {その that} {靴 shoe}? | ナオさん
+- right | ここ に 置[お]く 。 誰[だれ]か が 、 探[さが]して=探す いる から 。 | (I) {置く will leave} (it) {ここ here}, {から because} {誰か somebody} {探して+いる is searching}.
+- near | 置[お]く 。 | (I) {置く will leave} (it). | どこ に 置[お]く ？ 外[そと] は 、 雨[あめ] だ よ 。 | {置く Leave} (it) {どこ where}? {外 Outside}, (it) {だ is} {雨 raining}.
+- wrong | 家[いえ] へ 持[も]って=持つ 帰[かえ]る ！ | (I) {持って+帰る will take} (it) {家 home}! | … でも 、 誰[だれ]か が 、 探[さが]して=探す いる よ 。 | ...{でも But} {誰か somebody} {探して+いる is looking for} (it).
 &= before
 [xn5ccurb wide] The shoe sits next to the signpost. The crow looks the other way.
 * noise birds
 shoe 90 sad
 kuro 262 plain k=.62
-カラス> … 赤[あか]い 靴[くつ] は 、 わたし も 見[み]ました=見る よ 。 右[みぎ] の 靴[くつ] を 。 | ...{わたし I've} {見ました seen} a {赤い red} {靴 shoe} myself. A {右 right} one.
+カラス> … 赤[あか]い 靴[くつ] は 、 前[まえ] に も 見[み]ました=見る よ 。 右[みぎ] の 靴[くつ] を 。 | ...(I) {見ました saw} a {赤い red} {靴 shoe} {前 before}, {も too}. A {右 right} {靴#2 shoe}.
 * wait .3
 shoe shock
 * wait .4
-&= good | ここ に 置[お]きます | I'll Leave It Here | 探しています is "is looking for". Nao wanted that shoe. But Nao knows what it's like to look for a left shoe.
+&= good | ここ に 置[お]く | I'll Leave It Here | 探している is "is looking for". Nao wanted that shoe. But Nao knows what it's like to look for a left shoe.
 ^ ナオ さん は 、 赤[あか]い 靴[くつ] が 好[す]き です 。 でも 、 誰[だれ]か の 靴[くつ] です から 、 ここ に 置[お]きました 。
 [xn5cshelter mid weather=rain] Nao has put the shoe on the bench, where it's dry. It looks very small up there.
 * noise rain
 shoe 104 happy k=.9 g=159
-nao 196 happy pose=sit
+nao 170 happy g=206
++ xn5cnaolap 170 160 130
 + xn5ccrutches 36 190 130
 * wait .8
-ナオさん> ここ は 、 大丈夫[だいじょうぶ] です 。 ここ で 、 待[ま]って=待つ ね 。 | You'll be {大丈夫 all right} {ここ here}. {待って Wait} {ここ#2 here}, okay?
+ナオさん> ここ は 、 大丈夫[だいじょうぶ] です 。 ここ で 、 待[ま]って=待つ いて=いる ね 。 | {ここ This spot} {です is} {大丈夫 safe}. {待って+いて Be waiting} {ここ#2 here}, {ね okay}?
 shoe love
 * wait 1
-&= oops | 家[いえ] へ 帰[かえ]ります ？ | Going Home? | 持って帰ります is "I'll take it home". Nao said it, and then thought about it all the way to the corner.
+&= oops for=2 | 家[いえ] へ 帰[かえ]る ？ | Going Home? | 持って帰る is "take it home". Nao said it, and then thought about it all the way to the corner.
 ^ ナオ さん は 、 靴[くつ] を 持[も]って 帰[かえ]りました 。 でも 、 すぐ 、 また 来[き]ました 。
 [xn5cshelter mid weather=rain] Nao went as far as the corner, and came back again. Nao's hair is dripping.
 * noise rain
-nao 130 sweat pose=sit hold=xn5csneaker,both,58
+nao 132 sweat hold,hold g=206 hold=xn5csneaker,both,52
++ xn5cnaolap 132 160 130
 + xn5ccrutches 36 190 130
 * sound water-drops
 * wait .9
-ナオさん> … すみません 。 誰[だれ]か の 靴[くつ] です ね 。 | ...{すみません Sorry}. You're {誰か somebody's} {靴 shoe}.
+ナオさん> … すみません 。 誰[だれ]か の 靴[くつ] です ね 。 | ...{すみません Sorry}. (You) {です are} {誰か+の somebody's} {靴 shoe}.
 nao sad
 * wait 1
 &= always
-% 人[ひと] の 匂[にお]い | What a Person Smells Like
-[xn5cshelter mid] The sky is clear again. Nao sits very close to the shoe on the bench.
+% 人[ひと] の 匂[にお]い | A Person's Smell
+[xn5csheltersun mid] The sky is clear again. Nao sits very close to the shoe on the bench.
 * noise birds
 * sound water-drops
 shoe 104 plain k=.9 g=159
-nao 182 happy pose=sit
+nao 170 happy g=206
++ xn5cnaolap 170 160 130
 + xn5ccrutches 36 190 130
 * wait .7
-ナオさん> あなた の 右[みぎ] は 、 どこ です か 。 | {どこ Where's} {あなた your} {右 right}?
+ナオさん> あなた の 右[みぎ] は 、 どこ です か 。 | {どこ Where} {です is} {あなた+の your} {右 right}?
 shoe sad
 * wait .9
-ナオさん> … わたし も 、 左[ひだり] だけ です 。 | ...{わたし I'm} {だけ just} {左 left}, {も too}. | whisper
+ナオさん> … わたし も 、 左[ひだり] だけ です 。 | ...{わたし I} (have) {だけ only} a {左 left}, {も too}. | whisper
 nao love
 * mark nao
 * wait .8
 shoe plain
-ナオさん> でも 、 元気[げんき] です よ 。 | {でも But} I'm doing {元気 great}.
+ナオさん> でも 、 元気[げんき] です よ 。 | {でも But} (I) {です am} {元気 fine}.
 * wait 1.2
-ナオさん> じゃあ ね ！ | Bye!
+ナオさん> じゃあ ね ！ | {じゃあ+ね Bye}!
 * wait .5
-[xn5cshelter mid] Nobody's there now. The shoe is alone on the bench, with its nose in the air.
+[xn5csheltersun mid] Nobody's there now. The shoe is alone on the bench, with its nose in the air.
 * noise birds
 * sound tap
 shoe 110 plain k=.9 g=159
 * wait 1.2
 shoe puzzled
-ヒダリ> … 石[せっ]けん 。 それ から 、 雨[あめ] 。 | ...{石けん Soap}. {から And} {雨 rain}.
+ヒダリ> … 石[せっ]けん 。 それ から 、 雨[あめ] 。 | ...{石けん Soap}. {それ+から And} {雨 rain}.
 * wait 1
 shoe love
-ヒダリ> これ が 、 人[ひと] の 匂[にお]い です か … ！ | So {これ this is} what a {人 person} {匂い smells like}...!
+ヒダリ> これ が 、 人[ひと] の 匂[にお]い です か … ！ | (So) {これ this} {です is} the {匂い smell} of a {人 person}...!
 * mark smell
 * wait 1.2
-[xn5cshelter wide] A black crow lands on the other end of the bench. It's looking at the shiny tip of the shoe's lace.
+[xn5csheltersun wide] A black crow lands on the other end of the bench. It's looking at the shiny tip of the shoe's lace.
 * noise birds
 shoe 92 happy k=.6 g=124
 kuro 196 smug k=.5 g=124 from=right in=.5
 * sound leave
 * wait .8
-カラス> … いい もの が 、 あります=ある ね 。 | ...Now {あります there's} a {いい nice} thing.
+カラス> … いい もの が 、 あります=ある ね 。 | ...{あります There is} {もの something} {いい nice}.
 shoe shock
-ヒダリ> あ ！ 右[みぎ] の 靴[くつ] は 、 どこ … | {あ Oh}! {どこ Where's} the {右 right} {靴 shoe} you...
+ヒダリ> あ ！ 右[みぎ] の 靴[くつ] は 、 どこ … | {あ Oh}! {どこ Where} (is) the {右 right} {靴 shoe}...
 * sound whoosh
 [xn5csky wide] The crow flies over the roofs of the town. The shoe swings below on its own lace.
 * noise wind
 + xn5ccrowfly 150 138 94 id=crow
 * move crow 200 132 in=2
-ヒダリ> わたし は 、 鳥[とり] じゃ ありません ！！ | {わたし I} am {ありません NOT} a {鳥 bird}!! | off
+ヒダリ> わたし は 、 鳥[とり] じゃ ありません ！！ | {わたし I} {じゃ+ありません am NOT} a {鳥 bird}!! | off
 * wait 1.6
-&= next | カラス の 家[いえ] | The Crow's Collection
+&= next | カラス の 家[いえ] | The Crow's Home
 [xn5csky wide time=evening] The sun is going down. The crow is still flying, and the shoe is still hanging on.
 * noise wind
 + xn5ccrowfly 170 138 94
 * wait .5
-カラス> 家[いえ] へ 、 どうぞ 。 | {どうぞ Welcome} to my {家 home}. | off
+カラス> うち へ 、 どうぞ 。 | {どうぞ Welcome} to (my) {うち home}. | off
 * wait .8
 ? 長靴[ながぐつ] さん は 、 どうして 一[ひと]つ だけ です か 。 | ナオ さん の 靴[くつ] は 、 左[ひだり] だけ です から 。 | 右[みぎ] の 長靴[ながぐつ] は 、 家[いえ] に います=いる から 。 | 右[みぎ] の 長靴[ながぐつ] を 、 忘[わす]れました=忘れる から 。
 = legs | Nao walks with one leg and two crutches, so one boot is exactly enough. Nothing's missing. | Why is there only one boot?

@@ -1,5 +1,6 @@
 import { LONG } from './manga-long.js';
 import { parseManga } from './manga-text.js';
+import { HEART_MANGA } from './manga-heart.js';
 import { N5 } from './manga-n5.js';
 // Four-panel manga (四コマ), eight for each JLPT level. The last three of each level branch: `pick` decides the final panel. All original.
 // Order matters, easiest first: words light up as they are read in the first half of a level, only the bubble in the next quarter, and nothing after that.

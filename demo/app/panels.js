@@ -1,0 +1,93 @@
+// The buttons people in Japan deal with every day, as plain data: what's written on them, what they do, and small things to try. No brand is copied: these are the words most makers share.
+// A key: [id, label, English, what it does, the same in easy Japanese, what the screen says]. by: how far it moves the number on the screen.
+// A task: what you want, and the keys that do it, in order.
+const K = (id, ja, en, note, easy, screen, more = {}) => ({ id, ja, en, note, easy, screen, ...more });
+export const PANELS = [
+  { id: 'bath', ja: 'お風呂[ふろ]の リモコン', name: 'Bath and hot water panel', tab: 'Bath', room: 'bath', about: 'There\'s usually one by the bath and one in the kitchen. They talk to each other, and they talk to you.', easy: 'お風呂[ふろ]と 台所[だいどころ]に あります 。', unit: '℃', from: 41, low: 37, high: 48, idle: '切[き]れて います',
+    keys: [
+      K('power', '運転[うんてん] 入[いり]／切[きり]', 'Power on / off', 'Turns the water heater on. With this off, every hot faucet in the house runs cold.', '入[い]れると 、 お湯[ゆ]が 出[で]ます 。', '運転中[うんてんちゅう]', { main: true }),
+      K('auto', 'ふろ自動[じどう]', 'Fill the bath', 'Fills the tub, stops by itself, and keeps it warm. Put the plug in first.', 'お湯[ゆ]を 入[い]れます 。 自動[じどう]で 止[と]まります 。', 'お湯[ゆ]を 入[い]れて います', { main: true }),
+      K('reheat', '追[お]いだき', 'Warm it up again', 'Heats the water that\'s already in the tub. Nothing is added.', 'お風呂[ふろ]の お湯[ゆ]を もう 一度[いちど] 温[あたた]めます 。', '温[あたた]めて います'),
+      K('more', 'たし湯[ゆ]', 'Add hot water', 'Runs in a little more hot water, for when the tub\'s too shallow.', 'お湯[ゆ]を 少[すこ]し 足[た]します 。', 'お湯[ゆ]を 足[た]して います'),
+      K('up', '温度[おんど] ▲', 'Hotter', 'The number is the temperature of the water. Around 40 is usual. 42 is already hot, so be careful with children.', '熱[あつ]く します 。', '', { by: 1 }),
+      K('down', '温度[おんど] ▼', 'Cooler', 'Takes the temperature down.', 'ぬるく します 。', '', { by: -1 }),
+      K('first', '優先[ゆうせん]', 'This panel decides', 'Only one panel can set the shower temperature at a time. If the number won\'t change, press this first.', 'この リモコンで 温度[おんど]を 変[か]えます 。', 'この リモコンが 優先[ゆうせん]です'),
+      K('call', '呼出[よびだし]', 'Call someone', 'Rings in the kitchen. Useful when there\'s no shampoo, and important if somebody feels ill.', '台所[だいどころ]の 人[ひと]を 呼[よ]びます 。', '呼[よ]び出[だ]して います'),
+    ],
+    tasks: [
+      { ask: 'You\'d like a bath. Turn the heater on and fill the tub.', ja: 'お風呂[ふろ]に 入[はい]りたいです 。 運転[うんてん]を 入[い]れて 、 お湯[ゆ]を 入[い]れて ください 。', keys: ['power', 'auto'] },
+      { ask: 'It was ready an hour ago, and now it\'s only warm.', ja: 'お湯[ゆ]が ぬるくなりました 。', keys: ['reheat'] },
+      { ask: 'You want a hotter shower, but the number won\'t move.', ja: 'シャワーを 熱[あつ]く したいです 。 でも 、 数字[すうじ]が 変[か]わりません 。', keys: ['first', 'up'] },
+      { ask: 'You\'re in the bath and the shampoo\'s run out.', ja: 'お風呂[ふろ]に います 。 シャンプーが ありません 。', keys: ['call'] },
+    ] },
+  { id: 'rice', ja: '炊飯器[すいはんき]の ボタン', name: 'Rice cooker buttons', tab: 'Rice cooker', room: 'kitchen', about: 'Rinse the rice, fill to the line with the same number as your cups of rice, shut the lid. The cup that comes with it holds 180 ml, not a full measuring cup.', easy: '米[こめ]を 洗[あら]って 、 水[みず]を 入[い]れて 、 ふたを 閉[し]めます 。', idle: '白米[はくまい]　ふつう',
+    keys: [
+      K('cook', '炊飯[すいはん]', 'Cook', 'Starts cooking. It takes most of an hour, including soaking and steaming.', 'ご飯[はん]を 作[つく]り始[はじ]めます 。', '炊[た]いて います', { main: true }),
+      K('stop', '取消[とりけし]', 'Cancel', 'Stops whatever it\'s doing: cooking, keeping warm or waiting. Some say 切[きり] instead.', '止[と]めます 。', '止[と]まりました', { stop: true }),
+      K('warm', '保温[ほおん]', 'Keep warm', 'Keeps cooked rice hot. It comes on by itself when the rice is done. After half a day it dries out, so freeze what\'s left.', 'ご飯[はん]を 温[あたた]かい ままに します 。', '保温中[ほおんちゅう]'),
+      K('timer', '予約[よやく]', 'Timer', 'You choose when it should be ready, not when it should start. In summer, don\'t leave rice soaking for too long.', '何時[なんじ]に 食[た]べるか 、 決[き]めます 。', '予約[よやく]　6:30'),
+      K('menu', 'メニュー', 'Menu', 'Moves through the kinds of rice and courses: 白米[はくまい] is white rice, 玄米[げんまい] is brown rice, おかゆ is rice porridge.', '米[こめ]の 種類[しゅるい]を 選[えら]びます 。', '玄米[げんまい]'),
+      K('fast', '早炊[はやだ]き', 'Quick', 'Skips most of the soaking. Ready sooner, and a little firmer.', '早[はや]く できます 。', '早炊[はやだ]き'),
+      K('rinsed', '無洗米[むせんまい]', 'Rinse-free rice', 'For rice sold ready to cook without rinsing. It needs a little more water.', '洗[あら]わなくても いい 米[こめ]です 。', '無洗米[むせんまい]'),
+    ],
+    tasks: [
+      { ask: 'White rice for tonight. Just cook it.', ja: '今晩[こんばん]の ご飯[はん]を 炊[た]いて ください 。', keys: ['cook'] },
+      { ask: 'Friends are on their way. Cook it fast.', ja: '友[とも]だちが もう すぐ 来[き]ます 。 早[はや]く 炊[た]いて ください 。', keys: ['fast', 'cook'] },
+      { ask: 'You want it ready at half past six tomorrow morning.', ja: '明日[あした]の 朝[あさ] 、 六時半[ろくじはん]に 食[た]べたいです 。', keys: ['timer', 'cook'] },
+      { ask: 'Oh no, you forgot the water! Stop it.', ja: 'あっ 、 水[みず]を 忘[わす]れました ！ 止[と]めて ください 。', keys: ['stop'] },
+    ] },
+  { id: 'aircon', ja: 'エアコンの リモコン', name: 'Air conditioner remote', tab: 'Air conditioner', room: 'bedroom', about: 'One machine for summer and winter. Point the remote at it and listen for the beep.', easy: '夏[なつ]も 冬[ふゆ]も 使[つか]います 。', unit: '℃', from: 26, low: 16, high: 30, idle: '停止中[ていしちゅう]',
+    keys: [
+      K('cool', '冷房[れいぼう]', 'Cooling', 'For hot days. 冷 means cold.', '部屋[へや]を 涼[すず]しくします 。', '冷房[れいぼう]', { main: true }),
+      K('heat', '暖房[だんぼう]', 'Heating', 'For cold days. 暖 means warm. On some remotes these two sit side by side and look alike, so check which one you\'ve pressed.', '部屋[へや]を 暖[あたた]かくします 。', '暖房[だんぼう]', { main: true }),
+      K('dry', '除湿[じょしつ]', 'Dry', 'Takes the damp out of the air. Made for the rainy season. Some say ドライ.', '空気[くうき]の 水[みず]を 減[へ]らします 。', '除湿[じょしつ]'),
+      K('off', '停止[ていし]', 'Stop', 'Turns it off. On many remotes one button, 運転[うんてん]／停止[ていし], does both.', '止[と]めます 。', '停止中[ていしちゅう]', { stop: true }),
+      K('up', '温度[おんど] ▲', 'Warmer', 'The number is the temperature you\'d like the room to be.', '温度[おんど]を 上[あ]げます 。', '', { by: 1 }),
+      K('down', '温度[おんど] ▼', 'Cooler', 'Takes the number down.', '温度[おんど]を 下[さ]げます 。', '', { by: -1 }),
+      K('fan', '風量[ふうりょう]', 'Fan speed', 'How hard it blows. 自動[じどう] lets the machine decide, and that\'s usually best.', '風[かぜ]の 強[つよ]さを 変[か]えます 。', '風量[ふうりょう]　自動[じどう]'),
+      K('way', '風向[ふうこう]', 'Direction', 'Tilts the flaps. Cold air up and warm air down spreads best. Some say 風向[かざむ]き.', '風[かぜ]の 方向[ほうこう]を 変[か]えます 。', '風向[ふうこう]　上[うえ]'),
+      K('offt', '切[きり]タイマー', 'Off timer', 'Turns it off later. Press again for longer.', '後[あと]で 止[と]まります 。', '1時間後[じかんご]に 切[き]れます'),
+      K('ont', '入[いり]タイマー', 'On timer', 'Turns it on later, so the room\'s ready when you wake up.', '後[あと]で つきます 。', '6時間後[じかんご]に 入[はい]ります'),
+    ],
+    tasks: [
+      { ask: 'It\'s August and you\'ve just got home. Cool the room.', ja: '八月[はちがつ]です 。 部屋[へや]が 暑[あつ]いです 。', keys: ['cool'] },
+      { ask: 'It\'s January. Warm the room, and make it one degree warmer than the remote says.', ja: '一月[いちがつ]です 。 部屋[へや]を 暖[あたた]かくして 、 温度[おんど]を 一度[いちど] 上[あ]げて ください 。', keys: ['heat', 'up'] },
+      { ask: 'Rainy season. It isn\'t hot, just sticky.', ja: '梅雨[つゆ]です 。 暑[あつ]くないですが 、 じめじめ します 。', keys: ['dry'] },
+      { ask: 'A mild night. Cool the room, and have it turn itself off once you\'re asleep.', ja: '部屋[へや]を 涼[すず]しくして 、 寝[ね]た 後[あと]で 止[と]まる ように して ください 。', keys: ['cool', 'offt'] },
+      { ask: 'You\'re going out. Turn it off.', ja: '出[で]かけます 。 止[と]めて ください 。', keys: ['off'] },
+    ] },
+  { id: 'washer', ja: '洗濯機[せんたくき]の ボタン', name: 'Washing machine buttons', tab: 'Washing machine', room: 'bath', about: 'Most wash in cold water, and take under an hour. Open the tap on the wall first if it\'s been closed.', easy: '服[ふく]を 入[い]れて 、 ふたを 閉[し]めます 。', idle: '電源[でんげん]が 切[き]れて います',
+    keys: [
+      K('on', '電源[でんげん] 入[いり]', 'Power on', 'Wakes it up. Nothing moves until you press start.', '最初[さいしょ]に 押[お]します 。', '標準[ひょうじゅん]', { main: true }),
+      K('start', 'スタート／一時停止[いちじていし]', 'Start / pause', 'Starts it. Press again to pause, and the lid unlocks.', '始[はじ]めます 。 もう 一度[いちど] 押[お]すと 、 止[と]まります 。', '洗[あら]って います', { main: true }),
+      K('course', 'コース', 'Course', '標準[ひょうじゅん] is normal, お急[いそ]ぎ is quick, and おしゃれ着[ぎ] is for delicate clothes.', '洗[あら]い方[かた]を 選[えら]びます 。', 'おしゃれ着[ぎ]'),
+      K('wash', '洗[あら]い', 'Wash', 'Sets how long it washes, in minutes.', '洗[あら]う 時間[じかん]を 決[き]めます 。', '洗[あら]い　8分[ぷん]'),
+      K('rinse', 'すすぎ', 'Rinse', 'Sets how many times it rinses. 回[かい] means times.', '水[みず]で 流[なが]す 回数[かいすう]です 。', 'すすぎ　2回[かい]'),
+      K('spin', '脱水[だっすい]', 'Spin', 'Sets how long it spins. Choose only this one to wring out something you\'ve washed by hand.', '服[ふく]の 水[みず]を 取[と]ります 。', '脱水[だっすい]　6分[ぷん]'),
+      K('dry', '乾燥[かんそう]', 'Dry', 'Uses heat. On some machines it\'s only a breeze, and the clothes still need hanging up.', '服[ふく]を 乾[かわ]かします 。', '乾燥[かんそう]'),
+      K('off', '電源[でんげん] 切[きり]', 'Power off', 'Turns it off. Most do that by themselves at the end.', '電気[でんき]を 消[け]します 。', '電源[でんげん]が 切[き]れて います', { stop: true }),
+    ],
+    tasks: [
+      { ask: 'An everyday wash, please.', ja: '普通[ふつう]に 洗[あら]って ください 。', keys: ['on', 'start'] },
+      { ask: 'A wool sweater. Pick the right course.', ja: 'セーターを 洗[あら]います 。 コースを 選[えら]んで ください 。', keys: ['on', 'course', 'start'] },
+      { ask: 'You washed a shirt by hand. Just spin it.', ja: '手[て]で シャツを 洗[あら]いました 。 水[みず]だけ 取[と]って ください 。', keys: ['on', 'spin', 'start'] },
+      { ask: 'It\'s running, and there\'s a sock on the floor. Pause it.', ja: '靴下[くつした]を 入[い]れ忘[わす]れました 。 少[すこ]し 止[と]めて ください 。', keys: ['start'] },
+    ] },
+  { id: 'toilet', ja: 'トイレの ボタン', name: 'Toilet controls', tab: 'Toilet', room: 'toilet', about: 'On the wall or beside the seat. There\'s often a plain lever as well, so look at the tank too.', easy: '壁[かべ]か 、 便座[べんざ]の 横[よこ]に あります 。', idle: '便座[べんざ]　暖[あたた]かい',
+    keys: [
+      K('big', '流[なが]す 大[だい]', 'Flush, full', 'The bigger flush. 大 means big.', '水[みず]が たくさん 流[なが]れます 。', '流[なが]して います', { main: true }),
+      K('small', '流[なが]す 小[しょう]', 'Flush, light', 'The smaller flush, which saves water. 小 means small.', '水[みず]が 少[すこ]し 流[なが]れます 。', '流[なが]して います', { main: true }),
+      K('stop', '止[とめ]', 'Stop', 'Stops the washing and the drying. Usually the one with a square on it, often in a red or orange shade.', '水[みず]や 風[かぜ]を 止[と]めます 。', '止[と]まりました', { stop: true }),
+      K('rear', 'おしり', 'Wash, back', 'A jet of warm water from behind. It only works while somebody\'s sitting down.', 'おしりを 洗[あら]います 。', '洗[あら]って います'),
+      K('front', 'ビデ', 'Wash, front', 'A gentler jet, further forward.', '前[まえ]を 洗[あら]います 。', '洗[あら]って います'),
+      K('force', '水勢[すいせい]', 'Water pressure', '強[つよ]い is strong and 弱[よわ]い is weak. Start weak.', '水[みず]の 強[つよ]さを 変[か]えます 。', '水勢[すいせい]　弱[よわ]い'),
+      K('dry', '乾燥[かんそう]', 'Dry', 'Warm air. Slower than paper.', '暖[あたた]かい 風[かぜ]が 出[で]ます 。', '乾[かわ]かして います'),
+      K('sound', '音[おと]', 'Sound', 'Plays running water, so nobody hears you. Common in public toilets. It doesn\'t flush.', '水[みず]の 音[おと]が 出[で]ます 。 水[みず]は 流[なが]れません 。', '水[みず]の 音[おと]'),
+    ],
+    tasks: [
+      { ask: 'Water\'s coming up and you didn\'t mean it to. Make it stop!', ja: '水[みず]が 出[で]て います ！ 止[と]めて ください 。', keys: ['stop'] },
+      { ask: 'You only need a small flush.', ja: '水[みず]は 少[すこ]しで いいです 。', keys: ['small'] },
+      { ask: 'Try the back wash, gently, and then stop it.', ja: 'おしりを 洗[あら]います 。 弱[よわ]く して 、 最後[さいご]に 止[と]めて ください 。', keys: ['rear', 'force', 'stop'] },
+    ] },
+];
+export const panelOf = id => PANELS.find(p => p.id === id);

@@ -1,6 +1,7 @@
 // Unlimited writing practice. Help fades for each character as it is repeated, and the last stage is marked strictly.
 import { toHira } from './kana.js';
-import { h, fill, go, S, api, card, shuffle, pick, now, dayId, toast, sayBtn, say } from './core.js';
+import { here } from './where.js';
+import { h, fill, go, S, era, ours, api, card, shuffle, pick, now, dayId, toast, sayBtn, say } from './core.js';
 import { arena } from './games.js';
 import { pathPoints, resample, judge, mark, explain, explainAll, advance, describe, choicesFor, extraGoes, PLACE, RETEACH, STAGES, MASTERED, BOX } from './strokes.js';
 import { mike } from './mascot.js';
@@ -11,7 +12,7 @@ const inSet = set => S.content.items.filter(i => (i.kind === 'kana' ? i.script :
 
 // ---- Progress, kept on the device until the server has it ----
 const key = () => 'kk-writing-' + (S.user?.name || '').toLowerCase();
-const waiting = () => { try { return JSON.parse(localStorage.getItem(key())) || {}; } catch { return {}; } };
+const waiting = () => { try { return Object.fromEntries(Object.entries(JSON.parse(localStorage.getItem(key())) || {}).filter(([, r]) => ours(r))); } catch { return {}; } };
 const keep = w => { try { localStorage.setItem(key(), JSON.stringify(w)); } catch {} };
 const state = id => waiting()[id] || S.data.writing?.[id] || { stage: 0, clean: 0, tries: 0 };
 const mastered = id => { const s = state(id); return s.stage === 3 && s.clean >= MASTERED; };
@@ -21,9 +22,9 @@ export async function sync() {
   try {
     const r = await api('writing', { rows, day: dayId() }), left = waiting(); S.data.writing ??= {};
     for (const { item, ...s } of rows) { S.data.writing[item] = s; if (left[item]?.ts === s.ts) delete left[item]; } keep(left); S.data.wallet = r.wallet;
-  } catch (e) { if (e.status) toast(e.message); } finally { busy = false; }
+  } catch (e) { if (e.status && !e.data?.reset) toast(e.message); } finally { busy = false; }
 }
-const save = (id, s) => { keep({ ...waiting(), [id]: { ...s, ts: now() } }); sync(); };
+const save = (id, s) => { keep({ ...waiting(), [id]: { ...s, ts: now(), era: era() } }); sync(); };
 addEventListener('online', () => S.user && sync());
 
 // ---- Choosing what to write ----
@@ -66,7 +67,7 @@ const begin = (pool, data) => (choice.how === 'tap' ? pickStrokes : practise)(po
 function pickStrokes(pool, data) {
   const g = arena('Stroke order', '#/write'), next = rotation(pool, () => false); let done = 0; g.score('0');
   const round = item => {
-    if (!g.live) return;
+    if (!g.live) return; here({ item: `${item.id} ${item.char}`, step: done + 1 });
     const paths = data.strokes[item.char], model = paths.map(d => resample(pathPoints(d))); let i = 0, slips = 0;
     const guide = s('g'), pad = s('svg', { viewBox: `0 0 ${BOX} ${BOX}`, class: 'pad', role: 'img' }, s('path', { class: 'cross', d: 'M54.5,0V109M0,54.5H109' }), guide);
     const msg = h('div.verdict', { role: 'status' }), count = h('p.muted'), opts = h('div.strokepick'), foot = h('div.row', sayBtn(say(item)));
@@ -93,7 +94,7 @@ function practise(pool, data) {
   // Characters that need a few more goes, and which of their strokes to show. They come back after two others if you move on.
   const extra = new Map(), failed = new Map(), next = () => { since++; const due = [...extra.keys()].find(x => x !== last); return since > 2 && due ? due : turn(); }; let last;
   const round = (item, forced) => {
-    if (!g.live) return; const drill = extra.get(item); if (drill) since = 0; last = item;
+    if (!g.live) return; here({ item: `${item.id} ${item.char}`, step: done + 1, open: !extra.get(item) }); const drill = extra.get(item); if (drill) since = 0; last = item;
     const st = state(item.id), stage = drill ? (drill.left > 1 ? 1 : Math.max(1, Math.min(2, st.stage))) : strict ? 3 : forced ?? st.stage, paths = data.strokes[item.char], model = paths.map(d => resample(pathPoints(d))), kanji = item.kind === 'kanji';
     const drawn = []; const misses = new Map(), weak = new Set(); let slips = 0, cur = null, over = false, ink;
     const guide = s('g'), layer = s('g'), pad = s('svg', { viewBox: `0 0 ${BOX} ${BOX}`, class: 'pad', role: 'img', 'aria-label': stage === 3 ? 'Blank writing square' : `Writing square for ${item.char}` }, s('path', { class: 'cross', d: 'M54.5,0V109M0,54.5H109' }), guide, layer);

@@ -77,7 +77,7 @@ function build(content) {
   for (const s of all) { const finish = FINISH(s); if (finish) { s.design.finish = finish; if (!s.design.drawn) s.design.border = finish === 'shimmer' ? 'stars' : finish === 'gold' ? 'lace' : s.design.border; } }
   for (const s of all) for (const p of s.design.parts || []) if (p.text && !HOLDS.includes(p.part)) delete p.text;
   // An episode's pictures are placed by its writer. If they run into the words or each other, they're placed again here instead.
-  for (const s of all) if (s.section === 'anime' && s.design.parts?.length && clashes(s.design).length) s.design = { ...s.design, parts: s.design.parts.slice(0, 3).map(({ x, y, size, ...p }) => p) };
+  for (const s of all) if (['anime', 'station'].includes(s.section) && s.design.parts?.length && clashes(s.design).length) s.design = { ...s.design, parts: s.design.parts.slice(0, 3).map(({ x, y, size, ...p }) => p) };
   // A map fills its stamp and has a picture on top of it, so there only the picture has to keep clear of the words.
   for (const s of all) if (s.section === 'places') for (let i = 0; i < 12 && clashes(s.design, { stack: true }).length; i++) s.design = { ...s.design, parts: s.design.parts.map((p, k) => (k ? { ...p, x: p.x + Math.sign(50 - p.x), y: p.y + Math.sign(50 - p.y), size: p.size - 3 } : p)) };
   for (const s of all) if (s.design.parts?.some(p => p.x === undefined)) s.design = arrange(s.design, shapes.seed(s.id) >>> 5);

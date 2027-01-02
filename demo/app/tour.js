@@ -1,7 +1,7 @@
 // A short tutorial for someone's first visit. It can be left at any point and opened again from Settings.
 import { h, fill, saveSettings, speak, muted } from './core.js';
 import { mike } from './mascot.js';
-import { canDonate, donateButtons } from './donate.js';
+import { costs, donateButtons } from './donate.js';
 export function tour(page) {
   let at = 0; const leave = to => { saveSettings({ tour: true }); location.hash = to; }, jp = t => h('span', { lang: 'ja' }, t);
   const row = (a, b, c) => h('li', h('b', { lang: 'ja', 'aria-hidden': 'true' }, a), h('span', h('strong', b), h('small', c)));
@@ -9,8 +9,8 @@ export function tour(page) {
     () => ['wave', 'Welcome aboard!', h('p', 'I\'m Mike. Kakueki works like a train line: every ', h('strong', 'line'), ' is a level, and every ', h('strong', 'stop'), ' is a set of short lessons.'), h('ul.tourlist', row('線', 'Lines', 'Kana first, then N5 up to N1. There are lines for daily life and Tokyo speech too.'), row('駅', 'Stops', 'Learn a few new things, then read, play or chat with them.'))],
     () => ['happy', 'Before we depart', h('ul.tourlist',
       row('英', 'Japanese, taught in English', 'English is the only language we teach in for now. We\'d like to add more, but there\'s no date yet.'),
-      row('新', 'This is early access', 'Expect rough edges and frequent changes. Kakueki is built with heavy use of AI, so if something looks wrong, please tell us.'),
-      row('無', 'Free and open source, for good', canDonate() ? 'You\'ll never need to pay. If you\'d like to help fund the app, you can give once or subscribe monthly. It doesn\'t unlock anything.' : 'You\'ll never need to pay, and nothing is locked.')), donateButtons('.quiet')],
+      row('新', 'This is early access', 'Expect rough edges and frequent changes. Kakueki is built with heavy use of AI, and no native speaker has checked the lessons yet. If something looks wrong, please tell us.'),
+      row('無', 'Actually free, and open source', costs())), donateButtons('.quiet')],
     () => {
       const said = h('p', { role: 'status' }), opts = ['a', 'ki', 'nu'].map(r => h('button.opt', { type: 'button', onclick: e => { const ok = r === 'a'; opts.forEach(o => { o.classList.remove('no'); }); e.currentTarget.classList.add(ok ? 'ok' : 'no'); said.textContent = ok ? 'That\'s it! You can read your first Japanese letter.' : 'Not that one. あ is "a", as in "father". Try again.'; if (ok) { opts.forEach(o => { o.disabled = true; }); if (!muted()) speak('あ'); next.textContent = 'Next'; } } }, r));
       return ['happy', 'Try a question', h('p', jp('あ'), ' sounds like the "a" in "father". Which one is it?'), h('p.tourkana', { lang: 'ja' }, 'あ'), h('div.opts', opts), said, h('p.muted', 'Wrong answers are fine. Kakueki explains them, then asks again later.')];

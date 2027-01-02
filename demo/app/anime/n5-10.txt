@@ -1,0 +1,234 @@
+# a-n5-10 | N5 | 早[はや]い マイマイ | Early Maimai
+@ kind anime
+@ series my-first-local-train 10
+@ subtitles on
+@ about The wind is too strong, and the train can't cross the bridge. Maimai, who's always last, isn't on it. So where are they?
+@ stamp wavy double #6B4FA0 #B5604C | 橋 | HASHI | bridge 50 58 150; wind 50 34 55
+@ cast ハル haru B Haru
+@ cast ミケ mike n Mike
+@ cast マイマイ maimai T Maimai
+@ cast 車掌 boss U Conductor
+@ word ちよ | Chiyo, a first name
+@ word やった | hooray
+@ word スタンプ | a stamp, the kind you collect
+@ word マイマイ | Maimai, a snail
+@ word 車掌[しゃしょう] | the conductor of a train
+@ word 急行[きゅうこう] | an express train
+@ word けんぞう | Kenzō, a man's first name
+@ word 終点[しゅうてん] | the last stop
+@ word 昨日[きのう] | yesterday
+@ word マフラー | a scarf
+@ word 一番[いちばん] | number one, the most
+[platform wide weather=wind] A platform in a strong wind. Haru, in a long warm scarf, leans forward. Mike sits very still, with wide eyes.
+* noise wind
+haru 110 shock wear=scarf lean=10
+mike 210 shock
+ハル> 風[かぜ] が 、 とても 強[つよ]い です ！ | {風 The wind} {です is} {とても very} {強い strong}!
+ミケ> 暖[あたた]かい マフラー です ね 。 | A {暖かい warm} {マフラー scarf}, {ね right}?
+haru happy
+ハル> おばあちゃん の です 。 | {おばあちゃん Grandma's}.
+* sound door-slide
+* wait .6
+[n5hilltrain wide cut=wipe] On the train, which isn't moving. The conductor bows to Haru and Mike.
+* noise wind
+haru 64 happy wear=scarf
+mike 148 plain
+boss 262 sad wear=uniform hat=rail pose=bow
+* mark wind
+車掌> すみません 。 風[かぜ] が 強[つよ]い です から 、 電車[でんしゃ] は 、 橋[はし] を 渡[わた]りません=渡る 。 | {すみません Sorry}. {風 The wind} {です is} {強い strong}, {から so} the {電車 train} {渡りません won't cross} {橋 the bridge}.
+haru shock
+ハル> えっ 。 何時[なんじ] まで です か 。 | {えっ What}? {まで Until} {何時 what time}?
+boss sweat pose=none
+車掌> … 風[かぜ] に 、 聞[き]いて=聞く ください 。 | ...{ください Please} {聞いて ask} {風 the wind}.
+* wait .8
+* titles
+% 待[ま]ちましょう=待つ | Let's Wait
+[n5hilltrain mid] Haru and Mike wait, for hours.
+* noise wind
+* clock 10:00
+haru 110 plain wear=scarf
+mike 240 plain
+* wait 1.2
+* clock 11:00
+haru puzzled
+* wait 1.2
+* clock 12:00
+haru tired
+mike sleepy
+* wait 1.2
+* clock none
+ハル> … マイマイ さん は 、 どこ です か 。 | ...{どこ Where} {です is} {マイマイ Maimai}?
+mike plain
+ミケ> 今日[きょう] は 、 いません=いる ね 。 | (They) {いません aren't here} {今日 today}, {ね right}?
+haru sad
+ハル> また 、 遅[おそ]い です ね … 。 | (They) {です are} {遅い late} {また again}...
+[n5hilltrain mid] Mike looks up at Haru. Outside the window, nothing moves.
+mike 100 puzzled
+haru 240 plain wear=scarf
+?> ミケ | 電車[でんしゃ] と マイマイ さん と 、 どちら が 速[はや]い です か 。 | {どちら Which} {です is} {速い faster}, the {電車 train} or {マイマイ Maimai}? | ハル
+- right | 電車[でんしゃ] の 方[ほう] が 速[はや]い です 。 | The train is faster.
+- near | 電車[でんしゃ] の 方[ほう] を 速[はや]い です 。 | The train fasters. | 方[ほう] 「 を 」 … ？ 方[ほう] 「 が 」 、 です か 。 | "Fasters"...? "Is faster"?
+- wrong | どちら も 遅[おそ]い です 。 | Both are slow. | … 車掌[しゃしょう] さん が 、 聞[き]いて=聞く います=いる よ 。 | ...The {車掌 conductor} is {聞いて+います listening}, {よ you know}.
+[n5bridge wide cut=fade weather=wind] A long iron bridge over a deep valley. The little yellow train waits at one end. It hasn't moved.
+* noise wind
++ n5localfar 8 104 90
+* wait 1.6
+ミケ> いつも は 、 電車[でんしゃ] です ね 。 | {いつも Usually}, the {電車 train}, {ね right}? | off
+* wait 1
+% 急行[きゅうこう] | The Express
+[n5hilltrain wide cut=fade] The conductor comes back, smiling, and waves. Haru jumps up.
+* noise train
+* clock 14:00
+boss 276 happy down,wave wear=uniform hat=rail
+mike 160 sleepy
+haru 70 shock wear=scarf
+車掌> お客[きゃく] さん ！ 風[かぜ] が 、 弱[よわ]く=弱い なりました=なる ！ | {お客 Passengers}! {風 The wind} {なりました got} {弱く weaker}!
+haru laugh
+mike shock
+ハル> やった ！ | {やった Hooray}!
+* clock none
+[n5bridge wide] The little yellow train crosses the long bridge, very slowly.
+* noise train
++ n5localfar 8 104 90 id=local
+* move local 190 104 in=4
+ハル> 下[した] … 。 下[した] は 、 見[み]ません=見る … 。 | {下 Down}... (I) {見ません won't look} {下#2 down}... | off
+ミケ> 川[かわ] が 、 とても 小[ちい]さい です よ 。 | The {川 river} {です is} {とても very} {小さい small}, {よ you know}. | off
+ハル> 言[い]わない=言う で ください ！ | {ください Please} don't say (it)! | off
+[n5hashi wide cut=wipe] The station on the far side of the bridge. Under its sign, all alone, stands Maimai the snail. Haru and Mike stop.
+* noise birds
++ n5hashisign 180 104 90 back
+maimai 262 proud
+haru 56 shock wear=scarf from=left by=walk in=1.2
+mike 130 shock from=left by=walk in=1.5
+* wait 1
+* mark early
+マイマイ> 遅[おそ]い です ね ！ | (You) {です are} {遅い late}!
+* wait .8
+ハル> マイマイ さん ！ ？ | {マイマイ Maimai}?!
+[n5hashi mid] Maimai is so happy that their eyes shine.
+maimai 190 love
+* camera in to=maimai zoom=1.3 in=1
+マイマイ> 昨日[きのう] の 朝[あさ] 、 家[いえ] を 出[で]ました=出る 。 ずっと 、 歩[ある]きました=歩く 。 | (I) {出ました left} {家 home} {昨日 yesterday} {朝 morning}. (I) {歩きました walked} {ずっと the whole time}.
+* wait .6
+* mark walked
+マイマイ> 風[かぜ] は 、 大丈夫[だいじょうぶ] です 。 わたし は 、 背[せ] が 、 とても 低[ひく]い です から 。 | {風 The wind} {です is} {大丈夫 all right}. {から Because} {わたし I} {です#2 am} {とても very} {低い short}.
+* camera home in=0
+[n5hashi mid] Maimai looks up at Haru, who is in the long scarf.
+haru 92 happy wear=scarf
+maimai 238 puzzled
+?> マイマイ | ハル さん 。 わたし は 、 今日[きょう] 、 早[はや]い です か 。 | {ハル Haru}. {です Am} {わたし I} {早い early} {今日 today}? | ハル
+- right | はい 、 一番[いちばん] 早[はや]い です ！ | Yes, (you) are the earliest!
+- near | はい 、 一番[いちばん] 早[はや]く=早い です ！ | Yes, (you) are the earliestly! | 早[はや]く=早い … ？ 「 早[はや]い 」 、 です か 。 | "{早く Earliestly}"...? "{早い Earliest}"?
+- wrong | いいえ 、 遅[おそ]い です 。 | No, (you) are late. | … 今日[きょう] も … ？ | ...{今日 Today}, {も too}...?
+[n5hashi wide] A long white express rushes past behind Haru, Mike and Maimai. It doesn't stop.
++ n5hashisign 180 104 90 back
++ n5express -240 132 100 id=fast back
+haru 56 plain wear=scarf
+mike 126 plain
+maimai 262 plain
+* sound train-pass
+* move fast 620 132 in=1.4
+haru shock
+mike shock
+maimai love
+* wait 1.6
+マイマイ> … 急行[きゅうこう] … 。 | ...{急行 An express}...
+* wait 1
+[n5hashi mid] Maimai looks the way the express went. Mike sits next to them.
+maimai 220 plain
+mike 92 plain
+マイマイ> 急行[きゅうこう] は 、 速[はや]い です ね 。 … でも 、 ここ に は 、 止[と]まりません=止まる 。 | {急行 Expresses} {です are} {速い fast}, {ね right}? ...{でも But} (they) {止まりません don't stop} {ここ here}.
+* wait 1
+maimai happy
+* mark waited
+マイマイ> いつも 、 みんな が 、 わたし を 待[ま]ちます=待つ 。 今日[きょう] は 、 わたし が 、 待[ま]ちました=待つ 。 | {みんな Everybody} {いつも always} {待ちます waits for} {わたし me}. {今日 Today}, {わたし#2 I} {待ちました waited}.
+mike happy
+* wait 1.4
+&= before
+[room mid time=evening] Grandma holds a shell to her ear and smiles.
+* noise waves
+gran 170 happy ear,down hold=n5shell,l
+* wait 1.6
+[tabletop close time=dawn] The back of the book. A question in pink, and an answer in crooked black letters.
++ n5last9b 170 100 155
+box> 終点[しゅうてん] です 。 | {終点 The last stop}. | write
+* wait .8
+&= good | 一番[いちばん] 早[はや]い | The Earliest | To compare two things: 電車のほうが速いです. 速い is "fast" and 早い is "early", and you say both as はやい. Today, the earliest was a snail.
+^ 二[ふた]つ の 時[とき] は 、 「 電車[でんしゃ] の 方[ほう] が 速[はや]い 」 。 三[みっ]つ から は 、 「 一番[いちばん] 早[はや]い 」 です 。
+[n5hashi wide cut=fade] Maimai wears Haru's long scarf round their neck, and looks very proud. Haru cheers.
+* noise birds
++ n5hashisign 180 104 90 back
+haru 60 laugh up,up wear=scarf
+mike 130 happy
+maimai 262 proud
++ n5collar 60 190 110
++ n5snailscarf 229 174 112
+* sound applause
+ハル> 一番[いちばん] です から 、 今日[きょう] は 、 マフラー を どうぞ ！ | (You) {です are} {一番 first}, {から so} {どうぞ please take} the {マフラー scarf} for {今日 today}!
+* wait .8
+&= oops | どちら も 遅[おそ]い | Both Slow | 遅い is "slow" and "late". It's true sometimes, but the one who hears it may need a minute.
+^ 「 遅[おそ]い 」 は 、 「 速[はや]い 」 の 反対[はんたい] です 。 「 早[はや]い 」 の 反対[はんたい] も 、 「 遅[おそ]い 」 です 。
+[n5hilltrain wide missed=1 cut=fade] The conductor stands with a sad face. Haru bows deeply.
+* noise train
+boss 252 sad wear=uniform hat=rail
+haru 90 sweat wear=scarf pose=bow
+mike 176 tired
+車掌> … 遅[おそ]い です か … 。 | ...{です Are} (we) {遅い slow}...
+ハル> すみません ！ 今日[きょう] だけ です ！ | {すみません Sorry}! {だけ Only} {今日 today}!
+[n5hashi wide missed=2 cut=fade] Maimai looks sadly at the ground. Haru and Mike wait beside them.
+* noise birds
++ n5hashisign 180 104 90 back
+maimai 250 sad
+haru 56 sad wear=scarf
+mike 132 plain
+ハル> マイマイ さん 。 … 一番[いちばん] 早[はや]い です よ 。 | {マイマイ Maimai}. ...(You) {です are} {一番 the earliest}.
+* wait 1
+maimai happy
+マイマイ> … もう 一度[いちど] 、 言[い]って=言う ください 。 | ...{ください Please} {言って say} (that) {もう+一度 one more time}.
+&= always
+% あと 二[ふた]つ です | Two More
+[tabletop close cut=wipe] The page for the bridge, with a new stamp. In neat letters: look down! In crooked ones: I won't!! And neat: open your eyes!
+* noise birds
++ n5page10 170 100 155
+* sound stamp-thud
+* wait 1.2
+ハル> 「 下[した] 、 見[み]て=見る ！ 」 「 見[み]ない=見る ！ ！ 」 「 目[め] 、 開[あ]けて=開ける ！ 」 … 。 | "{見て Look} {下 down}!" "(I) {見ない won't look}!!" "{開けて Open} (your) {目 eyes}!"... | off
+* wait .5
+ハル> けんぞう さん 。 … わたし も です 。 | {けんぞう Kenzō}... {わたし Me} {も too}. | off
+[nightroom wide time=night cut=fade] Night. Haru is asleep on the futon, and the old book lies beside it. Two green eyes look in at the window.
+* noise crickets
++ n5eyesother 262 76 60 back
++ n5futon 150 188 112 back
++ n5quilt 112 172 100
++ openbook 284 186 70
+haru 130 sleepy pose=bed
+* wait 1.6
+[tabletop close time=dawn cut=fade] Morning. Nobody asked anything. But at the back of the book there are new words, in crooked black letters.
+* noise birds
++ n5last10 170 100 155
+* wait .8
+* mark two
+box> あと 二[ふた]つ です 。 | {二つ Two} {あと more}. | write
+* wait 1.2
+[tabletop close time=dawn] Under them, in pink, there's an answer.
++ n5last10b 170 100 155
+ハル> 「 待[ま]って=待つ いて=いる ください 。 」 | "{ください Please} {待って wait}." | write
+* wait 1
+&= next | 雪[ゆき] と 、 おばあちゃん の 名前[なまえ] | Snow, and Grandma's Name
+[tabletop close time=dawn] The next morning, and the back of the book again. New words in crooked black letters.
+* noise birds
++ n5last11 170 100 155
+ハル> 「 ちよ さん は 、 元気[げんき] です か 。 」 | "{です Is} {ちよ Chiyo} {元気 well}?" | off
+* wait 1
+ハル> … ちよ さん ？ 誰[だれ] です か 。 | ...{ちよ Chiyo}? {誰 Who} {です is} (that)? | off
+? 電車[でんしゃ] は 、 どうして 止[と]まりました=止まる か 。 | 風[かぜ] が 強[つよ]かった=強い です から 。 | 雪[ゆき] が 降[ふ]りました=降る から 。 | 車掌[しゃしょう] さん が 寝[ね]ました=寝る から 。
+= wind | 風が強いですから、電車は橋を渡りません, said the conductor. | Why did the train stop?
+^ 風[かぜ] が 強[つよ]い 日[ひ] は 、 電車[でんしゃ] は 、 橋[はし] を 渡[わた]りません=渡る 。
+? マイマイ は 、 電車[でんしゃ] で 、 橋[はし] の 駅[えき] に 来[き]ました=来る か 。 | いいえ 、 昨日[きのう] から 歩[ある]きました=歩く 。 | はい 、 ハル と 電車[でんしゃ] に 乗[の]りました=乗る 。 | いいえ 、 急行[きゅうこう] に 乗[の]りました=乗る 。
+= walked | They left yesterday morning and walked all the way. The express didn't even stop. | Did Maimai come by train?
+^ マイマイ は 、 昨日[きのう] の 朝[あさ] 、 家[いえ] を 出[で]ました=出る 。 そして 、 ずっと 歩[ある]きました=歩く 。
+? 橋[はし] の 駅[えき] で 、 誰[だれ] が ハル を 待[ま]ちました=待つ か 。 | マイマイ です 。 | ミケ です 。 | けんぞう です 。
+= waited | いつも、みんなが待ちます。今日は、わたしが待ちました。 The change of が is the whole story. | Who waited for Haru at the bridge station?
+^ いつも は 、 みんな が マイマイ を 待[ま]ちます=待つ 。 今日[きょう] は 、 マイマイ が 待[ま]ちました=待つ 。
+~ To compare two things: 電車のほうが速いです. For the most of all: 一番早いです. 速い is "fast" and 早い is "early", but they sound the same. から gives the reason: 風が強いですから.
+^ 「 どちら が 速[はや]い です か 」 「 電車[でんしゃ] の 方[ほう] が 速[はや]い です 」 。 「 から 」 の 前[まえ] は 、 理由[りゆう] です 。

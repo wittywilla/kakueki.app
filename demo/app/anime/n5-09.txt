@@ -1,0 +1,238 @@
+# a-n5-9 | N5 | もう 一度[いちど] 、 海[うみ] | The Sea, One More Time
+@ kind anime
+@ series my-first-local-train 9
+@ subtitles on
+@ about Haru wants Grandma to hear the sea. Grandma knows this beach better than Haru thinks. By herself, she always came as far as here, and never any farther.
+@ stamp round single #1F6F8B #C2410C | 海 | UMI | waves 50 68 120; sun 50 40 60
+@ cast ハル haru B Haru
+@ cast ミケ mike n Mike
+@ cast おばあちゃん gran G Grandma
+@ cast りく kid P Riku
+@ cast 車掌 boss U Conductor
+@ word 行[い]かなかった | didn't go, a plain way to say 行きませんでした
+@ word スタンプ | a stamp, the kind you collect
+@ word 車掌[しゃしょう] | the conductor of a train
+@ word マイマイ | Maimai, a snail
+@ word りく | Riku, a name
+@ word けんぞう | Kenzō, a man's first name
+@ word 終点[しゅうてん] | the last stop
+@ word 砂[すな] | sand
+@ word 貝[かい] | a shell
+@ word もしもし | hello, on the phone
+@ word ニャー | meow
+@ word しょっぱい | salty
+@ word 昨日[きのう] | yesterday
+[room wide] Grandma and Haru sit at the low table. On it there's a red apple on a plate, with two slices cut out.
++ lowtable 170 198 84
++ n5cutapple 170 162 100
+gran 92 happy pose=seiza
+haru 248 plain pose=seiza
+ハル> この りんご は 、 けんぞう さん から です 。 | {この This} {りんご apple} {です is} {から from} {けんぞう Kenzō}.
+gran shock
+* wait 2
+gran plain
+おばあちゃん> … 甘[あま]い ？ | ...{甘い Sweet}?
+haru happy
+ハル> はい 。 とても 。 | {はい Yes}. {とても Very}.
+* wait 1
+gran happy
+おばあちゃん> … そう 。 | ...{そう Is that so}.
+* wait .8
+[beach wide] The beach, with nobody else about. Haru and Mike look out at the sea.
+* noise waves
+haru 116 happy from=left by=walk in=1.3
+mike 220 happy from=left by=walk in=1.7
+ハル> 海[うみ] です ！ | {海 The sea}!
+ミケ> 水[みず] です 。 | {水 Water}.
+haru laugh
+ハル> おばあちゃん に 、 電話[でんわ] を します=する 。 | (I) will {電話 call} {おばあちゃん Grandma}.
+haru happy down,hold hold=phone,r
+* sound phone-ring
+* wait 1.2
+おばあちゃん> もしもし 。 | {もしもし Hello}? | phone
+ハル> おばあちゃん ！ 聞[き]いて=聞く ください ！ | {おばあちゃん Grandma}! {ください Please} {聞いて listen}!
+* wait 2
+[room mid cut=fade] At home, Grandma holds the phone to her ear. Her eyes are closed.
+* noise waves
+gran 170 sleepy ear,down hold=phone,l
+* wait 2
+gran plain
+おばあちゃん> … 同[おな]じ 音[おと] ね 。 | ...{同じ The same} {音 sound}.
+* titles
+% ここ まで | As Far As Here
+[beach mid] Haru, holding the phone, tilts their head. Mike looks up.
+* noise waves
+haru 120 puzzled down,hold hold=phone,r
+mike 246 plain
+ハル> おばあちゃん も 、 ここ に 来[き]ました=来る か 。 | {おばあちゃん Grandma}, did (you) {来ました come} {ここ here}, {も too}?
+おばあちゃん> ええ 。 一人[ひとり] で 、 何度[なんど] も 来[き]た=来る よ 。 | {ええ Yes}. (I) {来た came} {一人 by myself}, {何度+も many times}. | phone
+haru happy
+ハル> じゃあ 、 次[つぎ] の 駅[えき] は ？ | {じゃあ Then} {次 the next} {駅 station}?
+* wait 1.4
+[room mid] Grandma holds the phone, and looks at something far away.
+gran 170 sad ear,down hold=phone,l
+* wait .8
+* mark here
+おばあちゃん> … 一人[ひとり] で は 、 行[い]かなかった=行く 。 いつも 、 ここ まで 。 | ...(I) {行かなかった didn't go} {一人 by myself}. {いつも Always} {まで as far as} {ここ here}.
+* wait 1.2
+[beach mid] Haru isn't smiling now.
+haru 120 sad down,hold hold=phone,r
+mike 246 plain
+ハル> … どうして です か 。 | ...{どうして Why}?
+* wait 1
+おばあちゃん> … お茶[ちゃ] を 、 飲[の]む ね 。 | ...(I) will {飲む have} {お茶 some tea}. | phone
+* sound phone-buzz
+* wait .6
+haru tired
+* wait .8
+% 砂[すな] の 電車[でんしゃ] | The Sand Train
+[beach wide cut=wipe] Riku, a child, kneels by a railroad made of sand. It has small stations, and a train. Haru and Mike come to look.
+* noise waves
++ n5sandline 204 194 76
+kid 304 happy pose=seiza
+haru 78 shock
+mike 156 puzzled g=170
+りく> あ 、 先生[せんせい] ！ | {あ Oh}, {先生 Teacher}!
+haru laugh
+ハル> 先生[せんせい] じゃない=だ です よ 、 りく さん ！ | (I) {じゃない am not} a {先生 teacher}, {りく Riku}!
+kid laugh
+りく> わたし の 電車[でんしゃ] です 。 乗[の]って=乗る ください ！ | {わたし My} {電車 train}. {ください Please} {乗って get on}!
+[beach wide] Riku stands by the sand railroad and holds up a hand like a conductor. Haru plays along.
++ n5sandline 204 194 76
+kid 300 proud wave,down
+haru 84 happy
+* sound pop
+?> りく | お客[きゃく] さん 、 どこ まで 行[い]きますか=行く 。 | {お客 Passenger}, {どこ where} are (you) {行きますか going} {まで to}? | ハル
+- right | 終点[しゅうてん] まで 、 行[い]きます=行く 。 | (I) am going to the last stop.
+- near | 終点[しゅうてん] から 、 行[い]きます=行く 。 | (I) am going from the last stop. | 終点[しゅうてん] 「 から 」 … ？ ここ は 、 海[うみ] です よ 。 | "{から From}" {終点 the last stop}...? {ここ This} {です is} {海 the sea}, {よ you know}.
+- wrong | 帰[かえ]ります=帰る 。 | (I) am going home. | えっ 。 もう 帰[かえ]ります=帰る か 。 | {えっ What}? Are (you) {帰ります going home} {もう already}?
+[n5sandtop close cut=cut] The sand railroad from above: eight small stations in a line, and a pink shell for the ninth. After it there's only sand.
+* noise waves
++ n5sandmap 170 104 118
+* wait 1
+りく> ここ が 、 海[うみ] です 。 ここ まで です 。 | {ここ This} {です is} {海 the sea}. {まで As far as} {ここ#2 here}. | off
+ハル> … 次[つぎ] の 駅[えき] は ？ | ...{次 The next} {駅 station}? | off
+りく> まだ 、 ありません=ある 。 … 作[つく]りましょう=作る か 。 | (It) {ありません isn't there} {まだ yet}. ...{作りましょう Shall we make} (it)? | off
+* wait 1
+[beach mid cut=fade] Mike looks at Haru. Behind them is the sea.
+mike 90 plain
+haru 232 plain
+?> ミケ | ハル は 、 次[つぎ] の 駅[えき] に 行[い]きたい=行く です か 。 | {ハル Haru}, do (you) {行きたい want to go} to {次 the next} {駅 station}? | ハル
+- right | はい 、 行[い]きたい=行く です 。 | Yes, (I) want to go.
+- near | はい 、 来[き]たい=来る です 。 | Yes, (I) want to come. | 「 来[き]たい=来る 」 … ？ わたし も 、 ハル も 、 ここ に います=いる よ 。 | "{来たい Want to come}"...? Both {わたし I} and {ハル Haru} {います are} {ここ here}, {よ you know}.
+- wrong | いいえ 、 もう 帰[かえ]りたい=帰る です 。 | No, (I) want to go home now. | … 本当[ほんとう] です か 。 本[ほん] は 、 待[ま]っています=待つ よ 。 | ...{本当 Really}? {本 The book} is {待っています waiting}, {よ you know}.
+[beach wide] Haru picks up a pink shell from the sand and looks at it. Riku and Mike look too.
+* noise waves
+haru 84 happy down,hold hold=n5shell,r
+mike 176 happy
+kid 268 happy
+りく> 貝[かい] です ！ 海[うみ] の 音[おと] が します=する よ 。 | A {貝 shell}! (It) {します makes} the {音 sound} of {海 the sea}.
+haru proud
+ハル> おばあちゃん に 、 あげたい=あげる です 。 | (I) {あげたい want to give} (it) to {おばあちゃん Grandma}.
+* wait .8
+[beach mid] Mike sits up very straight, eyes closed, and smiles proudly.
+haru 92 happy down,hold hold=n5shell,r
+mike 236 proud
+* mark cats
+ミケ> ハル 。 駅[えき] の 猫[ねこ] は 、 小[ちい]さい 物[もの] を 持[も]って=持つ 行[い]きます=行く 。 | {ハル Haru}. {駅 Station} {猫 cats} {持って carry} {小さい small} {物 things}.
+ハル> 小[ちい]さい 物[もの] … ？ | {小さい Small} {物 things}...?
+ミケ> 手紙[てがみ] 。 りんご 。 … それから 、 貝[かい] も 。 | {手紙 Letters}. {りんご Apples}. ...{それから And} {貝 shells}, {も too}.
+* wait .6
+haru shock
+* wait 1
+ハル> じゃあ 、 毎晩[まいばん] 、 本[ほん] を … ！ ？ | {じゃあ Then} {毎晩 every night}, {本 the book}...?!
+mike sweat
+ミケ> … ニャー 。 | ...{ニャー Meow}.
+&= before
+[tabletop wide] The old book, and next to it a red apple.
++ n5last8b 112 100 105
++ apple 268 118 130
+ハル> … りんご ！ ？ | ...An {りんご apple}?! | off
+* wait .8
+&= good | まで 、 と から | To and From | まで is "as far as" and から is "from": 終点まで行きます. And たい takes the place of ます: 行きます becomes 行きたいです.
+^ 「 まで 」 は 、 終[お]わり の 所[ところ] です 。 「 から 」 は 、 始[はじ]まり の 所[ところ] です 。 「 行[い]きます=行く 」 は 「 行[い]きたい=行く です 」 に なります 。
+[beach wide cut=fade] Haru and Riku kneel in the sand. The sand railroad has grown, and a shell marks its end.
+* noise waves
++ n5sandline 176 190 92
++ n5shell 276 184 60
+kid 312 happy pose=seiza
+haru 76 happy pose=seiza
+りく> 次[つぎ] の 駅[えき] は 、 橋[はし] です 。 | {次 The next} {駅 station} {です is a} {橋 bridge}.
+ハル> 終点[しゅうてん] まで 、 作[つく]りましょう=作る ！ | {作りましょう Let's build} (it) {まで to} {終点 the last stop}!
+* wait .8
+&= oops | もう 帰[かえ]ります=帰る | Going Home Already | 帰ります is "I'm going home". It's a good word to know. But the sea's only the ninth stop.
+^ 「 帰[かえ]ります=帰る 」 は 、 家[いえ] に 行[い]きます=行く 、 です 。 でも 、 まだ 九[ここの]つ目[め] の 駅[えき] です 。
+[beach wide missed=1 cut=fade] Riku blocks the way with both arms out. Haru has one foot forward.
+* noise waves
+kid 226 angry out,out
+haru 100 sweat
+りく> 電車[でんしゃ] は 、 まだ 、 止[と]まりません=止まる ！ | The {電車 train} {止まりません isn't stopping} {まだ yet}!
+ハル> は 、 はい ！ | Y-{はい yes}!
+[beach wide missed=2 cut=fade] Haru walks away from the sea. Mike sits down on the sand, and doesn't move.
+* noise waves
+haru 74 sad
+mike 232 smug pose=loaf
+ハル> ミケ さん ？ 帰[かえ]りますよ=帰る 。 | {ミケ Mike}? (We) are {帰りますよ going home}.
+ミケ> わたし は 、 次[つぎ] の 駅[えき] まで です 。 | {わたし I} {です am} (going) {まで as far as} {次 the next} {駅 station}.
+haru tired
+* wait .8
+&= always
+% 終点[しゅうてん] です | The Last Stop
+[tabletop close cut=wipe] The page for the sea, with a new stamp. In neat letters: the sea!! In crooked ones: salty!
+* noise waves
++ n5page9 170 100 155
+* sound stamp-thud
+* wait 1.2
+ハル> 「 海[うみ] ！ ！ 」 「 しょっぱい ！ 」 … 。 | "{海 The sea}!!" "{しょっぱい Salty}!"... | off
+ミケ> … 飲[の]みました=飲む ね 。 | ...(They) {飲みました drank} (it), {ね right}? | off
+[room wide time=evening cut=fade] That evening. Grandma kneels at the low table. In front of her lies a pink shell. A gray tail is just going out of the open window.
+* noise crickets
++ n5windowtail 263 66 100 back
++ lowtable 190 198 84
++ n5shell 190 160 70
+gran 92 shock pose=seiza
+* sound cat-meow
+* wait 1.6
+[room mid time=evening] Grandma holds the shell to her ear, and closes her eyes.
+* noise waves
+gran 170 sleepy ear,down hold=n5shell,l
+* wait 2.4
+gran happy
+* wait 1
+* mark coat
+おばあちゃん> … ハル 。 橋[はし] は 、 風[かぜ] が 強[つよ]い よ 。 | ...{ハル Haru}. At {橋 the bridge}, {風 the wind} {強い is strong}.
+[room mid time=evening] Haru, who has just come home, stands very still.
+haru 170 shock
+* wait 1
+haru happy
+ハル> … はい ！ | ...{はい Yes}!
+[tabletop close time=night cut=fade] Night. The back of the book, with a question in pink.
+* noise crickets
++ n5last9 170 100 155
+ハル> 「 けんぞう さん は 、 どこ です か 。 」 | "{けんぞう Kenzō}, {どこ where} {です are} (you)?" | write
+* wait 1.2
+[tabletop close time=dawn cut=fade] Morning. Under the pink question there's an answer in crooked black letters.
+* noise birds
++ n5last9b 170 100 155
+* wait .8
+* mark last
+box> 終点[しゅうてん] です 。 | {終点 The last stop}. | write
+* wait 1.4
+&= next | 早[はや]い マイマイ | Early Maimai
+[platform wide] A platform in a strong wind. Haru throws both arms up, and Mike sits with wide eyes.
+* noise wind
+haru 110 shock up,up wear=scarf
+mike 232 shock
+車掌> 風[かぜ] が 強[つよ]い です から 、 電車[でんしゃ] は 止[と]まります=止まる 。 | {風 The wind} {です is} {強い strong}, {から so} the {電車 train} will {止まります stop}. | off
+ハル> … マイマイ さん は ？ | ...{マイマイ Maimai}?
+? おばあちゃん は 、 一人[ひとり] で 、 どこ まで 行[い]きました=行く か 。 | 海[うみ] まで です 。 | 橋[はし] まで です 。 | 終点[しゅうてん] まで です 。
+= here | いつも、ここまで: she came to the sea by herself many times, but never went any farther. | How far did Grandma go by herself?
+^ おばあちゃん は 、 「 いつも 、 ここ まで 」 と 言[い]いました=言う 。 ここ は 、 海[うみ] です 。
+? 駅[えき] の 猫[ねこ] の 仕事[しごと] は 、 何[なん] です か 。 | 小[ちい]さい 物[もの] を 持[も]って=持つ 行[い]きます=行く 。 | スタンプ を 作[つく]ります=作る 。 | 電車[でんしゃ] を 止[と]めます=止める 。
+= cats | Letters, apples, shells. So that's how the book goes up and down the line. | What do station cats do?
+^ 駅[えき] の 猫[ねこ] は 、 手紙[てがみ] や りんご や 貝[かい] を 持[も]って=持つ 行[い]きます=行く 。
+? けんぞう は 、 今[いま] 、 どこ に いますか=いる 。 | 終点[しゅうてん] です 。 | 海[うみ] です 。 | りんご の 山[やま] です 。
+= last | Haru asked, and the book answered: 終点です. | Where is Kenzō now?
+^ ハル が 聞[き]きました=聞く 。 本[ほん] に 、 「 終点[しゅうてん] です 」 と ありました=ある 。
+~ まで is "as far as": ここまで, 終点まで. から is "from": けんぞうさんから. And たいです says what you want to do: 行きたいです.
+^ 「 ここ まで 」 、 「 終点[しゅうてん] まで 」 。 「 けんぞう さん から 」 。 「 行[い]きたい=行く です 」 、 「 あげたい=あげる です 」 。

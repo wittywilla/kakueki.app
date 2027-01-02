@@ -1,7 +1,7 @@
 // Exercise types for lessons and reviews, and a useful sentence for every wrong answer.
 // Each maker returns a question for the player in learn.js, or null when it can't be made for that item.
 import { placeForms } from './geo-ask.js';
-import { S, h, add, shuffle, pick, card, known, silent, setting, speak, say, speaker, jp, wordFace, face, PARTICLES } from './core.js';
+import { S, h, add, shuffle, pick, card, known, silent, setting, speak, say, speaker, jp, wordFace, face, PARTICLES, engine, stampOf } from './core.js';
 import { parseTokens, plain, hasKanji, hasJapanese } from './text.js';
 import { toRomaji, toHira, toKata, normKana } from './kana.js';
 import { M, choices, buildQ, typedWord, typedKind, kanjiWords, RAMP } from './learn.js';
@@ -167,7 +167,7 @@ export const family = k => FAMILY[k] || k;
 export const tight = () => globalThis.innerHeight < 380 || (globalThis.innerHeight < 620 && globalThis.innerWidth < 500);
 const allowed = () => setting('typing') !== 'never', rolls = i => { const t = setting('typing'); return t === 'always' || (t !== 'never' && Math.random() < (RAMP[i.level] || RAMP.N5).share); };
 export function forms(item, stage, ctx = {}, type) {
-  const s = strength(item, ctx), step = stepOf(item), long = tight() && (item.phrase || '').length > 6, out = [], f = (w, kind, fn) => w > 0 && out.push([w, kind, fn]), loud = !silent(), m = k => () => M[k](item), d = k => () => D[k](item, ctx), c = card(item.id, 'produce')?.s, kanji = hasKanji(item.word || ''), one1 = k => () => { const e = choose(item, ctx); return e && M[k](one(item, e)); };
+  const s = strength(item, ctx), step = stepOf(item), long = tight() && (item.phrase || '').length > 6, out = [], f = (w, kind, fn) => w > 0 && out.push([w, kind, fn]), loud = !silent() && (!item.own || engine().voices.some(v => !v.recorded) || !!stampOf(item.word || item.title)), m = k => () => M[k](item), d = k => () => D[k](item, ctx), c = card(item.id, 'produce')?.s, kanji = hasKanji(item.word || ''), one1 = k => () => { const e = choose(item, ctx); return e && M[k](one(item, e)); };
   const rest = family(ctx.recent?.at(-1)) === 'type' && setting('typing') !== 'always', typed = allowed() && (type ?? (!rest && (rolls(item) || (stage === 'recall' && s >= 2)))); // never two typed answers in a row, unless someone asked for them
   if (item.kind === 'vocab') {
     if (stage === 'check') { f([3, 3, 1, .3][s], 'meaning', m('meaning')); f([4, 4, 3, 1][s], 'context', d('context')); f([3, 3, 1, .5][s], 'findWord', d('findWord')); f(loud ? 3 : 0, 'hear', m('hear')); f(kanji ? s + 1 : 0, 'wordRead', d('wordRead')); f([1, 1, 3, 4][s], 'choose', m('choose')); f([0, 0, 3, 5][s], 'wordGap', d('wordGap')); f(kanji && allowed() && s > 1 ? 3 : 0, 'read', m('read')); }
