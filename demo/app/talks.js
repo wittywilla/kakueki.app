@@ -1,5 +1,5 @@
 // Conversations at stops: listen first, then read along, then take your part, then hear how it changes with other people. The radio uses the same listening, question and script screens.
-import { h, add, fill, go, S, $app, api, card, known, record, shuffle, jp, speak, hush, silent, toast, dayId, sayBtn, helpAt, setting, engine, PARTICLES, pace } from './core.js';
+import { h, add, fill, go, S, $app, api, send, card, known, record, shuffle, jp, speak, hush, silent, toast, unsaved, dayId, sayBtn, helpAt, setting, engine, PARTICLES, pace } from './core.js';
 import { arena } from './games.js';
 import { parseTokens, plain, hasJapanese } from './text.js';
 import { mike } from './mascot.js';
@@ -11,6 +11,7 @@ import { closeTo } from './near.js';
 import { toKana, toHira } from './kana.js';
 import { canTalk, sayThis } from './speak.js';
 import { tapWord } from './read.js';
+import { react, everyone, feeling } from './react.js';
 export const LEVELS = ['N5', 'N4', 'N3', 'N2', 'N1'];
 export const spoken = () => S.content.spoken || { talks: [], radio: [], people: {}, words: {} }; // a course kept from an older version has none
 export const canDo = (t, lead = 'You can') => `${lead} ${t.goal}.`;
@@ -25,14 +26,14 @@ export const J = (src, tap = true) => jp(src, { tap: tap ? tapWord : undefined, 
 const either = (s, tap) => (hasJapanese(s) && !/[a-z]{2}/i.test(s) ? J(s, tap) : s);
 const label = (t, who) => h('p.who', h('span', { lang: 'ja' }, who === 'ミケ' && t.goal ? 'あなた' : who), ' ', h('small', who === 'ミケ' && t.goal ? 'You' : nameOf(t, who)));
 export const wordsOf = t => { const m = new Map(); for (const l of t.lines) for (const k of parseTokens(l.jp)) { const v = !k.punct && !PARTICLES.has(k.surface) && S.byWord.get(k.lemma); if (v) m.set(v.id, v); } return [...m.values()]; };
-export async function finished(id) { try { const r = await api('scenes', { id, ending: 'done', day: dayId() }); S.data.scenes = r.scenes; S.data.wallet = r.wallet; } catch { toast('You finished, but we couldn\'t reach the server to save it.'); } }
+export async function finished(id) { try { const r = await send('scenes', { id, ending: 'done', day: dayId() }); S.data.scenes = r.scenes; S.data.wallet = r.wallet; } catch (e) { unsaved(e); } }
 
 // ---- shared screens ----
 // The picture on top. It shows whoever is speaking.
 export function room(t) {
   const art = html('art', ''), cat = h('div.cat', mike('happy', 84)), el = h('div.set.talkset', { 'aria-hidden': 'true' }, art, cat), first = t.lines.find(l => l.who !== 'ミケ')?.who; let shown;
   const show = who => { const face = spoken().people[who]?.face, npc = face === 'speaker' || face === 'mike' ? null : face; if (shown === who) return; shown = who; art.innerHTML = frame(t.scene, { weather: 'sun', place: {}, npc: npc || undefined }); el.classList.toggle('alone', !npc); };
-  show(first); return { el, who: who => { if (who !== 'ミケ') show(who); el.dataset.talk = who === 'ミケ' ? 'mike' : who ? 'npc' : ''; } };
+  show(first); return { el, who: (who, l) => { if (who !== 'ミケ') show(who); el.dataset.talk = who === 'ミケ' ? 'mike' : who ? 'npc' : ''; if (l) react(who === 'ミケ' ? cat : art, feeling(l.en, l.feel)); } };
 }
 // Plays every line in turn. Words stay hidden until they're asked for, or until a line turns out to have no recording.
 export function listen(g, t, { scene, title, cue, done, button, auto = true }) {
@@ -44,7 +45,7 @@ export function listen(g, t, { scene, title, cue, done, button, auto = true }) {
   async function start() {
     const me = ++run; hush(); playing = true; if (over) { over = false; at = 0; }
     while (at < t.lines.length) {
-      draw(); const l = t.lines[at], ok = await speak(plain(l.jp), { role: roleOf(l.who), el: text.querySelector('.sentence'), mode }); if (me !== run || !g.live) return;
+      draw(); scene.who(t.lines[at].who, t.lines[at]); const l = t.lines[at], ok = await speak(plain(l.jp), { role: roleOf(l.who), el: text.querySelector('.sentence'), mode }); if (me !== run || !g.live) return;
       if (!ok) { words = true; draw(); await wait(1200 + plain(l.jp).length * 150); if (me !== run) return; } at++; await wait(pace()[0] < .7 ? 650 : 400); if (me !== run) return;
     }
     playing = false; over = true; at = 0; draw(); tell.textContent = 'That\'s the end.'; next.classList.add('main');
@@ -52,8 +53,8 @@ export function listen(g, t, { scene, title, cue, done, button, auto = true }) {
   const next = h('button.btn.wide', { onclick: () => { run++; hush(); done(); } }, button); g.foot.className = 'foot'; g.keys = null;
   fill(g.stage, h('div.q.listenq', h('h1.qtitle', title), scene.el, track, who, text, cue && h('p.cue.lcue', cue), h('div.row.lrowbtns', play, back, see), tell)); fill(g.foot, next); draw(); play.focus({ preventScroll: true }); if (auto) start();
 }
-// A foot with a verdict in it, like the lessons have.
-export function verdict(g, cls, title, text, buttons) { g.foot.className = 'foot ' + cls; fill(g.foot, h('div.peek', mike(cls === 'ok' ? 'cheer' : 'think', 64)), h('div.verdict' + (cls === 'near' ? '.nearly' : ''), { role: 'status' }, h('i.lamp', { 'aria-hidden': 'true' }), h('strong', title), h('p', text)), h('div.row', buttons)); g.foot.querySelector('.btn.main')?.focus({ preventScroll: true }); }
+// A foot with a verdict in it, like the lessons have. Whoever is in the picture is pleased too, or nods you on.
+export function verdict(g, cls, title, text, buttons) { g.foot.className = 'foot ' + cls; fill(g.foot, h('div.peek', mike(cls === 'ok' ? 'cheer' : 'think', 64)), h('div.verdict' + (cls === 'near' ? '.nearly' : ''), { role: 'status' }, h('i.lamp', { 'aria-hidden': 'true' }), h('strong', title), h('p', text)), h('div.row', buttons)); everyone([g.foot, g.stage], cls === 'ok' ? 'right' : 'almost'); g.foot.querySelector('.btn.main')?.focus({ preventScroll: true }); }
 const ja = s => h('span', { lang: 'ja' }, s);
 // Choices with one right answer. A first miss is only crossed out, so there's always a second go.
 export function choose(g, body, options, { draw, right, again, miss = 'That\'s not what was said.' }) {
@@ -61,7 +62,7 @@ export function choose(g, body, options, { draw, right, again, miss = 'That\'s n
   const mark = (b, s) => b.append(h('span.mark', { 'aria-hidden': 'true' }, s));
   const pick = (o, i) => {
     hush(); if (o.ok) { bs.forEach(b => (b.disabled = true)); bs[i].classList.add('ok'); mark(bs[i], '✓'); g.keys = null; sfx(first ? 'good' : 'tap'); return right(first); }
-    first = false; bs[i].disabled = true; bs[i].classList.add('near'); mark(bs[i], '△'); sfx('tap'); verdict(g, 'near', [ja('おしい！'), ' Have another go'], o.why || miss, again ? [again()] : []); bs.find(b => !b.disabled)?.focus({ preventScroll: true });
+    first = false; bs[i].disabled = true; bs[i].classList.add('near'); mark(bs[i], '△'); sfx('tap'); verdict(g, 'near', [ja('おしい！'), ' Try again'], o.why || miss, again ? [again()] : []); bs.find(b => !b.disabled)?.focus({ preventScroll: true });
   };
   add(body, h('div.opts', bs)); g.keys = n => bs[n - 1]?.click(); g.foot.className = 'foot'; fill(g.foot, again && again()); fill(g.stage, body);
 }
@@ -129,7 +130,7 @@ export function playTalk(id) {
       const l = t.lines[i]; if (!l) return others(); g.foot.className = 'foot'; g.keys = null;
       if (l.who === 'ミケ') return turn(l, i && !told.has(i - 1) ? null : t.lines[i - 1]);
       if (t.lines[i + 1]?.who === 'ミケ') { told.add(i); i++; return turn(t.lines[i], l); }
-      scene.who(l.who); fill(g.stage, h('div.q.turnq', h('h1.qtitle', 'Your turn is coming'), scene.el, bubble(l), h('p.muted', l.en))); fill(g.foot, h('button.btn.main.wide', { onclick: () => { i++; step(); } }, 'Next')); g.foot.firstChild.focus({ preventScroll: true }); say(l);
+      scene.who(l.who, l); fill(g.stage, h('div.q.turnq', h('h1.qtitle', 'Your turn is coming'), scene.el, bubble(l), h('p.muted', l.en))); fill(g.foot, h('button.btn.main.wide', { onclick: () => { i++; step(); } }, 'Next')); g.foot.firstChild.focus({ preventScroll: true }); say(l);
     };
     const on = () => { i++; step(); };
     const aloud = l => canTalk() && h('button.btn', { onclick: () => { hush(); g.foot.className = 'foot'; sayThis({ text: plain(l.jp), src: l.jp, kana: parseTokens(l.jp).map(k => k.kana).join(''), en: l.en }, { stage: g.stage, foot: g.foot, alive: () => g.live, next: on, rest: on }); } }, 'Say it aloud');
@@ -139,7 +140,7 @@ export function playTalk(id) {
       if (cls === 'ok') sfx('good'); speak(plain(l.jp), line ? { el: line, mode: modeFor(t) } : undefined); verdict(g, cls, title, text, [aloud(l), h('button.btn.main', { onclick: on }, 'Continue')]);
     };
     function turn(l, before) {
-      const kind = taskFor(t, l, times, setting('typing')); asked++; scene.who(before ? before.who : 'ミケ');
+      const kind = taskFor(t, l, times, setting('typing')); asked++; scene.who(before ? before.who : 'ミケ', before);
       const body = h('div.q.turnq', h('h1.qtitle', ['Your turn. What do you say?', 'Your turn. Put it together.', 'Your turn. Type it.', 'Your turn. Say it your own way.'][kind]), scene.el, before && bubble(before), h('p.cue', l.en)); if (before) g.after(() => say(before), 60);
       const first = title => { smooth++; return title; };
       if (kind === 0) { choose(g, body, [{ ...l, ok: true }, ...l.wrong], { draw: o => J(o.jp, false), right: one => good(l, one ? first(ja('ばっちり！')) : 'That\'s it', one ? 'Just what someone would say.' : 'That one fits.') }); g.stage.querySelector('.opt')?.focus({ preventScroll: true }); return; }
@@ -166,7 +167,7 @@ export function playTalk(id) {
         if (exact) { end('ok'); return good(l, miss ? 'That\'s it' : first(ja('ばっちり！')), sameText(l.jp, raw) ? 'Word for word.' : 'That works. This is another way.', 'ok', !sameText(l.jp, raw)); }
         if (keys.length) { end('ok'); return good(l, first(ja('いいね！')), either(keys[0].tip), 'ok', true); }
         const kana = s => parseTokens(s).filter(k => !k.punct).map(k => k.kana).join(''), near = kind === 2 && closeTo(raw, all.flatMap(s => [plain(s), kana(s)]));
-        if (!miss++) { input.classList.add('near'); verdict(g, 'near', near ? [ja('おしい！'), ' Nearly'] : 'Not quite what I was after', near ? 'Check it once more.' : l.key ? ['Try to use ', J(l.key[0].jp), '.'] : 'Have another go, or see one way to say it.', [h('button.btn.quiet', { onclick: () => { end('near'); show(); } }, 'Show me'), h('button.btn.main', { onclick: check }, 'Check')]); return input.focus(); }
+        if (!miss++) { input.classList.add('near'); verdict(g, 'near', near ? [ja('おしい！'), ' Nearly'] : 'Not quite what I was after', near ? 'Check it once more.' : l.key ? ['Try to use ', J(l.key[0].jp), '.'] : 'Try again, or see one way to say it.', [h('button.btn.quiet', { onclick: () => { end('near'); show(); } }, 'Show me'), h('button.btn.main', { onclick: check }, 'Check')]); return input.focus(); }
         end('near'); good(l, 'Compare yours', 'There\'s more than one way to say this. Here\'s one.', 'near', true);
       };
       input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); e.stopPropagation(); check(); } });

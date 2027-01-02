@@ -1,15 +1,17 @@
 // Question screens never scroll as a whole. They tighten up to suit the screen, and if the words still don't fit, only the long part scrolls, in a box that shows there's more. Manga is the one thing that scrolls freely.
 import { h } from './core.js';
-const LEVELS = 4, LEAST = 84, LONG = '.passage,.q>.sentence,.script[open],.stem,.talkbox,.example,.examples,.detail,.words,.note,.react,.lostgrid,.q>div:not([class]),.opts';
+const LEVELS = 4, LEAST = 84, LONG = '.passage,.q>.sentence,.script[open],.stem,.talkbox,.example,.examples,.detail,.words,.note,.react,.lostgrid,.q>div:not([class]),.opts,:root:not([data-glist=on]) .jboard:not(.still)';
+// The hint is in Japanese when everything else is.
+const ja = () => { try { return localStorage.getItem('kk-only-ja') === '1'; } catch { return false; } };
 const over = s => s.scrollHeight - s.clientHeight;
 const cue = el => { const m = el.querySelector(':scope>.more'); if (m) m.hidden = el.scrollHeight - el.clientHeight - el.scrollTop < 12; };
 function scroller(el) {
   if (!el.classList.contains('scroller')) {
-    el.classList.add('scroller'); el.tabIndex = 0; if (!el.matches('main,details')) { el.setAttribute('role', 'region'); el.setAttribute('aria-label', 'Scroll to read more'); }
+    el.classList.add('scroller'); el.tabIndex = 0; if (!el.matches('main,details')) { el.setAttribute('role', 'region'); el.setAttribute('aria-label', ja() ? 'スクロールして読む' : 'Scroll to read more'); }
     el.addEventListener('scroll', () => cue(el), { passive: true });
   }
   // The region takes focus and the arrow keys, so the hint itself is only for the eyes and for a tap.
-  const more = el.querySelector(':scope>.more') || h('div.more', { 'aria-hidden': 'true' }, h('span', { onclick: () => el.scrollBy({ top: el.clientHeight * .75, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }) }, 'More ↓'));
+  const more = el.querySelector(':scope>.more') || h('div.more', { 'aria-hidden': 'true' }, h('span', { onclick: () => el.scrollBy({ top: el.clientHeight * .75, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }) }, ja() ? 'もっと ↓' : 'More ↓'));
   if (el.lastElementChild !== more) el.append(more); cue(el);
 }
 function plain(el) { el.classList.remove('scroller'); if (!el.className) el.removeAttribute('class'); el.style.maxHeight = ''; el.removeAttribute('tabindex'); if (!el.matches('main,details')) { el.removeAttribute('role'); el.removeAttribute('aria-label'); } el.querySelector(':scope>.more')?.remove(); }
@@ -23,7 +25,9 @@ export function fit(stage, fresh = false) {
   shown.set(stage, now); let level = fresh ? 0 : +stage.dataset.fit || 0; const was = new Map([...stage.querySelectorAll('.scroller')].map(x => [x, x.scrollTop])), top = stage.scrollTop;
   was.forEach((_, x) => plain(x)); if (stage.classList.contains('scroller')) { plain(stage); stage.tabIndex = -1; }
   for (;; level++) { stage.dataset.fit = level; if (over(stage) <= 1 || level === LEVELS) break; }
-  if (over(stage) > 1) for (const el of [...stage.querySelectorAll(LONG)].filter(x => x.offsetHeight > LEAST && !x.parentElement.closest('.scroller')).sort((a, b) => a.matches('.opts') - b.matches('.opts') || b.offsetHeight - a.offsetHeight)) {
+  // With the vending machine under the words, only the page scrolls: a box inside it would hide part of the question.
+  const vm = stage.querySelector('.scene.vm'), whole = vm && (vm.querySelector('.vmticket') || getComputedStyle(vm).gridTemplateColumns.split(' ').length < 2);
+  if (over(stage) > 1 && !whole) for (const el of [...stage.querySelectorAll(LONG)].filter(x => x.offsetHeight > LEAST && !x.parentElement.closest('.scroller')).sort((a, b) => a.matches('.opts') - b.matches('.opts') || b.offsetHeight - a.offsetHeight)) {
     if (el.closest('.scroller') || el.querySelector('.scroller')) continue;
     el.style.maxHeight = Math.max(LEAST, Math.floor(el.offsetHeight - over(stage))) + 'px'; scroller(el); el.scrollTop = was.get(el) || 0; cue(el); if (over(stage) <= 1) break;
   }

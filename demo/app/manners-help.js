@@ -1,0 +1,20 @@
+// For anyone who has been filmed secretly, or saw it happen. Plain words, no game. Every number was checked on the pages in src on 1 January 2027.
+const T = (en, ja) => ({ en, ja });
+export const HELP = {
+  first: T('It isn\'t your fault, and you don\'t have to deal with it alone. Secretly filming someone\'s underwear or private parts is a crime everywhere in Japan.', 'あなた は 悪[わる]く ありません 。 一人[ひとり] で がまん しなくて も いい です 。 下着[したぎ] や 、 体[からだ] の 性的[せいてき] な 部分[ぶぶん] を こっそり 撮[と]る こと は 、 日本[にほん] の どこ でも 犯罪[はんざい] です 。'),
+  parts: [
+    { title: T('If it\'s happening to you', '今[いま] 、 困[こま]って いる 時[とき]'), list: [T('Get to a safe place. Ask people near you, or the staff, for help.', '安全[あんぜん] な 所[ところ] に 行[い]って 、 近[ちか]く の 人[ひと] や 係[かかり] の 人[ひと] に 「 助[たす]けて 」 と 言[い]って ください 。'), T('Call 110. You can also report it later, even if you couldn\'t say anything at the time.', '110番[ひゃくとおばん] に 電話[でんわ]して ください 。 その 時[とき] に 言[い]えなくて も 、 後[あと] で 警察[けいさつ] に 話[はな]す こと が できます=できる 。')] },
+    { title: T('If you saw it happen', '見[み]た=見る 時[とき]'), list: [T('Ask the person, 「大丈夫ですか？」 (Are you all right?)', 'その 人[ひと] に 「 大丈夫[だいじょうぶ] です か ？ 」 と 聞[き]いて ください 。'), T('Tell the staff or the police. You don\'t have to stop anyone yourself.', '係[かかり] の 人[ひと] か 警察[けいさつ] に 知[し]らせて ください 。 自分[じぶん] で 止[と]めなくて も いい です 。'), T('Don\'t pass on the pictures. Sharing them is a crime as well.', '写真[しゃしん] や 動画[どうが] を ほか の 人[ひと] に 送[おく]らないで ください 。 それ も 犯罪[はんざい] です 。')] },
+    { title: T('Who to call', '電話[でんわ] で 相談[そうだん]する'), calls: [
+      { no: '110', name: T('Police, in an emergency', '警察[けいさつ] （ 急[いそ]ぐ 時[とき] ）'), about: T('Day and night, free.', 'いつでも 、 お金[かね] は かかりません 。') },
+      { no: '#8103', name: T('Police line for sexual crimes', '性犯罪[せいはんざい] の 相談[そうだん] （ 警察[けいさつ] ）'), about: T('Day and night, free.', 'いつでも 、 お金[かね] は かかりません 。') },
+      { no: '#8891', name: T('Support center: medical care, someone to talk to, legal help', '性暴力[せいぼうりょく] の 相談[そうだん] （ 病院[びょういん] 、 心[こころ] 、 法律[ほうりつ] ）'), about: T('Free. At some centers, someone can go to the police with you. Some internet phones can\'t connect.', 'お金[かね] は かかりません 。 一緒[いっしょ] に 警察[けいさつ] へ 行[い]って くれる こと も あります 。 かけられない 電話[でんわ] も あります 。') },
+      { no: '#9110', name: T('Police advice, when it isn\'t urgent', '警察[けいさつ] の 相談[そうだん] （ 急[いそ]がない 時[とき] ）'), about: T('Weekdays 8:30 to 17:15 in most places. Calls cost money.', '月曜日[げつようび] から 金曜日[きんようび] 、 8時[じ]30分[ぷん] から 17時[じ]15分[ふん] まで 。 場所[ばしょ] に よって 違[ちが]います 。 電話代[でんわだい] が かかります 。') },
+      { no: '0570-003-110', name: T('Human rights line: pictures of you online', '人権[じんけん] の 相談[そうだん] （ ネット に 出[だ]された 写真[しゃしん] など ）'), about: T('Weekdays 8:30 to 17:15. They can advise you on getting a post taken down.', '月曜日[げつようび] から 金曜日[きんようび] 、 8時[じ]30分[ぷん] から 17時[じ]15分[ふん] まで 。 写真[しゃしん] を 消[け]して もらう 方法[ほうほう] も 聞[き]けます 。') },
+      { no: '0570-090-911', name: T('The same line in English and nine other languages', '人権[じんけん] の 相談[そうだん] （ 英語[えいご] など 、 十[じっ]か国語[こくご] ）'), about: T('Weekdays 9:00 to 17:00. Closed on public holidays and from December 29 to January 3.', '月曜日[げつようび] から 金曜日[きんようび] 、 9時[じ] から 17時[じ] まで 。 祝日[しゅくじつ] と 12月[がつ]29日[にち] から 1月[がつ]3日[か] まで は 休[やす]み です 。') }] },
+  ],
+  note: T('Checked on January 1, 2027. We couldn\'t confirm that 110, #8103 and #8891 have help in other languages everywhere. If you can, ask someone who speaks Japanese to stay with you.', '2027年[ねん] 1月[がつ]1日[ついたち] に 確認[かくにん]しました 。 110 、 #8103 、 #8891 で 、 どこ でも ほか の 言葉[ことば] が 使[つか]える か どう か は 、 確認[かくにん]できません でした 。 できれば 、 日本語[にほんご] が 分[わ]かる 人[ひと] に 一緒[いっしょ] に いて もらって ください 。'),
+  src: [['警察庁 痴漢・盗撮事犯対策', 'https://www.npa.go.jp/bureau/safetylife/bouhan/chikan/chikantaisaku.html'], ['警察庁 犯罪被害者白書', 'https://www.npa.go.jp/hanzaihigai/whitepaper/2026/zenbun/part3_siryo/siryo-10.html'], ['内閣府 ワンストップ支援センター', 'https://www.gender.go.jp/policy/no_violence/seibouryoku/consult.html'], ['法務省 みんなの人権110番', 'https://www.moj.go.jp/JINKEN/jinken20.html'], ['法務省 外国語人権相談ダイヤル', 'https://www.moj.go.jp/JINKEN/jinken21.html']],
+};
+// The # in a number such as #8103 has to be written %23, or the phone is given no number at all.
+export const telLink = no => 'tel:' + encodeURIComponent(no);

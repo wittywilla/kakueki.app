@@ -1,0 +1,339 @@
+# a-n5-1 | N5 | スタンプ の 本[ほん] | The Stamp Book
+@ kind anime
+@ series my-first-local-train 1
+@ subtitles on
+@ about Haru has turned back at the ticket gate three times. On the fourth morning, a cat steals their book and gets on the train.
+@ stamp round rails #B3352B #0B6291 | 公園前 | KOENMAE | mike 50 51 130 mood=love
+@ cast ハル haru B Haru
+@ cast ミケ mike n Mike
+@ cast おばあちゃん gran G Grandma
+@ cast ポンコツ3号 ponkotsu P Ponkotsu No. 3
+@ cast マイマイ maimai T Maimai
+@ word スタンプ | a stamp, the kind you collect
+@ word ピー | beep
+@ word 四回目[よんかいめ] | the fourth time
+@ word 十二[じゅうに] | twelve
+@ word 五十年前[ごじゅうねんまえ] | fifty years ago
+@ word じゃありません | is not, are not
+@ word 行[い]かなかった | didn't go, a plain way to say 行きませんでした
+@ word もうすぐ | soon, almost
+@ word 公園前[こうえんまえ] | Kōen-mae, the stop in front of the park
+@ word 一番目[いちばんめ] | the first
+@ word インク | ink
+@ word はあ | a sigh
+@ word ニャー | meow
+@ word しー | shh
+@ word 答[こた]えたくない | not wanting to answer
+[gate wide time=dawn] Monday morning. Haru walks up to the ticket gate with a small old book, stops, and looks at the gate for a long time.
+* noise platform
+mike 292 plain
+haru 106 plain hold=stampbook,r from=left by=walk in=2.6
+* wait 1
+* camera in to=haru zoom=2.1 in=0
+haru sweat
+* wait 1.2
+* camera home in=0
+haru offL by=walk in=1.8
+[gate wide cut=wipe] Tuesday. The same gate. This time Haru gets one step closer.
+mike 304 plain
+haru 122 plain hold=stampbook,r from=left by=walk in=2
+ponkotsu 206 happy
+* sound beep
+ポンコツ3号> ピー ！ | Beep!
+* react haru surprised
+haru shock
+haru offL by=run
+[gate wide cut=wipe] Wednesday. Haru looks round the edge of the picture, sees the gate, and leaves again.
+mike 292 puzzled
+haru 12 sweat hold=stampbook,r from=left by=slide in=.7
+* sound pop
+* wait .5
+haru offL by=slide in=.4
+[gate mid cut=wipe] Thursday. Haru stands in front of the gate. Mike the station cat is sitting right in the way, in a station cap.
+haru 92 plain hold=stampbook,r
+mike 240 plain
+* wait .8
+ミケ> 四回目[よんかいめ] です ね 。 | The {四回目 fourth time}, {ね right}?
+* react haru surprised
+haru shock
+ハル> えっ 。 | What?
+ミケ> 月曜日[げつようび] 、 火曜日[かようび] 、 水曜日[すいようび] 。 いつも ここ で 帰[かえ]ります=帰る 。 | {月曜日 Monday}, {火曜日 Tuesday}, {水曜日 Wednesday}. (You) {いつも always} {帰ります turn back} {ここ here}.
+haru sweat
+ハル> … 見[み]て=見る いました=いる か 。 | ...{いました Were} (you) {見て watching}?
+mike proud
+ミケ> 駅[えき] の 猫[ねこ] です から 。 | {から Because} (I) {です am} the {駅 station} {猫 cat}.
+* titles
+% おばあちゃん の 本[ほん] | Grandma's Book
+[room wide time=evening cut=fade] Last Sunday evening. Haru and Grandma sit at a low table. Grandma holds out a small old book.
+gran 92 happy pose=seiza hold=stampbook,both
+haru 248 plain pose=seiza
++ lowtable 170 198 84
++ tea 150 166 44
+おばあちゃん> ハル 、 これ 、 見[み]て=見る 。 | {ハル Haru}, {見て look} at {これ this}.
+gran hold=none
+haru puzzled hold=stampbook,both
+* sound page-turn
+ハル> スタンプ の 本[ほん] ？ | A {スタンプ stamp} {本 book}?
+おばあちゃん> 駅[えき] の スタンプ よ 。 全部[ぜんぶ] で 、 十二[じゅうに] の 駅[えき] 。 | {駅 Station} {スタンプ stamps}. {十二 Twelve} {駅#2 stations}, {全部 all together}.
+* camera in to=haru zoom=2.1 in=0
+ハル> おばあちゃん 。 最後[さいご] の ページ に 、 スタンプ が ありません=ある よ 。 | {おばあちゃん Grandma}, {ありません there's no} {スタンプ stamp} on the {最後 last} {ページ page}.
+* camera in to=gran zoom=2.3 in=0
+gran plain
+* wait 1.6
+おばあちゃん> … 五十年前[ごじゅうねんまえ] 、 この 駅[えき] へ は 、 行[い]かなかった=行く 。 | ...{五十年前 Fifty years ago}, (I) {行かなかった didn't go} to {この this} {駅 station}.
+ハル> どうして ？ | {どうして Why}?
+* camera home in=0
+gran happy
+* wait 1
+* sound pour
+おばあちゃん> お茶[ちゃ] 、 飲[の]む ？ | Will (you) {飲む have} some {お茶 tea}?
+haru puzzled
+* wait .8
+* camera in to=gran zoom=1.9 in=1.5 wait=no
+おばあちゃん> ハル 。 この 本[ほん] を 持[も]って=持つ 、 電車[でんしゃ] に 乗[の]って=乗る ください 。 | {ハル Haru}. {ください Please} {持って take} {この this} {本 book} and {乗って get on} the {電車 train}.
+* react haru surprised
+haru shock
+ハル> 一人[ひとり] で ？ ！ | {一人 Alone}?!
+% 猫[ねこ] は 、 無料[むりょう] | Cats (Ride) Free
+[gate mid cut=fade] Thursday again. Haru hugs the book. Mike looks at it with interest.
+* noise platform
+haru 92 sad hold=stampbook,both
+mike 240 plain
+ハル> 電車[でんしゃ] は 、 怖[こわ]い です 。 | {電車 Trains} {です are} {怖い scary}.
+ハル> いつも 、 おばあちゃん と 一緒[いっしょ] でした=です 。 | (I) {でした was} {いつも always} {一緒 with} {おばあちゃん Grandma}.
+ハル> 一人[ひとり] は 、 初[はじ]めて です 。 | (This) {です is} the {初めて first time} {一人 alone}.
+ミケ> そう です か 。 いい 本[ほん] です ね 。 | {そう I see}. {いい Nice} {本 book}.
+haru plain
+ハル> あ 、 はい 。 これ は … | {あ Oh}, {はい yes}. {これ This} is...
+mike 150 happy by=hop in=.5
+haru shock hold=none
+* sound whoosh
+[gate wide] Mike runs through the gate with the book. The robot at the gate doesn't stop them.
+ponkotsu 178 happy
+haru 50 shock
+mike 264 happy hold=stampbook,both,55,90
+* wait .5
+* sound tap
+mike offR by=run in=1.2
+ハル> ミケ さん ！ わたし の 本[ほん] ！ | {ミケ Mike}! {わたし My} {本 book}!
+* sound robot-beep
+ポンコツ3号> ピー 。 猫[ねこ] は 、 無料[むりょう] です 。 | {ピー Beep}. {猫 Cats} (ride) {無料 free}.
+haru 84 angry by=run
+* sound already
+ポンコツ3号> ピー ！ 人[ひと] は 、 無料[むりょう] じゃありません 。 | {ピー Beep}! {人 People} {じゃありません do not} (ride) {無料 free}.
+* camera in to=ponkotsu zoom=1.5 in=.6
+?> ポンコツ3号 | どこ へ 行[い]きます=行く か 。 | {どこ Where} are (you) {行きます going}? | ハル
+- right | 公園前[こうえんまえ] へ 行[い]きます=行く ！ | (I) am {行きます going} {へ to} {公園前 Kōen-mae}!
+- near | 公園前[こうえんまえ] から 来[き]ました=来る ！ | (I) {来ました came} {から from} {公園前 Kōen-mae}! | じゃあ 、 出口[でぐち] は あちら です 。 | {じゃあ Then} the {出口 exit} {です is} {あちら that way}.
+- wrong | わかりません=わかる ！ | (I) {わかりません don't know}! | ピー 。 「 わかりません=わかる 」 は 、 三百円[さんびゃくえん] です 。 | {ピー Beep}. "(I) {わかりません don't know}" {です is} {三百円 300 yen}.
+* camera home in=0
+ponkotsu love down,hold hold=ticket,r
+* sound pass
+ポンコツ3号> 急[いそ]いで=急ぐ ください 。 電車[でんしゃ] は 、 あと 一分[いっぷん] です 。 | {ください Please} {急いで hurry}. The {電車 train} (leaves) {あと in} {一分 one minute}.
+haru offR by=run
+[station wide] The platform. A train stands with its doors open. Mike sits inside on the book, looking the other way.
+* noise platform
++ trainopen 232 160 100 back
++ stampbook 232 156 70 turn=90 back
+mike 232 proud g=152 k=.9
+haru 95 sweat from=left by=run
+* sound melody
+box> ドア が 閉[し]まります=閉まる 。 | The {ドア doors} {閉まります are closing}.
+* camera in to=haru zoom=2.1 in=0
+* noise none
+* sound heartbeat
+* wait 1.4
+ハル> 三[さん] … | {三 Three}... | think
+haru sad
+ハル> 二[に] … | {二 Two}... | think
+* wait 1
+haru angry
+ハル> 一[いち] ！ | {一 One}! | think
+* camera home in=0
+haru 166 shock up,up pose=jump g=206 by=hop in=.7
+* sound doors
+! ドン
+* camera shake
+% 急行[きゅうこう] です か | An Express?
+[carriage wide cut=cut] Inside the train. Haru lies on the floor. Mike and a large snail look down at them.
+* noise train
+haru 208 shock pose=lie
+mike 312 plain
+maimai 60 puzzled
+* wait 1.6
+ハル> … 乗[の]りました=乗る 。 | ...(I) {乗りました got on}.
+haru 190 happy pose=floor
+ハル> 一人[ひとり] で 、 乗[の]りました=乗る ！ | (I) {乗りました got on} {一人 alone}!
+mike proud
+ミケ> 一人[ひとり] と 、 一匹[いっぴき] です 。 | {一人 One person}, and {一匹 one} (cat).
+* react haru laugh
+haru laugh
+* camera in to=maimai zoom=1.6 in=0
+maimai love
+マイマイ> すみません 。 これ は 、 急行[きゅうこう] です か 。 | {すみません Excuse me}. {です Is} {これ this} {急行 an express}?
+* camera home in=0
+haru plain
+ハル> いいえ 。 各駅停車[かくえきていしゃ] です 。 | {いいえ No}. {各駅停車 A local}.
+* wait 1
+maimai cry
+* sound char-aww
+マイマイ> また です か ！ | {また Again}?!
+ミケ> 毎日[まいにち] です 。 | {毎日 Every day}.
+[carriage mid] Haru has the book back and opens it at the first page. Mike glances at it, then tucks both paws out of sight.
+haru 100 happy hold=openbook,both
+mike 236 plain
+* sound page-turn
+ハル> 一番目[いちばんめ] の 駅[えき] は 、 公園前[こうえんまえ] … | The {一番目 first} {駅 stop} is {公園前 Kōen-mae}...
+[tabletop close] The first page, close up. Under the name of the station there's one old, faded paw print.
++ pawold 170 100 155
+* mark paw
+ハル> あれ ？ これ 、 猫[ねこ] の 手[て] です か 。 | {あれ Huh}? {です Is} {これ this} a {猫 cat's} {手 paw}? | off
+[carriage mid] Mike stares straight ahead, paws tucked away.
+haru 100 puzzled hold=openbook,both
+mike 236 sweat
+* camera in to=mike zoom=1.5 in=0
+* wait 1.4
+ミケ> … もうすぐ 、 次[つぎ] の 駅[えき] です よ 。 | ...{もうすぐ Soon}, the {次 next} {駅 stop}.
+[carriage wide] The train slows down. Maimai the snail looks at Haru.
+* sound train-brake
+maimai 85 plain
+mike 290 plain
+haru 205 plain hold=stampbook,r
+box> 次[つぎ] は 、 公園前[こうえんまえ] 。 公園前[こうえんまえ] です 。 | {次 Next}, {公園前 Kōen-mae}. {公園前#2 Kōen-mae}.
+?> マイマイ | 一緒[いっしょ] に 、 終点[しゅうてん] まで 行[い]きませんか=行く 。 | {行きませんか Shall we go} to the {終点 last stop} {一緒 together}? | ハル
+- right | すみません 。 次[つぎ] で 降[お]ります=降りる 。 | {すみません Sorry}, (I) am {降ります getting off} {次 at the next one}.
+- near | すみません 。 次[つぎ] で 乗[の]ります=乗る 。 | {すみません Sorry}, (I) am {乗ります getting on} {次 at the next one}. | えっ 。 もう 、 乗[の]って=乗る いますよ=いる 。 | {えっ Huh}? (You) {いますよ are} {もう already} {乗って on}.
+- wrong | はい 、 行[い]きましょう=行く 。 | {はい Yes}, {行きましょう let's go}. | わあ ！ 初[はじ]めて の 友達[ともだち] です ！ | {わあ Wow}! (My) {初めて first} {友達 friend}!
+&= good | 初[はじ]めて の 駅[えき] | The First Stop | You got off at the very next stop. へ marks where you're going, and から where you've come from.
+^ 「 へ 」 は 行[い]く 所[ところ] 、 「 から 」 は 来[き]た 所[ところ] です 。 ハル は 、 次[つぎ] の 駅[えき] で 降[お]りました 。
+[park wide cut=iris] A sunny park in front of the station. Haru comes running in, arms in the air.
+* noise birds
+mike 262 plain
+haru 118 love up,up from=left by=run
+ハル> 着[つ]きました=着く ！ | (We) {着きました made it}!
+* react haru hop
+* wait .6
+haru puzzled down,down
+ハル> … あれ 。 簡単[かんたん] でした=です ね 。 | ...{あれ Oh}. (That) {でした was} {簡単 easy}.
+mike happy
+ミケ> はい 。 三日[みっか] と 、 五分[ごふん] でした=です 。 | {はい Yes}. {三日 Three days} and {五分 five minutes}.
+&= oops for=2 | 海[うみ] の 駅[えき] | The Stop by the Sea | 降ります is getting off, and 乗ります is getting on. The sea isn't the last stop, but Haru got to see it, so nobody's complaining.
+^ 電車[でんしゃ] から 出[で]る とき は 「 降[お]ります 」 、 入[はい]る とき は 「 乗[の]ります 」 です 。 海[うみ] は 、 終点[しゅうてん] じゃありません 。 でも 、 ハル は 海[うみ] を 見[み]ました 。 よかった です ね 。
+[carriage wide] The park slides past the window. Haru watches it go.
+* noise train
+maimai 85 love
+mike 290 plain
+haru 205 shock cheek,cheek
+ハル> 公園[こうえん] … | The {公園 park}...
+* wait .8
+[beach wide cut=iris] A wide, empty beach, a long way before the last stop. Haru, Mike and the snail have got off, and stand in a row to look at the sea.
+* noise waves
+maimai 75 proud
+haru 170 plain
+mike 262 plain
+* wait 2
+ハル> きれい です ね 。 | {きれい Beautiful}, {ね isn't it}?
+ミケ> はい 。 | {はい Yes}.
+* wait 1
+ハル> ここ は 、 どこ です か 。 | {どこ Where} {です is} {ここ this}?
+ミケ> 海[うみ] です 。 | The {海 sea}.
+haru laugh
+* react haru laugh
+マイマイ> わたし は 、 ここ で 急行[きゅうこう] を 待[ま]ちます=待つ 。 | {わたし I} will {待ちます wait} {ここ here} for an {急行 express}.
+ミケ> … 次[つぎ] の 電車[でんしゃ] で 、 公園前[こうえんまえ] へ 行[い]きましょう=行く 。 | ...{行きましょう Let's go} {へ to} {公園前 Kōen-mae} on the {次 next} {電車 train}.
+&= always
+% 誰[だれ] の 手[て] | Whose Paw?
+[park wide cut=wipe] At last, a small wooden desk outside Kōen-mae station. There's an ink pad on it, and nothing else.
+* noise birds
++ stampdesk 172 194 100
+haru 78 puzzled hold=stampbook,r
+mike 268 plain
+ハル> スタンプ が ありません=ある 。 | {ありません There's no} {スタンプ stamp}.
+haru sad
+* sound char-aww
+ハル> インク だけ です 。 | {だけ Just} {インク ink}.
+* camera in to=mike zoom=1.5 in=0
+mike plain
+* wait 1.5
+mike tired
+* react mike sleepy
+ミケ> … はあ 。 | ...Sigh.
+[park mid] Mike sits on the desk, looks left, looks right, and presses one paw on the ink pad.
++ desk 186 168 96 back
+mike 140 sweat point g=178 k=1.2
++ inkpad 200 172 110
+* sound drum-roll
+* wait 1.4
+mike proud
+* sound stamp-thud
+! ポン
+* wait .8
+[tabletop close] The first page again. Now there are two paw prints on it, one old and one new. They're exactly the same shape.
++ pawpage 170 100 155
+* sound sparkle
+* wait 2
+[park mid] Haru stares at the page, then at Mike, then at the page again.
+* noise birds
+haru 92 shock hold=openbook,both
+mike 240 plain
+* camera in to=haru zoom=1.4 in=0
+ハル> 同[おな]じ です ！ | {同じ The same}!
+ハル> ミケ さん 。 この 本[ほん] は 、 五十年前[ごじゅうねんまえ] の 本[ほん] です よ 。 | {ミケ Mike}. {この This} {本 book} {です is} from {五十年前 fifty years ago}.
+* camera in to=mike zoom=1.5 in=0
+mike plain
+* wait 1.2
+ハル> ミケ さん は 、 何歳[なんさい] です か 。 | {何歳 How old} {です are} {ミケ you}?
+* sound cricket
+* wait 2.2
+* mark meow
+ミケ> … ニャー 。 | ...{ニャー Meow}.
+* camera home in=0
+haru angry
+ハル> 今[いま] 、 ニャー ？ ！ | {今 Now} (you) {ニャー meow}?!
+mike cream
+ミケ> ニャー 。 | {ニャー Meow}.
+[park wide weather=wind] A gust of wind. The pages of the book turn by themselves, all the way to the last one.
+* noise wind
+haru 106 plain hold=openbook,both
+mike 250 cream
+* sound page-turn
+haru puzzled
+ハル> あれ ？ 最後[さいご] の ページ … | {あれ Huh}? The {最後 last} {ページ page}...
+* mark last
+ハル> 日曜日[にちようび] は 、 何[なに] も ありません=ある でした=です 。 | {日曜日 On Sunday}, {何+も+ありません+でした there was nothing}.
+[tabletop close cut=cut] The last page of the book. There's one line of writing on it, in fresh black ink.
+* noise none
++ lastpage 170 92 150
+* wait .8
+* sound write
+box> 待[ま]って=待つ います=いる 。 | (I) am waiting. | write
+* wait .6
+[park mid] Haru stares at the page. Mike isn't smiling any more.
+haru 92 shock hold=openbook,both
+mike 240 shock
+ハル> … 誰[だれ] です か 。 | ...{誰 Who} {です is} (it)?
+* camera in to=mike zoom=1.6 in=2
+mike plain
+ミケ> … わたし じゃありません 。 | ...{じゃありません Not} {わたし me}.
+* wait 1.6
+&= next | 図書館[としょかん] は 、 静[しず]か に | Quiet at the Library
+[library wide] A library. Haru, Mike and the robot tiptoe in a row.
+haru 110 sweat hold=stampbook,both
+mike 190 plain
+ponkotsu 262 happy
+ミケ> 次[つぎ] の 駅[えき] は 、 とても 静[しず]か です 。 | The {次 next} {駅 stop} {です is} {とても very} {静か quiet}.
+* sound robot-beep
+ポンコツ3号> ピー ！ | Beep!
+haru shock
+ハル> しー ！ | Shh!
+? ハル は 、 いつ 電車[でんしゃ] に 乗[の]りました=乗る か 。 | 木曜日[もくようび] です 。 | 月曜日[げつようび] です 。 | 水曜日[すいようび] です 。
+= | Haru turned back on Monday, Tuesday and Wednesday. Mike says 四回目, "the fourth time", so it's Thursday. | What day did Haru get on the train?
+^ ハル は 、 月曜日[げつようび] と 火曜日[かようび] と 水曜日[すいようび] に 帰[かえ]りました 。 ミケ は 「 四回目[よんかいめ] 」 と 言[い]いました 。 だから 、 木曜日[もくようび] です 。
+? どうして ミケ は 「 ニャー 」 と 言[い]いました=言う か 。 | 答[こた]えたくない から です 。 | お腹[なか] が 空[す]いた=空く から です 。 | ハル が 怖[こわ]い から です 。
+= meow | Mike talks all day, and only meows when Haru asks how old they are. | Why did Mike say "meow"?
+^ ミケ は いつも 話[はな]します 。 でも 、 「 何歳[なんさい] です か 」 と 聞[き]く と 、 「 ニャー 」 だけ です 。
+? 最後[さいご] の ページ は 、 どうして 変[へん] です か 。 | 新[あたら]しい 字[じ] が ある から です 。 | 猫[ねこ] の 手[て] が ある から です 。 | ページ が ない から です 。
+= last | On Sunday there was nothing there. Now it says 待っています, in new ink. | What's strange about the last page?
+^ 日曜日[にちようび] は 、 何[なに] も ありません でした 。 今[いま] は 、 新[あたら]しい インク で 「 待[ま]って います 」 と あります 。
+~ へ marks where you're going, and から where you've come from. 降ります is getting off a train, and 乗ります is getting on one. 〜ています is for what's happening now: 待っています, "I'm waiting".
+^ 「 へ 」 は 行[い]く 所[ところ] 、 「 から 」 は 来[き]た 所[ところ] です 。 電車[でんしゃ] に 「 乗[の]ります 」 、 電車[でんしゃ] を 「 降[お]ります 」 。 「 待[ま]って います 」 は 、 今[いま] の こと です 。

@@ -1,9 +1,10 @@
 // Unlimited writing practice. Help fades for each character as it is repeated, and the last stage is marked strictly.
+import { toHira } from './kana.js';
 import { h, fill, go, S, api, card, shuffle, pick, now, dayId, toast, sayBtn, say } from './core.js';
 import { arena } from './games.js';
 import { pathPoints, resample, judge, mark, explain, explainAll, advance, describe, choicesFor, extraGoes, PLACE, RETEACH, STAGES, MASTERED, BOX } from './strokes.js';
 import { mike } from './mascot.js';
-const SETS = [['hiragana', 'Hiragana', 'あ'], ['katakana', 'Katakana', 'ア'], ...['N5', 'N4', 'N3', 'N2', 'N1'].map(l => [l, l + ' kanji', l])];
+const SETS = [['hiragana', 'Hiragana', 'あ'], ['katakana', 'Katakana', 'ア'], ['N5', 'N5 kanji', 'N5']];
 const cache = new Map();
 const load = async set => { if (!cache.has(set)) { const r = await fetch(`/strokes/${set}.json`); if (r.status === 404) return null; if (!r.ok) throw new Error('unavailable'); cache.set(set, await r.json()); } return cache.get(set); };
 const inSet = set => S.content.items.filter(i => (i.kind === 'kana' ? i.script : i.kind === 'kanji' && i.level) === set && [...i.char].length === 1);
@@ -15,7 +16,7 @@ const keep = w => { try { localStorage.setItem(key(), JSON.stringify(w)); } catc
 const state = id => waiting()[id] || S.data.writing?.[id] || { stage: 0, clean: 0, tries: 0 };
 const mastered = id => { const s = state(id); return s.stage === 3 && s.clean >= MASTERED; };
 let busy = false;
-async function sync() {
+export async function sync() {
   const w = waiting(), rows = Object.entries(w).map(([item, s]) => ({ item, ...s })); if (busy || !rows.length) return; busy = true;
   try {
     const r = await api('writing', { rows, day: dayId() }), left = waiting(); S.data.writing ??= {};
@@ -31,10 +32,10 @@ const badge = id => (mastered(id) ? 4 : state(id).tries ? state(id).stage : -1);
 const BADGE = { '-1': 'new', 0: STAGES[0], 1: STAGES[1], 2: STAGES[2], 3: STAGES[3], 4: 'mastered' };
 const seg = (label, options, k, redraw) => h('fieldset.seg', h('legend', label), h('div', options.map(([v, t]) => h('button', { type: 'button', 'aria-pressed': String(choice[k] === v), onclick: () => { choice[k] = v; redraw(); } }, t))));
 export async function writePage(page) {
-  sync(); const box = h('div'), head = h('header.phero', h('div', h('h1', 'Writing practice'), h('p.muted', 'Practise as much as you like. Mike will guide your hand at first, then let you go it alone.')), mike('happy', 104));
+  sync(); const box = h('div'), head = h('header.phero', h('div', h('h1', 'Writing practice'), h('p.muted', 'Practice as much as you like. Mike will guide your hand at first, then let you go it alone.')), mike('happy', 104));
   fill(page, h('a.backlink', { href: '#/games' }, 'Games'), head, box);
   const draw = async () => {
-    let data; try { data = await load(choice.set); } catch { return fill(box, h('p.panel', 'You need to be online the first time you practise writing. Try again once you\'re connected.')); }
+    let data; try { data = await load(choice.set); } catch { return fill(box, h('p.panel', S.user.inside ? 'The stroke order couldn\'t be opened. Close Kakueki and open it again.' : 'You need to be online the first time you practice writing. Try again once you\'re connected.')); }
     if (!data) return fill(box, h('div.panel', h('h2', 'One more thing to install'), h('p', 'To check your writing, Kakueki needs to know each character\'s stroke order. That comes from KanjiVG, which is free. The README shows you how to add it.')));
     const all = inSet(choice.set).filter(i => data.strokes[i.char]), pool = choice.which === 'mine' ? all.filter(i => card(i.id)) : all, n = all.filter(i => mastered(i.id)).length;
     fill(box, h('div.panel.form', seg('Characters', SETS.map(([v, t]) => [v, t]), 'set', draw), seg('Include', [['all', 'All of them'], ['mine', 'Only ones I\'ve learned']], 'which', draw), seg('How to answer', [['draw', 'Draw'], ['tap', 'Pick the next stroke']], 'how', draw), choice.how === 'tap' ? h('p.muted', 'No drawing needed. You\'ll learn the stroke order by picking each stroke in turn. This doesn\'t count towards writing from memory.') : seg('Help', [['fade', 'Less as I get better'], ['strict', 'None. Be strict!']], 'help', draw),
@@ -141,7 +142,7 @@ function practise(pool, data) {
     pad.addEventListener('pointerdown', e => { if (over || cur || (e.pointerType === 'mouse' && e.button)) return; e.preventDefault(); try { pad.setPointerCapture(e.pointerId); } catch {} cur = [at(e)]; layer.append(ink = stroke(cur)); });
     pad.addEventListener('pointermove', e => { if (!cur) return; for (const x of e.getCoalescedEvents?.().length ? e.getCoalescedEvents() : [e]) cur.push(at(x)); ink.setAttribute('d', line(cur)); });
     pad.addEventListener('pointerup', end); pad.addEventListener('pointercancel', () => { if (cur) { cur = null; ink.remove(); } });
-    const clue = kanji ? h('p.muted', { lang: 'ja' }, [...item.kun, ...item.on].slice(0, 4).join('、')) : h('p.muted', `${item.script}, ${item.row} row`);
+    const clue = kanji ? h('p.muted', { lang: 'ja' }, [...item.kun, ...item.on].slice(0, 4).map(toHira).join('、')) : h('p.muted', `${item.script}, ${item.row} row`);
     if (stage === 3) fill(foot, h('button.btn.quiet', { onclick: () => { if (over) return; drawn.pop(); layer.lastChild?.remove(); status(); } }, 'Undo'), !strict && h('button.btn.quiet', { onclick: () => round(item, 1) }, 'Show me'), h('button.btn.main', { onclick: check }, 'Check'));
     else fill(foot, sayBtn(say(item)), h('span.muted', 'Draw on the square'));
     fill(g.stage, h('div.q', h('p.kicker', drill ? `Extra practice, ${drill.left} to go` : STAGES[stage]), h('h1.qtitle', kanji ? `Write "${item.en}"` : `Write "${item.romaji}"`), clue, pad, count)); fill(g.foot, msg, foot); help(); status();

@@ -1,0 +1,234 @@
+# a-right-5 | N5 | ミギ の 話[はなし] | There You Are
+@ kind anime
+@ series wheres-my-right 5
+@ subtitles on
+@ about Left has found its right. Now it wants to meet the new left, the one that shines. But the new left has something surprising to say.
+@ stamp soft double #C2493B #4FB0A4 | 二つの 音 | 右と 左 | xn5crightjoy 50 64 74
+@ person asa hair=ponytail,black skin=6 looks=feminine top=tee,orange legs=shorts,navy shoes=charcoal
+@ person nao hair=curly,black skin=5 looks=either age=child top=jacket,sky,white legs=shorts,navy shoes=yellow
+@ cast ヒダリ shoe M Left
+@ cast ミギ - A Right
+@ cast ハネさん - H Hane
+@ cast アサさん asa O Asa
+@ cast ナオさん nao E Nao
+@ word ヒダリ | Left (the shoe's name)
+@ word ミギ | Right (the other shoe's name)
+@ word ハネ | Hane (a name that means "feather" or "wing")
+@ word ナオ | Nao (a name)
+@ word アサ | Asa (a name)
+@ word 左[ひだり] | left
+@ word 右[みぎ] | right
+@ word 靴[くつ] | a shoe, shoes
+@ word 足[あし] | a foot, a leg
+@ word 棚[たな] | a shelf
+@ word 外[そと] | outside
+@ word 光[ひか]る | to shine
+@ word お店[みせ] | a shop
+@ word やって | doing
+@ word 百回[ひゃっかい] | a hundred times
+@ word 匂[にお]い | a smell
+@ word 石[せっ]けん | soap
+@ word 紙[かみ] | paper, a note
+@ word 変[へん] | strange, odd
+@ word 誰[だれ]か | somebody
+@ word もしもし | hello (on the phone)
+[xn5clefts mid time=night] Two red shoes sit side by side on the shelf. One is shiny and new. The other one can't look at it.
+* noise crickets
+shoe 88 plain g=193
++ xn5crightsad 230 182 112
+* wait 1
+ミギ> … ごめんなさい 。 | ...{ごめんなさい I'm sorry}.
+* wait .8
+ミギ> わたし は 、 外[そと] で 走[はし]りました=走る 。 百回[ひゃっかい] 、 走[はし]りました=走る 。 | {わたし I} {走りました ran} {外 outside}. I {走りました#2 ran} {百回 a hundred times}.
+ミギ> でも 、 あなた は 、 いつも 、 棚[たな] の 上[うえ] でした 。 | {でも But} {あなた you} {でした were} {いつも always} up on the {棚 shelf}.
+shoe sad
+* wait 1.2
+ヒダリ> … 新[あたら]しい 左[ひだり] と 、 走[はし]りました=走る ね 。 | ...You {走りました ran} {と with} the {新しい new} {左 left}.
+* wait .6
+ミギ> 新[あたら]しい 左[ひだり] ？ | The {新しい new} {左 left}?
+ヒダリ> 光[ひか]る 左[ひだり] です 。 | The {左 left} that {光る shines}.
+* mark new
+* wait 1
+ミギ> … ああ 。 … 会[あ]います=会う か 。 | ...{ああ Oh}. ...Would you like to {会います meet}?
+shoe shock
+* wait 1
+* titles
+% 光[ひか]る 左[ひだり] | The Left That Shines
+[xn5cgenkan wide time=night] By the front door, in the dark. Something tall is standing by the wall. It has a long curved end, and it shines a little, even at night.
+* noise crickets
++ xn5cblade 196 184 104 id=blade
+* sound thump
+shoe 44 plain g=186 k=.9 from=left by=hop in=1.4
++ xn5crightplain 118 184 84
+* wait 1.2
+ハネさん> こんばんは 。 ハネ です 。 | {こんばんは Good evening}. I'm {ハネ Hane}.
+shoe sad
+* wait .8
+ヒダリ> … ヒダリ です 。 … とても 、 きれい です ね 。 | ...I'm {ヒダリ Left}. ...You're {とても very} {きれい beautiful}.
+* mark hane
+* wait .8
+ハネさん> ありがとうございます 。 あなた も 、 きれい です よ 。 | {ありがとうございます Thank you}. So are {あなた you}.
+shoe angry
+ヒダリ> わたし は 、 歩[ある]きません=歩く から ！ | That's {から because} {わたし I} {歩きません don't walk}!
+* wait 1
+ハネさん> わたし は 、 左[ひだり] です 。 でも 、 靴[くつ] じゃ ありません 。 | {わたし I'm} a {左 left}. {でも But} I'm {じゃ+ありません not} a {靴 shoe}.
+shoe puzzled
+* wait 1
+?> ヒダリ | じゃあ 、 ハネ さん は 、 何[なん] です か 。 | {じゃあ Then} {何 what} is {ハネ Hane}? | ヒダリ
+- right | 足[あし] です 。 左[ひだり] の 足[あし] です 。 | A {足 foot}. A {左 left} {足#2 foot}.
+- near | 靴[くつ] じゃ ありません 。 | {じゃ+ありません Not} a {靴 shoe}. | はい 。 でも 、 左[ひだり] です 。 左[ひだり] の … 何[なに] ？ | {はい Right}. {でも But} it's a {左 left}. A {左#2 left}... {何 what}?
+- wrong | 傘[かさ] です 。 | An {傘 umbrella}. | … 傘[かさ] は 、 走[はし]りません=走る 。 | ...{傘 Umbrellas} {走りません don't run}.
+* wait .4
+ハネさん> はい 。 わたし は 、 アサ さん の 左[ひだり] の 足[あし] です 。 | {はい Yes}. {わたし I'm} Asa's {左 left} {足 foot}.
+shoe shock
+* mark foot
+* wait 1.6
+% 二[ふた]つ 、 一[ひと]つ | Two, and One
+[xn5cgenkan mid time=night] The shoe looks at the long, curved foot for quite a while. There's nowhere on it to put a shoe.
+* noise crickets
+shoe 70 puzzled g=193
++ xn5crightplain 196 182 112
+* wait 1.2
+ヒダリ> … じゃあ 、 左[ひだり] の 靴[くつ] は 、 いりません=いる ね 。 | ...{じゃあ So} she {いりません doesn't need} a {左 left} {靴 shoe}.
+ミギ> はい 。 右[みぎ] だけ です 。 | {はい No}. {だけ Just} a {右 right} one.
+* wait .6
+ヒダリ> どうして 、 わたし を 買[か]いました=買う か ！ | Then {どうして why} did she {買いました buy} {わたし me}?!
+ミギ> お店[みせ] は 、 いつも 、 二[ふた]つ 、 売[う]ります=売る 。 右[みぎ] だけ は 、 ありません=ある 。 | {お店 Shops} {いつも always} {売ります sell} {二つ two}. {ありません You can't get} {だけ just} the {右 right}.
+* mark two
+* wait 1.4
+shoe plain
+ヒダリ> … 誰[だれ] も 、 悪[わる]くない=悪い です ね 。 | ...So {誰+も nobody} did anything {悪くない wrong}.
+ミギ> … はい 。 誰[だれ] も 。 | ...{はい No}. {誰+も Nobody}.
+* wait 1.2
+shoe happy
+ヒダリ> 二[ふた]つ 買[か]います=買う 。 一[ひと]つ 使[つか]います=使う 。 … 人[ひと] は 、 変[へん] です ね ！ | They {買います buy} {二つ two}. They {使います use} {一つ one}. ...{人 People} are {変 strange}!
+* mark strange
+* wait 1
+[xn5cgenkan wide time=night] The two shoes are closer together now. They're both talking at once.
+* noise crickets
++ xn5cbladejoy 210 184 104
+shoe 50 happy g=186 k=.9
++ xn5crightjoy 122 184 84
+ミギ> ヒダリ の 話[はなし] も 、 聞[き]きたい=聞く です 。 | I {聞きたい want to hear} YOUR {話 story}, {も too}.
+ヒダリ> 水[みず] が 入[はい]りました=入る ！ | {水 Water} {入りました got in}!
+ミギ> わかります=わかる ！！ | I {わかります KNOW}!!
+* wait .5
+shoe proud
+ヒダリ> 空[そら] も 飛[と]びました=飛ぶ 。 | And I {飛びました flew} in the {空 sky}.
+* wait .7
+ミギ> … それ は 、 わかりません=わかる 。 | ...{それ That} one I {わかりません don't know}.
+* mark fly
+* wait 1
+shoe love
+ヒダリ> 人[ひと] の 匂[にお]い も 、 わかります=わかる 。 石[せっ]けん と 、 雨[あめ] 。 ナオ さん です 。 | I {わかります know} what a {人 person} {匂い smells like}, {も too}. {石けん Soap} {と and} {雨 rain}. It's {ナオ Nao}.
+* wait .6
+ミギ> … ナオ ？ | ...{ナオ Nao}?
+* mark name
+* wait 1.2
+% あの 紙[かみ] | The Note
+[xn5cnotewall wide time=night] Back by the shelf. The note hangs high up on the wall. The race number has fallen on the floor.
+* noise crickets
++ xn5cbib 60 192 62 back
+shoe 150 puzzled g=186 k=.9
++ xn5crightplain 230 184 84
+* sound paper
+ミギ> この 紙[かみ] は 、 バス停[てい] に ありました=ある 。 アサ さん が 、 見[み]ました=見る 。 | {この This} {紙 note} {ありました was} at a {バス停 bus stop}. {アサ Asa} {見ました saw} it.
+* wait 1
+[tone close time=night] The note, all of it. There's a name on it, and a drawing of a smiling child. The child has one yellow boot, and a green crutch in each hand.
+* noise crickets
++ xn5clefnotefull 160 184 156
+* wait 2
+ヒダリ> … ナオ さん です ！！ | ...It's {ナオ NAO}!! | off
+* mark nao
+* wait 1.4
+[xn5cshelter mid weather=rain] That day in the rain. Nao is sitting on the bench with the shoe. On the wall, right behind them, there's a note.
+* noise rain
+nao 150 plain pose=sit hold=xn5csneaker,both,58
++ xn5ccrutches 36 190 130
+* wait 1
+ナオさん> … 誰[だれ]か の 靴[くつ] です ね 。 | ...You're {誰か somebody's} {靴 shoe}.
+* mark somebody
+* wait 1.8
+[xn5cnotewall wide time=night] The shoe hasn't moved. Its eyes are very wide.
+* noise crickets
+shoe 150 shock g=186 k=.9
++ xn5crightsad 230 184 84
+* wait 1
+ヒダリ> わたし は … 、 ナオ さん の 靴[くつ] でした 。 | {わたし I}... {でした was} {ナオ Nao's} {靴 shoe}.
+ミギ> まだ 、 ナオ さん の 靴[くつ] です よ 。 | You {まだ still} are.
+* wait 1
+shoe puzzled
+?> ヒダリ | どう やって 、 アサ さん に 教[おし]えます=教える か 。 | {どう+やって How} do I {教えます tell} {アサ Asa}? | ヒダリ
+- right | 紙[かみ] の 下[した] で 、 待[ま]ちます=待つ 。 | I'll {待ちます wait} {下 under} the {紙 note}.
+- near | アサ さん と 話[はな]します=話す 。 | I'll {話します talk} {と to} {アサ Asa}. | … 人[ひと] は 、 靴[くつ] の 声[こえ] を 聞[き]きません=聞く 。 | ...{人 People} {聞きません don't hear} {靴 shoes}.
+- wrong | また 、 バス に 乗[の]ります=乗る 。 | I'll {乗ります take} the {バス bus} {また again}. | … また 、 三[さん]か月[げつ] 、 待[ま]ちます=待つ か 。 | ...And {待ちます wait} {三か月 three months} {また again}?
+&= before
+[xn5clefts mid time=night] In the dark, somebody has put another shoe on the shelf. It's red, and it's a right.
+* noise crickets
+shoe 88 shock g=193
++ xn5crightshock 230 182 112
+ミギ> … ヒダリ ？ | ...{ヒダリ Left}?
+* wait 1
+&= good | 紙[かみ] の 下[した] で | Under the Note | 待ちます is "I'll wait". Left had waited its whole life. This was the first time it had picked the place.
+^ 靴[くつ] は 、 話[はな]しません=話す 。 でも 、 いい 所[ところ] で 待[ま]ちます=待つ 。
+[xn5cnotewall wide time=night] The shoe stands right under the note, with its toe to the room. It's trying to look easy to find.
+* noise crickets
+shoe 84 proud g=186 k=.9
++ xn5crightjoy 230 184 84
+* wait .6
+ミギ> … がんばって=頑張る ！ | ...{がんばって Good luck}! | whisper
+* wait 1
+&= oops | また 、 バス に ！ | Back to the Bus! | 乗ります is "to get on". The last bus had already gone, and the door handle was very high up.
+^ ヒダリ は 、 ドア を 開[あ]けません でした 。 ドア は 、 高[たか]い です 。
+[xn5cgenkan wide time=night] The shoe has run back to the front door. It's looking up at the handle, far above.
+* noise crickets
+shoe 160 dizzy g=186 k=.9
+* wait .8
+ヒダリ> … 高[たか]い 。 | ...It's {高い high}.
+* wait .6
+ヒダリ> … 紙[かみ] の 下[した] に 、 行[い]きます=行く 。 | ...I'll {行きます go} {下 under} the {紙 note}.
+* wait .8
+&= always
+% もしもし | Hello?
+[xn5cnotewall wide] Morning. Two red shoes stand under the note, side by side: a left, and a right.
+* noise birds
+shoe 74 happy g=186 k=.9
++ xn5crightjoy 156 184 84
+* wait 1.2
+アサさん> … え ？ また ？ | ...{え What}? {また Again}? | off
+* wait 1
+[xn5casaroom mid] Asa stands by the door. She's holding her phone to her ear.
+* noise birds
+asa 196 plain down,ear hold=phone,r
+* sound phone-buzz
+* wait 1.4
+ナオさん> … もしもし ？ | ...{もしもし Hello}? | off
+asa happy
+アサさん> もしもし 、 ナオ さん です か 。 アサ です 。 左[ひだり] の 靴[くつ] が 、 あります=ある 。 | {もしもし Hello}, is this {ナオ Nao}? I'm {アサ Asa}. {あります I have} a {左 left} {靴 shoe} for you.
+* wait 1.2
+ナオさん> … 赤[あか]い 靴[くつ] です か 。 | ...Is it a {赤い red} {靴 shoe}? | off
+asa shock
+* wait 1
+アサさん> … はい 。 赤[あか]い です 。 | ...{はい Yes}. It's {赤い red}.
+ナオさん> わたし 、 その 靴[くつ] を 、 知[し]って=知る います=いる ！！ | {わたし I} {知って KNOW} {その that} {靴 shoe}!! | off
+* mark phone
+* wait 1.8
+&= next | 二[ふた]つ で 一[ひと]つ | Two Make One
+[xn5clake wide] Sunday morning, at the lake. There's nobody on the path yet. Two red shoes stand there together.
+* noise birds
+shoe 96 happy g=188 k=.9
++ xn5crightjoy 190 186 84
+* wait .6
+ヒダリ> ミギ 。 … 一緒[いっしょ] に 、 走[はし]りましょう=走る 。 | {ミギ Right}. ...{走りましょう Let's run} {一緒+に together}.
+* wait .8
+? ハネ さん は 、 何[なん] です か 。 | アサ さん の 左[ひだり] の 足[あし] です 。 | アサ さん の 新[あたら]しい 左[ひだり] の 靴[くつ] です 。 | アサ さん の 右[みぎ] の 靴[くつ] です 。
+= foot | Hane is the leg that Asa runs on. It was never in Left's place, because there was never a place for a shoe there. | What is Hane?
+^ ハネ さん は 、 靴[くつ] じゃ ありません 。 走[はし]る 足[あし] です 。
+? アサ さん は 、 どうして 左[ひだり] の 靴[くつ] も 買[か]います=買う か 。 | お店[みせ] は 、 二[ふた]つ 、 売[う]ります=売る から 。 | 左[ひだり] の 靴[くつ] が 好[す]き です から 。 | 右[みぎ] の 靴[くつ] が 嫌[きら]い です から 。
+= two | You can't buy just a right shoe. That's why there's a whole shelf of lefts. | Why does Asa buy left shoes too?
+^ アサ さん は 、 右[みぎ] だけ 、 使[つか]います=使う 。 でも 、 お店[みせ] に 、 右[みぎ] だけ は ありません=ある 。
+? 雨[あめ] の 日[ひ] 、 ナオ さん は 、 どうして 靴[くつ] を 置[お]きました=置く か 。 | 誰[だれ]か の 靴[くつ] です から 。 | 赤[あか]い 靴[くつ] が 嫌[きら]い です から 。 | 靴[くつ] が 大[おお]きい です から 。
+= somebody | Nao thought it belonged to somebody else. It was on its way to Nao all along. | Why did Nao put the shoe down that day?
+^ ナオ さん は 、 「 誰[だれ]か 」 を 知[し]りません でした 。 「 誰[だれ]か 」 は 、 ナオ さん でした 。
+~ いりません is "don't need". 誰も with a negative is "nobody": 誰も悪くないです.
+^ 誰[だれ] も 、 悪[わる]くない です 。

@@ -25,7 +25,7 @@ export function goalsOf(items, line) {
   if (kana.length) { out.push(['read ', h('span', { lang: 'ja' }, kana.map(i => i.char).join(' '))]); const w = kanaWord(pick(kana)); if (w) out.push(['read and spell real words, like ', h('span', { lang: 'ja' }, w.shown), ` (${gloss(w.item.en)})`]); }
   for (const i of g.slice(0, 2)) out.push(['use ', h('span', { lang: 'ja' }, i.title), `: ${low(i.en)}`]);
   if (v.length) out.push([`${fresh ? 'use' : 'remember'} the ${v.length > 1 ? 'words' : 'word'} for `, v.length > 4 ? `${v.slice(0, 3).map(i => q(gloss(i.en))).join(', ')} and ${v.length - 3} more` : list(v.map(i => q(gloss(i.en))))]);
-  if (p.length) out.push(p[0].level === 'EK' ? ['follow what people say around the station, like ', q(p[0].en)] : ['say ', q(p[0].en), ' the way people in Tokyo do']);
+  if (p.length) out.push(p[0].level === 'EK' ? ['follow what people say around the station, like ', q(p[0].en)] : ['VI', 'LV'].includes(p[0].level) ? ['say or follow ', q(p[0].en)] : ['say ', q(p[0].en), ' the way people in Tokyo do']);
   if (k.length) out.push(['read ', h('span', { lang: 'ja' }, k.map(i => i.char).join(' ')), ' inside real words']);
   return out.slice(0, 4);
 }

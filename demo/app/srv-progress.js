@@ -1,5 +1,5 @@
 import { recall } from './srv-fsrs.js';
-const LEVELS = ['N5', 'N4', 'N3', 'N2', 'N1'], REFERENCE = {"vocab":{"N5":800,"N4":700,"N3":2250,"N2":2250,"N1":4000},"kanji":{"N5":100,"N4":200,"N3":350,"N2":350,"N1":1000},"grammar":{"N5":80,"N4":130,"N3":180,"N2":195,"N1":250}};
+import { LEVELS, REFERENCE } from './srv-content.js';
 const DAY = 86400000;
 
 // learned  = introduced and answered at least once

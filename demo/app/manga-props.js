@@ -455,7 +455,7 @@ export const BGS = {};
     + o(0, 4, 27, 27, W, 2.8) + o(0, 4, 21, 21, W, 1.4) + p(Array.from({ length: 12 }, (_, i) => { const a = i * Math.PI / 6, c = Math.sin(a), s = -Math.cos(a), q = i % 3 ? 18 : 16; return `M${r1(c * q)} ${r1(4 + s * q)}L${r1(c * 20)} ${r1(4 + s * 20)}`; }).join(''), 'none', 1.3)
     + p('M0 4V-10', 'none', 2.4) + p('M0 4l9 6', 'none', 3) + o(0, 4, 2, 2, K, 0);
   // A small devil. `m` is its mood: 0 cheeky, 1 sad, 2 holding out a contract.
-  const devil = m => { const sad = m === 1, wing = k => at(12 * k, 8, sad ? 38 * k : 0, 1, p(`M0 0q${6 * k}-16 ${22 * k}-18q${-1 * k} 6 ${-4 * k} 8q5 0 ${6 * k} 5q-5-1-${8 * k} 3q3 2 ${2 * k} 7q-${6 * k}-5-${18 * k}-5z`.replace(/--/g, ''), K, 1.6));
+  const devil = m => { const sad = m === 1, wing = k => at(12 * k, 8, sad ? 38 * k : 0, 1, p(`M0 0q${6 * k}-16 ${22 * k}-18q${-1 * k} 6 ${-4 * k} 8q5 0 ${6 * k} 5q-5-1-${8 * k} 3q3 2 ${2 * k} 7q-${6 * k}-5-${18 * k}-5z`.replace(/--/g, ' '), K, 1.6));
     const eye = x => sad ? o(x, -11, 3.2, 4, K, 0) + o(x + 1, -12.5, 1.1, 1.3, W, 0) : o(x, -12, 3.6, 4.6, K, 0) + o(x + 1.2, -13.8, 1.3, 1.5, W, 0);
     return wing(-1) + wing(1)
       + (sad ? p('M8 24q12 4 12 14', 'none', 2.4) + p('M20 38l-4.500 4h9z', K, 1.4) : p('M8 22q18 2 17-12', 'none', 2.4) + p('M25 10l-5 5.500l9 1z', K, 1.4))
@@ -639,14 +639,14 @@ export const BGS = {};
     + frame(12, 38, 64, 76, T('M18 108V84l14-18l10 12l12-20l16 26v26z', DOTS, 1.4) + E(30, 58, 5, 5, W, 1.2) + L('M18 96q14-5 26 0t26 0', 1, M))
     + frame(268, 38, 60, 76, E(298, 70, 13, 15, G, 1.6) + P('M276 108q2-20 22-22q20 2 22 22z', DENSE, 1.4) + L('M292 68h2M302 68h2M295 77q3 2 6 0', 1.2))
     + L('M-10 146H440', 1, M) + post(8) + post(84) + L('M8 124Q46 140 84 124', 3.4) + L('M8 124Q46 140 84 124', 1.2, G);
-  // ----- theatre stage -----
+  // ----- theater stage -----
   const drape = s => `<g transform="translate(${s < 0 ? 340 : 0} 0) scale(${s} 1)">` + T('M-12-262H62Q66-60 44 60Q36 88 26 96Q44 112 52 164H-12z', DENSE, 2.4) + L('M44-262Q50-60 32 56Q28 80 22 92M24-262Q30-60 18 50Q16 76 14 90M4-262Q10-60 4 90M24 100q14 22 18 62M14 100q8 24 10 64M2 98v66', 1.4)
     + P('M-12 88q22 10 40 2l2 9q-20 9-42 0z', W, 1.8) + L('M26 98q3 10 0 18', 2) + P('M22 116h8l2 12h-12z', W, 1.4) + '</g>';
   const pelmet = y => T(`M-12-262H452V${y}` + Array.from({ length: 8 }, () => 'q-29 22-58 0').join('') + 'z', DENSE, 2.4) + L(Array.from({ length: 8 }, (_, i) => `M${-12 + i * 58} ${y}q29 10 58 0`).join(''), 1.4) + L(Array.from({ length: 9 }, (_, i) => `M${-12 + i * 58} ${y - 40}V${y}`).join(''), 1.2) + L(`M-12 ${y - 44}H452`, 1.6);
   // ----- library -----
   const shelves = (x0, x1, y0, n, seed) => { const bays = Math.round((x1 - x0) / 56), w = (x1 - x0) / bays; let s = R(x0, y0 - n * 27 - 3, x1 - x0, n * 27 + 3, W, 0, 2.4); for (let k = 0; k < n; k++) { const y = y0 - k * 27 - 3; for (let i = 0; i < bays; i++) s += books(x0 + i * w + 2, x0 + (i + 1) * w - 2, y, seed + k * 11 + i * 3.1); s += L(`M${x0} ${y}h${x1 - x0}`, 2.6); } return s + L(Array.from({ length: bays - 1 }, (_, i) => `M${r1(x0 + (i + 1) * w)} ${y0}V${y0 - n * 27 - 3}`).join(''), 3); };
   const library = () => shelves(-12, 124, 152, 9, 1) + shelves(216, 440, 152, 9, 40) + R(-14, -98, 140, 8, W, 0, 2) + R(214, -98, 230, 8, W, 0, 2)
-    + P('M146 112V34q0-24 24-24t24 24v78z', W, 2.4) + L('M170 10v102M146 44h48M146 78h48', 1.6) + L('M140 112h60', 3.4) + cloud(160, 62, .45) + L('M124 126h92', 1.4, M)
+    + P('M146 112V34q0-24 24-24t24 24v78z', W, 2.4) + L('M170 10v102M146 44h48M146 78h48', 1.6) + L('M140 112h60', 3.4) + cloud(168, 62, .24) + L('M124 126h92', 1.4, M)
     + L('M300 152L318-40M326 152L344-40', 2.6) + L(Array.from({ length: 9 }, (_, i) => `M${r1(302 + i * 1.9)} ${134 - i * 20}h26`).join(''), 2);
   // ----- ticket gates -----
   const gateBox = (c, open) => { const f = VX > c ? 1 : -1, bx = x => r1(VX + (x - VX) * .78), by = y => r1(VY + (y - VY) * .78), x1 = c - 10, x2 = c + 10, xs = f > 0 ? x2 : x1;
@@ -694,3 +694,232 @@ export const BGS = {};
   Object.assign(DIMS, { water: [184, 54] });
 }
 // ==== END backgrounds ====
+
+// ==== BEGIN easy strips ====
+// Things the N5 and N4 strips need so that each picture shows what its line is about. The ones marked "stage" are drawn
+// where they stand in the panel, and are placed at 0 0.
+{
+  const nf = (d, f) => `<path d="${d}" fill="${f}"/>`, puff = (x, y, k = 1) => `<g transform="translate(${x} ${y}) scale(${k})">${p('M0 0q-6-8 0-15t0-14', 'none', 2)}</g>`, note = (x, y, k = 1) => `<g transform="translate(${x} ${y}) scale(${k})">${o(0, 0, 4.5, 3.6, K, 0) + p('M4-1v-19q8 2 8 9', 'none', 2.4)}</g>`;
+  const cloud = (x, y, k = 1) => `<g transform="translate(${x} ${y}) scale(${k})">${p('M-26 8q-10 0-8-9q2-7 10-6q3-12 16-9q8-7 16 1q11-2 12 8q9 1 7 9q-1 6-8 6z', W, 2)}</g>`;
+  const arrow = (x, y, turn) => `<g transform="translate(${x} ${y}) rotate(${turn})">${p('M-9 0H7M1-6L8 0L1 6', 'none', 3)}</g>`, digits = (x, y, s) => `<text x="${x}" y="${y}" font-size="15" font-weight="700" text-anchor="middle" fill="${K}" font-family="sans-serif">${s}</text>`;
+  const leafed = (x, y, w, q) => b(x, y, w, q, W, 1, 1.6), frame = b(-36, -155, 72, 155, W, 0, 3);
+  // The outside of a house: a bare wall with its eaves, a lamp, a doorbell and a step.
+  const porch = door => b(-96, -168, 192, 168, W, 0, 2.6) + tone(-94.5, -166, 189, 14, DENSE) + p('M-106-170h212', 'none', 5) + p('M-94-22h56M38-22h56M-94-44h30M64-84h30M-94-120h24M70-44h24', 'none', 1.2, M) + door + p('M54-128v-8h10', 'none', 2.4) + o(64, -126, 7, 9, W, 2) + b(52, -92, 22, 10, W, 1, 1.8) + p('M56-87h14', 'none', 1.6) + b(58, -76, 9, 13, G, 2, 1.6) + o(62.5, -70, 2, 2, W, 1) + b(-48, -3, 96, 7, G, 1, 2.2);
+  const meal = (...d) => b(-27, -17, 54, 34, K, 4, 2.4) + b(-23, -13, 21, 26, W, 2, 1.4) + o(-12.5, 0, 3.4, 3.4, K, 0) + p('M-19-8v.1M-7-9v.1M-18 8v.1M-6 9v.1M-20 1v.1M-5 2v.1', 'none', 2, M) + b(1, -13, 22, 26, G, 2, 1.4) + d.join('');
+  Object.assign(PROPS, {
+    // A plain wall and its floor line for a wide view, over the room's own window. Stand it on the floor line: 170 152.
+    barewall: `<rect x="-215" y="-420" width="470" height="424" fill="${W}"/>` + p('M-215 0H255', 'none', 2.4) + p('M-215 5H255', 'none', 1.2),
+    // Looking down at your own feet, toes away from you: the left foot on the left and the right foot on the right.
+    socksfeet: inked('M-88 104L-80 34h48l6 70zM88 104L80 34H32l-6 70z', DOTS, 2.8)
+      + p('M-77 38Q-88-8-80-44Q-74-78-50-77Q-28-75-27-42Q-30-4-34 38z', K, 2.8) + p('M-73 22h37M-73 30h38', 'none', 1.8, W) + p('M-72-44q3-20 16-24', 'none', 2.6, W) + p('M-71-52q20-13 38-3', 'none', 1.4, W)
+      + p('M77 38Q88-8 80-44Q74-78 50-77Q28-75 27-42Q30-4 34 38z', W, 2.8) + p('M73 22H36M73 30H35', 'none', 1.8) + p('M71-52q-20-13-38-3', 'none', 1.4),
+    // One big white shirt on the line at night, its sleeves flapping.
+    shirtline: b(-128, -74, 5, 154, W, 1, 2) + b(123, -74, 5, 154, W, 1, 2) + p('M-136-70h20M116-70h20', 'none', 2.6) + p('M-125-70Q0-56 125-70', 'none', 1.6)
+      + p('M-34-62Q-76-60-116-14L-99 4Q-68-28-43-34Q-45 12-52 60Q-32 72-15 61T18 64T50 56Q42 12 43-34Q72-44 106-90L87-105Q60-70 34-62Q17-47 0-47T-34-62z', W, 2.6)
+      + p('M-34-62Q-20-38 0-43Q20-38 34-62', 'none', 1.8) + p('M0-43Q3 8-2 62', 'none', 1.4) + [-26, -6, 14, 34].map(y => o(4, y, 1.6, 1.6, W, 1.1)).join('') + p('M-108-22l16 17M81-98l18 14', 'none', 1.6) + b(14, -24, 18, 20, W, 1, 1.4) + p('M-32-20q-2 40-8 70M34 8q0 24 6 42', 'none', 1.2, M)
+      + b(-34, -69, 4, 11, W, 1, 1.4) + b(31, -69, 4, 11, W, 1, 1.4),
+    // Stage: the view through a window by day, with a bird on the wire outside.
+    daypane: `<rect x="-5" y="-260" width="450" height="470" fill="${W}"/>` + cloud(262, 30, 1.2) + cloud(40, 118, .9) + cloud(60, -60, 1.1) + p('M-10 70Q100 84 350 62', 'none', 2.2) + p('M-10 78Q100 92 350 70', 'none', 1.2)
+      + `<g transform="translate(56 50) scale(1.15)">${PROPS.bird}</g>` + p('M120-260L84 205M142-260L106 205M330-260L294 205', 'none', 4, G) + p('M-5 196H345', 'none', 6) + p('M8-260V205', 'none', 6),
+    // A window slid wide open, with the curtain blowing into the room.
+    windowopen: b(-66, -56, 132, 112, W, 0, 3.4) + cloud(28, -22, .8) + b(-62, -52, 58, 104, G, 0, 2.6) + b(-56, -46, 46, 92, W, 0, 1.6) + b(-50, -52, 58, 104, W, 0, 2.6) + b(-44, -46, 46, 92, G, 0, 1.6) + p('M-38-12l20-28M-38 10l12-17', 'none', 2.4, W)
+      + b(-76, 56, 152, 7, W, 1, 2.8) + p('M-80-66H84', 'none', 4)
+      + inked('M50-64h32q4 50-6 78Q62 44 24 56Q-4 66-28 48Q10 44 26 14Q42-20 50-64z', DOTS, 2.6) + p('M60-62Q56-10 36 20Q20 42-8 50M72-62Q70 0 52 26', 'none', 1.4) + p('M-34 20q18-10 34-2t26-8M-58 74q22-10 42-2t30-7M14 80q18-8 32-2', 'none', 2.2),
+    // Stage, middle view: a window being pulled shut. The opening is on the left, and its frame is at 136.
+    windowpull: b(-20, 8, 236, 172, W, 0, 4) + cloud(36, 44, 1) + p('M-5 92q26-14 48-3t34-9M2 122q20-10 38-2M20 66q20-10 36-3', 'none', 2.2) + b(134, 12, 78, 164, W, 0, 3) + b(146, 24, 54, 140, G, 0, 2) + p('M156 84l30-42M156 112l18-25', 'none', 3, W) + b(-20, 178, 246, 11, W, 1, 3),
+    // A front door seen from the street, shut. Stand it on the ground.
+    frontdoor: porch(frame + inked('M-30-149h60v149h-60z', DOTS, 2) + leafed(-21, -140, 42, 56) + leafed(-21, -74, 42, 62) + o(25.5, -78, 3.2, 3.2, W, 1.6)),
+    // The same door, not quite shut: whoever looks out goes between frontajar and doorleaf.
+    frontajar: porch(frame + b(-30, -149, 60, 149, '#33323A', 0, 2)),
+    doorleaf: inked('M-30-149L0-157V10L-30 0z', DOTS, 2.6) + p('M-25-137L-6-142V-86L-25-84zM-25-74L-6-75V-10L-25-13z', W, 1.6) + o(-4, -78, 2.4, 3.2, W, 1.6) + p('M0-157l5 2V8L0 10z', W, 2),
+    // Stage, middle view: the side of a train with its doorway at the left, and the two doors closing on it.
+    trainside: b(-20, 0, 232, 220, W, 10, 3.4) + tone(-18.5, 124, 229, 12, DENSE) + p('M-20 124H212M-20 136H212', 'none', 2) + b(34, 14, 120, 206, W, 4, 3) + tone(36, 16, 116, 204, DOTS) + b(168, 40, 60, 56, G, 5, 2.6) + tone(213.800, 20, 20, 90, W) + p('M212 10V220', 'none', 3.4),
+    trainleaves: b(36, 16, 21, 204, W, 0, 2.6) + b(36, 36, 13, 60, G, 2, 2) + b(131, 16, 21, 204, W, 0, 2.6) + b(139, 36, 13, 60, G, 2, 2) + p('M57 16V220M131 16V220', 'none', 4.4) + p('M68 26h12M76 21l6 5l-6 5M120 26h-12M112 21l-6 5l6 5', 'none', 2.4),
+    umbrellashut: p('M0-62v12', 'none', 3) + inked('M-1-54Q-12-20-7 22H7Q12-20 1-54z', DENSE, 2.4) + p('M-2-44Q-5-10-2 20M2-44Q5-10 2 20', 'none', 1.4) + b(-8.5, 2, 17, 5, W, 2, 1.6) + p('M0 22v28q0 9 7 9t7-7', 'none', 4),
+    // Stage, close view: somebody's pajama pocket in the bottom right-hand corner, with a hand over the packet of pills in it.
+    pajamapocket: inked('M238 210Q234 120 272 88Q306 76 350 76V210z', W, 3) + p('M256 110V205M276 92V205M296 82V205M316 80V205M334 78V205', 'none', 1.4, M)
+      + `<g transform="rotate(-9 290 120)">${b(266, 90, 42, 54, W, 3, 2.4) + [0, 1, 2].map(r => o(278, 100 + r * 13, 5.5, 4.4, G, 1.6) + o(296, 100 + r * 13, 5.5, 4.4, G, 1.6)).join('')}</g>` + b(256, 128, 70, 74, W, 3, 2.8) + p('M256 139h70', 'none', 1.8) + p('M270 139V202M290 139V202M310 139V202', 'none', 1.4, M)
+      + p('M350 148L318 141', 'none', 24) + p('M350 148L318 141', 'none', 19, W) + p('M324 128Q300 116 281 121Q273 125 279 130Q270 132 274 139Q271 145 279 147Q276 154 286 154Q306 156 324 154z', W, 2.6) + p('M279 130h19M276 139h20M280 147h17', 'none', 1.8) + p('M312 124q-4-12-14-13q-7 1-4 8q5 4 8 10', W, 2.4),
+    // A teacup with no handle, cool to look at and then steaming.
+    yunomi: p('M-12-13h24q1 16-3 26h-18q-4-10-3-26z', W, 2.6) + inked('M-11.500-4q11.500 4 23 0l-1 9q-10.500 4-21 0z', DOTS, 1.6) + p('M-6 13h12v3h-12z', W, 1.8),
+    get yunomihot() { return PROPS.yunomi + p('M-9-18q-8-9 0-17t0-17M1-18q-8-9 0-17t0-19M11-18q-8-9 0-17t0-15', 'none', 2.4); },
+    // A shut bathroom door with a bather on the other side: steam from under it, and a song.
+    bathdoor: b(-38, -157, 76, 157, W, 0, 3) + b(-31, -150, 62, 150, W, 0, 2) + b(-22, -138, 44, 88, G, 2, 2) + p('M-14-98l20-28M-14-74l12-17', 'none', 3, W) + b(-22, -40, 44, 28, W, 1, 1.6) + p('M-17-33h34M-17-26h34M-17-19h34', 'none', 1.4) + o(26, -66, 3, 3, W, 1.6)
+      + p('M-46 4q-12 0-10-9q2-7 11-5q3-9 13-6q8-7 16 0q9-6 15 1q9-5 15 2q10 1 9 10q-1 8-10 7z', W, 2.2) + puff(46, -14, .9) + puff(-48, -18, .9) + note(54, -74, 1.1) + note(74, -100, 1.3) + note(56, -128, .95),
+    // A chair that hasn't been put together: the seat, the back and three legs on the floor. The fourth leg is in somebody's hand.
+    chairbits: p('M-92 6l14-16h46l-12 16z', W, 2.6) + p('M-92 6v5h48v-5M-44 11l12-16v-5', W, 2.2) + p('M-18 8L-6-42h40L24 8h-9l8-41H2L-9 8z', W, 2.6) + p('M-3-22h29M-7-6h29', 'none', 4.4) + p('M44 10l40-9M50-10l34-12M58 14l38 2', 'none', 9) + p('M44 10l40-9M50-10l34-12M58 14l38 2', 'none', 4.4, W) + o(40, -2, 2, 2, K, 0) + o(-26, 13, 2, 2, K, 0) + o(34, 16, 2, 2, K, 0),
+    chairleg: p('M-6-34h12l-3 64h-6z', W, 2.6) + p('M0-34v-8', 'none', 3) + p('M-5-26H5', 'none', 1.6),
+    screw: o(0, -15, 11, 6, W, 2.6) + p('M-5-17l10 4', 'none', 2.4) + p('M-4-9h8v18l-4 9l-4-9z', G, 2.4) + p('M-6-4l12 3M-6 2l12 3M-5 8l10 3', 'none', 2),
+    // A signpost in a huge station: every platform is in a different direction.
+    signwall: b(-4, -50, 8, 150, G, 0, 2.4) + [['1 - 4', 0, 1], ['5 - 8', 180, 0], ['9 - 10', -45, 1], ['14 - 19', 135, 0], ['20 - 23', 90, 1]].map(([s, turn, right], i) => b(-62, -98 + i * 27, 124, 24, i % 2 ? G : W, 2, 2.4) + digits(right ? -10 : 12, -80.5 + i * 27, s) + arrow(right ? 42 : -42, -86 + i * 27, turn)).join(''),
+    // Boxed lunches, one with fish and one with meat.
+    bentofish: meal(p('M4 1q7-9 14-2l4-4v11l-4-4q-7 7-14-1z', W, 1.8) + o(8, 0, 1, 1, K, 0), p('M4 9h15', 'none', 2.4, M)),
+    bentomeat: meal([4, 9, 14].map(x => b(x, -7, 5, 14, W, 2, 1.6) + p(`M${x + 2.500}-4v8`, 'none', 1.6, M)).join(''), p('M5 10q3-4 6 0t6 0', 'none', 1.6)),
+    lunchshelf: [0, 1, 2].map(r => [0, 1, 2, 3].map(c => `<g transform="translate(${-90 + c * 60} ${-56 + r * 44})">${(r + c) % 2 ? meal(p('M4 1q7-9 14-2l4-4v11l-4-4q-7 7-14-1z', W, 1.8)) : meal([4, 9, 14].map(x => b(x, -7, 5, 14, W, 2, 1.6)).join(''))}</g>`).join('') + p(`M-126 ${-36 + r * 44}H126`, 'none', 4)).join(''),
+    // Stage, close view: a door open just wide enough for one face.
+    doorslit: b(-10, -262, 142, 470, W, 0, 3.4) + inked('M8-262H112V70H8zM8 92H112V208H8z', DOTS, 2.2) + o(121, 92, 4.500, 4.500, W, 2.4) + b(232, -262, 120, 470, W, 0, 3.4) + p('M246-262V208', 'none', 2),
+    // A traveler's things: a pack that shows on both sides of its wearer, and a camera on a strap.
+    daypack: inked('M-29-96q0-14 14-14h30q14 0 14 14v44q0 8-8 8h-42q-8 0-8-8z', DENSE, 2.6) + inked('M-33-76h66v22q0 6-6 6h-54q-6 0-6-6z', DENSE, 2.4) + p('M-8-110q8-9 16 0', 'none', 3),
+    neckcam: p('M-11-22L-5-3M11-22L5-3', 'none', 2.4) + b(-11, -4, 22, 14, W, 3, 2) + b(-11, -4, 22, 14, DENSE, 3, 2) + b(-4, -7, 8, 4, W, 1, 1.4) + o(0, 3.500, 4.800, 4.800, W, 1.8) + o(0, 3.500, 1.800, 1.800, K, 0),
+    comb: p('M-7-3h14v4h-14z', K, 1.2) + p('M-5 1v6M-2 1v6M1 1v6M4 1v6', 'none', 1.5),
+  });
+  Object.assign(GRIPS, { umbrellashut: [0, 44, 100, 0], yunomi: [0, 6, 100, 0], yunomihot: [0, 6, 100, 0], chairleg: [0, 18, 100, 20], screw: [0, 12, 60, 0], bentofish: [0, 15, 100, 0], bentomeat: [0, 15, 100, 0] });
+  Object.assign(DIMS, { socksfeet: [90, 92, 0, 14], shirtline: [136, 84], windowopen: [80, 70], frontdoor: [106, 88, 0, -84], frontajar: [106, 88, 0, -84], umbrellashut: [11, 62], yunomi: [13, 15], yunomihot: [13, 33, 0, -18], bathdoor: [60, 84, 8, -74], chairbits: [95, 30, 0, -12], chairleg: [7, 37, 0, -5], screw: [11, 20], signwall: [62, 98], bentofish: [27, 17], bentomeat: [27, 17], lunchshelf: [126, 76], daypack: [33, 33, 0, -77], neckcam: [12, 16, 0, -6], comb: [7, 5, 0, 2] });
+}
+// ==== END easy strips ====
+
+// ==== BEGIN N1 strips ====
+// Things and places that only the N1 strips use so far (manga-data.js, manga-long.js, manga-n1.js).
+{
+  const sky = f => `<rect x="-12" y="-262" width="464" height="474" fill="${f}"/>`, L = (d, w = 2, s = K) => p(d, 'none', w, s), NIGHT = '#33323A';
+  const stars = list => list.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.7" fill="${W}"/>`).join('');
+  const floor = (f = W) => `<rect x="-12" y="152" width="464" height="60" fill="${f}"/>` + L('M-10 152H440', 2.4);
+  const word = (x, y, size, s) => `<text x="${x}" y="${y}" font-size="${size}" font-weight="700" text-anchor="middle" fill="${K}" font-family="Hiragino Mincho ProN,Noto Serif JP,Yu Mincho,serif">${s}</text>`;
+  const spine = (x, y, w, h, i) => b(x, y - h, w, h, [W, G, W, M][i % 4], 0, 1.3);
+  const row = (x0, x1, y, seed) => { let s = '', x = x0; for (let i = 0; x < x1 - 9; i++) { const w = 5 + (i * 7 + seed * 3) % 5, h = 20 + (i * 5 + seed * 7) % 8; s += spine(x, y, w, h, i + seed); x += w; } return s + L(`M${x0 - 3} ${y}H${x1 + 3}`, 2.4); };
+  const bloom = (x, y, r, f) => `<g transform="translate(${x} ${y}) rotate(${r})">${L('M0 0V26', 2.2)}${L('M0 16q7-2 9-8', 1.6)}${[0, 72, 144, 216, 288].map(a => `<g transform="rotate(${a})">${o(0, -6.5, 4.2, 5.6, f, 1.6)}</g>`).join('')}${o(0, 0, 3.2, 3.2, K, 0)}</g>`;
+  const mike = (x, y, a) => `<g transform="translate(${x} ${y}) rotate(${a})">${L('M0 2V24', 2.6)}${b(-3.6, -14, 7.2, 17, M, 2, 1.8)}${o(0, -15, 5.2, 6.2, K, 1.4)}${L('M-3-17h6M-3.500-14h7', 1, M)}</g>`;
+  const pads = (k, f = K) => `<g transform="scale(${k})"><path d="M0-1Q9-1 12 8Q14 15 7 16Q0 13-7 16Q-14 15-12 8Q-9-1 0-1z" fill="${f}"/>${[[-14, -3, -24], [-5.5, -11, -8], [5.5, -11, 8], [14, -3, 24]].map(([x, y, a]) => `<ellipse cx="${x}" cy="${y}" rx="4" ry="5.6" transform="rotate(${a} ${x} ${y})" fill="${f}"/>`).join('')}</g>`;
+  const dish = p('M-46-2Q-30 10-14 11H14Q30 10 46-2z', W, 2.6) + b(-15, 10, 30, 4, W, 1, 2) + o(0, -2, 46, 8, W, 2.6);
+  Object.assign(PROPS, {
+    // An inkstone: the flat part the stick is rubbed on, and a well full of ink.
+    mn1sheet: p('M-25 8L-15-6H27L21 8z', W, 2),
+    mn1ink: p('M-36 2L-28-11H28L36 2V11H-36z', G, 2.6) + L('M-36 2H36', 2) + p('M-29-1L-23.500-8.500H23.500L29-1z', M, 1.4) + o(9, -4.6, 16, 3.5, K, 0) + L('M1-5.600q6-1.600 12-.800', 1.2, W),
+    // The same one with a paw just put in it, and ink everywhere.
+    mn1inksplash: p('M-36 2L-28-11H28L36 2V11H-36z', G, 2.6) + L('M-36 2H36', 2) + p('M-29-1L-23.500-8.500H23.500L29-1z', M, 1.4) + o(4, -4.6, 21, 3.7, K, 0)
+      + p('M-22-5q-5-7-13-8q7-2 13 3q-1-8-5-13q9 3 10 14q-1 3-5 4zM22-5q2-9 9-13q-1 6-2 9q5-4 11-3q-5 6-12 8z', K, .6) + [[-40, -24, 2.8], [-30, -35, 2], [40, -26, 2.8], [49, -14, 2], [-50, -11, 2.4], [33, -37, 2]].map(([x, y, r]) => o(x, y, r, r * 1.25, K, 0)).join(''),
+    // A sheet of writing paper with one black paw print on it, and nothing else.
+    mn1pawsheet: b(-27, -36, 54, 72, W, 1, 2.6) + `<g transform="translate(0 0)">${pads(1.08)}</g>` + o(13, 24, 1.6, 1.6, K, 0) + o(-15, -24, 1.2, 1.2, K, 0),
+    // The long table at a press conference, with its cloth and five microphones.
+    mn1mics: [[-50, -30, -14], [-25, -36, -7], [0, -39, 0], [25, -36, 7], [50, -30, 14]].map(([x, y, a]) => `<g transform="translate(${x} ${y}) scale(1.35) rotate(${a})">${mike(0, 0, 0)}</g>`).join('') + p('M-84-8H84L94 2H-94z', W, 2.6) + inked('M-94 2H94V70H-94z', DOTS, 2.6) + L('M-64 4q4 30 0 64M-22 4q-4 30 0 64M22 4q4 30 0 64M64 4q-4 30 0 64', 1.4),
+    // A small wooden station with its name over the door, a clock in the gable and a ticket gate inside.
+    mn1oldstation: inked('M-98-26L-70-62H70L98-26z', DENSE, 3) + L('M-84-44H84M-58-62l-14 36M-20-62l-5 36M20-62l5 36M58-62l14 36', 1.2) + p('M-34-44L0-80L34-44z', W, 2.8) + o(0, -56, 7.5, 7.5, W, 2) + L('M0-56v-4.500M0-56h3', 1.4)
+      + b(-82, -26, 164, 104, W, 0, 2.8) + L('M-82-4H82M-82 16H82M-82 36H82M-82 56H82', 1, M) + b(-25, 4, 50, 74, NIGHT, 0, 2.6) + L('M-12 78V52H-2V78M2 78V52H12V78', 2.2, W) + b(-66, 8, 30, 30, W, 0, 2.4) + b(36, 8, 30, 30, W, 0, 2.4) + L('M-51 8v30M-66 23h30M51 8v30M36 23h30', 1.6)
+      + p('M-34-26V-4M34-26V-4', 'none', 2.4) + b(-42, -22, 84, 20, W, 1, 2.6) + word(0, -6.5, 14, '月見沢駅') + b(-92, 72, 184, 8, G, 0, 2.4),
+    // A notice board on two legs, with one official sheet pinned to it.
+    mn1notice: L('M-18-4V44M18-4V44', 4) + b(-26, -44, 52, 48, W, 1, 3) + b(-19, -38, 38, 36, W, 0, 1.6) + L('M-11-31H11', 3.2) + L('M-14-23H14M-14-17H14M-14-11H6', 1.3) + b(6, -10, 7, 7, 'none', 0, 1.4) + o(-16, -35, 1.4, 1.4, K, 0) + o(16, -35, 1.4, 1.4, K, 0),
+    // A pair of round glasses, folded open, for a hand.
+    mn1glasses: o(-10, 0, 8, 8, W, 2.4) + o(10, 0, 8, 8, W, 2.4) + L('M-2.400-1q2.400-2 4.800 0M-18-1l-5-5M18-1l5-5', 2.2) + L('M-13-2l3-3M7-2l3-3', 1.2, M),
+    // One bare branch, a wide vase with nothing in it yet, and the flowers that were taken out.
+    mn1branch: L('M0 26Q-3 6 4-12Q10-28 6-50', 4.6) + L('M4-12Q16-20 20-36M1 2Q-10-6-15-20M7-32Q-1-38-4-50', 2.8) + [[6, -50], [20, -36], [-15, -20], [-4, -50], [14, -23], [-8, -9]].map(([x, y]) => o(x, y, 2.6, 3.2, W, 1.6)).join(''),
+    mn1vase: o(0, -6, 30, 6, W, 2.8) + o(0, -5.5, 23, 3.4, M, 1.4) + p('M-30-5Q-28 12-15 14H15Q28 12 30-5Q16 2 0 2T-30-5z', G, 2.8) + b(-13, 14, 26, 4, W, 1, 2.2),
+    mn1cutflowers: bloom(-44, 4, 72, W) + bloom(-14, 9, 98, G) + bloom(40, 1, -78, G) + bloom(66, 8, -98, W) + bloom(4, -3, 58, W) + bloom(14, 11, -64, G) + [[-66, 10], [-30, -5], [52, 14], [84, 2]].map(([x, y]) => o(x, y, 3.6, 2.2, W, 1.3)).join(''),
+    // A single dandelion, leaf and all, in a drinking glass half full of water.
+    mn1oneflower: L('M0 22Q-3-4 2-26', 3) + p('M-1 8q-13-3-18-17q5 2 7 1q-1-4-2-7q5 4 7 7q1-2 0-5q6 8 6 21z', G, 1.6) + Array.from({ length: 18 }, (_, i) => `<g transform="translate(2 -32) rotate(${i * 20})">${p('M-1.800 0L-2.300-11L0-13L2.300-11L1.800 0z', i % 2 ? G : W, 1)}</g>`).join('') + o(2, -32, 4.6, 4.6, G, 1.2)
+      + `<path d="M-12.600 10H12.600L10.800 28H-10.800z" fill="${M}" opacity=".35"/>` + L('M-12.600 10H12.600', 1.2, M) + p('M-15-6L-11 30H11L15-6', 'none', 2.6) + o(0, -6, 15, 2.6, 'none', 2) + L('M-9 0l2 20', 1.6, M),
+    // A deep closet with sliding doors, one of them pushed open: bedding above, and room to hide below.
+    mn1closet: b(-82, -76, 164, 152, W, 0, 3.2) + `<rect x="-76" y="-70" width="98" height="140" fill="${NIGHT}"/>` + b(-76, -40, 98, 6, W, 0, 2) + [[-70, -47, 84], [-68, -54, 80], [-66, -61, 74]].map(([x, y, w], i) => b(x, y, w, 7, [W, G, W][i], 3, 1.8)).join('')
+      + b(-16, -70, 92, 140, W, 0, 2.6) + b(-11, -65, 82, 130, W, 0, 1.2) + inked('M-11 65V38q20-12 40-2t42-6V65z', DOTS, 1.2) + o(-5, 4, 3.4, 5, K, 0) + b(-82, 70, 164, 7, W, 0, 2.6),
+    // Wider open, with somebody hiding at each end.
+    mn1closetopen: b(-82, -76, 164, 152, W, 0, 3.2) + `<rect x="-76" y="-70" width="152" height="140" fill="${NIGHT}"/>` + b(-76, -40, 152, 6, W, 0, 2) + [[-60, -47, 120], [-56, -54, 112], [-52, -61, 104]].map(([x, y, w], i) => b(x, y, w, 7, [W, G, W][i], 3, 1.8)).join('') + b(-82, 70, 164, 7, W, 0, 2.6),
+    // A thin jacket folded over a forearm.
+    mn1jacket: p('M-17-5Q0-11 17-5L20 32Q15 36 10 33L8 42Q-2 46-12 41L-20 34z', G, 2.6) + L('M-17-5Q0 0 17-5M-7-1L-9 39M4-1L6 40M10 33L12 10', 1.3) + o(-2, 14, 1.4, 1.4, W, 1) + o(-2, 26, 1.4, 1.4, W, 1),
+    // Dinner on a plate, under stretched wrap.
+    mn1dinner: dish + p('M-32-4Q-34-15-20-16Q-16-24-4-21Q8-26 15-18Q30-19 31-4Q0 5-32-4z', G, 2) + o(-12, -11, 11, 5.5, W, 1.8) + o(12, -10, 12, 5.5, M, 1.8) + p('M-3-8q-5-8 1-13q3 3 4-1q6 4 2 13z', W, 1.6) + `<path d="M-46-2Q-38-31 0-32T46-2Q0 12-46-2z" fill="${W}" opacity=".38"/>` + L('M-46-2Q-38-31 0-32T46-2', 1.8) + L('M-28-17q6-8 14-10M20-27q10 4 14 12M-36-6q3 3 8 4M26-1q6-1 10-4', 1.2, M),
+    // New books in piles on a low table, with a price card.
+    mn1booktable: p('M-84-4H84L92 6H-92z', W, 2.6) + inked('M-92 6H92V60H-92z', DOTS, 2.6) + [-56, 52].map((x, k) => [0, 1, 2, 3, 4].map(i => b(x - 21 + (i * 5 + k * 3) % 4, -10 - i * 6, 40, 6, [W, G, W, M, W][i], 1, 1.6)).join('') + p(`M${x - 17}-34.500h34l-5-7h-25z`, W, 1.8)).join('') + p('M-22-4L-19-30H21L24-4z', W, 2.4) + word(1, -13, 10, '2000円'),
+  });
+  Object.assign(GRIPS, { mn1pawsheet: [0, 32, 100, 0], mn1glasses: [-20, -4, 100, 16], mn1branch: [0, 20, 90, 24], mn1jacket: [0, -6, 90, 0] });
+  Object.assign(DIMS, { mn1sheet: [27, 9], mn1ink: [36, 11], mn1inksplash: [46, 34], mn1pawsheet: [27, 36], mn1mics: [94, 70], mn1oldstation: [98, 80], mn1notice: [26, 44], mn1glasses: [23, 8], mn1branch: [20, 50], mn1vase: [30, 18], mn1cutflowers: [90, 16], mn1oneflower: [18, 46], mn1closet: [82, 77], mn1closetopen: [82, 77], mn1jacket: [20, 44], mn1dinner: [46, 32], mn1booktable: [92, 60] });
+  const leaves = (cx, cy, rx, ry, n) => 'M' + Array.from({ length: n + 1 }, (_, i) => { const a = i / n * 6.283 - 1.57, m = (i - .5) / n * 6.283 - 1.57, q = `${r1(cx + rx * 1.22 * Math.cos(m))} ${r1(cy + ry * 1.22 * Math.sin(m))}`; return i ? `Q${q} ${r1(cx + rx * Math.cos(a))} ${r1(cy + ry * Math.sin(a))}` : `${r1(cx)} ${r1(cy - ry)}`; }).join('') + 'z';
+  Object.assign(BGS, {
+    // One room of an old wooden row house at night, with its door slid open.
+    mn1rowhouse: () => sky(W) + tone(-12, -262, 464, 414, DOTS, 'opacity=".55"') + b(-12, 22, 464, 9, W, 0, 2.2) + L('M196 31V152', 4.5) + `<rect x="206" y="36" width="112" height="116" fill="${NIGHT}"/>` + stars([[224, 54], [300, 62], [246, 84]]) + b(206, 36, 112, 116, 'none', 0, 2.8)
+      + b(312, 36, 60, 116, W, 0, 2.6) + L('M332 36V152M312 60h60M312 84h60M312 108h60', 1.6) + floor() + L('M-10 166H440M-10 184H440M60 152v14M150 166v18M280 152v14M330 166v18M40 184v20M220 184v20', 1.1, M),
+    // The same street outside: low tiled roofs, and nothing taller than a fire tower.
+    mn1oldnight: () => sky(NIGHT) + `<circle cx="170" cy="22" r="15" fill="${W}"/>` + stars([[30, 24], [90, 44], [226, 12], [322, 54], [60, -40], [200, -70], [130, -120], [280, -150], [262, 44], [14, 70]])
+      + L('M172 206V92M190 206V92M172 118l18 20M190 118l-18 20M172 150l18 20', 2.6, K) + p('M164 92L181 78L198 92z', K, 2) + [[-30, 142, 150], [214, 136, 170]].map(([x, y, w]) => p(`M${x} ${y + 22}L${x + 18} ${y}H${x + w - 18}L${x + w} ${y + 22}z`, K, 2) + L(`M${x + 18} ${y}H${x + w - 18}`, 2.2, M) + L(Array.from({ length: Math.floor(w / 14) - 1 }, (_, i) => `M${x + 22 + i * 13} ${y + 4}l${i * 2 - 8} 16`).join(''), 1, M) + `<rect x="${x + 10}" y="${y + 22}" width="${w - 20}" height="60" fill="${K}"/>`).join(''),
+    // From indoors: a tree in full leaf under a fierce sun, with one cicada on its trunk.
+    mn1cicada: () => sky(W) + b(40, -60, 260, 210, W, 0, 3) + o(92, 14, 17, 17, W, 2.6) + L(Array.from({ length: 12 }, (_, i) => { const a = i * .5236; return `M${r1(92 + 23 * Math.cos(a))} ${r1(14 + 23 * Math.sin(a))}L${r1(92 + (i % 2 ? 31 : 36) * Math.cos(a))} ${r1(14 + (i % 2 ? 31 : 36) * Math.sin(a))}`; }).join(''), 2.4)
+      + p('M196 150q5-60 2-150h28q-2 90 4 150z', W, 2.8) + L('M203 10q2 30 0 60M221 8q-1 24 1 40M206 84q1 20-1 40', 1.3, M) + inked(leaves(214, -24, 62, 30, 11), DENSE, 2.8) + L('M176-28q6-6 12 0M204-38q6-6 12 0M232-26q6-6 12 0M190-10q6-6 12 0M222-8q6-6 12 0', 1.8, W)
+      + `<g transform="translate(212 47) scale(1.1)">` + L('M-6-4l-6-5M6-4l6-5M-6 2h-7M6 2h7M-5 7l-6 5M5 7l6 5', 1.5) + p('M-6-5Q0-9 6-5L4 13L0 18L-4 13z', K, 1.4) + p('M-5-2Q-11 10-7 21Q-2 16-1 1zM5-2Q11 10 7 21Q2 16 1 1z', W, 1.5) + L('M-4 3q-3 7-2.500 13M4 3q3 7 2.500 13', .9, M) + p('M-7-5Q-7-12 0-12T7-5Q0-2-7-5z', K, 1.2) + o(-6.5, -9, 2.2, 2.2, W, 1.2) + o(6.5, -9, 2.2, 2.2, W, 1.2) + '</g>'
+      + L('M170-60V150M40 72H300', 3) + b(24, 150, 292, 12, W, 2, 3) + `<rect x="-12" y="163" width="464" height="45" fill="${DOTS}"/>` + inked('M-12-262H40V150H-12zM452-262H300V150H452z', DOTS, 2.4) + L('M12-262V150M328-262V150', 1.4),
+    // A bare shore in winter: low cloud, rough water, rocks and dry grass.
+    mn1wintersea: () => sky(W) + inked('M-12-262H452V18q-20 12-44 2q-22 14-48 2q-24 12-50 0q-26 14-52 2q-24 12-50 0q-26 14-52 2q-26 12-52-2q-22 10-40 2q-20 8-52-2H-12z', DOTS, 1.6) + L('M30-4q18 10 38 0M118-12q22 10 44 0M214-2q18 8 36 0M290-14q16 8 32 0', 1.6, M)
+      + `<rect x="-12" y="104" width="464" height="52" fill="${G}"/>` + L('M-10 104H440', 2) + L('M6 116q8-6 16 0t16 0M88 122q8-6 16 0t16 0M150 113q8-6 16 0M290 118q8-6 16 0t16 0M30 134q8-6 16 0t16 0M128 138q8-6 16 0M276 136q8-6 16 0t16 0', 1.8, W)
+      + p('M-12 152q30-10 62-2t66 0t70-2t74 2t70-2t122 4V212H-12z', W, 2.4) + p('M16 200q4-16 20-15q16 2 18 15zM300 202q3-12 15-12q14 1 17 12z', G, 2.2) + L('M84 170l-4-12M88 170l1-15M92 170l6-11M276 172l-4-11M280 172l1-14M284 172l6-10M136 200l-4-9M140 200l2-11', 1.6) + L('M110 184h12M196 196h16M250 188h10', 1.4, M),
+    // A vet's room: a steel table, a shelf of bottles, a basket for carrying pets and a paw on the wall.
+    mn1vet: () => sky(W) + L('M-10 10H440', 1.4, M) + b(18, 46, 96, 6, W, 0, 2.2) + [24, 40, 56, 74, 92].map((x, i) => b(x, 46 - 22 + i % 2 * 5, 12, 22 - i % 2 * 5, [W, G][i % 2], 2, 1.8) + b(x + 3, 20 + i % 2 * 5, 6, 4, K, 1, 0)).join('') + b(128, 34, 44, 52, W, 1, 2.4) + `<g transform="translate(150 58)">${pads(.85, M)}</g>`
+      + floor() + b(14, 108, 104, 62, W, 0, 2.6) + L('M14 120H118M66 120v50M56 140v8M76 140v8', 1.8) + p('M34 108q-2-30 32-30t32 30z', W, 2.4) + inked('M46 106q-1-18 20-18t20 18z', DENSE, 1.6) + L('M56 88v18M66 88v18M76 88v18', 1.4) + L('M56 78q10-12 20 0', 2.4)
+      + p('M238 110H352L362 118H230z', W, 2.6) + b(230, 118, 140, 7, G, 1, 2.4) + b(288, 125, 16, 56, G, 0, 2.4) + b(266, 180, 62, 7, W, 2, 2.4),
+    // A bookshop, seen across the new books: full shelves, a till and a sign hanging over it.
+    mn1bookshop: () => sky(W) + [-88, -52, -16, 20, 56, 92, 128, 164].map((y, k) => row(-10, 112, y, k) + row(228, 430, y, k + 4)).join('') + L('M114-262V210M226-262V210', 4) + `<rect x="116" y="-262" width="108" height="474" fill="${W}"/>` + L('M140-262V30M200-262V30', 1.6) + b(128, 30, 84, 22, W, 2, 2.6) + word(170, 46, 14, 'お会計')
+      + b(116, 128, 108, 80, W, 0, 2.6) + L('M116 138h108', 1.6) + b(146, 104, 48, 24, G, 2, 2.4) + p('M152 104l4-18h28l4 18z', W, 2.2) + b(159, 90, 22, 8, K, 1, 0) + L('M153 112h22M153 119h22', 1.8, W) + b(180, 110, 9, 11, W, 1, 1.4),
+  });
+}
+// ==== END N1 strips ====
+
+// ==== BEGIN N3 and N2 strips ====
+// Gifts and sweets, things for a snowbound village, a washroom, a police box and an old restaurant. Each stands on its own
+// middle, like the rest. The backgrounds are drawn for a wide view and brought closer for the others.
+{
+  const word = (x, y, size, s, f = K) => `<text x="${x}" y="${y}" font-size="${size}" font-weight="700" text-anchor="middle" fill="${f}" font-family="Hiragino Mincho ProN,Noto Serif JP,Yu Mincho,serif">${s}</text>`;
+  const down = (x, y, size, s, f = K) => [...s].map((c, i) => word(x, y + i * size * 1.12, size, c, f)).join('');
+  const steam = (x, y, k = 1) => `<g transform="translate(${x} ${y}) scale(${k})">${p('M0 0q-6-8 0-15t0-14', 'none', 2)}</g>`, at = (x, y, k, s, turn = 0) => `<g transform="translate(${x} ${y}) rotate(${turn}) scale(${k})">${s}</g>`, full = (f, extra = '') => `<rect x="-90" y="-320" width="620" height="620" fill="${f}" ${extra}/>`;
+  const line = (d, w = 1.4, s = K) => p(d, 'none', w, s), closer = (ty, s, k = 1.35) => `<g transform="translate(${r1(170 * (1 - k))} ${ty}) scale(${k})">${s}</g>`, cup = p('M-11-9h22l-2 18q-9 4-18 0z', W, 2.2) + o(0, -9, 11, 3, G, 1.8) + tone(-10, 1, 20, 4, DENSE);
+  // A bun in its own wrapper: a soft dome in paper twisted shut at both ends.
+  const bun = p('M-17-2l-10-7l1 7l-5 2l6 3l-2 7l11-6zM17-2l10-7l-1 7l5 2l-6 3l2 7l-11-6z', W, 1.8) + inked('M-18 6Q-20-11 0-12Q20-11 18 6Q0 12-18 6z', DOTS, 2.4) + b(-7, -5, 14, 9, W, 1, 1.4) + o(0, -.5, 2.4, 2.4, K, 0);
+  // The same bun unwrapped, whole, bitten and in half.
+  const bare = p('M-17 7Q-21-12 0-13Q21-12 17 7Q0 12-17 7z', W, 2.4) + tone(-10, -10, 20, 5, DOTS, 'opacity=".8"') + line('M-6-3q6-3 12 0M0-6v6', 1.3), paper = p('M-24 4l8-3l8 5l8-4l8 4l8-5l8 3l-7 11q-17 5-34 0z', W, 1.8) + line('M-12 12l-4-8M0 14v-9M12 12l4-8', 1.1, M);
+  const lidless = (items, w = 46) => p(`M${-w}-10L${-w + 8}-24H${w - 8}L${w}-10z`, W, 2.4) + tone(-w + 9, -23, 2 * w - 18, 12, DOTS, 'opacity=".5"') + items + b(-w, -8, 2 * w, 30, W, 1, 2.8) + b(-w + 5, -3, 2 * w - 10, 20, 'none', 1, 1.1) + word(0, 11, 12, 'まんじゅう');
+  const book = (x, y, turn, k = 1) => at(x, y, k, inked('M0-9Q-14-16-29-11V9Q-14 4 0 11z', W, 2.2) + inked('M0-9Q14-16 29-11V9Q14 4 0 11z', W, 2.2) + line('M-25-7h9v7h-9zM-13-8h10v9h-10zM-25 3h22M4-9h20v8H4zM4 2h9v6H4zM16 2h9v4', 1.1) + tone(5, -8, 18, 6, DENSE, 'opacity=".5"'), turn), shut = (x, y, turn, k = 1, f = DOTS) => at(x, y, k, inked('M-20-6h40v12h-40z', f, 2.2) + p('M-18 6h38v4h-38z', W, 1.6) + b(-12, -3, 22, 5, W, 1, 1.2), turn);
+  const pine = (x, y, k) => at(x, y, k, p('M0-58L-16-34H-9L-24-12H-14L-30 12H30L14-12H24L9-34H16z', K, 1.6, '#6B6A73') + p('M0-58L-9-45Q-2-41 3-46T10-43zM-12-28Q-4-20 4-27T17-23L9-34H-9zM-20-4Q-8 4 2-3T22 0L14-12H-14z', W, 1.2));
+  const flakes = (n, q) => Array.from({ length: n }, (_, i) => `<circle cx="${(i * 67) % 440 - 40}" cy="${(i * 43) % 440 - 250}" r="${1.6 + i % 3}" fill="${q || W}"/>`).join('');
+  const gift = s => inked('M-44-20L-34-30H34L44-20z', DOTS, 2.4) + b(-44, -20, 88, 42, W, 1, 2.8) + tone(-43, -19, 86, 40, DOTS, 'opacity=".6"') + p('M-15-20h30v42h-30z', W, 1.8) + p('M-13-30h26l2 10h-30z', W, 1.8) + line('M-43 0h86M-43 3h86', 1.5) + p('M-9 1.500q-6-8-9-1t9 1zM9 1.500q6-8 9-1t-9 1z', W, 1.5) + word(0, -7, 9, s) + line('M-44 22h88', 2.8);
+  Object.assign(PROPS, {
+    // A box of sweets in wrapping paper, with a noshi label and its cord, as a thank-you or as a famous local sweet. Carried in both hands.
+    kashiori: gift('御礼'), kashimeika: gift('銘菓'),
+    // What is left of one: the paper torn open, the box tipped over, and crumbs.
+    kashitorn: p('M-66 24l6-20l-10-6l16-5l-2-13l15 7l9-12l7 13l16-8l2 12l17-4l-5 12l20 3l-14 8l17 13z', W, 2.4) + tone(-50, -2, 92, 22, DOTS, 'opacity=".7"') + at(-14, 4, .8, b(-34, -14, 68, 30, W, 1, 2.8) + b(-28, -9, 56, 20, K, 1, 1) + b(-34, -14, 9, 30, W, 1, 2), -14) + p('M30 14l12-5l3 8l12-3l-4 11l-18 1z', W, 1.8) + line('M-52 6q12 6 26 2M22-3q8-2 13-8', 1.3) + [[46, 2], [58, 9], [-62, 27], [36, 27], [20, 24], [62, 25]].map(([x, y], i) => o(x, y, 2 + i % 2, 1.8, K, 0)).join(''),
+    // Sweets somebody brought back for the office: one left, and nearly all of them.
+    manjubox: lidless(at(-16, -14, .74, bun)), manjufull: lidless([-30, -10, 10, 30].map(x => at(x, -18, .62, bun)).join('') + [-22, 0, 22].map(x => at(x, -11, .62, bun)).join('')),
+    manju: bun, manjuopen: bare + paper, manjuhalf: p('M9 8Q-17 12-19 4Q-20-12 0-13Q7-13 9-11Q5-1 9 8z', W, 2.4) + p('M9-11Q5-1 9 8Q0 8-3 2Q-4-7 9-11z', DENSE, 1.6) + p('M9-11Q5-1 9 8Q0 8-3 2Q-4-7 9-11z', K, 1.4) + line('M-12-4q3-4 7-5', 1.3),
+    // A farmhouse under snow with one window lit, and the light falling on the snow.
+    houselit: inked('M-84-20L0-78L84-20z', DENSE, 3.4) + b(-66, -20, 132, 98, '#77767E', 0, 3) + line('M-66 4h132M-66 30h132M-66 56h132', 1.2, K) + b(-20, 14, 36, 64, '#4A4952', 0, 3) + line('M-2 14v64', 2.2) + b(-58, -2, 30, 32, '#4A4952', 0, 3) + p('M28 30L8 78H92L60 30z', W, 0, 'none').replace('/>', ' opacity=".55"/>') + b(25, -6, 38, 38, W, 0, 3.4) + line('M44-6v38M25 13h38', 2)
+      + p('M-92-18Q-88-26-76-32L-6-82Q0-86 6-82L76-32Q88-26 92-18Q84-10 74-17Q60-8 46-17Q32-9 18-17Q4-8-12-17Q-28-8-42-17Q-58-8-74-17Q-84-10-92-18z', W, 2.6) + p('M-72 80Q-66 66-46 72Q-30 64-22 78zM30 80Q44 68 58 74Q76 68 86 80z', W, 2),
+    // A kotatsu with three steaming cups on it and a bowl of mandarins.
+    kotatsucups: PROPS.kotatsu + [[-32, -13], [4, -11], [34, -13]].map(([x, y]) => at(x, y, .62, cup) + steam(x, y - 9, .7)).join(''),
+    // The back of a picture postcard: address on the right, a few lines on the left, and a stamp.
+    postcardback: b(-38, -26, 76, 52, W, 1, 2.6) + b(22, -22, 12, 15, G, 0, 1.6) + o(28, -14.500, 2.600, 2.600, W, 1) + p('M12-17q5-3 10 0M12-13q5-3 10 0', 'none', 1) + line('M0-21V21', 1) + line('M5-1h28M5 16h20', 1.3) + word(19, 11, 8.500, 'ハル様') + word(-19, -12, 7, 'お元気') + line('M-32-5h26M-32 2h22M-32 9h26M-32 16h16', 1.1),
+    // Open volumes of manga on the floor, and piles that have slid over. Stand it on the ground.
+    mangamess: [[-150, 8, -14], [-104, 20, 10], [-58, 4, 24, .9], [-12, 22, -6], [44, 12, 16], [96, 24, -18], [146, 8, 8]].map(a => book(...a)).join('') + [[-128, -8, 6, .9], [-122, -20, -5, .9, W], [-80, -6, -28, .8, DENSE], [70, -6, 30, .85, DENSE], [118, -7, -4, .9], [122, -19, 8, .9, DENSE], [114, -31, -10, .9, W], [10, 0, -34, .8]].map(a => shut(...a)).join(''),
+    // A washing machine that opens at the top, with its lid, its dials at the back and its tap on the wall.
+    toploader: line('M-20-118h16v14', 6) + line('M-20-118h16v14', 2.6, W) + b(-34, -106, 68, 22, W, 3, 2.6) + b(-27, -101, 20, 11, K, 1, 1.2) + word(-17, -92, 9, '00', W) + [2, 11, 20, 28].map(x => o(x, -95, 3, 3, x === 28 ? K : W, 1.4)).join('') + p('M-36-84H36L39-66H-39z', W, 2.6) + inked('M-25-81H25L27-70H-27z', G, 1.8) + line('M-8-71h16', 2.6) + b(-39, -66, 78, 60, W, 3, 3) + line('M-32-58H32M-32-14H32', 1.2, M) + b(-31, -54, 18, 8, W, 1, 1.3) + line('M-28-50h12', 1.1) + line('M-31-3h9M22-3h9', 4),
+    // A cardboard box of mandarins with its flaps open.
+    mikanbox: p('M-46-10L-66-26L-42-31L-34-14zM46-10L66-26L42-31L34-14z', W, 2.4) + [[-28, -16], [-9, -20], [11, -19], [29, -15], [-19, -29], [1, -33], [20, -29], [-4, -12], [-38, -9], [38, -9]].map(([x, y], i) => o(x, y, 12, 10.5, i % 3 ? G : W, 2.2) + line(`M${x - 2} ${y - 6}q3 2 5-1`, 1.6)).join('') + b(-46, -8, 92, 44, W, 1, 2.8) + line('M-46 2h92', 1.1, M) + b(-27, 7, 54, 20, W, 1, 1.5) + word(0, 22, 15, 'みかん'),
+    mikan: o(0, 0, 13, 11, G, 2.2) + o(-4, -3, 3, 2, W, 0) + p('M-1-10q6-6 10-2q-4 4-10 2z', W, 1.5), mikanpeel: p('M0-2q-4-12-10-8q-3 5 5 8q-14-3-14 2q2 6 13 2q-3 6 5 6q8 0 6-6q11 4 14-2q0-5-13-2q8-4 5-8q-7-4-11 8z', G, 2) + o(0, 0, 3, 2, W, 1),
+    // For checking the track at night: a hand lamp, and a long thin hammer for tapping bolts.
+    worklamp: line('M-9-18q9-14 18 0', 3) + inked('M-13-18h26v22h-26z', DENSE, 2.4) + o(0, -7, 8, 8, W, 2) + b(-10, 4, 20, 7, K, 1, 1.6) + line('M17-12l12-5M18-6h13M17 0l12 5', 1.8), testhammer: b(-2, -34, 4, 74, W, 1, 1.8) + b(-13, -42, 26, 10, K, 2, 1.6) + b(-3, 26, 6, 15, DENSE, 1, 1.6),
+    // A month of crossed-off days: thirty of them.
+    calendar30: b(-42, -40, 84, 82, W, 2, 3) + tone(-42, -40, 84, 15, K) + word(0, -28, 10, '明日から', W) + line('M-30-46v10M30-46v10', 3.6) + Array.from({ length: 30 }, (_, i) => { const x = -35 + (i % 6) * 14, y = -19 + Math.floor(i / 6) * 12; return line(`M${x - 4} ${y - 4}l8 8M${x + 4} ${y - 4}l-8 8`, 2); }).join('') + line('M-41-12.500h82M-41-.5h82M-41 11.500h82M-41 23.500h82', .8, M),
+    // A coffee stall on wheels, in the open air, with a short split curtain under its roof. Somebody can stand behind its counter.
+    coffeestall: b(-64, -142, 6, 142, W, 0, 2.4) + b(58, -142, 6, 142, W, 0, 2.4), coffeefront: inked('M-82-142L-68-164H68L82-142z', DENSE, 2.8) + [-48, -16, 16, 48].map((x, i) => inked(`M${x - 15.5}-142h31v19q-15 4-31 0z`, W, 2) + word(x, -126, 15, [...'コーヒー'][i])).join('') + b(-72, -34, 144, 10, W, 1, 2.6) + b(-64, -24, 128, 28, W, 0, 2.6) + line('M-43-24v28M-21-24v28M0-24v28M21-24v28M43-24v28', 1.1) + [-42, 42].map(x => o(x, 6, 12, 12, W, 2.6) + o(x, 6, 3, 3, K, 0) + line(`M${x - 9} 6h18M${x} -3v18`, 1.1)).join('') + at(44, -43, .7, cup) + at(26, -42, .7, cup),
+    // A lidded crock for a sauce that has been topped up for a hundred years, with a ladle in it.
+    saucecrock: line('M14-26L32-52', 5) + line('M14-26L32-52', 1.8, W) + p('M-24-20Q-34 2-20 30H20Q34 2 24-20z', W, 2.8) + p('M-29-4Q-27-14-24-20H24Q27-14 29-4Q24 4 18-1T6 3T-6-1T-18 4T-29-4z', DENSE, 1.6) + o(0, -21, 25, 6, K, 2.4) + b(-10, 5, 20, 19, W, 1, 1.6) + word(0, 20, 14, '秘'),
+    // Two small curves beside a nodding head.
+    nod: line('M-4-16q7 8 7 16t-7 16', 2.6) + line('M5-10q4 5 4 10t-4 10', 2.2),
+    // Shaking, for either side of a machine.
+    rattle: line('M-52-8q-7 8 0 16t0 16M52-8q7 8 0 16t0 16M-62 0q-5 6 0 12M62 0q5 6 0 12', 2.4),
+    // A long sofa to lie on, seen from the front, with somebody's legs and a blanket on it. The head end is left clear.
+    sofalong: line('M-102-2h10M92-2h10', 4.5) + inked('M-104-18v-40q0-10 10-10h188q10 0 10 10v40z', DOTS, 2.8) + line('M0-66v34', 1.6) + b(-90, -36, 180, 16, W, 5, 2.6) + b(-94, -22, 188, 17, W, 4, 2.6) + inked('M-106-44q0-9 9-9t9 9v40h-18zM88-44q0-9 9-9t9 9v40h-18z', DOTS, 2.6),
+  });
+  Object.assign(GRIPS, { kashiori: [0, 22, 62, 0], kashimeika: [0, 22, 62, 0], manju: [0, 4, 92, 0], manjuopen: [0, 14, 78, 0], manjuhalf: [-6, 14, 92, 0], manjufull: [-38, 20, 62, 0], worklamp: [0, -25, 90, 0], testhammer: [0, 33, 72, 24], calendar30: [-38, 30, 80, 0], postcardback: [-30, 20, 80, 0], mikan: [0, 7, 100, 0] });
+  Object.assign(DIMS, { kashiori: [44, 27, 0, -4], kashimeika: [44, 27, 0, -4], kashitorn: [72, 30], manjubox: [46, 24, 0, -1], manjufull: [46, 28, 0, -3], manju: [31, 13], manjuopen: [24, 15, 0, 2], manjuhalf: [19, 13], houselit: [92, 84, 0, -2], kotatsucups: [84, 36], postcardback: [38, 26], mangamess: [180, 38, 0, -6], toploader: [40, 60, 0, -60], mikanbox: [66, 42, 0, -4], mikan: [13, 12], mikanpeel: [21, 11], worklamp: [30, 22], testhammer: [13, 42], calendar30: [42, 44], coffeestall: [64, 71, 0, -71], coffeefront: [82, 92, 0, -73], saucecrock: [34, 42, 0, -11], nod: [9, 16], rattle: [66, 24, 0, 8], sofalong: [106, 36, 0, -34] });
+
+  const village = () => full('#33323A') + [[20, 24], [84, 50], [150, 10], [226, 42], [312, 20], [60, -50], [200, -80], [130, -130], [290, -150]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.6" fill="${W}"/>`).join('') + p('M-90 112Q-20 60 40 88Q96 40 160 84Q214 48 268 82Q340 46 530 110V220H-90z', '#1B1B1F', 2, '#6B6A73') + p('M-90 138Q40 108 150 126T330 120T530 132V300H-90z', '#C9C8CC', 2) + [[8, 138, .6], [34, 136, .8], [322, 134, .8], [346, 138, .62], [186, 128, .5], [204, 130, .6]].map(a => pine(...a)).join('') + p('M-90 158Q60 146 180 156T530 150V320H-90z', W, 2.4);
+  const tiles = (y0, y1) => tone(-90, y0, 620, y1 - y0, W) + Array.from({ length: 30 }, (_, i) => line(`M${-90 + i * 21} ${y0}V${y1}`, .7, G)).join('') + Array.from({ length: Math.ceil((y1 - y0) / 21) }, (_, i) => line(`M-90 ${y0 + i * 21}H530`, .7, G)).join('');
+  const wash = () => full(W) + tiles(18, 152) + line('M-90 18H530', 2.4) + b(196, -30, 84, 96, W, 2, 3) + tone(201, -25, 74, 86, DOTS, 'opacity=".45"') + line('M208 4l24-26M212 22l40-42', 2, W) + b(188, 70, 100, 6, W, 1, 2.2) + p('M262 70v-14h7v14zM252 70v-18h5v18zM204 70v-16q0-3 5-3t5 3v16z', G, 1.8) + line('M206 51l-3-9M211 51l3-10', 1.8) + line('M238 92v-10q0-5-8-5h-6', 4.6) + line('M238 92v-10q0-5-8-5h-6', 1.6, W) + p('M190 92h96l-9 22h-78z', W, 2.8) + b(196, 114, 84, 38, W, 0, 2.6) + line('M238 114v38M231 130v8M245 130v8', 1.8) + line('M300 84h26', 3) + p('M303 84h20v34h-20z', DOTS, 2) + line('M-90 152H530', 2.6) + tone(-90, 153, 620, 160, DOTS, 'opacity=".25"') + b(184, 156, 108, 9, W, 4, 1.8);
+  const roadmap = (x, y) => b(x, y, 104, 74, W, 1, 3) + line(`M${x + 4} ${y + 24}H${x + 100}M${x + 30} ${y + 4}V${y + 70}M${x + 70} ${y + 4}V${y + 70}M${x + 4} ${y + 52}H${x + 100}`, 4.4, G) + line(`M${x + 4} ${y + 66}Q${x + 50} ${y + 34} ${x + 100} ${y + 12}`, 2.2) + [[10, 8], [44, 8], [80, 34], [44, 32], [10, 34], [80, 58], [44, 58]].map(([q, t], i) => b(x + q, y + t, 12, 9, i % 2 ? DOTS : W, 0, 1.1)).join('') + p(`M${x + 54} ${y + 50}q-9-10 0-15q9 5 0 15z`, K, 1) + word(x + 52, y + 88, 10, '周辺の地図');
+  const box = () => full(W) + b(28, -24, 92, 26, W, 2, 3) + word(74, -4, 20, '交　番') + roadmap(22, 12) + b(150, -52, 78, 190, W, 0, 2.8) + b(158, -44, 62, 100, '#33323A', 0, 2) + line('M189-44V56', 2) + p('M158 56V12h12V-2h16v18h12V-12h14v26h8v42z', K, 1, '#55545C') + line('M164-30l14 20M196-32l12 18', 1.6, '#77767E') + o(262, -20, 15, 15, W, 2.6) + line('M262-20v-9M262-20h7', 2) + b(244, 6, 64, 44, W, 1, 2.4) + tone(247, 9, 58, 11, K) + word(276, 18, 9, '落とし物', W) + line('M252 28h48M252 36h40M252 44h44', 1.3) + line('M-90 152H530', 2.6) + line('M-90 159H530', 1.1, G);
+  // A platform at night seen along its edge, with the last train already small at the end of the track.
+  const away = () => full('#33323A') + [[30, 20], [96, -44], [160, 6], [310, -10], [336, -60], [250, -110], [60, -130]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.7" fill="${W}"/>`).join('') + p('M-90 96H530V320H-90z', '#1B1B1F', 2) + [[150, 18], [184, 28], [288, 24], [322, 40], [360, 30]].map(([x, h]) => b(x, 96 - h, 34, h, K, 0, 1) + tone(x + 8, 102 - h, 6, 7, W)).join('')
+    + p('M258 96L300 320H640L270 96z', '#6B6A73', 0) + Array.from({ length: 11 }, (_, i) => { const t = (i + 1) / 11, y = 96 + 130 * t * t; return line(`M${r1(262 + 34 * t * t)} ${r1(y)}H${r1(268 + 190 * t * t)}`, 1 + 3 * t, K); }).join('') + line('M262 96L330 320M267 96L520 320', 3.4, W)
+    + p('M258 96L330 320H-90V112L248 96z', W, 2.4) + p('M258 96L330 320H312L254 96z', DOTS, 1.4) + line('M252 96L290 320', 2.4, G) + line('M-90 112L248 96', 1.4) + p('M-90-96L248 64V72L-90-58z', '#55545C', 2) + [[24, -16, 108], [124, 26, 102], [190, 53, 99]].map(([x, t, q], i) => line(`M${x} ${t}V${q}`, 5 - i, K) + line(`M${x} ${t}V${q}`, 2.2 - i * .5, W)).join('')
+    + b(246, 58, 38, 36, W, 4, 2.4) + b(252, 64, 26, 14, DENSE, 1, 1.4) + line('M248 82h34', 1.4) + o(253, 88, 3.6, 3.6, K, 0) + o(277, 88, 3.6, 3.6, K, 0) + o(253, 88, 1.8, 1.8, W, 0) + o(277, 88, 1.8, 1.8, W, 0) + line('M240 66h-10M238 76h-15M290 66h10M292 76h15', 2, W);
+  const slips = ['うなぎ', '焼き鳥', '天ぷら', 'どんぶり', 'お吸い物'], oldshop = () => full(W) + tone(-90, -320, 620, 300, DOTS, 'opacity=".3"') + b(-90, -34, 620, 14, DENSE, 0, 2.4) + Array.from({ length: 26 }, (_, i) => line(`M${-90 + i * 24}-20V152`, .9, G)).join('') + slips.map((s, i) => b(14 + i * 24, -6, 18, 74, W, 0, 1.8) + down(23 + i * 24, 9, 14, s)).join('') + b(146, -22, 148, 174, K, 0, 2.8) + tone(150, -18, 140, 166, DENSE, 'opacity=".4"') + [0, 1, 2, 3].map(i => inked(`M${150 + i * 35}-18h33v62q-16 5-33 0z`, W, 2) + word(166.5 + i * 35, 24, 22, [...'百年の味'][i])).join('') + line('M140-20h162', 5) + b(306, 2, 60, 70, W, 0, 2.4) + line('M326 2v70M346 2v70M306 25h60M306 48h60', 1.6) + line('M-90 152H530', 2.6) + tone(-90, 153, 620, 160, DOTS, 'opacity=".3"');
+  Object.assign(BGS, {
+    snowvillage: fl => (fl ? village() : closer(-44, village())) + flakes(64),
+    washroom: fl => (fl ? wash() : closer(-26, wash())), koban: fl => (fl ? box() : closer(-12, box())), lastaway: fl => (fl ? away() : closer(-22, away())), shinise: fl => (fl ? oldshop() : closer(-20, oldshop())),
+  });
+}
+// ==== END N3 and N2 strips ====

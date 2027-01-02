@@ -1,0 +1,208 @@
+# a-hello-mike-3 | NEW | さむい ！ どうぞ ！ | Cold! Here You Are!
+@ kind anime
+@ series hello-mike 3
+@ subtitles on
+@ about It's snowing on the platform. Everybody has something warm for Mike, and Mike knows somebody colder.
+@ stamp scallop dotted #0B6291 #B3352B | さむい | どうぞ | snowman 50 52 120
+@ cast ミケ mike n Mike
+@ cast ハル haru B Haru
+@ cast おばあさん gran G Grandma
+@ cast ユウ kid P Yu
+@ cast クマ kumada U Bear
+@ word クマ | bear
+@ word さむい | cold
+@ word さむく | cold, before ない
+@ word あした | tomorrow
+@ word はくしょん | achoo
+% さむい ！ | Cold!
+[platform wide weather=snow] Snow is falling on the platform. Mike is shivering. Haru comes in, shivering as well.
+* noise wind
+mike 240 sweat
+* react mike worried
+ミケ> さむい ！ | {さむい Cold}!
+haru 92 sweat cross,cross wear=parka from=left by=walk in=1.5
+ハル> さむい ！ | {さむい Cold}!
+* wait .4
+haru laugh
+mike laugh
+ハル> さむい 、 さむい ！ | {さむい Cold}, {さむい#2 cold}!
+haru offR by=run in=1
+[platform wide weather=snow cut=wipe] The bench. There's snow along the top of the newspaper. Mike looks up at it.
++ bench 92 160 100 back
++ x0newssnow 96 84 100
+kumada 88 sleepy hold,hold pose=sit wear=overcoat hat=flat
+mike 220 puzzled from=right by=walk in=1.2
+ミケ> こんにちは … | {こんにちは Hello}...
+* wait 1
+ミケ> … さむい ？ | ...{さむい Cold}?
+* wait 1.2
+mike sad
+% どうぞ ！ | Here You Are!
+[platform wide weather=snow] Grandma bends down to Mike and holds out a red scarf.
+mike 230 sweat
+gran 110 happy down,front hold=x0scarf,r
+* mark scarf
+おばあさん> どうぞ 。 | {どうぞ Here you are}.
+mike love
+gran happy down,down hold=none
+mike hold=x0scarf,both,65
+ミケ> ありがとう ！ | {ありがとう Thank you}!
+* wait .5
+mike plain
+* wait .8
+[platform wide weather=snow cut=wipe] The bench again. Mike ties the scarf all the way around the newspaper, and whoever is behind it.
++ bench 92 160 100 back
++ x0newssnow 96 84 100
+kumada 88 sleepy hold,hold pose=sit wear=overcoat hat=flat
+mike 220 happy hold=x0scarf,both,65
+ミケ> どうぞ ！ | {どうぞ Here you are}!
+* sound cloth
+mike hold=none
++ x0scarfon 96 100 100
+* wait 1.2
+mike puzzled
+* wait .6
+mike proud
+ミケ> … ありがとう 。 | ...{ありがとう Thank you}. | whisper
+mike happy
+[platform wide weather=snow] Haru comes back with a cup of hot tea for Mike.
+mike 230 sweat
+haru 100 happy down,front hold=tea,r wear=parka from=left by=walk in=1.3
+?> ハル | ミケ 、 どうぞ ！ | {どうぞ Here you are}, {ミケ Mike}! | ミケ
+- right | ありがとう ！ | {ありがとう Thank you}!
+- near | どうぞ ！ | {どうぞ Here you are}! | えっ ？ どうぞ ？ | {えっ Huh}? "{どうぞ Here you are}"?
+- near | さむい ！ | {さむい Cold}! | はい 、 さむい ！ … どうぞ ！ | {はい Yes}, {さむい cold}! ...{どうぞ Here you are}!
+haru happy down,down hold=none
+mike love
++ tea 196 166 70
+* sound pour
+* wait .8
+[platform wide weather=snow cut=wipe] The bench. The tea is next to the newspaper now. A child runs up to Mike with a mikan, a small orange.
++ bench 92 160 100 back
++ bench 234 160 100 back
++ tea 190 143 70
++ x0newssnow 96 84 100
++ x0scarfon 96 100 100
+kumada 88 sleepy hold,hold pose=sit wear=overcoat hat=flat
+mike 252 happy
+ミケ> どうぞ ！ | {どうぞ Here you are}!
+kid 312 happy down,front hold=x0mikan,r from=right by=run in=1
+ユウ> どうぞ ！ | {どうぞ Here you are}!
+mike love
+ミケ> ありがとう ！ | {ありがとう Thank you}!
+kid hold=none down,down
+* sound pop
++ x0mikan 214 166 90
+mike happy
+ミケ> どうぞ ！ | {どうぞ Here you are}!
+kid laugh
+* wait .8
+% さむい ？ | Cold?
+[platform wide time=night weather=snow] Night. Mike has given everything away, and is shivering alone in the snow. Grandma comes back with a quilt.
+* noise wind
+mike 240 sweat
+* react mike worried
+ミケ> さむい … | {さむい Cold}...
+gran 100 sad front,front hold=x0foldquilt,both from=left by=walk in=1.6
+?> おばあさん | ミケ さん 、 さむい ？ | {ミケ Mike}, {さむい cold}? | ミケ
+- right | はい 、 さむい … | {はい Yes}, {さむい cold}...
+- near | こんばんは 。 | {こんばんは Good evening}. | こんばんは 。 … さむい ？ | {こんばんは Good evening}. ...{さむい Cold}?
+- wrong | いいえ ！ | {いいえ No}! | いいえ ？ … はい 、 おやすみ 。 | {いいえ No}? ...{はい All right}, {おやすみ good night}.
+&= good | はい 、 さむい | Yes, Cold | さむい is "cold". Mike said so, and got a quilt. When somebody says どうぞ, you say ありがとう.
+^ 「 さむい 」 と 言[い]いました 。 だから 、 おばあさん は 「 どうぞ 」 と 言[い]いました 。
+[platform wide time=night weather=snow] Grandma holds out the quilt. Mike's eyes turn into hearts.
+mike 220 cry
+gran 110 happy front,front hold=x0foldquilt,both
+おばあさん> どうぞ 。 | {どうぞ Here you are}.
+mike love
+ミケ> ありがとう ！ | {ありがとう Thank you}!
+&= oops for=2 | さむく ない ！ | Not Cold! | いいえ is "no", so Grandma took the quilt home again. はい is "yes". It's all right to say はい、さむい.
+^ 「 いいえ 」 と 言[い]いました 。 だから 、 おばあさん は 帰[かえ]りました 。
+[platform wide time=night weather=snow] An hour later. There's a small snow cat on the platform, in a station cap. Grandma comes back.
++ x0snowcat 230 190 90 id=cat
+* wait 1.2
+gran 100 puzzled front,front hold=x0foldquilt,both from=left by=walk in=1.4
+おばあさん> … ミケ さん ？ | ...{ミケ Mike}?
+* wait .6
+* camera shake
+* sound pop
+* hide cat
+mike 230 cry
+ミケ> はくしょん ！ | {はくしょん Achoo}!
+* wait .3
+ミケ> さむい ！ | {さむい Cold}!
+gran laugh
+おばあさん> はい 、 どうぞ 。 | {はい Yes}, {どうぞ here you are}.
+&= before
+[platform wide time=night] The night of the first snow, just before it falls. Mike says good evening to somebody behind a newspaper, and goes home.
++ bench 92 160 100 back
++ x0news 96 84 100
+kumada 88 sleepy hold,hold pose=sit wear=overcoat hat=flat
+mike 220 happy
+ミケ> こんばんは ！ | {こんばんは Good evening}!
+* wait 1
+mike sad
+&= always
+% おはよう ！ | Good Morning!
+[platform wide time=dawn cut=iris] The next morning. The snow has stopped. On the bench there's a big quilt with two round hills under it, and snow on top.
+* noise birds
++ bench 92 160 100 back
++ bench 234 160 100 back
++ x0quiltsnow 100 142 108 id=quilt
++ tea 190 143 70
++ x0mikan 214 166 90
+haru 290 happy wear=parka from=right by=walk in=1.4
+ハル> おはよう ！ | {おはよう Good morning}!
+* wait .7
+ミケ> おはよう ！ | {おはよう Good morning}! | off
+* sound boing
+haru shock up,up
+ハル> えっ ！ ？ | {えっ WHAT}?!
+* wait .5
+haru 290 puzzled down,down
+ハル> … おはよう ？ | ...{おはよう Good morning}?
+ミケ> おはよう ！ ！ | {おはよう GOOD MORNING}!! | off
+* sound pop
+mike 146 love g=134
+haru laugh
+! ポン
+ハル> ミケ ！ | {ミケ Mike}!
+* react mike hop
+* wait .8
+[platform wide] A little later. Nobody else is around. Only the quilt is on the bench, with tea and an orange next to it.
+* noise wind
++ bench 92 160 100 back
++ bench 234 160 100 back
++ x0quilt 92 142 108
++ tea 190 143 70
++ x0mikan 214 166 90 id=orange
+* wait 1
+* move orange 150 110 in=.8 by=arc
+* hide orange
+* sound cloth
+* wait .8
+* sound munch
++ x0peel 214 165 90
+* mark orange
+クマ> … ありがとう … | ...{ありがとう Thank you}... | off
+* wait 1.2
+&= next | おやすみ 、 また あした | Good Night, See You Tomorrow
+[platform wide time=night weather=snow] Another night. The newspaper is up again, with the red scarf around it and the quilt below it. Mike is yawning by the bench.
++ bench 92 160 100 back
++ x0lapquilt 92 150 100
++ x0newssnow 96 84 100
++ x0scarfon 96 100 100
+kumada 88 sleepy hold,hold pose=sit wear=overcoat hat=flat
+mike 230 yawn
+ミケ> おやすみ 。 | {おやすみ Good night}.
+? 「 どうぞ 」 … 何[なん] と 言[い]います=言う か 。 | ありがとう ！ | さむい ！ | こんばんは ！
+= scarf | Grandma held out the scarf and said どうぞ, "here you are". Mike said ありがとう, "thank you". | Somebody says どうぞ. What do you say next? | Thank you! | Cold! | Good evening!
+^ おばあさん は 「 どうぞ 」 、 ミケ は 「 ありがとう 」 と 言[い]いました 。
+? 雪[ゆき] です 。 ミケ も ハル も 、 何[なん] と 言[い]いました=言う か 。 | さむい ！ | ありがとう ！ | おやすみ ！
+= | さむい is "cold". Mike and Haru were both shivering, and both said it. | It's snowing. What did Mike and Haru both say? | Cold! | Thank you! | Good night!
+^ ミケ も ハル も 、 「 さむい ！ 」 と 言[い]いました 。
+? だれ が 、 みかん を 食[た]べました=食べる か 。 | クマ | ミケ | ハル
+= orange | Mike and Haru had gone. Under the quilt, somebody said ありがとう, and only the peel was left. | Who ate the orange? | The bear | Mike | Haru
+^ ミケ と ハル は 、 もう いません でした 。 ふとん の 中[なか] に 、 クマ が います 。
+~ さむい is cold. どうぞ is here you are, and ありがとう is thank you.
+^ 「 さむい 」 「 どうぞ 」 「 ありがとう 」 。 もう 、 わかります ね 。

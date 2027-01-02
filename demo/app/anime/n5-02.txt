@@ -1,0 +1,377 @@
+# a-n5-2 | N5 | 図書館[としょかん] の 静[しず]か な 人[ひと] | The Quiet One at the Library
+@ kind anime
+@ series my-first-local-train 2
+@ subtitles on
+@ about Nobody in the library says a word, so Haru has to act out a stamp. The librarian sees a stomachache.
+@ stamp square double #2F6B5E #B3352B | 図書館前 | TOSHOKANMAE | books 44 55 175; plant 72 42 90 ink=2
+@ cast ハル haru B Haru
+@ cast ミケ mike n Mike
+@ cast ミミ mimi G Mimi
+@ cast ポンコツ3号 ponkotsu P Ponkotsu No. 3
+@ word スタンプ | a stamp, the kind you collect
+@ word 昼休[ひるやす]み | lunch break
+@ word ロボット | robot
+@ word ずっと | the whole time
+@ word ピー | beep
+@ word ピ | a very small beep
+@ word しず | the start of 静か, "quiet"
+@ word しー | shh
+@ word ニャー | meow
+@ word はーい | okaaay, a long はい
+@ word ポンコツ | Ponkotsu, for short
+@ word 五十冊[ごじゅっさつ] | fifty books
+@ word 一階[いっかい] | the first floor, at street level
+@ word もうすぐ | soon, almost
+@ word もう一人[もうひとり] | one more person
+[gate wide] Friday at noon. There's nobody at the ticket gate, just a small sign that says "lunch break".
+* noise platform
++ n5lunch 214 190 100
+mike 150 plain
+haru 84 puzzled hold=stampbook,r from=left by=walk in=1.6
+ハル> ポンコツ さん が いません=いる ね 。 | {ポンコツ Ponkotsu} {いません isn't here}.
+ミケ> 昼休[ひるやす]み です 。 | {昼休み Lunch break}.
+* wait .6
+haru puzzled chin,down
+ハル> ロボット は 、 昼[ひる]ご飯[はん] を 食[た]べます=食べる か 。 | {食べます+か Do} {ロボット robots} {食べます eat} {昼ご飯 lunch}?
+* wait 1
+mike plain
+ミケ> … さあ 。 | ...Who knows?
+[carriage wide] On the train. Haru turns around. Ponkotsu the robot is standing right behind them.
+* noise train
+ponkotsu 92 happy
+haru 196 plain hold=stampbook,r
+mike 286 plain
+* wait .8
+ポンコツ3号> ピー ！ こんにちは ！ | {ピー Beep}! {こんにちは Hello}!
+* react haru surprised
+haru shock
+ハル> わあ ！ | Whoa!
+ポンコツ3号> わたし も 、 図書館[としょかん] へ 行[い]きたい=行く です 。 | {わたし I} {行きたい want to go} to the {図書館 library}, {も too}.
+haru sweat
+ハル> 図書館[としょかん] は 、 とても 静[しず]か です よ 。 | The {図書館 library} {です is} {とても very} {静か quiet}, {よ you know}.
+ponkotsu proud
+ポンコツ3号> 大丈夫[だいじょうぶ] です 。 わたし も 、 とても しず … | {大丈夫 No problem}. {わたし I} am {も also} {とても very} {しず qui}...
+ponkotsu sweat up,up lcd=ピー
+* sound robot-beep
+! ピー
+* camera shake
+haru shock cheek,down
+mike shock
+* wait 1
+ミケ> … もうすぐ 、 次[つぎ] の 駅[えき] です よ 。 | ...{もうすぐ Soon}, the {次 next} {駅 stop}.
+* titles
+% 静[しず]か に ！ | Quiet!
+[library wide cut=wipe] A library. Haru, Mike and the robot tiptoe in. Near the entrance there's a sign with a huge plant in front of it. All anyone can read is one word: "quiet".
+* noise birds
++ n5quiet 76 178 100 back
++ n5bigplant 98 184 100 back
+ponkotsu 298 plain from=left by=slide in=3 wait=no lcd=…
+mike 236 plain from=left by=walk in=3 wait=no
+haru 180 plain hold=stampbook,r from=left by=walk in=3
+haru puzzled
+ハル> 「 静[しず]か 」 … 。 | {静か "Quiet"}... | whisper
+haru plain
+ハル> ここ で 、 話[はな]さない=話す で ください 。 | {ください Please} {話さない don't talk} {ここ in here}. | whisper
+mike happy
+ミケ> 静[しず]か です ね 。 | {静か Quiet}, {ね isn't it}?
+haru angry mouth,down
+ハル> しー ！ | Shh! | whisper
+* camera in to=ponkotsu zoom=1.5 in=.6
+ponkotsu sweat lcd=ピ…
+* wait 1.2
+ponkotsu sweat up,up lcd=ピー
+* sound robot-beep
+ポンコツ3号> ピー ！ | Beep!
+ハル> しー ！ ！ | Shhh! | off
+[library mid] At the front desk, a rabbit with long ears looks up from a book. Both ears shoot straight up.
++ desk 170 172 120
++ n5deskbook 170 158 80
+mimi 170 plain ears=down
+* wait .7
+* react mimi surprised
+mimi 170 shock ears=up
+* wait 1
+mimi 170 plain ears=up
+* wait .8
+mimi 170 puzzled ears=down
+* wait .8
+% お腹[なか] が 痛[いた]い ？ | Does (Your) Stomach Hurt?
+[library mid] Haru stands at the desk and takes a big breath to speak. Then they remember where they are, and close their mouth again.
++ desk 262 172 84
+haru 84 happy hold=stampbook,r
+mimi 250 plain
+* wait .6
+haru shock
+* wait .7
+haru sweat
+* wait .5
++ n5thinkl 150 42 88 id=t1
++ stamp 150 40 62 id=t2
+ハル> スタンプ は 、 どこ です か 。 | {どこ Where} {です is} the {スタンプ stamp}? | think
+haru happy belly,belly hold=none
+* react haru encourage
+* wait .7
+* react haru encourage
+* wait .8
+* hide t1
+* hide t2
+mimi puzzled
+* react mimi tilt
++ n5thinkr 196 42 88 id=t3
++ medicine 196 40 62 id=t4
+ミミ> お腹[なか] が 、 痛[いた]い です か 。 | Does (your) {お腹 stomach} {痛い hurt}? | think
+* hide t3
+* hide t4
+mimi sad down,wave hold=medicine,r
+* wait .9
+* camera in to=haru zoom=1.9 in=0
+haru shock stop,stop
+ハル> 違[ちが]います=違う ！ | {違います No}! | think
+[library mid] Now Mike sits at the desk, lifts one paw and presses it down. The rabbit watches closely.
++ desk 262 172 84
+mike 92 plain
+mimi 250 plain
+mike up-r
+* wait .6
+mike point
+* wait .8
+mimi love
++ n5thinkr 196 42 88 id=t1
++ fish 196 41 50 id=t2
+ミミ> あ 、 魚[さかな] です ね ！ | {あ Oh}, {魚 fish}! | think
+* hide t1
+* hide t2
+mimi happy down,wave hold=n5fishbook,r
+* wait .8
+* camera in to=mike zoom=1.5 in=0
+mike plain
+* wait .8
+ミケ> 違[ちが]います=違う 。 | {違います No}.
+mike love
+ミケ> でも 、 いい 本[ほん] です ね 。 | {いい Nice} {本 book}, {でも though}.
+ハル> しー ！ ！ ！ | Shhhh! | off
+[library wide] The rabbit has gone to put everything away. Ponkotsu the robot rolls up to the empty desk. The screen on their chest says "stamp".
++ desk 268 146 72
+ponkotsu 110 plain from=left by=slide in=1.2 lcd=…
+ponkotsu proud lcd=スタンプ
+* sound beep
+* wait 1.8
+ponkotsu sweat lcd=ピ…
+* wait .8
+ponkotsu sweat up,up lcd=ピー
+* sound robot-beep
+mimi 262 plain from=right by=hop in=1
+* wait .5
+ポンコツ3号> ピー 。 | Beep.
+mimi puzzled
+* react mimi tilt
+* wait .8
+[library mid] The rabbit smiles, takes out a notepad, writes something and holds it up for Haru to see.
++ desk 262 172 84
+haru 84 tired
+mimi 250 happy
+* wait .5
+mimi 250 happy down,wave hold=n5pad,r
+* sound paper
+ミミ> どう しました=する か 。 | {どう+しました+か What's the matter}? | write
+haru happy
+mike 160 plain from=left by=walk in=1.2
+?> ミケ | ハル 、 何[なに] を 書[か]きます=書く か 。 | {何 What} will (you) {書きます write}, {ハル Haru}? | ハル | write
+- right | スタンプ が 欲[ほ]しい です 。 | (I) {欲しい want} the {スタンプ stamp}.
+- near | スタンプ が 上手[じょうず] です 。 | (I) {です am} {上手 good} at {スタンプ stamps}. | 上手[じょうず] です か 。 でも 、 まだ 一[ひと]つ です よ 。 | {上手 Good}? {でも But} (that) {です#2 is} {一つ one} {まだ so far}.
+- wrong | 本[ほん] が 欲[ほ]しい です 。 | (I) {欲しい want} a {本 book}. | 本[ほん] です か 。 ここ に は 、 たくさん あります=ある よ 。 | {本 A book}? {あります There are} {たくさん plenty} {ここ in here}, {よ you know}.
+[library mid] Haru holds up a note. The rabbit reads it. Both long ears shoot up, and the rabbit says, out loud...
++ desk 262 172 84
+haru 84 plain hold=memo,r
+mimi 250 plain
+* wait .8
+* react mimi cheer
+mimi love up,up ears=up
+* mark loud
+ミミ> はい ！ 分[わ]かりました=分かる ！ | {はい Yes}! {分かりました Got it}!
+* camera in to=haru zoom=1.9 in=0
+haru shock
+* wait 1.5
+ハル> しー … ？ | Sh...? | whisper
+% 二階[にかい] の 部屋[へや] | The Room Upstairs
+[library wide] The rabbit hops over to the sign and pushes the huge plant aside. Haru stares.
++ n5quiet 120 178 100 back
++ n5bigplant 142 184 100 back id=plant
+haru 307 puzzled
+mimi 234 happy ears=up
+ミミ> ここ で は 、 話[はな]して=話す も いい です よ 。 | {話して Talking} {です is} {いい OK} {ここ in here}.
+mimi happy out,down
+* sound whoosh
+* move plant 8 184 in=1.2 by=slide
+* camera in to=120 zoom=1.6 in=.8
+* mark upstairs
+ハル> 「 静[しず]か な 部屋[へや] は 、 二階[にかい] です 。 」 | {静か+な "The quiet} {部屋 room} {です is} {二階 upstairs}." | off
+* camera in to=haru zoom=2.1 in=0
+haru shock
+* wait 1.4
+[library wide] Haru looks at Mike, and at the robot. The robot can't hold it in any longer.
+haru 92 shock
+mike 166 plain
+ponkotsu 250 sweat front,front lcd=ピ…
+* wait 1
+ponkotsu laugh up,up lcd=ピー
+! ピー
+* sound robot-beep
+ポンコツ3号> ピー ！ ピー ！ ピー ！ | {ピー Beep}! {ピー#2 Beep}! {ピー#3 Beep}!
+haru laugh
+* react haru laugh
+* wait .6
+[library mid] Haru turns to Mimi, the rabbit, then to Mike.
+mike 168 plain
+haru 84 puzzled
+mimi 254 happy
+ハル> どうして 、 話[はな]しません=話す でした=です か 。 | {どうして Why} {でした didn't} (you) {話しません talk}?
+* mark why
+mimi happy cheek,cheek
+ミミ> 皆[みな]さん が 、 話[はな]しません=話す でした=です から 。 | {から Because} {皆さん none of you} {話しません+でした talked}.
+ミミ> とても 、 楽[たの]しかった=楽しい です ！ | {とても So much} {楽しかった fun}!
+* camera in to=mike zoom=1.5 in=0
+mike smug
+ミケ> わたし は 、 ずっと 話[はな]して=話す いました=いる よ 。 | {わたし I} {いました was} {話して talking} {ずっと the whole time}.
+* camera home in=0
+haru angry
+ハル> 知[し]って=知る いました=いる か ！ | (You) {知って+いました+か knew}?!
+mike proud
+ミケ> 駅[えき] の 猫[ねこ] です から 。 | {から Because} (I) {です am} the {駅 station} {猫 cat}.
+[library wide] Ponkotsu the robot rolls over to Haru with both hands together. They want to ask something.
+haru 110 plain
+ponkotsu 226 sweat front,front lcd=ピ？
+?> ポンコツ3号 | ピー 。 ここ で 、 歌[うた]って=歌う も いい です か 。 | {ピー Beep}. {いい May} (I) {歌って sing} {ここ in here}? | ハル
+- right | 小[ちい]さい 声[こえ] で 、 歌[うた]って=歌う ください 。 | {ください Please} {歌って sing} in a {小さい quiet} {声 voice}.
+- near | 小[ちい]さく=小さい て 、 歌[うた]って=歌う ください 。 | {小さく Be small} and {歌って sing}, {ください please}. | ピー ？ わたし は 、 小[ちい]さく=小さい なりません=なる 。 | {ピー Beep}? {わたし I} {なりません don't get} {小さく smaller}.
+- wrong | 大[おお]きい 声[こえ] で 、 歌[うた]って=歌う ください 。 | {ください Please} {歌って sing} in a {大きい loud} {声 voice}. | ピー ！ 本当[ほんとう] に 、 いい です か ！ | {ピー Beep}! {です Is} (that) {本当 really} {いい OK}?!
+&= before
+[park wide] Haru and Mike are in the park by a small wooden desk. Haru holds the old stamp book up high.
+* noise birds
++ stampdesk 172 194 100
+haru 84 proud hold=stampbook,r
+mike 262 plain
+ハル> わたし は 、 一人[ひとり] で 電車[でんしゃ] に 乗[の]りました=乗る ！ | {わたし I} {乗りました took} a {電車 train} {一人 alone}!
+mike puzzled
+* react mike tilt
+ミケ> … 一人[ひとり] ？ | ...{一人 Alone}?
+[tabletop close] The last page of the old book. There's one line of writing on it.
+* noise none
++ lastpage 170 92 150
+ハル> でも 、 最後[さいご] の ページ に … | {でも But} on the {最後 last} {ページ page}... | off
+box> 待[ま]って=待つ います=いる 。 | (I) am waiting. | write
+&= good | 小[ちい]さい 歌[うた] | A Small Song | You said what you wanted, and how Ponkotsu should sing. 〜が欲しいです is "I want", and 小さい声で is "in a quiet voice".
+^ 欲[ほ]しい 物[もの] は 「 〜 が 欲[ほ]しい です 」 と 言[い]います 。 「 小[ちい]さい 声[こえ] で 」 は 、 どう 歌[うた]う か を 言[い]います 。
+[library wide cut=fade] Ponkotsu sings a tiny song of tiny beeps. Haru and Mimi listen with their eyes shut. Mike has gone to sleep.
+ponkotsu 212 love lcd=♪
+haru 46 happy
+mimi 128 love ears=down
+mike 290 sleepy pose=curl
+* sound beep
+ポンコツ3号> ピ 、 ピ 、 ピ … 。 | {ピ Bip}, {ピ#2 bip}, {ピ#3 bip}...
+* react mimi love
+* sound beep
+ミミ> 上手[じょうず] です ね 。 | (You) {です are} {上手 good}.
+* react haru happy
+ハル> かわいい 歌[うた] です 。 | A {かわいい cute} {歌 song}.
+* wait .8
+&= oops | 本[ほん] の 山[やま] | A Mountain of Books | 〜が欲しいです is "I want", and 大きい声で is "in a loud voice". Everybody got exactly what they asked for.
+^ 「 〜 が 欲[ほ]しい です 」 と 言[い]う と 、 それ を もらいます 。 「 大[おお]きい 声[こえ] で 」 と 言[い]う と 、 うるさい です 。 でも 、 楽[たの]しい 一日[いちにち] でした 。
+[library wide missed=1 cut=fade] Haru is standing behind a mountain of books as high as their chin. Mimi comes over with one more. Mike is delighted.
++ n5books 92 194 112
+haru 92 dizzy
+mike 200 love
+mimi 262 happy hold=book,both from=right by=walk in=1.6
+ミミ> 本[ほん] です 。 五十冊[ごじゅっさつ] あります=ある よ ！ | The {本 books}. {あります There are} {五十冊 fifty}!
+haru sweat
+ハル> ありがとう ございます … 。 | {ありがとう Thank you} {ございます very much}...
+ミケ> あ 、 また 魚[さかな] の 本[ほん] です 。 | {あ Oh}, {また another} {魚 fish} {本 book}.
+[library wide missed=2] Ponkotsu sings with their arms in the air, as loud as they can. Haru and Mimi hold their ears. Books fall off the shelves.
+ponkotsu 230 laugh up,up lcd=♪♪♪
+haru 62 shock ear,ear
+mimi 148 dizzy ear,ear ears=down
+mike 302 shock
+! ピー
+* sound robot-beep
+ポンコツ3号> ピー ！ ピー ！ ピー ！ | {ピー Beep}! {ピー#2 Beep}! {ピー#3 Beep}!
+* camera shake
+* sound crash
+* wait .6
+box> しー ！ ！ | Shhh!
+* wait .8
+haru sweat down,down
+ハル> 二階[にかい] の 皆[みな]さん 、 すみません 。 | {すみません Sorry}, {皆さん everyone} {二階 upstairs}.
+&= always
+% 二人[ふたり] の 字[じ] | Two People's Writing
+[library mid cut=wipe] Mimi has put a blue ink pad on the desk. Haru holds the stamp in both hands.
+* noise birds
++ desk 232 172 110
++ inkpad 226 164 90
+mimi 270 happy
+haru 92 happy hold=stamp,r
+ミミ> スタンプ です 。 どうぞ 。 | The {スタンプ stamp}. {どうぞ Here you are}.
+haru proud front,front
+* sound stamp-thud
+! ポン
+* wait .8
+[tabletop close] The page for this station. There are two stamps of an open book, one faded and one new. On the left page there are old notes, in two different kinds of handwriting.
++ n5page2 170 100 155
+* wait 1.6
+* mark hands
+ハル> 「 静[しず]か に ！ 」 「 はーい ！ 」 … 。 | {静か "Quiet!"} {はーい "Okaaay!"}... | off
+ハル> あれ ？ 二人[ふたり] の 字[じ] です 。 | {あれ Huh}? {二人 Two people's} {字 writing}. | off
+[library mid] Haru holds the open book and shows it to Mike. Mike looks the other way.
+haru 92 puzzled hold=openbook,both
+mike 240 plain
+ハル> これ は 、 おばあちゃん の 字[じ] です 。 でも 、 これ は … 。 | {これ This} {です is} {おばあちゃん Grandma's} {字 writing}. {でも But} {これ#2 this one}...
+* camera in to=haru zoom=1.4 in=0
+haru shock
+ハル> おばあちゃん は 、 一人[ひとり] じゃありません=だ でした=です ！ | {おばあちゃん Grandma} {じゃありません+でした wasn't} {一人 alone}!
+* camera in to=mike zoom=1.6 in=0
+mike sweat
+* wait 1.4
+ミケ> … ニャー 。 | ...{ニャー Meow}.
+ハル> また ！ | {また Again}! | off
+[room wide time=evening cut=fade] That evening. Haru and Grandma sit at the low table, drinking tea. Haru asks a question. Grandma doesn't say a word, and puts another cup of tea in front of Haru.
+* noise crickets
++ lowtable 170 198 84
++ tea 140 166 44
+gran 92 happy pose=seiza
+haru 248 plain pose=seiza hold=tea,r,50
+* wait .6
+ハル> おばあちゃん 。 図書館[としょかん] へ 、 誰[だれ] と 行[い]きました=行く か 。 | {おばあちゃん Grandma}, {誰 who} did (you) {行きました go} to the {図書館 library} {と with}?
+* camera in to=gran zoom=2.3 in=0
+gran shock
+* wait .7
+gran plain
+* wait 1.8
+gran happy
+* camera home in=0
+* sound pour
++ tea 204 166 44
+* wait 1.4
+* camera in to=haru zoom=2.1 in=0
+haru puzzled
+* wait 1
+ハル> … もう 、 飲[の]んで=飲む います=いる 。 | ...(I) {います am} {もう already} {飲んで drinking}.
+* camera in to=gran zoom=2.3 in=0
+gran sad
+* wait 1.8
+&= next | 三百円[さんびゃくえん] | Three Hundred Yen
+[street wide] A busy street on market day. Haru looks at the coins in their hand. Mike looks at the food.
+* noise crowd
+haru 110 sad hold=n5coins,r
+mike 240 love
+ハル> 三百円[さんびゃくえん] … 。 | {三百円 Three hundred yen}...
+ミケ> 魚[さかな] ！ | {魚 Fish}!
+? 静[しず]か な 部屋[へや] は 、 どこ です か 。 | 二階[にかい] です 。 | 一階[いっかい] です 。 | ない です 。
+= upstairs | The plant was hiding the rest of the sign. It says 静かな部屋は、二階です, "The quiet room is upstairs". | Where's the quiet room?
+^ 大[おお]きい 植物[しょくぶつ] の 後[うし]ろ に 、 「 静[しず]か な 部屋[へや] は 、 二階[にかい] です 」 と ありました 。
+? ミミ は 、 どうして 話[はな]しません=話す でした=です か 。 | みんな が 話[はな]しません=話す でした=です から 。 | お腹[なか] が 痛[いた]かった=痛い です から 。 | 猫[ねこ] が 怖[こわ]かった=怖い です から 。
+= why | Mimi says 皆さんが話しませんでしたから, "Because none of you talked". | Why didn't Mimi say anything?
+^ ミミ は 「 皆[みな]さん が 、 話[はな]しません でした から 」 と 言[い]いました 。 ハル が 話[はな]しません でした から 、 ミミ も 話[はな]しません でした 。
+? 古[ふる]い 字[じ] は 、 誰[だれ] の 字[じ] です か 。 | おばあちゃん と 、 もう一人[もうひとり] の 人[ひと] の 字[じ] です 。 | おばあちゃん だけ の 字[じ] です 。 | ハル と ミケ の 字[じ] です 。
+= hands | One is Grandma's. The other is big and crooked, and Haru doesn't know it. So somebody was with her. | Whose old handwriting is in the book?
+^ 一[ひと]つ は おばあちゃん の 字[じ] です 。 もう 一[ひと]つ は 、 違[ちが]う 人[ひと] の 字[じ] です 。 おばあちゃん は 、 二人[ふたり] で 図書館[としょかん] へ 行[い]きました 。
+~ 話してもいいです gives permission: "you can talk". 話さないでください asks somebody not to: "please don't talk".
+^ 「 話[はな]して も いい です 」 は 、 大丈夫[だいじょうぶ] です 。 「 話[はな]さない で ください 」 は 、 だめ です 。

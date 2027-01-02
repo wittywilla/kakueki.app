@@ -1,6 +1,6 @@
 // Finding your way with a made-up maps app, and how to behave once you're there. Same format as quests.js.
 const G = 'good', K = 'okay', X = 'oops';
-const TOWNS = [['上野[うえの]', 'Ueno', '動物園[どうぶつえん]', 'the zoo'], ['浅草[あさくさ]', 'Asakusa', 'お寺[てら]', 'the temple'], ['横浜[よこはま]', 'Yokohama', '港[みなと]', 'the harbour'], ['鎌倉[かまくら]', 'Kamakura', '海[うみ]', 'the sea'], ['吉祥寺[きちじょうじ]', 'Kichijōji', '公園[こうえん]', 'the park']];
+const TOWNS = [['上野[うえの]', 'Ueno', '動物園[どうぶつえん]', 'the zoo'], ['浅草[あさくさ]', 'Asakusa', 'お寺[てら]', 'the temple'], ['横浜[よこはま]', 'Yokohama', '港[みなと]', 'the harbor'], ['鎌倉[かまくら]', 'Kamakura', '海[うみ]', 'the sea'], ['吉祥寺[きちじょうじ]', 'Kichijōji', '公園[こうえん]', 'the park']];
 const HOLD = [['強風[きょうふう]', 'strong winds'], ['大雪[おおゆき]', 'heavy snow'], ['車両[しゃりょう] 点検[てんけん]', 'a train inspection']];
 const SIGNS = { exit: ['exit', '北口[きたぐち]', 'North exit'], exit2: ['exit', '南口[みなみぐち]', 'South exit'], lift: ['info', 'エレベーター', 'Lift'], loo: ['info', 'お手洗[てあら]い', 'Toilets'], ticket: ['info', 'きっぷ うりば', 'Tickets'], stop: ['stop', '止[と]まれ', 'Stop'], closed: ['no', '通行[つうこう] 止[ど]め', 'Road closed'], works: ['warn', '工事中[こうじちゅう]', 'Roadworks'], bus: ['street', 'バス のりば', 'Bus stop'], crossing: ['street', '歩行者[ほこうしゃ] 専用[せんよう]', 'Pedestrians only'], noenter: ['no', '立入[たちいり] 禁止[きんし]', 'Keep out'], smoke: ['no', '禁煙[きんえん]', 'No smoking'] };
 const sign = (s, prompt, right, wrong) => s.signs({ prompt, signs: s.shuffle([right, ...wrong]).map(k => [...SIGNS[k], k]), answer: right });
@@ -11,7 +11,7 @@ const maps = {
   endings: {
     ontime: ['時間ぴったり', 'Right on time', 'proud', 'You left on the 10:12 and got there on the dot. Mike has taken a screenshot.'],
     next: ['次の電車で', 'The next one will do', 'happy', 'The doors closed on your nose. Four minutes later, another train came. This is Tokyo.'],
-    delay: ['遅れても大丈夫', 'Late, and nobody minds', 'happy', 'You read the notice, sent a message and changed your route. That\'s advanced travelling.'],
+    delay: ['遅れても大丈夫', 'Late, and nobody minds', 'happy', 'You read the notice, sent a message and changed your route. That\'s advanced traveling.'],
     detour: ['いい回り道', 'A very good detour', 'love', 'It took longer, and you found a bakery. The app didn\'t know about the bakery.'],
     signs: ['看板マスター', 'Reader of signs', 'cheer', 'Road closed, north exit, keep out: you didn\'t need the English once.'],
   },
@@ -40,7 +40,7 @@ const maps = {
     await s.act('train'); await s.act('ride');
     if (s.chance(.5)) { await s.phone({ title: ['乗車中[じょうしゃちゅう]', 'On board'], prompt: `How many more stops to ${stEn}?`, clock: at(dep + 15), rows: s.shuffle([[1, '一[ひと]つ'], [3, '三[みっ]つ'], [5, '五[いつ]つ']]).map(([n, ja]) => ({ jp: `あと ${ja} の 駅[えき]`, en: `${n} more stop${n > 1 ? 's' : ''}`, v: n })), answer: 3, dots: 3, note: 'Count the dots that are still empty.' }); }
     await s.act('arrive'); const [d, dEn] = s.pick([['北口[きたぐち]', 'exit'], ['南口[みなみぐち]', 'exit2']]); await s.say('ミケ', `${sight} は ${d} です ね 。`, `${sightEn[0].toUpperCase() + sightEn.slice(1)} is by the ${dEn === 'exit' ? 'north' : 'south'} exit.`, { hideEn: true }); if (!await sign(s, 'Which way out?', dEn, [dEn === 'exit' ? 'exit2' : 'exit', 'lift'])) miss++;
-    await s.act('street'); const [n, nEn] = s.pick([['一[ひと]つ目[め]', 'first'], ['二[ふた]つ目[め]', 'second']]), [r, rEn] = s.pick([['右[みぎ]', 'right'], ['左[ひだり]', 'left']]);
+    await s.act('street'); await s.trash('full'); const [n, nEn] = s.pick([['一[ひと]つ目[め]', 'first'], ['二[ふた]つ目[め]', 'second']]), [r, rEn] = s.pick([['右[みぎ]', 'right'], ['左[ひだり]', 'left']]);
     if (!await s.street({ prompt: `Follow the app and tap ${sightEn}.`, line: ['アナウンス', `${n} の 角[かど] を ${r} に 曲[ま]がって ください 。`, `Turn ${rEn} at the ${nEn} corner.`], answer: (nEn === 'first' ? '1' : '2') + rEn[0] })) miss++;
     if (plot === 'signs' || s.chance(.4)) {
       const [k, bad, q] = s.vary('maps-sign', [['closed', ['bus', 'crossing'], 'One of these means you have to go another way. Which?'], ['noenter', ['bus', 'loo'], 'Which sign tells you not to go in?'], ['crossing', ['closed', 'stop'], 'Which street is only for people on foot?'], ['bus', ['works', 'smoke'], 'You\'re tired. Where can you catch a bus?'], ['stop', ['bus', 'crossing'], 'Which sign tells drivers and cyclists to stop?']]); if (!await sign(s, q, k, bad)) miss++;

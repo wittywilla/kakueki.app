@@ -1,0 +1,256 @@
+# a-right-6 | N5 | 二[ふた]つ で 一[ひと]つ | Two Make One
+@ kind anime
+@ series wheres-my-right 6
+@ subtitles on
+@ about Sunday morning, at the lake. Left finally meets the person it was meant for. There's just one problem, and it's been written on the bottom of the shoe since episode 1.
+@ stamp scallop double #E2503F #7FB069 | 湖の 朝 | 二つで 一つ | xn5cgoldbell 50 64 50
+@ person asa hair=ponytail,black skin=6 looks=feminine top=tee,orange legs=shorts,navy shoes=charcoal
+@ person nao hair=curly,black skin=5 looks=either age=child top=jacket,sky,white legs=shorts,navy shoes=yellow
+@ cast ヒダリ shoe M Left
+@ cast ミギ - A Right
+@ cast アサさん asa O Asa
+@ cast ナオさん nao E Nao
+@ cast カラス kuro U Crow
+@ cast アオさん - S Blue
+@ word ヒダリ | Left (the shoe's name)
+@ word ミギ | Right (the other shoe's name)
+@ word ナオ | Nao (a name)
+@ word アサ | Asa (a name)
+@ word 左[ひだり] | left
+@ word 靴[くつ] | a shoe, shoes
+@ word 靴下[くつした] | socks
+@ word 棚[たな] | a shelf
+@ word 光[ひか]って | shining
+@ word プレゼント | a present
+@ word 汚[きたな]い | dirty
+@ word 二[ふた]つ | two (things)
+@ word 一[ひと]つ | one (thing)
+@ word 半分[はんぶん] | half
+@ word 鈴[すず] | a small bell
+@ word 外[そと] | outside
+@ word 長靴[ながぐつ] | a rain boot
+@ word さ来年[らいねん] | the year after next
+@ word アオ | Blue (a shoe's name)
+@ word 二十三[にじゅうさん] | twenty-three
+[xn5clake wide] Sunday morning, at the lake. There's nobody on the path yet. Two red shoes stand there together.
+* noise birds
+shoe 96 plain g=188 k=.9
++ xn5crightjoy 190 186 84
+* wait .8
+ヒダリ> ミギ 。 … 一緒[いっしょ] に 、 走[はし]りましょう=走る 。 | {ミギ Right}. ...{走りましょう Let's run} {一緒+に together}.
+ミギ> はい 。 … 怖[こわ]い です か 。 | {はい Yes}, let's. ...Are you {怖い scared}?
+shoe sweat
+ヒダリ> 怖[こわ]くない=怖い です 。 … 少[すこ]し だけ 。 | I'm {怖くない not scared}. ...{だけ Just} {少し a little}.
+* mark scared
+* wait .8
+ヒダリ> … ナオ さん は 、 わたし を 好[す]き です か ね 。 | ...Do you think {ナオ Nao} will {好き like} {わたし me}?
+* wait 1
+* titles
+% はじめまして | Nice to Meet You
+[xn5clakeside mid] Asa is waiting by the lake, with the shoe in both hands. Nao comes down the path on two green crutches, very fast.
+* noise birds
+asa 226 happy hold=xn5csneaker,both,46
+* sound tap
+* wait .4
+nao 96 happy from=left by=run in=1.2
++ xn5ccrutchpair 96 206 92
+* wait .5
+ナオさん> はじめまして ！ ナオ です ！ | {はじめまして Nice to meet you}! I'm {ナオ Nao}!
+アサさん> アサ です 。 はじめまして 。 | I'm {アサ Asa}. {はじめまして Nice to meet you}.
+nao shock
+* wait .8
+ナオさん> … わあ 。 左[ひだり] 、 光[ひか]って=光る います=いる ね ！ | ...{わあ Wow}. Your {左 left} is {光って shining}!
+asa proud
+アサさん> かっこいい です よ ね 。 | It's {かっこいい cool}, {ね isn't it}?
+* mark cool
+* wait .8
+nao happy
+ナオさん> わたし の 左[ひだり] も 、 かっこいい です よ 。 長靴[ながぐつ] です 。 | {わたし+の My} {左 left} is {かっこいい cool}, {も too}. It's a {長靴 boot}.
+asa happy
+* wait 1
+アサさん> … これ 、 どうぞ 。 | ...{どうぞ Here}. {これ This} is for you.
+nao love
+* wait 1.2
+ナオさん> あなた … ！ 待[ま]って=待つ いました=いる か ！ | {あなた You}...! You {待って+いました waited}!
+* mark you
+* wait 1
+ナオさん> 雨[あめ] の 日[ひ] 、 この 靴[くつ] を 見[み]ました=見る 。 でも 、 「 誰[だれ]か の 靴[くつ] 」 でした 。 | I {見ました saw} {この this} {靴 shoe} on a {雨 rainy} {日 day}. {でも But} it {でした was} {誰か somebody's}.
+アサさん> … 「 誰[だれ]か 」 は 、 ナオ さん です よ 。 | ..."{誰か Somebody}" is you, {ナオ Nao}.
+* mark you2
+* wait 1.2
+nao plain
+?> ナオさん | お金[かね] は 、 いくら です か 。 | {いくら How much} {お金 money} is it? | アサさん
+- right | いりません=いる 。 プレゼント です 。 | {いりません None}. It's a {プレゼント present}.
+- near | 高[たか]い 靴[くつ] です 。 | It's an {高い expensive} {靴 shoe}. | … 百円[ひゃくえん] だけ 、 あります=ある 。 | ...I {あります have} {だけ just} {百円 100 yen}.
+- wrong | 五時[ごじ] です 。 | {五時 Five o'clock}. | 時間[じかん] じゃ ありません 。 お金[かね] です よ 。 | {じゃ+ありません Not} the {時間 time}. The {お金 money}.
+* wait .5
+nao love
+ナオさん> ありがとうございます ！ | {ありがとうございます Thank you}!
+* wait .8
+% 大[おお]きい | Big
+[xn5clake wide] The shoe is standing ready on the path. Above it, a foot in a yellow sock is coming down.
+* noise birds
+shoe 120 proud g=188 k=.9
++ xn5crightplain 220 186 84
++ xn5csockleg 110 104 78 back id=foot
+* wait .8
+ヒダリ> … 来[き]ます=来る 。 足[あし] が 、 来[き]ます=来る 。 | ...It's {来ます coming}. The {足 foot} is {来ます#2 coming}.
+* move foot 110 176 in=1.6
+* sound cloth
+shoe shock
+* wait 1
+ヒダリ> … あれ ？ | ...{あれ Huh}?
+* mark foot
+* wait 1
+[xn5clakeside mid] Nao sits on the grass. Nao's face has gone very still. Asa leans in to look.
+* noise birds
+nao 104 puzzled pose=sit
+asa 226 puzzled
+* wait 1
+アサさん> 大丈夫[だいじょうぶ] です か 。 | Is it {大丈夫 all right}?
+* wait .8
+ナオさん> … わたし の 足[あし] は 、 二十[にじゅう] センチ です 。 | ...{わたし+の My} {足 foot} is {二十 20} {センチ centimeters}.
+* wait .8
+[tone close] The bottom of the shoe. It's still as white as paper. In the middle, in a small square, there's a number: 23.
+* noise birds
++ xn5csoleclean 160 120 190
+* wait 1.6
+アサさん> … 二十三[にじゅうさん] センチ … 。 | ...{二十三 Twenty-three} {センチ centimeters}... | off
+* mark size
+* wait 1.6
+[xn5clakeside mid] Nobody says anything. Out on the lake, something splashes.
+* noise birds
+nao 104 plain pose=sit
+asa 226 sad
+* sound water-drops
+* wait 1
+ヒダリ> … わたし は 、 大[おお]きい です か 。 | ...Am {わたし I} too {大きい big}? | off
+* wait 1
+?> アサさん | … その 靴[くつ] 、 どう です か 。 | ...{どう How} is {その that} {靴 shoe}? | ナオさん
+- right | 大[おお]きい です 。 でも 、 とても 好[す]き です 。 | It's {大きい big}. {でも But} I {好き like} it {とても a lot}.
+- near | 大[おお]きい です 。 | It's {大きい big}. | … そう です ね 。 じゃあ 、 いりません=いる か 。 | ...{そう It is}. {じゃあ Then} {いりません don't you want} it?
+- wrong | おいしい です 。 | It's {おいしい delicious}. | … 食[た]べました=食べる か ！？ | ...Did you {食べました EAT} it?!
+&= before
+[xn5casaroom mid] Asa is on the phone.
+* noise none
+asa 196 shock down,ear hold=phone,r
+ナオさん> わたし 、 その 靴[くつ] を 、 知[し]って=知る います=いる ！！ | {わたし I} {知って KNOW} {その that} {靴 shoe}!! | off
+* wait 1
+&= good | 大[おお]きい です 。 でも 、 好[す]き です | Big, and Just Right | でも turns a sentence around. "It's big" could have been the end. でも made it the beginning.
+^ 靴[くつ] は 、 三[さん] センチ 、 大[おお]きい です 。 でも 、 ナオ さん は 、 その 靴[くつ] が 好[す]き です 。
+[xn5clakeside mid] Nao is smiling again, and digging in a pocket.
+* noise birds
+nao 104 happy pose=sit
+asa 226 puzzled
+* wait .6
+ナオさん> 大丈夫[だいじょうぶ] です 。 わたし は 、 毎日[まいにち] 、 大[おお]きく=大きい なります=なる 。 | It's {大丈夫 all right}. {わたし I} {なります get} {大きく bigger} {毎日 every day}.
+asa happy
+* wait 1
+&= oops | おいしい です | Delicious | おいしい is for food. Nao got the two words mixed up, and then laughed so hard that it took a while to fix.
+^ 大[おお]きい と おいしい は 、 違[ちが]います=違う 。 靴[くつ] は 、 食[た]べません=食べる 。
+[xn5clakeside mid] Nao and Asa are both laughing. Asa has to hold on to her side.
+* noise birds
+* sound laugh
+nao 104 happy pose=sit
+asa 226 happy
+* wait .8
+ナオさん> 大[おお]きい ！ 大[おお]きい です ！ | {大きい BIG}! I mean it's {大きい#2 BIG}!
+* wait 1
+&= always
+% 靴下[くつした] | Socks
+[tone close] One yellow sock, one blue sock, and one red sock, side by side.
+* noise birds
++ xn5csocks 160 160 190
+* sound pop
+* wait .8
+ナオさん> 今年[ことし] は 、 靴下[くつした] 三[みっ]つ 。 来年[らいねん] は 、 二[ふた]つ 。 | {三つ Three} {靴下 socks} {今年 this year}. {二つ Two} {来年 next year}. | off
+アサさん> さ来年[らいねん] は ？ | And the {さ来年 year after}? | off
+ナオさん> 一[ひと]つ です ！ | {一つ One}! | off
+* mark socks
+* wait 1.2
+[xn5clake wide] Two runners, side by side. One has a red right shoe and a bright blade. The other has a red left shoe, and two green crutches.
+* noise wind
++ xn5crunpair 160 178 104
+* sound whoosh
+* wait 1
+ヒダリ> 一[いち] ！ 一[いち] ！ 一[いち] ！ | {一 One}! {一#2 One}! {一#3 One}! | off
+ミギ> ヒダリ ！ わたし は 、 「 二[に] 」 です ！ | {ヒダリ Left}! {わたし I'm} "{二 two}"! | off
+* wait .6
+ヒダリ> 一[いち] ！ | {一 One}! | off
+ミギ> 二[に] ！ | {二 Two}! | off
+* wait .3
+ヒダリ> 一[いち] ！ | {一 One}! | off
+ミギ> 二[に] ！ | {二 Two}! | off
+* mark count
+* wait 1.6
+[xn5clakeside mid] A crow is standing on the path, with something gold in its beak. Nao has stopped to catch their breath.
+* noise birds
+nao 100 happy
++ xn5ccrutchpair 100 206 92
+kuro 236 plain k=.62 g=184
++ xn5cgoldbell 236 134 34 id=bell
+* wait .8
+カラス> あなた 、 汚[きたな]い です ね 。 | {あなた You're} {汚い dirty}, aren't you?
+ヒダリ> はい ！！ | {はい YES}!! | off
+* mark dirty
+* wait .8
+kuro happy
+カラス> … きれい です よ 。 | ...It looks {きれい good} on you.
+* move bell 168 188 in=.6
+* sound bike-bell
+nao shock
+* wait .6
+カラス> ひも は 、 いりません=いる 。 鈴[すず] も 、 いりません=いる 。 … また 、 聞[き]きます=聞く から 。 | I {いりません don't need} the {ひも lace}. I {いりません#2 don't need} the {鈴 bell}, {も either}. ...I'll {聞きます hear} you {また again}.
+* wait 1
+[xn5clakeside mid time=evening] The sun is low over the lake. Nao has a small gold bell on one crutch. It rings every time they move.
+* noise evening
+asa 232 happy
+nao 100 happy
++ xn5ccrutchbell 100 206 92
+* sound bike-bell
+* wait .6
+ナオさん> また 、 日曜日[にちようび] に ！ | See you {また again} on {日曜日 Sunday}!
+アサさん> はい 。 毎週[まいしゅう] ！ | {はい Yes}. {毎週 Every week}!
+* wait .8
+ミギ> … ヒダリ 。 寂[さび]しい です か 。 | ...{ヒダリ Left}. Are you {寂しい lonely}? | off
+* wait 1.4
+ヒダリ> いいえ 。 わたし は 、 半分[はんぶん] じゃ ありません 。 一[ひと]つ です 。 | {いいえ No}. {わたし I'm} {じゃ+ありません not} {半分 half}. I'm {一つ one}. | off
+* wait .8
+ヒダリ> … 日曜日[にちようび] は 、 二[ふた]つ です 。 | ...And on {日曜日 Sundays}, we're {二つ two}. | off
+* mark whole
+* wait 1.6
+[xn5clake wide time=evening] The path, after everybody has gone home. There are two lines of prints all the way along it: a right, and next to it, a left.
+* noise waves
++ xn5cpathprints 160 150 120
+* wait 2.6
+[xn5cshelterlow wide] Another morning. There's a blue shoe under the bench, and somebody's foot is in it.
+* noise birds
++ xn5cbluefoot 150 190 96
+* sound put-down
+* wait 1
+アオさん> … 外[そと] です ！！ 外[そと] です よ ！！ | ...I'm {外 OUTSIDE}!! I'm {外#2 OUTSIDE}!!
+* mark blue
+* wait 1.8
+&= next | また 、 日曜日[にちようび] に | See You on Sunday
+[xn5crooftop wide time=night] The crow's roof, at night. There are two spaces on the towel now, a big one and a small one. The crow is looking out over the town.
+* noise crickets
++ xn5ccollectionlast 130 190 100 back
+kuro 276 plain k=.62
+* wait .8
+カラス> … おやすみ 、 ヒダリ さん 。 | ...{おやすみ Good night}, {ヒダリ Left}.
+* wait 1.2
+* sound bike-bell
+* wait .8
+kuro love
+* wait 1.2
+? ナオ さん は 、 どうして 靴下[くつした] を 三[みっ]つ はきます=履く か 。 | 靴[くつ] が 、 大[おお]きい です から 。 | 冬[ふゆ] は 、 寒[さむ]い です から 。 | 靴下[くつした] の 色[いろ] が 好[す]き です から 。
+= size | The shoe is 23 centimeters, and Nao's foot is 20. The number was on the sole in episode 1. | Why does Nao wear three socks?
+^ 来年[らいねん] 、 ナオ さん の 足[あし] は 、 大[おお]きく=大きい なります=なる 。 靴下[くつした] は 、 二[ふた]つ です 。
+? ヒダリ は 、 どうして 「 汚[きたな]い 」 と 聞[き]いて=聞く 、 うれしい=嬉しい です か 。 | たくさん 走[はし]りました=走る から 。 | カラス が 好[す]き です から 。 | 赤[あか]い 靴[くつ] です から 。
+= dirty | The first thing the crow ever noticed was that Left had never walked. A dirty sole is the best thing it could hear. | Why is Left happy to hear that it's dirty?
+^ 前[まえ] は 、 とても きれい でした 。 一度[いちど] も 、 歩[ある]いて=歩く いません=いる でした から 。
+? 最後[さいご] に 、 アオ さん は 、 どこ に います=いる か 。 | 外[そと] です 。 誰[だれ]か が 、 はいて=履く います=いる 。 | アサ さん の 棚[たな] の 上[うえ] です 。 | カラス の 家[いえ] です 。
+= blue | After five years on a shelf, Blue has a foot too. Somebody else needed just a left. | Where is Blue at the end?
+^ アオ さん は 、 五年[ごねん] 、 待[ま]ちました=待つ 。 今[いま] は 、 誰[だれ]か の 靴[くつ] です 。
+~ 大きくなります is "get bigger". Nao means it.
+^ わたし は 、 毎日[まいにち] 、 大[おお]きく=大きい なります=なる 。

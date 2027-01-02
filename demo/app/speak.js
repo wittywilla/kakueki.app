@@ -115,7 +115,9 @@ const same = (a, b) => { a = [...normKana(a)]; b = [...normKana(b)]; if (!a.leng
 
 // Browsers built into other apps often refuse the microphone without asking, and have no setting for it.
 const mac = () => /Mac/.test(navigator.platform) && !navigator.maxTouchPoints;
-const blocked = () => (/\bElectron\//.test(navigator.userAgent) ? 'The microphone is blocked. Allow Kakueki to use it in your computer\'s privacy settings, then open Kakueki again.' : ['The microphone is blocked here. ', h('strong', 'If you said no'), ', allow it for this site in your browser\'s settings, then try again. ', mac() && [h('strong', 'On a Mac'), ', also check that your browser is turned on in System Settings > Privacy & Security > Microphone. '], h('strong', 'If you weren\'t asked'), ', you may be in a browser inside another app. Open this page in Safari, Chrome or Firefox instead.']);
+// A desktop app has no site settings. Mac and Windows have a switch for it, and most Linux systems only have sound settings.
+const inApp = () => (mac() ? 'Turn Kakueki on in System Settings > Privacy & Security > Microphone' : /Win/.test(navigator.platform) ? 'In Settings > Privacy & security > Microphone, turn on microphone access for desktop apps' : 'Check in your computer\'s sound settings that the microphone is on');
+export const blocked = () => (S.user?.inside ? 'The microphone is blocked. Allow Kakueki to use it in your device\'s settings, then open Kakueki again.' : S.user?.desktop ? `The microphone is blocked. ${inApp()}, then open Kakueki again.` : ['The microphone is blocked here. ', h('strong', 'If you said no'), ', allow it for this site in your browser\'s settings, then try again. ', mac() && [h('strong', 'On a Mac'), ', also check that your browser is turned on in System Settings > Privacy & Security > Microphone. '], h('strong', 'If you weren\'t asked'), ', you may be in a browser inside another app. Open this page in Safari, Chrome or Firefox instead.']);
 // One "Say this" screen, in a lesson or a game. o: { stage, foot, alive(), next(result), rest() }.
 export function sayThis(l, { stage, foot, alive, next, rest }) {
   let stop = null, pcm = null, tries = 0, result = null, playing = null, busy = false; const ready = compareWith(l).catch(() => null), slot = h('div.hearoffer'); wake();
@@ -141,11 +143,11 @@ export function sayThis(l, { stage, foot, alive, next, rest }) {
       if (!c && g.grade !== 'clear' && g.grade !== 'quiet' && blob && engine().listen) { heard = await recognise(blob).catch(() => ''); if (Math.max(same(heard, l.text), same(heard, l.kana)) > .85) g.grade = 'clear'; }
       if (!alive()) return; tries++; const rank = { clear: 2, close: 1 }; if ((rank[g.grade] || 0) >= (rank[result] || 0)) result = g.grade; if (g.grade === 'close' && c?.off.length) fill(shown, beatRow(c)); else if (['clear', 'close'].includes(g.grade) && g.melody) fill(shown, melody(g)); msg.textContent = heard ? `It heard: ${heard}` : '';
       const jpn = t => h('span', { lang: 'ja' }, t);
-      if (g.grade === 'clear') { sfx('good'); say([jpn(pick(['いい声！', '伝わるよ！', 'その調子！'])), ' That was clear'], g.pace ? shiftName(g.pace) : 'Every sound came through.', 'ok'); }
+      if (g.grade === 'clear') { sfx('good'); say([jpn(pick(['いい声！', '伝わったよ！', 'その調子！'])), ' That was clear'], g.pace ? shiftName(g.pace) : 'Every sound came through.', 'ok'); }
       else if (g.grade === 'close') say([jpn('おしい！'), ' Nearly there'], c ? advice(c) : g.pace > 1.7 ? 'Listen once more, then say it in one breath.' : 'Listen once more, and copy the rhythm.', 'near');
       else if (g.grade === 'part') say('I only caught part of it', 'Say the whole line once more.', 'near');
       else if (g.grade === 'quiet') say('I couldn\'t hear you', 'Move closer to the microphone, or speak up a little.', 'near');
-      else say('I couldn\'t match that one', tries > 1 ? 'Try it slowly, one beat at a time. You can move on whenever you like.' : 'Listen slowly, then have another go.', 'near');
+      else say('I couldn\'t match that one', tries > 1 ? 'Try it slowly, one beat at a time. You can move on whenever you like.' : 'Listen slowly, then try again.', 'near');
     } catch { msg.textContent = 'That recording couldn\'t be read. Try once more.'; } finally { busy = false; }
   }
   const text = l.src ? h('p.sentence', jp(l.src)) : h('div.big' + (l.text.length > 7 ? '.long' : ''), { lang: 'ja' }, l.shown || l.text, l.romaji ? h('span.reading', { lang: 'en' }, l.romaji) : hasKanji(l.shown || l.text) && h('span.reading', l.kana));

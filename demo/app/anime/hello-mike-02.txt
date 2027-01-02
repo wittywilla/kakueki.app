@@ -1,0 +1,198 @@
+# a-hello-mike-2 | NEW | おはよう ！ こんばんは ！ | Good Morning! Good Evening!
+@ kind anime
+@ series hello-mike 2
+@ subtitles on
+@ about Mike has the right words for morning, noon and night. The sun just won't stand still.
+@ stamp sun single #B3352B #0B6291 | おはよう | こんばんは | mike 50 51 105 mood=proud
+@ cast ミケ mike n Mike
+@ cast ハル haru B Haru
+@ cast おばあさん gran G Grandma
+@ cast ポンコツ3号 ponkotsu P Ponkotsu No. 3
+@ cast ヤマダ boss C Yamada
+@ cast クマ kumada U Bear
+@ word クマ | bear
+@ word さむい | cold
+% おはよう ！ | Good Morning!
+[platform wide time=dawn] Early morning. Mike stands on the platform, full of energy. Grandma is coming.
+* clock 7:00
+* noise birds
+mike 240 happy
+gran 92 happy from=left by=walk in=1.6
+ミケ> こんにちは ！ | {こんにちは Hello}!
+gran puzzled chin,down
+* wait .7
+gran happy up,down
+おばあさん> おはよう 。 | {おはよう Good morning}.
+mike puzzled
+ミケ> おはよう ？ | {おはよう Good morning}?
+おばあさん> はい ！ おはよう ！ | {はい Yes}! {おはよう Good morning}!
+mike happy
+ミケ> おはよう ！ | {おはよう Good morning}!
+* sound sparkle
+* mark dawn
+* wait .5
+[platform wide time=dawn cut=wipe] The same bench as yesterday, and the same newspaper. Mike runs up to it.
++ bench 92 160 100 back
++ x0news 96 84 100
+kumada 88 sleepy hold,hold pose=sit wear=overcoat hat=flat
+mike 200 proud from=right by=run in=.8
+ミケ> おはよう ！ | {おはよう Good morning}!
+* wait 1.2
+* sound page-turn
+mike sad
+* wait .8
+[platform wide] Mike walks along the platform with both eyes shut, practicing. The sky gets brighter and brighter.
+* clock 9:00
+* noise platform
+mike 60 proud
+ミケ> おはよう … | {おはよう Good morning}...
+mike 130 sleepy by=walk in=1.1
+* clock 10:30
+ミケ> おはよう … | {おはよう Good morning}...
+mike 210 sleepy by=walk in=1.1
+* clock 12:00
+* sound clock-tick
+haru 320 happy from=right by=walk in=1
+mike proud
+ミケ> おはよう ！ ！ | {おはよう GOOD MORNING}!! | shout
+haru 292 puzzled
+* wait .7
+haru happy up,down
+mike shock
+?> ハル | こんにちは ！ | {こんにちは Hello}! | ミケ
+- right | … こんにちは ！ | ...{こんにちは Hello}!
+- near | おはよう ！ | {おはよう Good morning}! | おはよう ？ … こんにちは ！ | {おはよう Good morning}? ...{こんにちは Hello}!
+- near | いいえ ！ | {いいえ No}! | えっ ？ … こんにちは ！ | {えっ Huh}? ...{こんにちは Hello}!
+haru laugh
+mike sweat
+% こんばんは … | Good Evening...
+[platform wide] Mike hurries along, practicing the other word. The sun goes down.
+* clock 15:00
+mike 60 proud
+ミケ> こんにちは 、 こんにちは … | {こんにちは Hello}, {こんにちは#2 hello}...
+mike 150 happy by=run in=.9
+* clock 16:30
+* light evening
+ミケ> こんにちは 、 こんにちは … | {こんにちは Hello}, {こんにちは#2 hello}...
+mike 220 happy by=run in=.8
+* clock 18:30
+* light night
+* noise crickets
++ x0moon 250 40 100 back
+* wait .5
+gran 92 happy hold=bag,r from=left by=walk in=1.4
+ミケ> こんにちは ！ ！ | {こんにちは HELLO}!! | shout
+gran laugh
+* wait .5
+gran happy
+おばあさん> こんばんは 。 | {こんばんは Good evening}.
+* mark moon
+* camera in to=mike zoom=1.9 in=.5
+mike shock
+! ガーン
+* sound sad-sting
+* wait 1
+ミケ> こんばんは … ？ | {こんばんは Good evening}...?
+[platform wide time=night] Later that night. The train doors open. A tired man in a suit gets off. Mike is ready this time.
+* clock 20:00
+* sound doors
++ trainopen 150 152 100 back
+boss 150 tired from=here
+mike 262 plain
+mike proud
+?> ヤマダ | こんばんは 。 | {こんばんは Good evening}. | ミケ
+- right | こんばんは ！ | {こんばんは Good evening}!
+- near | こんにちは ！ | {こんにちは Hello}! | こんにちは ？ … こんばんは 。 | {こんにちは Hello}? ...{こんばんは Good evening}.
+- wrong | おはよう ！ | {おはよう Good morning}! | おはよう ？ … えっ ！ おはよう ！ ？ | {おはよう Good morning}? ...{えっ What}?! {おはよう#2 GOOD MORNING}?!
+&= before
+[platform wide] Late afternoon at the station. Mike says hello to somebody behind a newspaper, and nobody answers.
++ bench 92 160 100 back
++ x0news 96 84 100
+kumada 88 sleepy hold,hold pose=sit wear=overcoat hat=flat
+mike 220 happy
+ミケ> こんにちは ！ | {こんにちは Hello}!
+* wait 1
+mike sad
+&= good | こんばんは 、 ミケ | Good Evening, Mike | おはよう is for the morning, こんにちは is for the day, and こんばんは is for when it's dark. Mike got the last one right.
+^ 朝[あさ] は 「 おはよう 」 、 昼[ひる] は 「 こんにちは 」 、 夜[よる] は 「 こんばんは 」 です 。
+[platform wide time=night] Yamada smiles at last. The moon is high over the platform.
++ x0moon 262 44 100 back
+boss 92 happy
+mike 250 happy
+ヤマダ> こんばんは 、 ミケ ！ | {こんばんは Good evening}, {ミケ Mike}!
+boss offL by=walk in=1.5
+* wait .4
+mike 200 love by=walk
+ミケ> こんばんは ！ | {こんばんは Good evening}!
+* sound sparkle
+* wait .8
+&= oops for=2 | おはよう … ？ | Good Morning...? | おはよう is "good morning". It was eight at night, but Mike sounded very sure. At night, it's こんばんは.
+^ 「 おはよう 」 は 朝[あさ] の 言葉[ことば] です 。 夜[よる] は 「 こんばんは 」 です 。
+[platform wide time=night] Yamada turns pale and runs off to work.
+boss 130 shock
+mike 262 happy
+ヤマダ> おはよう ！ おはよう ！ | {おはよう Good morning}! {おはよう#2 Good morning}! | shout
+boss offL by=run in=.8
+mike puzzled
+* wait .7
+[office wide time=night] The office. It's dark. Only Ponkotsu the robot is there.
+* clock 20:30
+* noise office
+ponkotsu 245 plain
+boss 92 sweat from=left by=run in=.8
+ヤマダ> おはよう ！ | {おはよう Good morning}!
+* wait 1.2
+ポンコツ3号> … こんばんは 。 | ...{こんばんは Good evening}.
+* sound record-scratch
+boss shock
+* wait 1
+&= always
+% … はい … | ...Yes...
+[platform wide time=night cut=iris] The last thing Mike does is visit the bench. The newspaper is wide open.
+* clock 21:00
+* noise wind
++ bench 92 160 100 back
++ x0news 96 84 100 id=news
+kumada 88 sleepy hold,hold pose=sit wear=overcoat hat=flat
+mike 220 proud
+ミケ> おはよう ！ | {おはよう Good morning}!
+* wait .5
+ミケ> こんにちは ！ | {こんにちは Hello}!
+* wait .5
+ミケ> こんばんは ！ | {こんばんは Good evening}!
+* wait 1.2
+mike sad
+* wait .6
+mike offR by=walk in=2
+* wait .6
+* sound paper
+* move news 96 190 in=.9 by=drop
+* hide news
++ x0newslap 106 142 90
+kumada sleepy down,down
+* camera in to=kumada zoom=1.6 in=1
+* mark yes
+クマ> … はい … | ...{はい Yes}... | whisper
+* wait .6
+* weather snow
+* wait 1.6
+&= next | さむい ！ どうぞ ！ | Cold! Here You Are!
+[platform wide weather=snow] Snow is falling. There's snow along the top of the newspaper. Mike is shivering.
+* clock none
++ bench 92 160 100 back
++ x0newssnow 96 84 100
+kumada 88 sleepy hold,hold pose=sit wear=overcoat hat=flat
+mike 220 sweat
+* react mike worried
+ミケ> さむい ！ | {さむい Cold}!
+? 朝[あさ] です 。 何[なん] と 言[い]います=言う か 。 | おはよう ！ | こんにちは ！ | こんばんは ！
+= dawn | At seven in the morning, Mike said こんにちは. Grandma said おはよう, "good morning". | It's morning. What do you say? | Good morning! | Hello! | Good evening!
+^ 朝[あさ] の 七時[しちじ] です 。 おばあさん は 「 おはよう 」 と 言[い]いました 。
+? 夜[よる] です 。 何[なん] と 言[い]います=言う か 。 | こんばんは ！ | おはよう ！ | こんにちは ！
+= moon | The moon was out, and Mike was still saying こんにちは. After dark, it's こんばんは. | It's night. What do you say? | Good evening! | Good morning! | Hello!
+^ 月[つき] が 出[で]て いました 。 夜[よる] は 「 こんばんは 」 です 。
+? クマ は 、 何[なん] と 言[い]いました=言う か 。 | はい | おはよう | こんばんは
+= yes | After Mike had gone, the bear said はい, "yes", without waking up. So somebody is listening! | What did the bear say? | Yes | Good morning | Good evening
+^ ミケ が 帰[かえ]った あと 、 クマ は 「 はい 」 と 言[い]いました 。
+~ おはよう in the morning, こんにちは in the day, こんばんは at night. To people you don't know well, say おはようございます.
+^ 朝[あさ] は 「 おはよう 」 、 昼[ひる] は 「 こんにちは 」 、 夜[よる] は 「 こんばんは 」 。 ていねい に 言[い]う とき は 、 「 おはよう ございます 」 です 。

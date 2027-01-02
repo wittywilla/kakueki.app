@@ -1,0 +1,289 @@
+# a-little-zoo-3 | N5 | うさぎ は お休[やす]み です | The Rabbit Is Off Today
+@ kind anime
+@ series the-little-zoo-next-door 3
+@ subtitles on
+@ about Mimi takes a day off and doesn't know what to do with it. At the zoo, somebody else puts on the ears.
+@ stamp square double #5B4636 #F7D6DE | 休みの日 | お休み | xn5cpaperears 50 62 120
+@ cast くまだ kumada C Kumada
+@ cast タク haru B Taku
+@ cast ミミ mimi G Mimi
+@ cast 園長 boss U The director
+@ cast ポンコツ3号 ponkotsu P Ponkotsu No. 3
+@ word うさぎ | a rabbit
+@ word ライオン | a lion
+@ word ぴょん | boing (the sound of hopping)
+@ word エラー | an error
+@ word にんじん | a carrot
+@ word どうぶつえん | a zoo
+@ word おもしろい | funny, interesting
+@ word 静[しず]かに | quietly
+@ word 聞[き]こえます | can be heard
+@ word カラオケ | karaoke
+@ word 多[おお]かった | there was a lot of
+[xn5cflats wide] Morning. Mimi stands outside in the sun with a bag. Kumada, in his blue coat, and Taku stop in front of her.
+* noise birds
+mimi 180 happy wear=scarf hold=bag,r
+kumada 64 happy wear=overcoat
+haru 290 happy
+* wait .5
+くまだ> ミミ さん 、 仕事[しごと] へ 行[い]きましょう=行く 。 | {ミミ Mimi}, {行きましょう let's go} to {仕事 work}.
+mimi plain
+ミミ> 今日[きょう] 、 わたし は 休[やす]みます=休む 。 | {わたし I'm} taking the day {休みます off}.
+kumada shock
+haru shock
+* sound record-scratch
+* wait 1
+くまだ> … うさぎ は 、 どう します=する か 。 | ...What about the {うさぎ rabbit}?
+mimi puzzled
+ミミ> うさぎ が 、 休[やす]みます=休む 。 それ だけ です 。 | The {うさぎ rabbit} takes the day {休みます off}. {それ That's} {だけ all}.
+* wait .8
+* titles
+% ぴょん | Boing
+[xn5czoopath wide] The path in front of the rabbit's house. The director holds his head. The robot Ponkotsu rolls up, and Taku watches.
+* noise birds
+boss 170 shock head,head
+haru 268 sweat wear=work
+* wait .4
+園長> うさぎ が いません=いる ！ もう 、 十時[じゅうじ] です ！ | There's {いません no} {うさぎ rabbit}! And it's {もう already} {十時 ten}!
+ponkotsu 76 happy from=left by=slide in=1.2
+* sound robot-beep
+ポンコツ3号> わたし は 、 うさぎ です 。 | {わたし I} am a {うさぎ rabbit}.
+boss puzzled down,down
+haru puzzled
+* wait .9
+* sound paper
++ xn5cpaperears 76 62 90 id=ears
+* wait .6
+* react ponkotsu hop
+ポンコツ3号> ぴょん 。 | {ぴょん Boing}.
+* camera in to=boss zoom=1.7 in=0
+* wait 1.2
+boss love
+園長> … いい です ね ！ | ...I like it!
+* camera home in=0
+haru sweat
+* wait .7
+[xn5czoogate wide] Outside the gate, Mimi sits on a bench with her bag on her lap. Taku comes out to her.
+* noise birds
+* clock 10:20
++ bench 226 180 96 back
+mimi 226 tired pose=sit wear=scarf hold=bag,both
+haru 60 puzzled wear=work from=left by=walk in=1.2
+* wait .4
+タク> … ミミ さん 。 今日[きょう] は 、 休[やす]み です ね 。 | ...{ミミ Mimi}. {ね Isn't it} your {休み day off}?
+ミミ> はい 。 | It is.
+タク> どうして 、 ここ に いますか=いる 。 | So {どうして why} {いますか are you} {ここ here}?
+* wait 1.2
+mimi sad
+ミミ> … 行[い]く 所[ところ] が 、 わかりません=わかる 。 | ...I {わかりません don't know} {所 where} to {行く go}.
+タク> 休[やす]み の 日[ひ] は 、 いつも 、 何[なに] を しますか=する 。 | {何 What} do you {いつも usually} do on your {日 days} {休み off}?
+* wait .6
+ミミ> … 忘[わす]れました=忘れる 。 | ...I forget.
+haru sweat
+* wait .6
+haru puzzled
+タク> 何[なに] が したい=する です か 。 | {何 What} would you like to do?
+* camera in to=mimi zoom=1.6 in=0
+mimi tired
+ミミ> 耳[みみ] が 、 疲[つか]れました=疲れる 。 毎日[まいにち] 、 全部[ぜんぶ] 聞[き]こえます 。 | My {耳 ears} are {疲れました tired}. I {聞こえます hear} {全部 everything}, {毎日 every day}.
+ミミ> でも 、 まだ 、 寝[ね]たくない=寝る です 。 | {でも But} I {寝たくない don't want to sleep} {まだ yet}.
+* camera home in=0
+mimi plain
+?> ミミ | どこ が いい です か 。 | {どこ Where} should I go? | タク
+- right | 図書館[としょかん] は 、 どう です か 。 | {どう How about} the {図書館 library}?
+- near | 家[いえ] は 、 どう です か 。 | {どう How about} {家 home}? | 家[いえ] に は 、 ベッド だけ あります=ある 。 寝[ね]たくない=寝る です よ 。 | {だけ All} I {あります have} at {家 home} is a {ベッド bed}. And I {寝たくない don't want to sleep}.
+- wrong | カラオケ は 、 どう です か 。 | {どう How about} {カラオケ karaoke}? | … わたし の 耳[みみ] を 、 見[み]て=見る ください=くださる 。 | ...{ください Please} {見て look} at {わたし my} {耳 ears}.
+% 静[しず]か な 所[ところ] | A Quiet Place
+[library wide] The library. Mimi sits with a big book, and her ears slowly come down. Taku sits across from her.
+* noise none
++ chair 246 190 90 back
++ chair 96 190 90 back
+mimi 246 plain pose=sit wear=scarf ears=up hold=book,both face=-1
+haru 96 happy pose=sit wear=work face=1
+* wait 1.5
+* sound page-turn
+mimi happy ears=down
+* wait 1.5
+ミミ> … 静[しず]か です 。 | ...It's {静か quiet}. | whisper
+* wait 1
+* camera in to=mimi zoom=1.8 in=0
+mimi puzzled ears=up
+* sound pop
+* wait .8
+ミミ> … あ 。 聞[き]こえます 。 | ...{あ Oh}. I {聞こえます can hear} something. | whisper
+* camera home in=0
+haru puzzled
+タク> 何[なに] が です か 。 | Hear {何 what}? | whisper
+ミミ> どうぶつえん です 。 | The {どうぶつえん zoo}. | whisper
+* wait .5
+[xn5czoopath wide] The path at the zoo. Ponkotsu stands by the rabbit's house in paper ears. Two visitors look at each other.
+* noise birds
+ponkotsu 150 plain
++ xn5cpaperears 150 62 90
++ xn5cfamily 270 186 190
+* wait .6
+* sound robot-beep
+ポンコツ3号> ぴょん 。 にんじん 。 ぴょん 。 | {ぴょん Boing}. {にんじん Carrot}. {ぴょん#2 Boing}.
+* wait .7
+* sound beep
+* camera shake
+ポンコツ3号> … エラー 。 | ...{エラー Error}.
+* wait 1
+[xn5cstaff wide] The staff room. The chair is empty. Outside the big window, people look in, and nobody's waving. The director runs in.
+* noise birds
++ chair 130 190 100 back
++ xn5clookers 246 92 110 back
+* wait .8
+* sound running
+boss 210 shock from=right by=run in=.8
+園長> タク さん ！ タク さん ！ どこ です か ！ | {タク Taku}! {タク#2 Taku}! {どこ Where} are you?
+* wait .5
+boss sweat face=1
+* wait .8
+園長> … すみません 。 もうすぐ 来[き]ます=来る 。 十二時[じゅうにじ] に は 、 来[き]ます=来る ！ | ...I'm so {すみません sorry}. He'll {来ます be here} {もうすぐ soon}. He'll {来ます#2 be here} by {十二時 twelve}!
+* mark empty
+* wait .6
+[library mid] Mimi has her ears straight up, listening hard. Taku leans in.
+* noise none
+mimi 236 tired wear=scarf ears=up
+haru 104 puzzled wear=work
+ミミ> 「 うさぎ は どこ ？ 」 | "{どこ Where's} the {うさぎ rabbit}?" | whisper
+* wait .5
+ミミ> 「 人[ひと] は どこ ？ 」 | "{どこ Where's} the {人 person}?" | whisper
+haru shock
+タク> … 人[ひと] ？ | ...{人 Person}? | whisper
+* camera in to=mimi zoom=1.5 in=0
+mimi shock
+* mark person
+* wait 1.2
+mimi sweat
+ミミ> … 「 うさぎ は どこ ？ 」 です 。 二回[にかい] 、 聞[き]こえました=聞こえる 。 | ..."{どこ Where's} the {うさぎ rabbit}?" I {聞こえました heard} it {二回 twice}. | whisper
+* camera home in=0
+haru puzzled
+* wait .8
+[library wide] Mimi has closed her book and holds it tight. She doesn't look at Taku.
+* noise none
++ chair 246 190 90 back
++ chair 96 190 90 back
+mimi 246 sad pose=sit wear=scarf ears=down hold=book,both face=1
+haru 96 plain pose=sit wear=work face=1
+* wait .8
+ミミ> 五年[ごねん] 、 休[やす]みません=休む でした 。 | I haven't taken a day off in {五年 five years}. | whisper
+ミミ> 今日[きょう] 、 休[やす]みました=休む 。 … すぐ 、 新[あたら]しい うさぎ が います=いる 。 | I {休みました took} one {今日 today}. ...And {すぐ right away}, {います there's} a {新しい new} {うさぎ rabbit}. | whisper
+haru sweat
+タク> 五年[ごねん] も ！ | Five whole years!
+* wait .6
+ミミ> … ねえ 、 タク さん 。 | ...{ねえ Hey}, {タク Taku}. | whisper
+?> ミミ | あの うさぎ は 、 わたし より いい です か 。 | Is {あの that} {うさぎ rabbit} better {より than} {わたし I} am? | タク
+- right | いいえ 、 ミミ さん の 方[ほう] が いい です 。 | {いいえ No}, you're better.
+- near | あの うさぎ は 、 おもしろい です 。 | {あの That} rabbit's {おもしろい funny}. | おもしろい … 。 わたし より 、 いい です か 。 | {おもしろい Funny}... But better {より than} {わたし me}?
+- wrong | はい 、 わたし より いい です 。 | {はい Yes}, better {より than} {わたし I} am. | タク さん より ？ … わたし より は ？ | Better {より than} you? ...And what about {わたし me}?
+&= before
+[xn5cbearroom mid time=evening] Kumada smiles too much, with both hands behind his back. Taku looks at him.
+* noise crickets
+kumada 226 sweat back,back
+haru 112 puzzled
+タク> 窓[まど] と 、 人[ひと] と 、 お弁当[べんとう] … 。 誰[だれ] です か 。 | A {窓 window}, a {人 person}, a boxed {お弁当 lunch}... {誰 Who} is it?
+くまだ> … や 、 優[やさ]しい 人[ひと] です ね 。 | ...S-Someone nice, I think.
+* wait .4
+[xn5cflats wide time=night] Mimi stands outside in the dark. Kumada and Taku stand very close together.
+* noise crickets
+mimi 224 plain face=-1
+haru 50 sweat
+kumada 112 sweat
+ミミ> … 静[しず]かに 。 | ...{静かに Quiet}. | whisper
+* wait .4
+&= good | いい 休[やす]み | A Good Day Off | AよりBの方がいい puts the better one in front of の方が. Mimi read four books. One of them was about carrots.
+^ 「 ミミ さん の 方[ほう] が いい 」 は 、 「 ミミ さん が 、 もっと いい 」 の 意味[いみ] です 。 ミミ さん は 、 ゆっくり 休[やす]みました 。
+[library wide time=evening] Late in the day. Mimi is asleep over her book with her ears down. She's smiling.
+* noise none
++ chair 246 190 90 back
+mimi 246 sleepy pose=sit wear=scarf ears=down hold=book,both face=-1
+* sound page-turn
+* wait 1.4
+ミミ> … にんじん … 。 | ...{にんじん Carrots}... | whisper
+* wait 1
+&= oops | うさぎ と うさぎ | Two Rabbits | より marks the one that loses. わたしより いいです means "better than me", so Mimi went straight back to settle it.
+^ 「 わたし より いい 」 は 、 「 わたし は 、 あの うさぎ ほど よくない 」 の 意味[いみ] です 。 ミミ さん は 、 すぐ 仕事[しごと] に 戻[もど]りました 。
+[xn5czoopath wide] At the zoo, Ponkotsu in paper ears stands on the left and Mimi, in her scarf, on the right. They glare.
+* noise birds
+ponkotsu 110 angry
++ xn5cpaperears 110 62 90
+mimi 226 angry hip,hip wear=scarf
+* wait .6
+ポンコツ3号> ぴょん 。 | {ぴょん Boing}.
+* react mimi hop
+ミミ> … ぴょん ！ | ...{ぴょん Boing}!
+* wait .5
+* react ponkotsu hop
+ポンコツ3号> ぴょん 、 ぴょん 。 | {ぴょん Boing}, {ぴょん#2 boing}.
+* wait .8
+&= always
+% ドア の 前[まえ] | In Front of the Door
+[xn5czoopath wide time=evening] After five. Mimi comes up the path with her bag. Little cards are stuck around the sign on the rabbit's door. Taku is waiting there.
+* noise evening
+* clock 5:05
++ xn5cnotes 86 122 78 back
+haru 166 happy
+mimi 286 puzzled wear=scarf hold=bag,l from=right by=walk in=1.4
+* wait .5
+タク> 今日[きょう] は 、 手紙[てがみ] が 多[おお]かった です よ 。 | You got a lot of {手紙 letters} {今日 today}.
+* clock none
+* wait .5
+[tabletop close] The cards, close up, around a sign that says "closed". Nearly every one of them has a heart on it.
+* noise evening
++ xn5cnotes 170 96 270
+* wait 1
+ミミ> 「 うさぎ さん 、 ゆっくり 休[やす]んで=休む ね 。 」 | "Dear {うさぎ Rabbit}, have a good {休んで rest}." | off
+* wait .8
+[xn5czoopath wide time=evening] Mimi is looking at the cards with shining eyes. The director looks nervous. Taku stands between them.
+* noise evening
++ xn5cnotes 86 122 78 back
+haru 166 happy
+boss 40 sweat
+mimi 276 love wear=scarf hold=bag,l
+* wait 1
+園長> … ミミ さん 。 明日[あした] は … 。 | ...{ミミ Mimi}. What about {明日 tomorrow}...?
+mimi happy
+ミミ> はい 、 明日[あした] は 行[い]きます=行く 。 でも 、 来週[らいしゅう] も 、 一日[いちにち] 休[やす]みます=休む 。 | {はい Yes}, I'll be there {明日 tomorrow}. {でも But} I'm taking {一日 a day} off {来週 next week}, {も too}.
+boss happy
+園長> はい 、 休[やす]んで=休む ください=くださる ！ | {はい Yes}, {ください please} do!
+* wait .5
+mimi puzzled
+ミミ> … ライオン の 休[やす]み は 、 長[なが]い です ね 。 | ...That lion's been {休み off} a {長い long} time, hasn't it?
+* camera in to=boss zoom=1.7 in=0
+boss shock
+* sound clock-tick
+* wait 1.4
+[xn5czoonight wide] Night. The path is empty and dark, and everyone has gone home. But in the door of the lion's house, a light is on.
+* noise crickets
++ xn5cdoorlight 262 126 100 id=light
+* mark light
+* wait 1.5
+haru 90 puzzled from=left by=walk in=1.4
+* wait .8
+タク> … 誰[だれ] か いますか=いる ？ | ...Is somebody there?
+* wait .5
+* hide light
+* light night
+* sound pick
+haru shock
+* wait 1.3
+&= next | ライオン の 部屋[へや] | The Lion's Room
+[xn5czoopath wide time=night] The same dark path. Taku stands in front of the lion's house with a key.
+* noise crickets
+haru 196 sweat hold=key,l,36
+* wait .6
+タク> … こんばんは 。 | ...{こんばんは Good evening}?
+* wait .6
+? ミミ さん は 、 どうして 図書館[としょかん] が 好[す]き です か 。 | 静[しず]か だ から です 。 | うさぎ の 本[ほん] が ある から です 。 | 家[いえ] に 近[ちか]い から です 。
+= | Her ears are tired, and she doesn't want to sleep. She needs somewhere quiet to be awake in. | Why does Mimi like the library?
+^ ミミ さん の 耳[みみ] は 、 とても いい です 。 だから 、 うるさい 所[ところ] は 疲[つか]れます 。
+? ミミ さん は 、 図書館[としょかん] で 何[なに] を 間違[まちが]えました=間違える か 。 | 「 人[ひと] は どこ ？ 」 と 言[い]いました=言う 。 | 「 うさぎ は どこ ？ 」 と 言[い]いました=言う 。 | 本[ほん] の 名前[なまえ] を 言[い]いました=言う 。
+= person | She repeated something Taku wasn't supposed to hear, then pretended it was something else. Somebody at the zoo is missing a person. | What did Mimi say by mistake in the library?
+^ どうぶつえん で 、 誰[だれ]か が 「 人[ひと] は どこ ？ 」 と 言[い]いました 。 ミミ さん は 、 それ を タク さん に 言[い]いたくなかった です 。
+? みんな は 、 休[やす]み の ミミ さん に 、 何[なん] と 書[か]きました=書く か 。 | 「 ゆっくり 休[やす]んで=休む 。 」 | 「 早[はや]く 来[き]て=来る 。 」 | 「 新[あたら]しい うさぎ が いい 。 」
+= | ゆっくり休んでね. She was afraid they'd forget her. They wanted her to rest. | What did people write to Mimi?
+^ みんな は 、 ミミ さん を 待[ま]って います 。 でも 、 休[やす]み も 大切[たいせつ] だ と 思[おも]って います 。
+~ A より B の方が いい: B wins. With より alone, the loser is the one in front of it.
+^ 「 より 」 の 前[まえ] は 、 負[ま]けた 方[ほう] です 。 「 の 方[ほう] が 」 の 前[まえ] は 、 勝[か]った 方[ほう] です 。

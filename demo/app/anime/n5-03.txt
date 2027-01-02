@@ -1,0 +1,346 @@
+# a-n5-3 | N5 | 三百円[さんびゃくえん] | Three Hundred Yen
+@ kind anime
+@ series my-first-local-train 3
+@ subtitles on
+@ about Haru has three hundred yen. Haru wants a croquette, and Mike wants something shaped like a fish. One of them always plays rock.
+@ stamp scallop dotted #B3352B #8A5A1E | 市場 | ICHIBA | fish 50 53 160; steam 50 34 60 ink=2
+@ cast ハル haru B Haru
+@ cast ミケ mike n Mike
+@ cast ケン ken U Ken
+@ cast おばあちゃん gran G Grandma
+@ word スタンプ | a stamp, the kind you collect
+@ word 市場[いちば] | a market
+@ word たい焼[や]き | a fish-shaped cake with sweet beans inside
+@ word じゃんけん | rock paper scissors
+@ word ポン | "go!" in rock paper scissors
+@ word いらっしゃいませ | welcome, said in shops
+@ word グー | rock, in rock paper scissors
+@ word パー | paper, in rock paper scissors
+@ word サービス | something extra, for free
+@ word あの | um, excuse me
+@ word ニャー | meow
+@ word 油[あぶら] | oil, fat
+@ word 六千円[ろくせんえん] | six thousand yen
+@ word 二百円[にひゃくえん] | two hundred yen
+@ word 四百円[よんひゃくえん] | four hundred yen
+@ word 五十年前[ごじゅうねんまえ] | fifty years ago
+@ word 五十年[ごじゅうねん] | fifty years
+@ word はんぶんこ | half each, sharing
+@ word じゃない | the same as じゃありません, a little more casual
+@ word 大[おお]きい方[ほう] | the bigger one
+@ word くれた | gave me, a plain way to say くれました
+[street wide] Saturday. A street market, full of noise and good smells. Haru stands still and counts the coins in one hand.
+* noise crowd
+mike 250 plain
+haru 110 plain down,hold hold=n5coins,r from=left by=walk in=2
+ハル> 百円[ひゃくえん] 、 二百円[にひゃくえん] 、 三百円[さんびゃくえん] … 。 | {百円 One hundred}, {二百円 two hundred}, {三百円 three hundred}...
+haru sad
+ハル> 三百円[さんびゃくえん] だけ です 。 | {だけ Only} {三百円 three hundred yen}.
+mike puzzled
+ミケ> 切符[きっぷ] は 、 ありますか=ある 。 | Do (you) {ありますか have} a {切符 ticket}?
+haru plain
+ハル> はい 。 切符[きっぷ] は 、 もう 買[か]いました=買う 。 | {はい Yes}. (I) {もう already} {買いました bought} the {切符 ticket}.
+mike happy
+ミケ> じゃあ 、 大丈夫[だいじょうぶ] です 。 | {じゃあ Then} (that) {です is} {大丈夫 fine}.
+* wait .6
+* camera in to=mike zoom=1.7 in=0
+mike shock
+* react mike surprised
+* wait .8
+mike love
+ミケ> 魚[さかな] ！ | {魚 Fish}!
+* camera home in=0
+* sound running
+mike offR by=run in=.8
+haru shock
+ハル> ミケ さん ？ ！ | {ミケ Mike}?!
+* titles
+% 一[ひと]つ だけ | Only One
+[street wide cut=wipe] A market stall with a striped roof. On one side there's a tray of round, golden croquettes, and on the other a tray of cakes shaped like fish. Ken stands behind it, waving.
+* noise crowd
++ n5stall 170 200 92
+ken 170 happy down,wave
+ケン> いらっしゃいませ ！ コロッケ 、 二百円[にひゃくえん] ！ たい焼[や]き も 、 二百円[にひゃくえん] ！ | {いらっしゃいませ Welcome}! {コロッケ Croquettes}, {二百円 two hundred yen}! {たい焼き Taiyaki}, {も also} {二百円#2 two hundred yen}!
+* sound steam
+[street mid] Haru and Mike stop at the food, and both have hearts in their eyes. They don't want the same thing.
+haru 92 love
+mike 240 love
+ハル> コロッケ … ！ | {コロッケ Croquettes}...!
+ミケ> 魚[さかな] … ！ | {魚 Fish}...!
+* wait .6
+haru plain
+ハル> ミケ さん 。 それ は 、 魚[さかな] じゃない=だ です よ 。 | {ミケ Mike}, {それ that} {じゃない isn't} {魚 fish}.
+mike puzzled
+* react mike tilt
++ n5thinkl 166 42 88 id=t1
++ taiyaki 166 40 66 id=t2
+* wait .8
+ハル> お菓子[かし] です 。 中[なか] は 、 甘[あま]い です 。 | {お菓子 A cake}. The {中 inside} {です#2 is} {甘い sweet}.
+* hide t1
+* hide t2
+* camera in to=mike zoom=1.5 in=0
+mike shock
+* wait 1.2
+ミケ> … 甘[あま]い 、 魚[さかな] ？ | ...A {甘い sweet} {魚 fish}?
+mike love
+ミケ> 食[た]べたい=食べる です ！ | (I) {食べたい want to eat} (it)!
+[street mid] Haru holds out the three coins. Both of them look at the coins, and then at each other.
+haru 92 plain down,hold hold=n5coins,r
+mike 240 plain
+ハル> 二百円[にひゃくえん] と 、 二百円[にひゃくえん] 。 四百円[よんひゃくえん] です 。 | {二百円 Two hundred} {と and} {二百円#2 two hundred}. {四百円 Four hundred yen}.
+mike sad
+ミケ> 三百円[さんびゃくえん] だけ です ね 。 | {だけ Only} {三百円 three hundred yen}, {ね right}?
+haru sweat
+* wait 1
+ハル> … 一[ひと]つ だけ です ね 。 | ...{だけ Only} {一つ one}, {ね right}?
+* wait 1
+haru proud
+mike proud
+* sound drum-roll
+* wait .8
+ハル> じゃんけん ！ | {じゃんけん Rock paper scissors}!
+[focus close] Two hands shoot out. Haru's is open flat: paper. Mike's is a round white paw: rock.
++ n5paper 100 124 150
++ n5rock 242 124 150
+! ポン
+* sound pop
+* wait .6
+ハル> パー です 。 | {パー Paper}. | off
+* wait .5
+ミケ> … もう 一度[いちど] 。 | ...{もう One more} {一度 time}. | off
+[focus close] The hands shoot out again. Haru's is flat, and Mike's is a round paw.
++ n5paper 100 124 150
++ n5rock 242 124 150
+! ポン
+* sound pop
+* wait .8
+ミケ> … もう 一度[いちど] 。 | ...{もう One more} {一度 time}. | off
+[focus close] And again. Mike's paw is still a round paw.
++ n5paper 100 124 150
++ n5rock 242 124 150
+! ポン
+* sound pop
+* wait 1
+[street mid] Haru looks at Mike's paw. Mike looks at it too.
+haru 92 puzzled
+mike 240 sad up-l
+* wait 1
+* mark rock
+ハル> ミケ さん 。 … グー だけ です か 。 | {ミケ Mike}... {だけ Only} {グー rock}?
+mike tired
+* wait 1
+ミケ> … 猫[ねこ] です から 。 | ...{から Because} (I) {です am} a {猫 cat}.
+haru sweat
+* react haru worried
+* wait .6
+% はんぶんこ | Half Each
+[street wide] Haru and Mike stand in front of the stall. Ken leans over it with a smile.
++ n5stall 246 200 92
+ken 246 happy
+haru 42 sweat hold=stampbook,r
+mike 104 plain g=196
+ミケ> ハル が 、 食[た]べて=食べる ください 。 コロッケ 。 | {ハル Haru}, {ください please} {食べて eat} (it). The {コロッケ croquette}.
+haru shock
+ハル> … いい です か 。 | ...{です Is} (that) {いい OK}?
+?> ケン | 何[なに] に します=する か 。 | {何 What} will (you) {します have}? | ハル
+- right | コロッケ を 、 一[ひと]つ ください 。 | {一つ One} {コロッケ croquette}, {ください please}.
+- near | コロッケ を 、 一人[ひとり] ください 。 | {一人 One person} of {コロッケ croquette}, {ください please}. | 一人[ひとり] ？ コロッケ は 、 人[ひと] じゃない=だ です よ 。 | {一人 One person}? {コロッケ Croquettes} {じゃない aren't} {人 people}, {よ you know}.
+- wrong | コロッケ を 、 全部[ぜんぶ] ください 。 | {全部 All} the {コロッケ croquettes}, {ください please}. | 全部[ぜんぶ] ！ ？ 本当[ほんとう] に 、 全部[ぜんぶ] です か 。 | {全部 All}?! {本当 Really} {全部#2 all}?
+[street mid] Ken is about to serve, and stops. Ken's looking at the old red book in Haru's hand.
++ n5stall 250 275 118 back
+haru 92 plain hold=stampbook,r
+ken 250 happy under=1
+ケン> はい ！ ありがとう ございます ！ | {はい Sure}! {ありがとう Thank you} {ございます very much}!
+* wait .4
+ken puzzled
+ケン> … あれ ？ その 本[ほん] … 。 | ...{あれ Huh}? {その That} {本 book}...
+haru plain hold=openbook,both
+* sound page-turn
+[tabletop close] The page for the market. Somebody wrote in big, crooked letters: one croquette! Under it, in small, neat letters: half each.
++ n5page3 170 100 155
+* wait 1.4
+ハル> 「 コロッケ 、 一[ひと]つ ！ 」 「 はんぶんこ 」 … 。 | {一つ "One} {コロッケ croquette}!" {はんぶんこ "Half each"}... | off
+[street mid] Ken has both hands on his cheeks, and can't believe it.
++ n5stall 250 275 118 back
+haru 92 puzzled hold=openbook,both
+ken 250 shock cheek,cheek under=1
+ケン> 五十年前[ごじゅうねんまえ] 、 ここ は 、 父[ちち] の 店[みせ] でした=です 。 | {五十年前 Fifty years ago}, {ここ this} {でした was} {父 my father's} {店 stall}.
+* camera in to=ken zoom=1.5 in=1 wait=no
+ken happy
+ケン> 父[ちち] は 、 いつも 話[はな]して=話す いました=いる 。 毎週[まいしゅう] 土曜日[どようび] に 、 子供[こども] が 二人[ふたり] 、 来[き]ました=来る 。 | {父 My father} {いつも always} {話して+いました told} (this story). {毎週 Every} {土曜日 Saturday}, {二人 two} {子供 children} {来ました came}.
+[n5longago wide cut=fade] Long ago, in the brown of an old photograph. Two children sit on a bench with their backs to us, holding something warm between them.
+* noise none
++ n5kids 170 138 125
+* wait 1
+* mark halves
+ケン> いつも 、 コロッケ を 一[ひと]つ 。 二人[ふたり] で 、 一[ひと]つ でした=です 。 | {いつも Always} {一つ one} {コロッケ croquette}. {一つ#2 One}, {二人 for two}. | off
+* wait 1.2
+[street mid cut=fade] Haru looks at the coins, then at Mike. Mike is trying hard not to look hungry.
+* noise crowd
++ n5stall 250 275 118 back
+haru 84 plain down,hold hold=n5coins,r
+mike 176 sad
+ken 262 happy under=1
+* wait 1.4
+haru happy
+ハル> あの 、 コロッケ を 、 半分[はんぶん] に して=する ください ！ | {あの Um}, {ください please} {して cut} the {コロッケ croquette} {半分 in half}!
+mike shock
+ken laugh
+ケン> はい ！ はんぶんこ です ね ！ | {はい Sure}! {はんぶんこ Half each}!
+* sound tap
+[tabletop close] A croquette, cut in two. Steam comes up from both halves. One is a little bigger.
++ n5halves 170 100 230
+* wait 1
+[street mid] Ken holds out half a croquette in each hand.
++ n5stall 250 275 118 back
+haru 92 love
+ken 250 happy hold,hold hold=n5half,l;n5half,r under=1
+ハル> おばあちゃん も 、 コロッケ が 好[す]き です 。 | {おばあちゃん Grandma} {好き likes} {コロッケ croquettes}, {も too}. | think
+ケン> 一[ひと]つ は 、 ハル さん の です ね 。 | {一つ One} {です is} {ハル yours, Haru}.
+?> ケン | もう 一[ひと]つ は 、 誰[だれ] の です か 。 | {誰 Whose} {です is} {もう the other} {一つ one}? | ハル
+- right | おばあちゃん の です 。 | {おばあちゃん Grandma's}.
+- near | おばあちゃん です 。 | {おばあちゃん Grandma}. | えっ ！ おばあちゃん を 、 食[た]べます=食べる か ！ ？ | {えっ What}?! Will (you) {食べます eat} {おばあちゃん Grandma}?!
+- wrong | ミケ さん の です 。 | {ミケ Mike's}. | そう です か 。 猫[ねこ] さん 、 どうぞ ！ | {そう I see}. {どうぞ Here you go}, {猫 kitty}!
+&= before
+[tabletop close] The page for the library station, with two kinds of old handwriting on it.
+* noise crickets
++ n5page2 170 100 155
+ハル> おばあちゃん は 、 図書館[としょかん] へ 、 誰[だれ] と 行[い]きました=行く か 。 | {誰 Who} {行きました+か did} {おばあちゃん Grandma} {行きました go} to the {図書館 library} {と with}? | off
+[room wide time=evening] Grandma smiles, says nothing, and puts a cup of tea in front of Haru, who already has one.
++ lowtable 170 198 84
+gran 92 happy pose=seiza
+haru 248 puzzled pose=seiza hold=tea,r,50
+* sound pour
++ tea 204 166 44
+* wait 1.4
+&= good | はんぶんこ の はんぶんこ | Half of a Half | You bought one thing, and said whose it was. 一つ counts things and 一人 counts people. おばあちゃんの is "Grandma's".
+^ 物[もの] は 「 一[ひと]つ 」 、 人[ひと] は 「 一人[ひとり] 」 です 。 「 おばあちゃん の です 」 は 、 おばあちゃん の 物[もの] です 。
+[park wide cut=iris] Haru and Mike sit side by side on a bench. Haru has half a croquette, and is about to share it.
+* noise birds
++ bench 170 156 118 back
+haru 126 happy pose=sit hold=n5half,r
+mike 226 plain g=152
+ハル> ミケ さん 。 はんぶんこ の 、 はんぶんこ です 。 | {ミケ Mike}. {はんぶんこ#2 Half} of the {はんぶんこ half}.
+mike shock
+* wait .8
+mike eat
+haru eat
+* wait 1.4
+mike love
+ミケ> … 小[ちい]さい です 。 でも 、 とても おいしい です 。 | ...{小さい Small}. {でも But} {とても really} {おいしい good}.
+&= oops | いらっしゃいませ ！ | Welcome! | 一つ is one of something and 全部 is all of it. ミケさんの is "Mike's". Nobody went hungry.
+^ 「 一[ひと]つ 」 は 一[ひと]つ だけ 、 「 全部[ぜんぶ] 」 は みんな です 。 「 ミケ さん の 」 は 、 ミケ さん の 物[もの] です 。 みんな 、 お腹[なか] が いっぱい です 。
+[street wide missed=1 cut=fade] Now Haru is the one behind the stall, in an apron. Mike sits in front of it, calling people over.
++ n5stall 148 200 92
+haru 104 dizzy wear=apron
+ken 192 laugh
+mike 298 proud g=196
+ケン> 全部[ぜんぶ] で 、 六千円[ろくせんえん] です 。 | {全部 Altogether}, {六千円 six thousand yen}.
+haru cry
+ハル> 三百円[さんびゃくえん] だけ です … 。 | {だけ Only} {三百円 three hundred yen}...
+ken happy
+ケン> じゃあ 、 一緒[いっしょ] に 売[う]りましょう=売る ！ | {じゃあ Then} {売りましょう let's sell} (them) {一緒 together}!
+mike love
+ミケ> いらっしゃいませ ！ | {いらっしゃいませ Welcome}!
+haru laugh
+ハル> いらっしゃいませ ！ | {いらっしゃいませ Welcome}!
+[street mid missed=2] Mike is chewing, with full cheeks. Haru and Ken stare.
++ n5stall 250 275 118 back
+haru 84 shock
+mike 176 eat
+ken 262 shock under=1
+* wait 1
+ハル> … もう 、 食[た]べました=食べる か 。 | ...Did (you) {もう already} {食べました eat} (it)?
+mike proud
+ミケ> はい 。 | {はい Yes}.
+ken laugh
+ケン> もう 一[ひと]つ 、 どうぞ 。 サービス です ！ | {もう Another} {一つ one}, {どうぞ here you are}. {サービス On the house}!
+&= always
+% 油[あぶら] の スタンプ | An Oily Stamp
+[street mid cut=wipe] Haru asks Ken one more thing. Ken thinks about it, and then gasps.
+* noise crowd
++ n5stall 250 275 118 back
+haru 92 plain hold=stampbook,r
+ken 250 happy under=1
+ハル> あの 、 駅[えき] の スタンプ は 、 どこ です か 。 | {あの Um}, {どこ where} {です is} the {駅 station} {スタンプ stamp}?
+ken puzzled
+ケン> スタンプ ？ スタンプ … 。 | {スタンプ Stamp}? {スタンプ#2 Stamp}...
+* wait 1.2
+ken shock up,up
+ケン> あ ！ | {あ Oh}!
+[tabletop close] Someone lifts up the tray of croquettes. Under it is a wooden stamp, shiny with oil.
++ n5oilystamp 170 112 170
+* sound whoosh
+* wait 1
+ケン> 五十年[ごじゅうねん] 、 ここ に ありました=ある ！ | (It) {ありました has been} {ここ here} for {五十年 fifty years}! | off
+[tabletop close cut=cut] The page again. Beside the old stamp there's a new one, and around it a big yellow spot of oil.
++ n5page3oil 170 100 155
+* sound stamp-thud
+! ペタ | right
+* wait 1
+ハル> あ ！ 油[あぶら] が … 。 | {あ Oh}! The {油 oil}... | off
+ミケ> おいしい スタンプ です ね 。 | A {おいしい delicious} {スタンプ stamp}, {ね isn't it}? | off
+[room wide time=evening cut=fade] That evening. Haru gives half a croquette to Grandma. Her teacup is on the low table.
+* noise crickets
++ lowtable 170 198 84
++ tea 142 166 44
+gran 92 plain pose=seiza
+haru 248 happy pose=seiza hold=n5half,r
+ハル> おばあちゃん の 、 半分[はんぶん] です 。 | {おばあちゃん Grandma's} {半分 half}.
+haru hold=none
+gran shock hold=n5half,r
+* camera in to=gran zoom=2.3 in=0
+* wait 1.6
+gran sad
+おばあちゃん> … いつも 、 大[おお]きい方[ほう] を 、 くれた=くれる 。 | ...(They) {いつも always} {くれた gave me} the {大きい方 bigger one}.
+* camera in to=haru zoom=2.1 in=0
+haru shock
+ハル> 誰[だれ] が ？ | {誰 Who}?
+* camera home in=0
+gran plain
+* wait 1.2
+gran happy
+おばあちゃん> お茶[ちゃ] 、 飲[の]=飲む … | {お茶 Tea}, {飲 dri}...
+haru proud hold=tea,r,50
+* wait .4
+ハル> お茶[ちゃ] は 、 ここ です 。 | The {お茶 tea} {です is} {ここ here}.
+* wait 1
+* mark half
+gran eat
+* wait 1.2
+gran happy
+おばあちゃん> … おいしい ね 。 | ...{おいしい Good}, {ね isn't it}?
+[room wide time=dawn cut=fade] The next morning. Haru opens the stamp book at the last page, and stops moving.
+* noise birds
++ lowtable 170 198 84
+haru 220 sleepy pose=seiza hold=openbook,both
+* wait 1
+haru shock
+* react haru surprised
+* wait .6
+[tabletop close cut=cut] The last page. Until now it only said "I'm waiting". Now there's a new line under it, in black ink and big, crooked letters.
++ n5lastasked 170 100 155
+* wait 1
+* mark question
+box> コロッケ は 、 おいしかった=おいしい です か 。 | Was the croquette good? | write
+* wait 1
+&= next | 橋[はし] が ない 川[かわ] | The River Has No Bridge
+[n5river wide] A wide river. On the far side there's a desk with a sign. Mike takes one look at the water and steps back.
+* noise none
++ n5farover 190 110 100 back
+haru 92 happy
+mike 250 shock
+ハル> スタンプ は 、 あそこ です ！ | The {スタンプ stamp} {です is} {あそこ over there}!
+mike 276 sweat by=slide
+ミケ> … 水[みず] です 。 | ...{水 Water}.
+? ミケ は 、 どうして じゃんけん が 下手[へた] です か 。 | グー だけ です から 。 | パー だけ です から 。 | とても 遅[おそ]い です から 。
+= rock | A cat's paw can only make a rock, so paper beats Mike every time. | Why is Mike bad at rock paper scissors?
+^ ミケ の 手[て] は 、 いつも グー です 。 パー は 、 グー より 強[つよ]い です 。
+? 子供[こども] たち は 、 コロッケ を いくつ 買[か]いました=買う か 。 | 一[ひと]つ です 。 | 二[ふた]つ です 。 | 三[みっ]つ です 。
+= halves | They always bought one, and shared it: 二人で、一つ. | How many croquettes did the two children buy?
+^ いつも コロッケ を 一[ひと]つ 買[か]って 、 二人[ふたり] で 食[た]べました 。 はんぶんこ です 。
+? 夜[よる] 、 おばあちゃん は 何[なに] を 食[た]べました=食べる か 。 | コロッケ の 半分[はんぶん] です 。 | たい焼[や]き です 。 | 魚[さかな] です 。
+= half | Haru brought Grandma her half: おばあちゃんの、半分です. | What did Grandma eat that evening?
+^ ハル は 「 おばあちゃん の 、 半分[はんぶん] です 」 と 言[い]いました 。
+~ 〜をください asks for something in a store: コロッケを一つください is "one croquette, please". 誰の is "whose", and おばあちゃんの is "Grandma's".
+^ 店[みせ] で は 「 コロッケ を 一[ひと]つ ください 」 と 言[い]います 。 「 誰[だれ] の です か 」 と 聞[き]く と 、 「 おばあちゃん の です 」 と 答[こた]えます 。

@@ -1,6 +1,6 @@
 // Is an answer close enough to deserve another go? Used by lessons, reviews and games.
 import { normKana } from './kana.js';
-// How many single changes separate two texts. Two neighbours swapped count as one.
+// How many single changes separate two texts. Two neighbors swapped count as one.
 export function edits(a, b) {
   a = [...a]; b = [...b]; const d = a.map((_, i) => [i + 1]); d.unshift([...Array(b.length + 1).keys()]);
   for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) { d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] !== b[j - 1])); if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1); }
@@ -21,4 +21,19 @@ export function slip(typed, want) {
   const over = a.findIndex((c, i) => c !== b[i]); if (a.length === b.length + 1 && over >= 0 && a.slice(over + 1).join('') === b.slice(over).join('')) return `There's one kana too many. Take out ${a[over]}: ${w}.`;
   if (a.length === b.length && b.filter((c, i) => c !== a[i]).length === 1) return at === b.length - 1 && b.length > 2 ? `Only the ending is off. It ends in ${b[at]}, not ${a[at]}.` : `It's ${b[at]} where you typed ${a[at]}: ${w}.`;
   return null;
+}
+// Two meanings that share a word, such as "one" and "one (thing)", can't both be offered: nobody could tell which is right.
+const heard = new WeakMap(), senses = i => heard.get(i) || heard.set(i, String(i.en || '').toLowerCase().replace(/\([^)]*\)/g, '').split(/[;,]/).map(x => x.replace(/^\s*(to|a|an|the)\s+/, '').trim()).filter(Boolean)).get(i);
+export const clash = (a, b) => { const s = senses(a); return senses(b).some(x => s.includes(x)); };
+// Japanese lets phrases move around as long as each particle stays with its word and the predicate comes last.
+const HOLD = new Set(['は', 'が', 'を', 'に', 'で', 'へ', 'も', 'から', 'まで']);
+export function sameSentence(target, given) {
+  if (target.join('') === given.join('')) return 'exact';
+  if (target.length !== given.length || target.some(t => ['と', 'や', 'より', 'の', 'ない', 'なら', 'のに', 'ので'].includes(t))) return false;
+  const chunks = []; let cur = [];
+  for (const t of target) { cur.push(t); if (HOLD.has(t)) { chunks.push(cur.join('\u0001')); cur = []; } }
+  const end = cur.join('\u0001'), g = given.join('\u0001'); if (!end || !g.endsWith(end)) return false;
+  const rest = g.slice(0, -end.length).split('\u0001').filter(Boolean), out = []; cur = [];
+  for (const t of rest) { cur.push(t); if (HOLD.has(t)) { out.push(cur.join('\u0001')); cur = []; } }
+  return !cur.length && [...out].sort().join('|') === [...chunks].sort().join('|') ? 'moved' : false;
 }

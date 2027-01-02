@@ -1,0 +1,4 @@
+/* The note about the device's motion setting (motion.js). */
+.motion h2{margin:0 0 10px;outline:none}.motion h3{margin:16px 0 6px;text-align:left;font-size:1.05rem}.motion>p{margin:0 0 10px}
+.msteps{margin:0 0 8px;padding:10px 14px 10px 38px;text-align:left;border-radius:14px;background:var(--panel)}.msteps li{padding:3px 0}.motion h3~.muted,.motion details .muted{text-align:left}
+.motion details{margin:12px 0}.motion summary{min-height:48px;padding:12px 6px;cursor:pointer;font-weight:700}

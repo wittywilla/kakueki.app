@@ -5,7 +5,7 @@ import { halves, reply, scene, pickForm } from './drills.js';
 import { sayable, canTalk } from './speak.js';
 import { choicesAt } from './stops.js';
 import { MANGA } from './manga-data.js';
-import { QUESTS } from './quests.js';
+import { QUESTS } from './quests.js'; import { counted } from './psa-topics.js';
 import { setMates } from './sentences.js';
 
 const DAY = 86400000;
@@ -36,7 +36,7 @@ export function today(size) {
   else if (hard >= 3) out.push({ id: 'review', jp: '苦手', name: 'Tricky ones', about: `${Math.min(hard, 12)} to face again`, run: next => startTricky(next) });
   if (stop) for (let n = 0; n < (z.lessons || 1); n++) out.push({ id: 'lesson' + (n || ''), jp: '学習', name: stop.name, about: n ? 'One more lesson' : z.fresh ? 'A short lesson' : 'Your next lesson', run: next => startLesson((nextStop(stop.line) || stop).id, undefined, { limit: z.fresh, next }) });
   out.push({ id: 'talk', jp: canTalk() ? '話す' : silent() ? '会話' : '聞く', name: canTalk() ? 'Say it aloud' : silent() ? 'A conversation' : 'Listen', about: 'Lines from what you\'ve studied', run: next => startTalk(z.lines, next) });
-  const level = { KANA: 'N5', EK: 'N4', TK: 'N3' }[lineNow()] || lineNow(), turn = [...dayId()].reduce((a, c) => a * 31 + c.charCodeAt(0) >>> 0, 7), fresh = (list, seen) => { const l = list.filter(x => !seen(x)), from = l.length ? l : list; return from[turn % from.length]; }, game = stop && fresh(choicesAt(S.content, stop).filter(c => c.type === 'Play'), () => false), manga = fresh(MANGA.filter(m => m.level === level).length ? MANGA.filter(m => m.level === level) : MANGA.filter(m => m.level === 'N5'), m => S.data.scenes?.[m.id]), rank = Math.min(3, 6 - +level[1]), quest = fresh(QUESTS.filter(q => (q.level || 1) <= rank), q => S.data.scenes?.[q.id]);
+  const level = { KANA: 'N5', EK: 'N4', TK: 'N3' }[lineNow()] || lineNow(), turn = [...dayId()].reduce((a, c) => a * 31 + c.charCodeAt(0) >>> 0, 7), fresh = (list, seen) => { const l = list.filter(x => !seen(x)), from = l.length ? l : list; return from[turn % from.length]; }, game = stop && fresh(choicesAt(S.content, stop).filter(c => c.type === 'Play'), () => false), manga = fresh(MANGA.filter(m => m.level === level).length ? MANGA.filter(m => m.level === level) : MANGA.filter(m => m.level === 'N5'), m => S.data.scenes?.[m.id]), rank = Math.min(3, 6 - +level[1]), quest = fresh(counted(QUESTS).filter(q => (q.level || 1) <= rank), q => S.data.scenes?.[q.id]);
   out.push(z.fun === 'quick' && game ? { id: 'fun', jp: '遊ぶ', name: game.name, about: 'A quick game', href: game.href } : z.fun !== 'quest' ? { id: 'fun', jp: '漫画', name: manga.en, about: 'A short manga', href: '#/manga/' + manga.id } : { id: 'fun', jp: '寄道', name: quest.en, about: 'A side quest', href: '#/play/' + quest.id });
   return out;
 }
