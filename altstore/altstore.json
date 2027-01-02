@@ -1,0 +1,72 @@
+{
+  "name": "Kakueki",
+  "subtitle": "Learn Japanese",
+  "description": "Kakueki and Kakueki Lite, free and open source.",
+  "iconURL": "https://kakueki.app/altstore/icon.png",
+  "website": "https://kakueki.app",
+  "tintColor": "#2E7FB8",
+  "featuredApps": [
+    "app.kakueki",
+    "app.kakueki.client"
+  ],
+  "apps": [
+    {
+      "name": "Kakueki",
+      "subtitle": "Learn Japanese, with everything on your device",
+      "iconURL": "https://kakueki.app/altstore/icon.png",
+      "tintColor": "#2E7FB8",
+      "localizedDescription": "Learn Japanese from your first hiragana to N1, with lessons, stories, manga and games. The whole course and its recorded voice are inside, so it works without the internet, an account or a server.\n\nIt's a big app. While it installs, keep about 3 GB free.\n\nYour progress stays on your device. Save a copy now and then with Settings > Export my data.",
+      "bundleIdentifier": "app.kakueki",
+      "developerName": "Kakueki",
+      "category": "other",
+      "versions": [
+        {
+          "version": "0.2.0",
+          "buildVersion": "3",
+          "date": "2027-01-02",
+          "downloadURL": "https://github.com/wittywilla/Kakueki/releases/download/v0.2.0-alpha/Kakueki-0.2.0-alpha-ios.ipa",
+          "size": 961261615,
+          "minOSVersion": "15.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSCameraUsageDescription": "Kakueki uses the camera to scan your server's code, or to take a picture if you choose to add one to a report.",
+          "NSLocalNetworkUsageDescription": "Kakueki connects to a Kakueki server on your home network.",
+          "NSMicrophoneUsageDescription": "Kakueki listens when you say Japanese aloud, so it can tell you how clear it was. If you use a server, your voice may be checked there. It isn't saved."
+        }
+      }
+    },
+    {
+      "name": "Kakueki Lite",
+      "subtitle": "For people with a Kakueki server",
+      "iconURL": "https://kakueki.app/altstore/icon-lite.png",
+      "tintColor": "#B8860B",
+      "localizedDescription": "A small app that connects to a Kakueki server, which you or someone you know runs. Your progress is kept on the server.\n\nIf you don't have a server, get Kakueki instead. It has everything inside.",
+      "bundleIdentifier": "app.kakueki.client",
+      "developerName": "Kakueki",
+      "category": "other",
+      "versions": [
+        {
+          "version": "0.2.0",
+          "buildVersion": "3",
+          "date": "2027-01-02",
+          "downloadURL": "https://github.com/wittywilla/Kakueki/releases/download/v0.2.0-alpha/Kakueki-Lite-0.2.0-alpha-ios.ipa",
+          "size": 313791,
+          "minOSVersion": "15.0",
+          "sha256": "e7c6ad7a23fc57af70de823ec9d7de1cb07fd3d81c63b716f1b28ec0cb6e8234"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSCameraUsageDescription": "Kakueki Lite uses the camera to scan your server's code, or to take a picture if you choose to add one to a report.",
+          "NSLocalNetworkUsageDescription": "Kakueki Lite connects to a Kakueki server on your home network.",
+          "NSMicrophoneUsageDescription": "Kakueki Lite listens when you say Japanese aloud, so it can tell you how clear it was. If you use a server, your voice may be checked there. It isn't saved."
+        }
+      }
+    }
+  ],
+  "news": []
+}
