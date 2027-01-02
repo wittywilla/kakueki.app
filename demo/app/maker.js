@@ -7,7 +7,7 @@ import { cue } from './sound.js';
 import { Doc, LINE_OF, isOwn, kindOf, mates, write } from './maker-doc.js';
 import { check, faults } from './maker-check.js';
 import { courseLayer, marked, markKey } from './maker-layer.js';
-import { versions } from './maker-diff.js';
+import { tidy, versions } from './maker-diff.js';
 import { voiceStep } from './maker-voice.js';
 import { editor, guide } from './maker-text.js';
 import { lexicon, romajiOf, search } from './maker-words.js';
@@ -157,7 +157,7 @@ async function workshop(file, page, tools) {
     const m = new Map(), bare = s => s.replace(/=\S*(?= |$)|\[[^\]]*\]|[{}\s]/g, ''), put = raw => { if (raw?.includes('[')) m.set(bare(raw), raw.replace(/[{}]/g, '')); }, word = (w, k) => { if (w && k && w !== k) m.set(w, () => h('ruby', w, h('rt', k))); }; for (const i of S.content?.items || []) { for (const e of i.examples || []) put(e.jp); word(i.word, i.kana); }
     for (const n of doc.all) if (n.type === 'word') word(doc.get(n, 'word'), doc.get(n, 'kana')); else if (n.def) for (const b of n.bits) put(b[1]); return t => { const raw = m.get(t.replace(/\s/g, '')); return typeof raw !== 'string' ? raw?.() : parseTokens(raw).map(x => x.segs.map(s => (s.r ? h('ruby', s.t, h('rt', s.r)) : s.t))); };
   };
-  const soundStep = () => { sounds?.stopAll(); sounds = voiceStep({ file, text: () => doc.text, read: withReadings(), read: withReadings(), call: tools.call, voicePage: HOME, changed: () => { tried = null; refresh(); } }); return [title(own ? 'Give it a voice' : 'Recordings for what you changed', 'sing', own ? 'Kakueki can read your lesson aloud, in the same voices as the course. You can skip this and come back any time.' : 'Lines you changed need a new recording. The ones that came with Kakueki are never touched.'), sounds]; };
+  const soundStep = () => { sounds?.stopAll(); sounds = voiceStep({ file, text: () => doc.text, read: withReadings(), call: tools.call, voicePage: HOME, changed: () => { tried = null; refresh(); } }); return [title(own ? 'Give it a voice' : 'Recordings for what you changed', 'sing', own ? 'Kakueki can read your lesson aloud, in the same voices as the course. You can skip this and come back any time.' : 'Lines you changed need a new recording. The ones that came with Kakueki are never touched.'), sounds]; };
   const todoList = () => { const bad = problems.filter(p => p.bad); return h('div.mk-todo2', h('h3', `${plural(bad.length, 'thing')} to finish`), h('ul', bad.slice(0, 12).map(p => h('li', h('button.mk-link', { type: 'button', onclick: () => jumpTo(p) }, p.say), ' ', fixes(p)))), bad.length > 12 && h('p.muted', `And ${bad.length - 12} more.`)); };
   const voiceNote = () => { const v = tried?.voice; if (!v || !v.missing) return null; return h('div.mk-voice', h('h3', v.any ? 'Your lesson has a voice' : `${v.missing === v.lines ? 'These lines have' : `${v.missing} of ${v.lines} lines have`} no recording yet`), h('p', v.any ? 'This server\'s extra voices can read every line.' : 'Learners will read them instead of hearing them, and Kakueki never fills in with a robot voice.'), !v.any && h('p', 'Mike can record them for you. ', h('button.mk-link', { type: 'button', onclick: () => go('sound') }, 'Make the audio'))); };
   const askServer = async () => { if (tried) return tried; const t = doc.text, r = await api('admin/lesson-check', { file, text: t }); if (doc.text === t) tried = r; return r; };

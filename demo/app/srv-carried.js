@@ -58,7 +58,7 @@ export function readBackup(text, fail) {
 }
 
 // ---- combining ----
-export const KNOWN = { furigana: 'string', course: 'number', courseAsked: 'number', start: 'string', follow: 'string', typing: 'string', speaking: 'string', theme: 'string', serverLook: 'string', romaji: 'boolean', goal: 'number', retention: 'number', vox: 'number', level: 'string', line: 'string', voice: 'string', rate: 'number', kanjiKana: 'boolean', tour: 'boolean', bookName: 'string', bookCover: 'string', express: 'boolean', expressBoard: 'boolean', expressClock: 'boolean', expressPace: 'number', lessons: 'string', bookName: 'string', bookCover: 'string', express: 'boolean', expressBoard: 'boolean', expressClock: 'boolean', expressPace: 'number', path: 'string' };
+export const KNOWN = { furigana: 'string', course: 'number', courseAsked: 'number', start: 'string', follow: 'string', typing: 'string', speaking: 'string', theme: 'string', serverLook: 'string', romaji: 'boolean', goal: 'number', retention: 'number', vox: 'number', level: 'string', line: 'string', voice: 'string', rate: 'number', kanjiKana: 'boolean', tour: 'boolean', bookName: 'string', bookCover: 'string', express: 'boolean', expressBoard: 'boolean', expressClock: 'boolean', expressPace: 'number', lessons: 'string', path: 'string' };
 export const allowed = body => Object.entries(body).filter(([k, v]) => Object.hasOwn(KNOWN, k) && KNOWN[k] === typeof v && String(v).length < 200);
 // Which of two rows stays: the first of these that differs decides, and the higher one wins. So the order they come in never matters.
 const RANK = {
