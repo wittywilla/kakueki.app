@@ -1,0 +1,41 @@
+// The words in the anime library and on the screen after an episode, in English and in easy Japanese. Every kanji has a reading.
+// The switch is the same one as in the player (kk-only-ja).
+import { h, jp } from './core.js';
+import { plain } from './text.js';
+import { onlyJa } from './anime-ja.js';
+const s = n => (n === 1 ? '' : 's');
+export const WORDS = {
+  title: ['Anime', 'アニメ'], intro: ['Short cartoons where you answer for the characters. Press the big button to start.', '短[みじか]い アニメ です 。 大[おお]きい ボタン を 押[お]して ください 。'],
+  starthere: ['Start here', 'ここ から 始[はじ]めましょう'], continue: ['Continue', '続[つづ]き を 見[み]る'], nextep: ['Next episode', '次[つぎ] の 話[はなし]'], play: ['Play', '見[み]る'], alldone: ['You\'ve watched every episode!', '全部[ぜんぶ] 見[み]ました ！'], alldone2: ['More are on the way. Until then, pick any one to watch again.', '新[あたら]しい 話[はなし] を 待[ま]って いて ください 。 もう 一度[いちど] 見[み]る こと も できます 。'],
+  // The order to watch in.
+  inorder: ['Watch in order', '順番[じゅんばん] に 見[み]る アニメ'], anyorder: ['Watch in any order', 'どの 話[はなし] から 見[み]て も いい アニメ'], watchnext: ['Watch next', '次[つぎ] は これ'], another: ['Another episode', 'ほか の 話[はなし]'], missed: ['One you haven\'t watched yet', 'まだ 見[み]て いない 話[はなし]'], fornew: ['For newcomers to Japanese', 'はじめて の 人[ひと] の ため の 話[はなし]'],
+  first: (en, ja) => [`Watch “${en}” first`, `先[さき] に 「 ${ja} 」 を 見[み]て ください`], follows: (en, ja) => [`Comes after “${en}”`, `「 ${ja} 」 の 次[つぎ] に 見[み]る アニメ`],
+  playone: (en, ja) => [`Play “${en}”`, `「 ${ja} 」 を 見[み]る`], contone: (en, ja) => [`Continue “${en}”`, `「 ${ja} 」 の 続[つづ]き を 見[み]る`], finishedone: (en, ja) => [`You finished “${en}”!`, `「 ${ja} 」 を 見[み]ました ！`], allseen: ['You\'ve watched every episode of this series.', 'この シリーズ の 話[はなし] を 全部[ぜんぶ] 見[み]ました 。'],
+  early: n => [`This story goes in order, and you haven't watched episode ${n} yet.`, `この アニメ は 、 順番[じゅんばん] に 見[み]る と わかりやすい です 。 第[だい] ${n} 話[わ] を まだ 見[み]て いません 。`], earlyafter: (en, ja) => [`This story comes after “${en}”.`, `この アニメ は 、 「 ${ja} 」 の 次[つぎ] に 見[み]る と わかりやすい です 。`], thatfirst: ['Watch that one first', '先[さき] に それ を 見[み]る'], anyway: n => [`Play episode ${n} anyway`, `第[だい] ${n} 話[わ] を 見[み]る`], anywayone: ['Play this one anyway', 'この 話[はなし] を 見[み]る'],
+  level: ['Level', 'レベル'], NEW: ['New to Japanese', 'はじめて'], order: ['Easiest first', 'やさしい 順[じゅん]'], search: ['Find a series or episode', 'アニメ を 探[さが]す'], show: ['Show', '見[み]せる もの'],
+  all: ['All', '全部[ぜんぶ]'], fnew: ['Not watched yet', 'まだ 見[み]て いない'], fpart: ['Started', '途中[とちゅう]'], fdone: ['Watched', '見[み]た'],
+  easy: ['Easy', 'やさしい'], medium: ['Medium', 'ふつう'], tricky: ['Tricky', '少[すこ]し 難[むずか]しい'], hard: ['Hard', '難[むずか]しい'],
+  count: (n, all) => [`${n} of ${all} watched`, `${all} 話[わ] の 中[なか] で ${n} 話[わ] 見[み]ました`], serieshere: n => [`${n} series`, `アニメ ${n}`], episodes: n => [`${n} episode${s(n)}`, `${n} 話[わ]`],
+  introep: n => [`Episode ${n} is for newcomers`, `第[だい] ${n} 話[わ] は 、 はじめて の 人[ひと] の ため の 話[はなし] です`],
+  found: n => [n ? `${n} found` : 'Nothing found. Try another word, or press All.', n ? `${n} 見[み]つかりました` : '見[み]つかりません でした 。 ほか の 言葉[ことば] で 探[さが]して ください 。'], none: ['Nothing here. Press All to see every series.', 'ここ に は ありません 。 「 全部[ぜんぶ] 」 を 押[お]して ください 。'], more: n => [`Show ${n} more`, `もっと 見[み]る （ ${n} ）`], hseries: ['Series', 'シリーズ'], heps: ['Episodes', 'エピソード'],
+  back: l => [l === 'NEW' ? 'All anime for newcomers' : `All ${l} anime`, l === 'NEW' ? 'はじめて の アニメ' : `${l} の アニメ`], ep: n => [`Episode ${n}`, `第[だい] ${n} 話[わ]`], season: (n, en, ja) => [`Season ${n}: ${en}`, `シーズン ${n} 「 ${ja} 」`], mins: n => [`${n} min`, `${n} 分[ふん]`], left: n => [`${n} min left`, `あと ${n} 分[ふん]`],
+  new: ['Not started', 'まだ 見[み]て いません'], watched: ['Watched', '見[み]ました'], part: n => [`${n}% watched`, `${n} ％ 見[み]ました`],
+  startep: n => [`Play episode ${n}`, `第[だい] ${n} 話[わ] を 見[み]る`], contep: n => [`Continue episode ${n}`, `第[だい] ${n} 話[わ] の 続[つづ]き を 見[み]る`], againep: ['Watch again from the start', '最初[さいしょ] から もう 一度[いちど] 見[み]る'],
+  mark: ['Mark as watched', '「 見[み]た 」 に する'], unmark: ['Mark as not watched', '「 まだ 」 に する'], markall: ['Mark all as watched', '全部[ぜんぶ] 「 見[み]た 」 に する'], unmarkall: ['Mark all as not watched', '全部[ぜんぶ] 「 まだ 」 に する'],
+  marked: n => [n === 1 ? 'Marked as watched.' : `${n} episodes marked as watched.`, n === 1 ? '「 見[み]た 」 に しました 。' : `${n} 話[わ] を 「 見[み]た 」 に しました 。`], unmarked: n => [(n === 1 ? 'Marked as not watched.' : `${n} episodes marked as not watched.`) + ' Your stamps and points stay.', (n === 1 ? '「 まだ 」 に しました 。' : `${n} 話[わ] を 「 まだ 」 に しました 。`) + ' スタンプ と ポイント は そのまま です 。'], undo: ['Undo', '元[もと] に 戻[もど]す'], undone: ['Put back as it was.', '元[もと] に 戻[もど]しました 。'],
+  marking: ['Marking only changes this list. It never adds or removes stamps, points or answers.', 'スタンプ と ポイント は 変[か]わりません 。'], about: ['', '英語[えいご] の 説明[せつめい] を 読[よ]む'], soon: ['More episodes are on the way.', '新[あたら]しい 話[はなし] を 作[つく]って います 。'],
+  onlyja: ['Japanese only', '日本語[にほんご] だけ'],
+  // After an episode.
+  finished: n => [`You finished episode ${n}!`, `第[だい] ${n} 話[わ] を 見[み]ました ！`], good: ['Good ending', 'いい 結末[けつまつ]'], oops: ['Funny ending', '楽[たの]しい 結末[けつまつ]'], nextseries: ['Start the next series', '次[つぎ] の シリーズ を 見[み]る'], latest: ['That was the newest episode of this series.', 'この シリーズ の 一番[いちばん] 新[あたら]しい 話[はなし] でした 。'],
+  again: ['Watch again', 'もう 一度[いちど] 見[み]る'], toseries: ['Back to the series', 'シリーズ に 戻[もど]る'], other: ['More from this episode', 'この 話[はなし] で できる こと'],
+  seeoops: ['See the funny ending', '楽[たの]しい 結末[けつまつ] を 見[み]る'], seeoops2: ['Goes back to the question that decides the ending. Pick an answer that doesn\'t fit, then press “Yes, go with it”.', '結末[けつまつ] が 決[き]まる 質問[しつもん] に 戻[もど]ります 。 変[へん] な 答[こた]え を 選[えら]んで 、 「 はい 、 そう です 」 を 押[お]して ください 。'], seegood: ['See the good ending', 'いい 結末[けつまつ] を 見[み]る'], seegood2: ['Goes back to the question that decides the ending, so you can choose the answer that fits.', '結末[けつまつ] が 決[き]まる 質問[しつもん] に 戻[もど]ります 。 合[あ]う 答[こた]え を 選[えら]んで ください 。'], both: ['Answer differently', 'ほか の 答[こた]え を 選[えら]ぶ'], both2: ['You\'ve seen both endings. This goes back to the question that decides the ending.', '結末[けつまつ] は 二[ふた]つ とも 見[み]ました 。 結末[けつまつ] が 決[き]まる 質問[しつもん] に 戻[もど]ります 。'],
+  stamp: ['Open my stamp book', 'スタンプ の 本[ほん] を 開[ひら]く'], stamp2: ['Finishing this episode earned you a stamp.', 'この 話[はなし] の スタンプ を もらいました 。'], answers: ['See the answers', '答[こた]え を 見[み]る'], answers2: ['Opens a list of every question and its answer.', '質問[しつもん] と 答[こた]え を 全部[ぜんぶ] 見[み]せます 。'], saysq: (en, ja) => [`${en} says:`, `${ja} の 言葉[ことば] ：`],
+  add: n => [`Add ${n} new word${s(n)} to my reviews`, `新[あたら]しい 言葉[ことば] を ${n} 復習[ふくしゅう] に 入[い]れる`], add2: ['You\'ll practice them the next time you review.', '次[つぎ] の 復習[ふくしゅう] で 練習[れんしゅう] します 。'], added: n => [`${n} word${s(n)} added to your reviews.`, `${n} の 言葉[ことば] を 復習[ふくしゅう] に 入[い]れました 。`],
+  auto: ['Play the next episode by itself', '次[つぎ] の 話[はなし] を 自動[じどう] で 始[はじ]める'], auto2: ['Waits 15 seconds first, so you can stop it. This is for this device only.', '十五秒[じゅうごびょう] 待[ま]って から 始[はじ]めます 。 止[と]める こと も できます 。'], soonplay: n => [`The next episode starts in ${n} second${s(n)}.`, `あと ${n} 秒[びょう] で 次[つぎ] の 話[はなし] が 始[はじ]まります 。`], autostart: ['The next episode starts in 15 seconds.', 'あと 15[じゅうご] 秒[びょう] で 次[つぎ] の 話[はなし] が 始[はじ]まります 。'], stop: ['Don\'t start it', '始[はじ]めない'],
+  unmark2: ['Puts it back with the ones you haven\'t watched. You keep your stamp and points.', 'まだ 見[み]て いない 話[はなし] に 戻[もど]します 。 スタンプ と ポイント は そのまま です 。'],
+};
+// The other tabs of the library, for the anime page in Japanese only.
+export const TABS_JA = { stories: '物語[ものがたり]', talks: '会話[かいわ]', radio: 'ラジオ', news: '新聞[しんぶん]', manga: '漫画[まんが]', anime: 'アニメ', quests: 'クエスト', stamps: 'スタンプ' };
+export const pairOf = (k, ...x) => (typeof WORDS[k] === 'function' ? WORDS[k](...x) : WORDS[k]);
+// W: what to put on the page, in the language that's on now. P: the same as plain text, for labels. B: both, where the switch can change while it's there.
+export const W = (k, ...x) => { const [en, ja] = pairOf(k, ...x); return onlyJa() ? jp(ja) : en; }, P = (k, ...x) => { const [en, ja] = pairOf(k, ...x); return onlyJa() ? plain(ja) : en; }, B = (k, ...x) => { const [en, ja] = pairOf(k, ...x); return [h('span.tv-en', en), h('span.tv-ja', jp(ja))]; };

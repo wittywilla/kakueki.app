@@ -19,7 +19,9 @@ const BOGIE = '<span class="bogie" aria-hidden="true"><i></i><i></i><i></i><i></
 const close = (f, alt, who) => `<img src="/images/shots/car-${f}.webp" width="640" height="514" loading="lazy" decoding="async" alt="${alt}">${who ? A.friend(who, 'peek') : ''}`;
 // Each car: name, what's inside, its window, its color, and what's on the roof.
 const CARS = [
-  ['Side quests', 'Pop into a konbini, beat the supermarket rush, or visit the police box. What you say changes the ending. There are 32 to find.', pic('Mike’s local konbini, with a green sign and automatic doors', A.scene('konbini-out')), '#1B7F4B', 'fan'],
+  ['Anime', 'Short cartoon series for every level, from complete beginner to N1. They have voices, subtitles that suit your level, and endings that depend on you.', pic('A moment from an anime: Mike and a robot called Ponkotsu say hello on a station platform', A.toon('platform', [['mike', 112, 'happy', {}], ['ponkotsu', 222, 'happy', { a: 'up up' }]])), '#0A77A8', 'dish'],
+  ['Life in Japan', 'Sort your trash, use a vending machine, sing karaoke, or visit a shrine. Learn what to say, what to do and what not to.', pic('The inside of a supermarket in the app', A.scene('supa-till')), '#B8540F', 'fan'],
+  ['Side quests', 'Pop into a konbini, beat the supermarket rush, or visit the police box. What you say changes the ending. There are more than 140 to find.', pic('Mike’s local konbini, with a green sign and automatic doors', A.scene('konbini-out')), '#1B7F4B', 'fan'],
   ['Manga', '150 short manga, from first words to N1. Tap a speech bubble to hear it.', close('manga', 'A manga in the app, where two people share a lift'), '#B0336B', 'arm'],
   ['Stories', '34 stories that light up word by word as they’re read to you.', close('story', 'The first line of a story in the app: “This is a cat.”', 'bear'), '#7A4FB0', 'fan'],
   ['Conversations', '208 chats with the people in town. Listen, answer, and say your part out loud.', close('talk', 'Mike meeting someone new in the park'), '#B8540F', 'flag'],
@@ -89,7 +91,7 @@ ${sides}
       <p class="lead">Answer three questions with Mike, right here. You don’t need to know any Japanese.</p>
       <div class="quiz js" id="quiz"><div class="q-bar" aria-hidden="true"><i></i><span>${A.tiny}</span></div><div id="q-body"></div><p class="vh" role="status" id="q-status"></p></div>
       <noscript><p>The questions and the demo need JavaScript.</p></noscript></div>
-    <div class="ticket"><h3>Then ride the real thing</h3><p>The demo is the actual app, with the kana and N5 lines, stories, manga and games. There’s nothing to install and no account to make.</p>
+    <div class="ticket"><h3>Then ride the real thing</h3><p>The demo is a sample of the actual app: the kana and N5 lines, five anime series, and a mix of stories, manga, side quests and games. There’s nothing to install and no account to make.</p>
       <div class="gate" id="gate" aria-hidden="true"><div class="reader"><i></i><i></i><i></i></div><b class="flap l"></b><b class="flap r"></b><b class="post"></b><div class="mini-card">NyaPass</div></div>
       <p><a class="btn big" href="/demo/" data-doors data-gate>Tap in to the demo</a></p></div>
   </div>

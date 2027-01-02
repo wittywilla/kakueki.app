@@ -2,6 +2,7 @@
 import { review } from './app/srv-fsrs.js';
 import { progress } from './app/srv-progress.js';
 import { strip, grade } from './app/srv-exam.js';
+import { rowOf, shape } from './app/watched-rules.js';
 import { CREDITS } from './app/cast.js';
 import { EARN, SHOP, MILESTONES, GOAL, GOAL_POINTS } from './app/shop.js';
 
@@ -28,7 +29,7 @@ class Fail extends Error { constructor(s, m) { super(m); this.status = s; } }
 const API = {
   status: () => ({ user: { name: 'Guest' }, version: 'demo', signup: false, needsSetup: false }),
   content: () => content,
-  state: () => ({ now: Date.now(), user: { name: 'Guest', owner: false }, settings: db.settings, cards: cards(), progress: progress(content, cards(), Date.now()), wallet: wallet(), recall: { n: db.reviews.length, ok: db.reviews.filter(r => r[2] > 1).length }, reviews: db.reviews, journeys: db.journeys, scenes: db.scenes, courseError: null, writing: db.writing, exams: db.exams, examInfo: Object.fromEntries(['N5', 'N4', 'N3', 'N2', 'N1'].map(l => [l, (exams[l] || []).reduce((a, x) => { const p = (a[x.paper] ??= {}); p[x.section] = (p[x.section] || 0) + 1; return a; }, {})])) }),
+  state: () => ({ now: Date.now(), user: { name: 'Guest', owner: false }, settings: db.settings, cards: cards(), progress: progress(content, cards(), Date.now()), wallet: wallet(), recall: { n: db.reviews.length, ok: db.reviews.filter(r => r[2] > 1).length }, reviews: db.reviews, journeys: db.journeys, scenes: db.scenes, watched: shape(db.watched || []), courseError: null, writing: db.writing, exams: db.exams, examInfo: Object.fromEntries(['N5', 'N4', 'N3', 'N2', 'N1'].map(l => [l, (exams[l] || []).reduce((a, x) => { const p = (a[x.paper] ??= {}); p[x.section] = (p[x.section] || 0) + 1; return a; }, {})])) }),
   reviews(b) {
     const out = new Map(), now = Date.now(), target = Math.min(.97, Math.max(.75, +db.settings.retention || .9));
     for (const r of [...b.reviews].sort((x, y) => x.ts - y.ts)) { const k = r.item + '\n' + r.skill, c = db.cards[k], ts = Math.max(Math.min(now, r.ts || now), c?.last || 0); if (!content.items.some(i => i.id === r.item)) continue; db.reviews.push([ts, c ? 0 : 1, r.rating]); db.cards[k] = { item: r.item, skill: r.skill, ...review(c, r.rating, ts, target) }; out.set(k, db.cards[k]); }
@@ -38,6 +39,8 @@ const API = {
   known(b) { const now = Date.now(); let n = 0; for (const i of b.items || []) if (!db.cards[i + '\nrecognise']) { db.cards[i + '\nrecognise'] = { item: i, skill: 'recognise', s: 20, d: 5, last: now, due: Math.round(now + (3 + Math.random() * 17) * DAY), reps: 1, lapses: 0, rating: 3 }; n++; } return { added: n }; },
   tap: b => { tap(b.day); return wallet(); },
   writing(b) { for (const { item, ...w } of b.rows || []) db.writing[item] = w; if (b.rows?.length && b.day) tap(b.day); return { wallet: wallet() }; },
+  // What was watched, and how far: the real server's rules, kept on this device.
+  watched(b) { const now = Date.now(), all = (db.watched ??= []), ids = new Set(); for (const r of (Array.isArray(b.rows) ? b.rows : []).map(r => rowOf(r, now)).filter(Boolean)) { ids.add(r.id); const k = all.findIndex(x => x.id === r.id && x.what === r.what); if (k < 0) all.push(r); else if (r.ts >= all[k].ts) all[k] = r; } return { now, watched: shape(all.filter(r => ids.has(r.id))) }; },
   scenes(b) { const s = (db.scenes[b.id] ??= {}); s[b.ending] = (s[b.ending] || 0) + 1; credit(`scene:${b.id}:${b.ending}`, EARN.ending); if (b.day) tap(b.day); return { scenes: db.scenes, wallet: wallet() }; },
   buy(b) { const t = SHOP.find(x => x.id === b.id), w = wallet(); if (t.days && !w.owned.includes(t.id)) throw new Fail(400, `You'll get this after studying for ${t.days} days.`); if (!w.owned.includes(t.id) && t.price) { if (w.points < t.price) throw new Fail(400, `You need ${t.price - w.points} more points.`); credit('buy:' + t.id, -t.price); } db.settings[t.type] = t.id; return { wallet: wallet(), settings: db.settings }; },
   settings: b => Object.assign(db.settings, b),
@@ -50,6 +53,7 @@ const API = {
 const files = Promise.all([file('content.json'), file('exams.json')]).then(x => { [content, exams] = x; }); let go; const ready = new Promise(r => { go = r; }); files.then(() => { if ((db = load())) go(); });
 window.fetch = async (input, init = {}) => {
   const url = new URL(typeof input === 'string' ? input : input.url, location.href);
+  if (/^\/(anime|sounds)\//.test(url.pathname)) return real(new URL('./app' + url.pathname, import.meta.url), init);
   if (url.pathname.startsWith('/strokes/')) return real(new URL('./app' + url.pathname, import.meta.url));
   if (!url.pathname.startsWith('/api/')) return real(input, init);
   await ready; const name = url.pathname.slice(5), json = (x, status = 200) => new Response(JSON.stringify(x), { status, headers: { 'Content-Type': 'application/json' } });

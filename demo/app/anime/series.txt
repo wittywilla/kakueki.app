@@ -1,0 +1,170 @@
+// The five series from Studio Norikoshi. docs/STORIES.md explains the format.
+// To add a theme song, save it as client/anime/themes/<the name after @ theme>.mp3. Up to 90 seconds plays.
+## my-first-local-train | N5 | はじめて の 各駅[かくえき] | My First Local Train
+@ studio スタジオ 乗[の]り 越[こ]し | Studio Norikoshi
+@ theme my-first-local-train
+@ watch in order
+@ season 1 12 | 終点[しゅうてん] まで | To the Last Stop
+@ season 2 12 | 帰[かえ]り道[みち] | The Way Back
+@ season 3 12 | ハル の 本[ほん] | Haru's Own Book
+@ about Haru has never taken a train alone. Now there's an old stamp book to fill, a cat who keeps stealing it, and somebody waiting at the last stop.
+## the-next-platform-over | N4 | となり の ホーム | The Next Platform Over
+@ studio スタジオ 乗[の]り 越[こ]し | Studio Norikoshi
+@ theme the-next-platform-over
+@ watch in order
+@ season 1 12 | 線路[せんろ] の 向[む]こう | Across the Tracks
+@ season 2 12 | だれ も いない ホーム | The Empty Platform
+@ season 3 12 | 同[おな]じ ホーム | The Same Side
+@ about Two strangers wave across the tracks each morning. One of them can hear everything, and knows the other has a secret.
+## five-minutes-to-the-last-train | N3 | 終電[しゅうでん] まで あと 五分[ごふん] | Five Minutes to the Last Train
+@ studio スタジオ 乗[の]り 越[こ]し | Studio Norikoshi
+@ theme five-minutes-to-the-last-train
+@ watch in order
+@ season 1 13 | 十秒[じゅうびょう] | Ten Seconds
+@ season 2 13 | 一駅[ひとえき] 先[さき] | One Stop Away
+@ about Each night somebody has five minutes to say one thing. And each night, a bear pours a second cup of coffee for a man who never comes.
+## section-chief-penda-works-late | N2 | ペン田[だ] 係長[かかりちょう] の 残業[ざんぎょう] | Section Chief Penda Works Late
+@ studio スタジオ 乗[の]り 越[こ]し | Studio Norikoshi
+@ theme section-chief-penda-works-late
+@ watch in order
+@ season 1 13 | 赤[あか]い 字[じ] | Red Ink
+@ season 2 13 | 三月[さんがつ] 三十一日[さんじゅういちにち] | 31 March
+@ about Penda runs Lost Property and has never once left on time. Then a letter comes back, eleven years late.
+## the-moonlit-timetable | N1 | 月下[げっか] の 時刻表[じこくひょう] | The Moonlit Timetable
+@ studio スタジオ 乗[の]り 越[こ]し | Studio Norikoshi
+@ theme the-moonlit-timetable
+@ watch in order
+@ season 1 13 | 紙[かみ] の 上[うえ] の 線[せん] | The Line on the Paper
+@ season 2 13 | 乗客[じょうきゃく] たち | The Passengers
+@ about In an old timetable there's a train drawn by hand, in red, with no number. Officially, it never ran.
+## hello-mike | NEW | こんにちは 、 ミケ | Hello, Mike
+@ studio スタジオ 乗[の]り 越[こ]し | Studio Norikoshi
+@ theme hello-mike
+@ watch in order
+@ season 1 4 | 新聞[しんぶん] の うしろ | Behind the Newspaper
+@ about Mike the station cat says hello to everybody, every day. One person never answers.
+## the-new-transfer | N2 | 異動[いどう] の 季節[きせつ] | The New Transfer
+@ studio スタジオ 乗[の]り 越[こ]し | Studio Norikoshi
+@ theme the-new-transfer
+@ watch in order
+@ season 1 10 | 三[さん]か月[げつ] | Three Months
+@ about Miura is sent from Tokyo to an office with three staff and a goat. She has three months, and an envelope she can't show anyone.
+## the-shopping-street-election | N2 | 商店街[しょうてんがい] 選挙[せんきょ] | The Shopping Street Election
+@ studio スタジオ 乗[の]り 越[こ]し | Studio Norikoshi
+@ theme the-shopping-street-election
+@ watch in order
+@ season 1 8 | 十四軒[じゅうよんけん] の 一票[いっぴょう] | Fourteen Shops, One Vote Each
+@ about A shopping street with fourteen shops holds its first election in thirty years. Somebody puts in a fifteenth vote, for Eguchi, who isn't even standing.
+## the-village-that-moved | N2 | 引[ひ]っ越[こ]した 村[むら] | The Village That Moved
+@ studio スタジオ 乗[の]り 越[こ]し | Studio Norikoshi
+@ theme the-village-that-moved
+@ watch in order
+@ season 1 6 | 一年[いちねん] に 一日[いちにち] | One Day a Year
+@ about A whole village moved up the hill for a dam. One day a year the water drops, and everybody goes home. Each year, the old village is a little tidier than they left it.
+## the-town-that-did-its-job | N2 | 契約[けいやく]どおり の 町[まち] | The Town That Did Its Job
+@ studio スタジオ 乗[の]り 越[こ]し | Studio Norikoshi
+@ theme the-town-that-did-its-job
+@ watch in order
+@ season 1 7 | 以上[いじょう] | That Is All
+@ about One morning, everybody in a small town does exactly what their contract says, and nothing more. Nobody's angry and nobody's on strike. So why has the town stopped working?
+## the-complaints-desk | N2 | お客様[きゃくさま] 相談室[そうだんしつ] の 三人[さんにん] | The Complaints Desk
+@ studio スタジオ 乗[の]り 越[こ]し | Studio Norikoshi
+@ theme the-complaints-desk
+@ watch in order
+@ season 1 10 | 四番[よんばん] の 電話[でんわ] | The Fourth Phone
+@ about Three people in a basement answer the complaints for a company whose kettles sing. Every Thursday at three, somebody rings to say that hers is singing the wrong song.
+## the-landlords-handbook | N2 | 大家[おおや]さん の 心得[こころえ] | The Landlord's Handbook
+@ studio スタジオ 乗[の]り 越[こ]し | Studio Norikoshi
+@ theme the-landlords-handbook
+@ season 1 8 | 二百五号室[にひゃくごごうしつ] | Room 205
+@ about Somebody of twenty-four inherits an old block of flats, everybody in it, and a notebook of rules that only make sense afterwards.
+## ward-nine | N2 | 九階[きゅうかい] の ナースステーション | Ward Nine
+@ studio スタジオ 乗[の]り 越[こ]し | Studio Norikoshi
+@ theme ward-nine
+@ season 1 8 | 三月[さんがつ] 三日[みっか] の 夜[よる] | The Night of March 3
+@ about One night shift at a time on the ninth floor of a hospital. The diary says there's nothing to report. It leaves out all the best parts.
+## the-voice-at-the-crossing | N2 | 踏切[ふみきり] の 声[こえ] | The Voice at the Crossing
+@ studio スタジオ 乗[の]り 越[こ]し | Studio Norikoshi
+@ theme the-voice-at-the-crossing
+@ season 1 8 | 新[あたら]しい 言葉[ことば] 一[ひと]つ | One New Word
+@ about The recorded warning at a small railroad crossing has started to say other things. It's always right, and it always sounds as if it's talking to somebody.
+## overtime-for-ghosts | N2 | 幽霊[ゆうれい] の 残業[ざんぎょう] | Overtime for Ghosts
+@ studio スタジオ 乗[の]り 越[こ]し | Studio Norikoshi
+@ theme overtime-for-ghosts
+@ season 1 8 | 最後[さいご] の 一行[いちぎょう] | The Last Line
+@ about The ghost in the office has one report left to finish. It's from 1988, and it's about how to reduce overtime.
+## the-recipe-nobody-wrote-down | N2 | 書[か]き残[のこ]されなかった レシピ | The Recipe Nobody Wrote Down
+@ studio スタジオ 乗[の]り 越[こ]し | Studio Norikoshi
+@ theme the-recipe-nobody-wrote-down
+@ season 1 8 | 人[ひと] に よる | It Depends on the Person
+@ about Grandfather's best sweet was never written down. Everybody who ate it remembers it perfectly, and no two of them agree.
+## the-weather-forecasters-lie | N2 | 予報士[よほうし] の 嘘[うそ] | The Weather Forecaster's Lie
+@ studio スタジオ 乗[の]り 越[こ]し | Studio Norikoshi
+@ theme the-weather-forecasters-lie
+@ season 1 8 | 本番[ほんばん] | On the Air
+@ about The most trusted forecaster in town says it'll rain, and knows that it won't. The festival is called off. Nobody can work out why anybody would want that.
+## ten-percent-off | N2 | 一割引[いちわりび]き の 男[おとこ] | Ten Percent Off
+@ studio スタジオ 乗[の]り 越[こ]し | Studio Norikoshi
+@ theme ten-percent-off
+@ season 1 8 | 家族[かぞく] 会議[かいぎ] | The Family Meeting
+@ about Katsuragi can talk anybody down by ten percent. At home he agrees to everything, and then offers more. His new opponent has known him for years.
+## the-last-public-bath | N2 | 最後[さいご] の 銭湯[せんとう] | The Last Public Bath
+@ studio スタジオ 乗[の]り 越[こ]し | Studio Norikoshi
+@ theme the-last-public-bath
+@ season 1 8 | もういい | Enough
+@ about The bath will close when every regular has said they've had enough. All of them say they don't mind. Not one of them will turn over their tag.
+## the-translators-mistake | N2 | 通訳[つうやく] の 一言[ひとこと] | The Translator's Mistake
+@ studio スタジオ 乗[の]り 越[こ]し | Studio Norikoshi
+@ theme the-translators-mistake
+@ season 1 8 | 鐘[かね] の 一週間[いっしゅうかん] | The Week of the Bell
+@ about Two towns are ready to end forty years of friendship. Then an interpreter mishears one sound, and everybody's family. Now it has to stay true.
+## the-editor-and-the-liar | N2 | 編集者[へんしゅうしゃ] と 嘘[うそ]つき | The Editor and the Liar
+@ studio スタジオ 乗[の]り 越[こ]し | Studio Norikoshi
+@ theme the-editor-and-the-liar
+@ season 1 8 | 灯台[とうだい] の 子[こ] | The Lighthouse Child
+@ about Eight hundred thousand people have cried over a true story. Its author has never said whose it is, and nobody has thought to ask.
+## the-substitute-parents | N2 | 親[おや] の 代理[だいり] | The Substitute Parents
+@ studio スタジオ 乗[の]り 越[こ]し | Studio Norikoshi
+@ theme the-substitute-parents
+@ season 1 8 | 二[ふた]つ の 席[せき] | Two Chairs
+@ about Two strangers come to a parents' evening for the same child. All they have to do is sit there. By nine o'clock they're running the committee.
+## minutes-of-the-meeting | N2 | 議事録[ぎじろく] | Minutes of the Meeting
+@ studio スタジオ 乗[の]り 越[こ]し | Studio Norikoshi
+@ theme minutes-of-the-meeting
+@ season 1 8 | 最後[さいご] の 議事録[ぎじろく] | The Last Minutes
+@ about A toy company is going under, and according to the minutes everything's fine. Each episode, somebody else takes the notes, and leaves something out.
+## the-appraisers-eye | N2 | 鑑定人[かんていにん] の 目[め] | The Appraiser's Eye
+@ studio スタジオ 乗[の]り 越[こ]し | Studio Norikoshi
+@ theme the-appraisers-eye
+@ season 1 8 | 七[なな]つ の 茶碗[ちゃわん] | Seven Bowls
+@ about Is it real? He can tell in three seconds. Whether the owner wants to know takes longer. And then somebody brings in a fake that he knows too well.
+## snow-day-sun-day | N5 | ゆき の 日[ひ] 、 はれ の 日[ひ] | Snow Day, Sun Day
+@ studio スタジオ 乗[の]り 越[こ]し | Studio Norikoshi
+@ theme snow-day-sun-day
+@ watch in order
+@ season 1 6 | ひまわり より | From, Sunflower
+@ about A child who has never seen winter writes a letter for a snowman. By the time the snow has melted, there's an answer in the tin.
+## the-little-zoo-next-door | N5 | となり の 小[ちい]さい どうぶつえん | The Little Zoo Next Door
+@ studio スタジオ 乗[の]り 越[こ]し | Studio Norikoshi
+@ theme the-little-zoo-next-door
+@ watch in order
+@ season 1 6 | 動物[どうぶつ] は 、 五[ご]ひき | Five Animals
+@ about At five o'clock the bear puts on a coat and goes home. Taku is new here, and he counts four animals. The robot at the ticket window counts five.
+## one-photo-left | N5 | あと 一枚[いちまい] | One Photo Left
+@ studio スタジオ 乗[の]り 越[こ]し | Studio Norikoshi
+@ theme one-photo-left
+@ watch in order
+@ season 1 6 | 二十四枚[にじゅうよんまい] 目[め] | Number Twenty-Four
+@ about Mei's grandfather gives her an old camera with one photo left to take. Twenty-three are already on the film, and there isn't a face in any of them.
+## can-you-swim | N5 | およげます か | Can You Swim?
+@ studio スタジオ 乗[の]り 越[こ]し | Studio Norikoshi
+@ theme can-you-swim
+@ watch in order
+@ season 1 6 | 二十五[にじゅうご]メートル | Twenty-Five Meters
+@ about Everybody thinks Penda can swim, because Penda is a penguin. It's far too late to tell them. Luckily, there's a class for beginners on Wednesday nights.
+## wheres-my-right | N5 | わたし の 右[みぎ] は どこ ？ | Where's My Right?
+@ studio スタジオ 乗[の]り 越[こ]し | Studio Norikoshi
+@ theme wheres-my-right
+@ watch in order
+@ season 1 6 | 二[ふた]つ で 、 一[ひと]つ | Two Make One
+@ about A red sneaker wakes up at the bus station's lost and found. It's the left one. It hops off to look for its right, and to find out why its sole is so clean.

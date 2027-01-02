@@ -1,6 +1,7 @@
 // Parses the course text format: 食[た]べました=食べる  熊[くま]=:bear
 const TOKEN = /(\S+?)=:([\x20-\x7E]*?)(?= [^\x20-\x7E]|$)|\S+/g;
-const RUBY = /([\u3400-\u9FFF々〆ヶ]+)\[([^\]]+)\]/g;
+// Emergency numbers are read in their own way, so they can have a reading too: １１９番[ひゃくじゅうきゅうばん].
+const RUBY = /(１１[０８９]番?|１７１|＃[０-９]{4}|[\u3400-\u9FFF々〆ヶ]+)\[([^\]]+)\]/g;
 export const hasJapanese = s => /[\u3040-\u30FF\u3400-\u9FFF]/.test(s);
 export const hasKanji = s => /[\u3400-\u9FFF]/.test(s);
 export function segments(src) {

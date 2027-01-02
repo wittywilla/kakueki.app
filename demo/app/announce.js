@@ -14,3 +14,10 @@ export const LINES_ON_BOARD = [
   ['電車[でんしゃ] の 中[なか] で は 、 静[しず]か に お願[ねが]いします=:please 。', 'Please keep it quiet on the train.', ['電車', '中', '静か']],
 ];
 export const nextStopText = jp => { const name = jp.replace(/\s+/g, '').replace(/・/g, '、'); return `次は、${name}。${name}です。`; };
+// The Departures game. What's said at each step. Up to N5 it's a plain sentence; from N4 it's what a station really says. scripts/voice-lines.js lists the same lines for recording.
+export const MINUTES = [0, 1, 3, 4, 5, 6, 8, 10, 13, 15, 20, 30, 40, 45, 50];
+export const CALLS = {
+  time: [(h, m) => `次の電車は、${h}時${m === 30 ? '半' : m ? m + '分' : ''}です。`, (h, m) => `次の電車は、${h}時${m ? m + '分' : ''}発です。`],
+  platform: [n => `電車は${n}番線から出ます。`, n => `まもなく、${n}番線に電車がまいります。`, n => `${n}番線から発車します。`],
+  price: [n => `${n}円になります。`],
+};

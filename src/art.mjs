@@ -10,7 +10,10 @@ const { mike: draw } = await import('../demo/app/mascot.js');
 
 let n = 0;
 export const mike = (mood, hat = 'cap') => { const m = draw(mood, 100, hat); return `<span class="mike mike-${mood}" style="${pace()}" role="img" aria-label="${m.at['aria-label']}">${m.innerHTML}</span>`; };
-export const scene = (name, o = {}) => frame(name, { weather: 'sun', ...o }).replaceAll('id="sk"', `id="sk${++n}"`).replaceAll('#sk)', `#sk${n})`).replaceAll('id="npc"', '');
+export const scene = (name, o = {}) => frame(name, { weather: 'sun', ...o }).replaceAll('id="sk"', `id="sk${++n}"`).replaceAll('#sk)', `#sk${n})`).replace(/(id="|#)sk-(\w+)/g, (m, a, b) => `${a}sk${n}-${b}`).replaceAll('id="npc"', '');
+// A moment from the anime, drawn by the app's own artist. People are [name, where they stand, mood, pose].
+const { cel, place, wallOf, PATTERNS } = await import('../demo/app/anime-art.js'), { placed } = await import('../demo/app/manga-art.js');
+export const toon = (bg, who) => `<svg viewBox="0 0 340 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${PATTERNS}<rect x="-60" y="-60" width="460" height="320" fill="${wallOf(bg)}"/>${place(bg, true)}${placed({ cam: 'wide', who }).map(f => `<g transform="translate(${f.at} ${f.g}) scale(${f.k * f.mirror} ${f.k})">${cel(f)}</g>`).join('')}</svg>`;
 // The app's station mascots: [left edge, width]. Their drawings are taken from one of the app's own station scenes.
 const CREW = { penda: [-47, 106], ponkotsu: [-45, 92], maimai: [-73, 120] };
 export const mascot = kind => {

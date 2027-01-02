@@ -7,10 +7,14 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const from = resolve(process.argv[2] || '../Kakueki'), out = join(dirname(fileURLToPath(import.meta.url)), '..', 'demo', 'app'), read = f => readFileSync(join(from, f), 'utf8');
+// The demo is a sample. These are the parts it has; everything else says it's in the full app. Every line and sound they use is on the website: see tools/voice.mjs.
+const SERIES = ['hello-mike', 'my-first-local-train', 'the-little-zoo-next-door', 'can-you-swim', 'wheres-my-right'];
+const QUESTS = ['a-konbini', 'a-supa', 'a-densha', 'a-bus', 'a-tram', 'a-koban', 'a-shokudo', 'd-ramen', 'd-bakery', 'd-konbini', 'm-take', 'm-sign', 'g-hands', 'g-ok', 'v-buy', 'v-pay', 'k-remote', 'y-which', 'l-tap', 'l-shrine'];
 const LINES = new Set(['KANA', 'N5', 'EK', 'TK']), LEVELS = new Set(['N5']), SKIP = new Set(['sw.js', 'index.html', 'manifest.webmanifest', 'secret.js', 'account.js', 'report.js', 'server.js', 'icon.svg']);
 rmSync(out, { recursive: true, force: true }); mkdirSync(join(out, 'strokes'), { recursive: true });
 for (const f of readdirSync(join(from, 'client'))) if (!SKIP.has(f) && !/^manga-n[1-4]\.js$/.test(f) && /\.(js|css|svg)$/.test(f)) cpSync(join(from, 'client', f), join(out, f));
 
+for (const d of ['anime', 'sounds']) cpSync(join(from, 'client', d), join(out, d), { recursive: true });
 cpSync(join(from, 'client/fonts'), join(out, 'fonts'), { recursive: true }); // for computers with no Japanese letters
 
 // Each change must match exactly once, so a change in the app stops this rather than breaking the demo quietly.
@@ -22,6 +26,12 @@ edit('app.js',
   ["import { auth, accountButtons } from './account.js';\n", "const auth = () => {}, accountButtons = () => [];\n"],
   ['const picker = h(\'nav.lines\', { \'aria-label\': \'Lines\' }, Object.keys(LINES).map(', 'const picker = h(\'nav.lines\', { \'aria-label\': \'Lines\' }, Object.keys(LINES).filter(l => S.content.stations.some(s => s.line === l)).map('],
   ["'It goes to the owner of this server. You\\'ll see everything that\\'s sent.'", "'Opens GitHub in a new tab.'"]);
+// Only the sample's anime, quests and sections. A quest with its own page keeps working; the big sections lead to a page about the full app.
+edit('anime-list.js', ['export const ANIME = [', 'const ALL = [']); writeFileSync(join(out, 'anime-list.js'), readFileSync(join(out, 'anime-list.js'), 'utf8') + `\nexport const ANIME = ALL.filter(a => ${JSON.stringify(SERIES)}.includes(a.series) && ['NEW', 'N5'].includes(a.level));\n`);
+{ const { ANIME } = await import(pathToFileURL(join(from, 'client/anime-list.js')).href), keep = new Set(ANIME.filter(a => SERIES.includes(a.series)).map(a => a.file)); for (const f of readdirSync(join(out, 'anime'))) if (f.endsWith('.txt') && f !== 'series.txt' && !keep.has(f)) rmSync(join(out, 'anime', f)); }
+edit('quests.js', ['export const QUESTS = [', 'const ALL = [']); writeFileSync(join(out, 'quests.js'), readFileSync(join(out, 'quests.js'), 'utf8') + `\nexport const QUESTS = ALL.filter(q => ${JSON.stringify(QUESTS)}.includes(q.id));\n`);
+edit('app.js', ["  if (a === '') home(); else if", "  if (fullOnly(a, b)) fullPage(shell(null, 'column'), a); else if (a === '') home(); else if"]);
+writeFileSync(join(out, 'app.js'), "import { fullOnly, fullPage } from '../full.js';\n" + readFileSync(join(out, 'app.js'), 'utf8'));
 // The speech model is served from this website, in pieces small enough for GitHub. demo/listening/ is made by tools/listening.mjs.
 edit('hearing.js',
   ["`/api/listening/${f.name}?v=${f.sha256.slice(0, 12)}`", "`listening/${f.name}?v=${f.sha256.slice(0, 12)}`"],

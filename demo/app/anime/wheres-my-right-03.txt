@@ -1,0 +1,253 @@
+# a-right-3 | N5 | カラス の 家[いえ] | The Crow's Collection
+@ kind anime
+@ series wheres-my-right 3
+@ subtitles on
+@ about The crow has one of everything that shines, and a space in the middle for Left. But it's seen Right, every Sunday morning. And Right wasn't alone.
+@ stamp round dotted #6B5B95 #F2C14E | カラスの 家 | いつも 一番 | xn5clacetip 50 62 66
+@ cast ヒダリ shoe M Left
+@ cast カラス kuro U Crow
+@ word ヒダリ | Left (the shoe's name)
+@ word ミギ | Right (the other shoe's name)
+@ word 左[ひだり] | left
+@ word 右[みぎ] | right
+@ word 靴[くつ] | a shoe, shoes
+@ word 光[ひか]ります | to shine
+@ word 光[ひか]りません | not to shine
+@ word ひも | a lace, a string
+@ word スプーン | a spoon
+@ word 鈴[すず] | a small bell
+@ word 一羽[いちわ] | one (bird)
+@ word 先[さき] | first, ahead
+@ word ようこそ | welcome
+@ word おやすみなさーい | good niiight
+@ word 会[あ]いたい | want to meet, want to see
+@ word 初[はじ]めて | the first time
+@ word 湖[みずうみ] | a lake
+@ word 友達[ともだち] | a friend, friends
+@ word 空[そら] | the sky
+[xn5csky wide time=evening] The crow flies on into the sunset. The shoe swings below.
+* noise wind
++ xn5ccrowfly 130 138 94 id=crow
+* move crow 210 128 in=2.5
+* wait .6
+カラス> もうすぐ 、 わたし の 家[いえ] です よ 。 | We'll be at {わたし my} {家 home} {もうすぐ soon}. | off
+ヒダリ> 下[した] ！ 下[した] を 見[み]て=見る ください=くださる ！ | {下 Down}! {ください Please} {見て look} {下#2 down}! | off
+* wait .6
+[xn5crooftop wide time=evening] The flat roof of a tall building. On a blue towel stand a spoon, a key, a little bell, a bottle cap, a button, and a marble. In the middle there's a space, just big enough for a shoe.
+* noise evening
++ xn5ccollectiongap 130 190 100 back
+kuro 276 proud k=.62
+* sound sparkle
+* wait 1.2
+カラス> ようこそ 。 わたし の 家[いえ] です 。 | {ようこそ Welcome}. {わたし+の My} {家 home}.
+* wait .6
+カラス> あなた は 、 ここ 。 | {あなた You} go {ここ here}.
+* sound put-down
+shoe 130 shock g=184 k=.9
+* mark space
+* wait 1
+* titles
+% 光[ひか]ります | It Shines
+[xn5crooftop mid time=evening] The shoe sits on the towel, between the bell and the bottle cap. The crow is walking around it.
+* noise evening
++ xn5ccollection 130 192 110 back
+shoe 130 puzzled g=184
+kuro 256 smug k=.7 g=176
+* wait .6
+ヒダリ> あの 、 わたし は 、 光[ひか]りません=光る よ 。 | {あの Um}, {わたし I} {光りません don't shine}.
+カラス> ここ が 、 光[ひか]ります=光る 。 | {ここ This part} {光ります shines}.
+* wait .5
+[tone close time=evening] One end of the shoe's lace. It has a small gold tip, and the last of the sun is on it.
+* noise evening
++ xn5clacetip 160 134 170
+* sound sparkle
+* wait 1
+ヒダリ> … ひも ？ | ...My {ひも lace}? | off
+カラス> ひも です 。 靴[くつ] は 、 いりません=いる 。 | The {ひも lace}. I {いりません don't need} the {靴 shoe}. | off
+* mark lace
+* wait 1
+[xn5crooftop mid time=evening] The shoe has gone a little redder than before.
+* noise evening
++ xn5ccollection 130 192 110 back
+shoe 130 angry g=184
+kuro 256 plain k=.7 g=176
+ヒダリ> カラス さん ！ 右[みぎ] の 靴[くつ] は 、 どこ です か 。 | {カラス Crow}! {どこ Where's} the {右 right} {靴 shoe}?
+* wait .5
+kuro smug
+カラス> ひも を ください=くださる 。 それ から 、 話[はな]します=話す 。 | {ください Give me} the {ひも lace}. {それ+から Then} I'll {話します talk}.
+shoe puzzled
+* wait .8
+?> カラス | どう します=する か 。 | {どう What} will you {します do}? | ヒダリ
+- right | 先[さき] に 、 話[はな]して=話す ください=くださる 。 | You {話して talk} {先+に first}, {ください please}.
+- near | はい 。 どうぞ 。 | {はい All right}. {どうぞ Go ahead}. | えっ 。 … いい です か 。 ひも が ありません=ある 、 靴[くつ] です よ ？ | {えっ What}? ...Are you {いい okay} with that? You'd be a {靴 shoe} with {ありません no} {ひも lace}.
+- wrong | 右[みぎ] の ひも を どうぞ 。 | {どうぞ Take} the {右 right} shoe's {ひも lace}. | いい です ね 。 … でも 、 右[みぎ] は 、 ここ に いません=いる よ 。 | {いい Nice}. ...{でも But} the {右 right} one {いません isn't} {ここ here}.
+* wait .5
+kuro plain
+カラス> … 明日[あした] 、 話[はな]します=話す 。 今日[きょう] は 、 もう 遅[おそ]い です 。 | ...I'll {話します talk} {明日 tomorrow}. It's {もう too} {遅い late} {今日 today}.
+* wait .8
+% 一[ひと]つ と 一羽[いちわ] | One and One
+[xn5crooftop wide time=night] Night. The lights of the town go out one after another. The crow stands at the end of the towel.
+* noise crickets
++ xn5ccollection 146 190 100 back
+shoe 146 plain g=184 k=.9
+kuro 306 plain k=.62
+* wait 1
+ヒダリ> スプーン も 、 一[ひと]つ 。 鍵[かぎ] も 、 一[ひと]つ 。 | {一つ One} {スプーン spoon}. {一つ#2 One} {鍵 key}.
+カラス> はい 。 みんな 、 一[ひと]つ です 。 | {はい Yes}. There's just {一つ one} of {みんな everything}.
+* wait .7
+shoe puzzled
+ヒダリ> スプーン さん は 、 どこ から 来[き]ました=来る か 。 | {どこ Where} did the {スプーン spoon} {来ました come} {から from}?
+カラス> 喫茶店[きっさてん] から です 。 | {から From} a {喫茶店 café}.
+ヒダリ> … お金[かね] は ？ | ...And did you pay {お金 money} for it?
+kuro puzzled
+カラス> お金[かね] も 、 光[ひか]ります=光る か 。 | Does {お金 money} {光ります shine}, {も too}?
+* mark money
+* wait 1
+ヒダリ> カラス さん も 、 一[ひと]つ です か 。 | Is there just {一つ one} of you, {も too}?
+kuro angry
+カラス> わたし は 、 鳥[とり] です 。 「 一羽[いちわ] 」 です よ 。 | {わたし I'm} a {鳥 bird}. You don't count me like a spoon.
+* wait .8
+kuro plain
+カラス> … 一羽[いちわ] です 。 | ...But yes. Just the {一羽 one}.
+* mark one
+* wait 1.6
+カラス> おやすみ 、 スプーン さん 。 おやすみ 、 鍵[かぎ] さん 。 おやすみ 、 鈴[すず] さん 。 | {おやすみ Good night}, {スプーン spoon}. {おやすみ#2 Good night}, {鍵 key}. {おやすみ#3 Good night}, {鈴 bell}.
+* wait 1.4
+カラス> … おやすみ 、 靴[くつ] さん 。 | ...{おやすみ Good night}, {靴 shoe}.
+* wait .8
+shoe happy
+ヒダリ> おやすみなさい 、 カラス さん 。 | {おやすみなさい Good night}, {カラス crow}.
+* wait .4
+kuro shock
+* mark night
+* wait 1.6
+カラス> … え ？ | ...{え What}?
+ヒダリ> おやすみなさい 。 | {おやすみなさい Good night}.
+* wait 1
+カラス> … 初[はじ]めて です 。 | ...That's {初めて a first}.
+kuro love
+* wait 1.6
+% 日曜日[にちようび] の 朝[あさ] | Sunday Mornings
+[xn5crooftop wide] Morning. The crow has polished the spoon, the key, and everything else on the towel. The shoe is shining too.
+* noise birds
++ xn5ccollection 130 190 100 back
+shoe 130 happy g=184 k=.9
+kuro 280 plain k=.62
+* sound sparkle
+* wait .8
+カラス> 話[はな]します=話す 。 … 日曜日[にちようび] の 朝[あさ] 、 湖[みずうみ] に 、 人[ひと] が たくさん 来[き]ます=来る 。 | I'll {話します talk}. ...On {日曜日 Sunday} {朝 mornings}, {たくさん a lot of} {人 people} {来ます come} to the {湖 lake}.
+カラス> みんな 、 走[はし]ります=走る 。 赤[あか]い 右[みぎ] の 靴[くつ] も 、 走[はし]ります=走る 。 | {みんな They all} {走ります run}. The {赤い red} {右 right} {靴 shoe} {走ります#2 runs}, {も too}.
+shoe love
+ヒダリ> ミギ です ！ | That's {ミギ Right}!
+* wait .5
+shoe puzzled
+ヒダリ> … でも 、 左[ひだり] は ？ 左[ひだり] の 靴[くつ] は ？ | ...{でも But} what about the {左 left}? The {左#2 left} {靴 shoe}?
+* wait 1
+カラス> 左[ひだり] は 、 靴[くつ] じゃ ありません でした 。 | The {左 left} one {じゃ+ありません+でした wasn't} a {靴 shoe}.
+* wait .8
+[xn5clake wide] Early on a Sunday morning. Two legs run by the lake. On the right foot there's a red shoe. Where the left foot would be, there's something long and curved, as bright as a mirror.
+* noise wind
++ xn5cracelegs 170 176 120
+* sound sparkle
+* wait 1.2
+カラス> とても 、 光[ひか]って=光る いました=いる 。 とても 、 きれい でした ！ | It {光って+いました was shining} {とても so} bright. It was {とても#2 so} {きれい beautiful}! | off
+* mark shine
+* wait 1.6
+[xn5crooftop mid] The shoe isn't shining any more. The crow has stopped talking.
+* noise wind
++ xn5ccollection 130 192 110 back
+shoe 130 sad g=184
+kuro 256 sweat k=.7 g=176
+* wait 1.4
+ヒダリ> … 新[あたら]しい 、 左[ひだり] です か 。 | ...So there's a {新しい new} {左 left}.
+* wait 1.2
+カラス> … あの 右[みぎ] の 家[いえ] 、 わかります=わかる よ 。 | ...I {わかります know} where {あの that} {右 right} shoe {家 lives}.
+* wait .6
+?> カラス | 会[あ]いたい=会う です か 。 | Do you {会いたい want to see} it? | ヒダリ
+- right | はい 。 会[あ]いたい=会う です 。 話[はなし] を 聞[き]きたい=聞く です 。 | {はい Yes}. I {会いたい want to see} it. I {聞きたい want to hear} its {話 story}.
+- near | わかりません=わかる 。 でも 、 家[いえ] を 見[み]たい=見る です 。 | I {わかりません don't know}. {でも But} I {見たい want to see} the {家 house}. | 家[いえ] だけ ？ 中[なか] に 、 いますよ=いる 。 会[あ]いたい=会う です か 。 | {だけ Only} the {家 house}? It'll be {中 inside}, you know. Do you {会いたい want to see} it?
+- wrong | いいえ 。 わたし も 、 ここ で 光[ひか]ります=光る 。 | {いいえ No}. {わたし I'll} {光ります shine} {ここ here}, {も too}. | あなた は 、 光[ひか]りません=光る よ 。 ひも だけ です 。 | {あなた You} {光りません don't shine}. {だけ Only} your {ひも lace} does.
+&= before
+[xn5cshelter wide] The crow stands on the bench, next to the shoe. It's looking at the tip of the shoe's lace.
+* noise birds
+shoe 92 shock k=.6 g=124
+kuro 176 smug k=.5 g=124
+カラス> … いい もの が 、 あります=ある ね 。 | ...Now {あります there's} a {いい nice} thing.
+* wait .4
+&= good | 会[あ]いたい です | I Want to See It | 話を聞きたいです is "I want to hear the story". It's hard to ask why. It's harder not to know.
+^ ヒダリ は 、 新[あたら]しい 左[ひだり] の 話[はなし] を 聞[き]きました 。 でも 、 ミギ に 会[あ]いたい です 。
+[xn5crooftop wide] The crow bends down and ties the shoe's lace, very carefully.
+* noise birds
++ xn5ccollection 130 190 100 back
+shoe 130 happy g=184 k=.9
+kuro 226 happy k=.62 g=180
+* sound cloth
+* wait .8
+カラス> じゃあ 、 行[い]きましょう=行く 。 空[そら] は 、 速[はや]い です よ 。 | {じゃあ Then} {行きましょう let's go}. It's {速い fast} by {空 sky}.
+shoe sweat
+* wait 1
+&= oops | わたし も 光[ひか]ります | I'll Shine Too | 光ります is "to shine". Left sat in the sun and tried as hard as it could, until about lunchtime.
+^ ヒダリ は 、 がんばりました 。 でも 、 靴[くつ] は 、 光[ひか]りません でした 。
+[xn5crooftop wide] The shoe is trying to shine. It's gone very red. The crow watches it politely.
+* noise birds
++ xn5ccollection 130 190 100 back
+shoe 130 angry g=184 k=.9
+kuro 280 puzzled k=.62
+* wait 1
+カラス> … 行[い]きましょう=行く か 。 | ...{行きましょう Shall we go}?
+shoe dizzy
+ヒダリ> … はい 。 | ...{はい Yes}.
+* wait .8
+&= always
+% ミギ の 家[いえ] | Right's House
+[xn5csill wide] A wide window, with a shelf behind the glass. The crow has put the shoe down on the window sill.
+* noise birds
+shoe 110 dizzy k=.8 g=138
+kuro 236 plain k=.52 g=138
+* sound put-down
+* wait .8
+カラス> ここ です 。 ひも は … 、 あなた の です 。 | {ここ This is} it. The {ひも lace} is... It's {あなた yours}.
+shoe happy
+ヒダリ> ありがとうございます 、 カラス さん 。 | {ありがとうございます Thank you}, {カラス crow}.
+* mark back
+* wait .7
+kuro plain
+カラス> … また 、 見[み]に=見る 来[き]ます=来る 。 … ひも を 、 です よ ！ | ...I'll {来ます come} and {見に see} you {また again}. ...The {ひも LACE}, I mean!
+* wait .6
+shoe love
+ヒダリ> はい ！ | {はい Right}!
+kuro offR plain by=run in=1.2
+* sound whoosh
+* wait 1
+[xn5crooftop wide time=night] Night again. There's a space in the middle of the towel. The crow is looking at it.
+* noise crickets
++ xn5ccollectiongap 130 190 100 back
+kuro 276 sad k=.62
+* wait 1.2
+カラス> … おやすみ 、 靴[くつ] さん 。 | ...{おやすみ Good night}, {靴 shoe}.
+* wait 2
+ヒダリ> おやすみなさーい ！ | {おやすみなさーい Good niiiight}! | off
+* wait .4
+kuro shock
+* wait .9
+kuro love
+* mark far
+* wait 1.6
+&= next | 左[ひだり] だけ の 家[いえ] | Only Lefts
+[xn5csill wide] The shoe has its nose against the glass. Behind it stand shoes of every color.
+* noise birds
+shoe 150 shock k=.8 g=138
+* wait .6
+ヒダリ> 左[ひだり] 、 左[ひだり] 、 左[ひだり] … 。 みんな 、 左[ひだり] ！？ | {左 Left}, {左#2 left}, {左#3 left}... {みんな They're all} {左#4 LEFT}?!
+* wait .8
+? カラス は 、 最初[さいしょ] 、 何[なに] が ほしかった です か 。 | ひも です 。 | 赤[あか]い 靴[くつ] です 。 | 友達[ともだち] です 。
+= lace | Only the gold tip shines, so only the lace was wanted. The shoe just came with it. | What did the crow want at first?
+^ カラス は 、 「 靴[くつ] は 、 いりません 」 と 言[い]いました 。 ひも だけ 、 ほしかった です 。
+? カラス は 、 どうして びっくり しました=する か 。 | 「 おやすみ 」 の 後[あと] 、 誰[だれ]か が 話[はな]しました=話す から 。 | ヒダリ が 、 寝[ね]ません=寝る でした から 。 | 鈴[すず] の 音[おと] を 聞[き]きました=聞く から 。
+= night | The crow says good night to all its things, every night. Nobody had ever said it back. | Why was the crow surprised?
+^ スプーン は 、 「 おやすみ 」 と 言[い]いません 。 ヒダリ は 、 言[い]いました 。
+? 湖[みずうみ] で 、 ミギ の 隣[となり] は 、 何[なん] でした か 。 | 光[ひか]る もの です 。 靴[くつ] じゃ ありません 。 | 新[あたら]しい 赤[あか]い 靴[くつ] です 。 | 何[なに] も ありません でした 。
+= shine | The crow saw something bright where a left shoe should be. Left thinks it's been replaced. Has it? | What was next to Right at the lake?
+^ カラス は 、 きれい な もの が 好[す]き です 。 だから 、 よく 見[み]ました 。
+~ Small things are counted 一つ, but a bird is 一羽. In the crow's house, both of them mean "only one".
+^ スプーン は 、 一[ひと]つ です 。 カラス は 、 一羽[いちわ] です 。

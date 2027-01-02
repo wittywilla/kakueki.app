@@ -22,3 +22,18 @@ export function slip(typed, want) {
   if (a.length === b.length && b.filter((c, i) => c !== a[i]).length === 1) return at === b.length - 1 && b.length > 2 ? `Only the ending is off. It ends in ${b[at]}, not ${a[at]}.` : `It's ${b[at]} where you typed ${a[at]}: ${w}.`;
   return null;
 }
+// Two meanings that share a word, such as "one" and "one (thing)", can't both be offered: nobody could tell which is right.
+const heard = new WeakMap(), senses = i => heard.get(i) || heard.set(i, String(i.en || '').toLowerCase().replace(/\([^)]*\)/g, '').split(/[;,]/).map(x => x.replace(/^\s*(to|a|an|the)\s+/, '').trim()).filter(Boolean)).get(i);
+export const clash = (a, b) => { const s = senses(a); return senses(b).some(x => s.includes(x)); };
+// Japanese lets phrases move around as long as each particle stays with its word and the predicate comes last.
+const HOLD = new Set(['は', 'が', 'を', 'に', 'で', 'へ', 'も', 'から', 'まで']);
+export function sameSentence(target, given) {
+  if (target.join('') === given.join('')) return 'exact';
+  if (target.length !== given.length || target.some(t => ['と', 'や', 'より', 'の', 'ない', 'なら', 'のに', 'ので'].includes(t))) return false;
+  const chunks = []; let cur = [];
+  for (const t of target) { cur.push(t); if (HOLD.has(t)) { chunks.push(cur.join('\u0001')); cur = []; } }
+  const end = cur.join('\u0001'), g = given.join('\u0001'); if (!end || !g.endsWith(end)) return false;
+  const rest = g.slice(0, -end.length).split('\u0001').filter(Boolean), out = []; cur = [];
+  for (const t of rest) { cur.push(t); if (HOLD.has(t)) { out.push(cur.join('\u0001')); cur = []; } }
+  return !cur.length && [...out].sort().join('|') === [...chunks].sort().join('|') ? 'moved' : false;
+}

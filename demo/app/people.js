@@ -9,6 +9,7 @@ async function talk(s, pack, key, flop) {
     else if (t.q) { const i = await s.choose(t.q, t.o.map(([jp, en, tone, note], i) => ({ jp, en, tone, note, v: i }))), [, , tone, , reply] = t.o[i]; off += { good: 0, okay: .5, oops: 1 }[tone]; if (reply) await s.say(...reply); }
     else if (!await s.blank(t.b, t.x, t.o, t.o[0], t.n)) off += 1;
   }
+  if (key === 'friends' && sc.npc === 'shiba' && sc.v !== 'plans') await s.trash('friend');
   return off >= 2 ? flop : sc.v;
 }
 

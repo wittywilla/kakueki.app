@@ -1,8 +1,18 @@
 // Animated side quests. Each play() is a script: s draws, asks and remembers; the value returned is the ending.
 // Japanese uses the course format: 食[た]べます. Lists marked "pick" change between visits, so no two trips are the same.
+import { VENDING } from './vending-list.js';
 import { ERRANDS } from './errands.js';
 import { PEOPLE } from './people.js';
 import { JOURNEYS } from './journey.js';
+import { LIFE, LIFE_TRIPS } from './life-all.js';
+import { ABROAD_QUESTS } from './abroad-quests.js';
+import { MANNERS } from './manners-list.js';
+import { OUTINGS } from './outing-list.js';
+import { DAILY } from './daily.js';
+import { STORIES } from './psa-sets.js';
+import { FOOD } from './food-list.js';
+import { GESTURES } from './gestures-list.js';
+import { RIDES } from './ride-quests.js'; import { MORE_RIDES } from './ride-trips.js';
 export const GOODS = {
   onigiri: ['お握[にぎ]り', 'rice ball', 160], sando: ['サンドイッチ', 'sandwich', 320], bento: ['お弁当[べんとう]', 'boxed lunch', 560], nikuman: ['肉[にく]まん', 'steamed pork bun', 180], melonpan: ['メロンパン', 'melon bread', 150],
   ocha: ['お茶[ちゃ]', 'green tea', 140], mizu: ['お水[みず]', 'water', 110], coffee: ['コーヒー', 'coffee', 130], purin: ['プリン', 'custard pudding', 180], ice: ['アイス', 'ice cream', 170], kasa: ['傘[かさ]', 'umbrella', 700],
@@ -112,7 +122,7 @@ const GATES = {
     return { ticket: true, kept, short: Math.max(0, to.fare - paid) };
   },
   low: async s => {
-    await s.act('stop'); await s.say('アナウンス', '残高[ざんだか]=:balance が 足[た]りません=足りる 。', "There isn't enough on your card.");
+    s.balance(80); await s.act('stop'); await s.say('アナウンス', '残高[ざんだか]=:balance が 足[た]りません=足りる 。', "There isn't enough on your card.");
     const r = await s.choose('The gate closed in front of you. What now?', s.shuffle([{ jp: 'カード に チャージ します=する 。', en: "I'll top up my card.", v: 'charge', tone: 'good' }, { jp: '駅員[えきいん]さん に 聞[き]きます=聞く 。', en: "I'll ask the staff.", v: 'ask', tone: 'good' }, { jp: 'もう一度[いちど] タッチ します=する 。', en: "I'll tap again.", v: 'again', tone: 'oops', note: "Pin-pon! It closes again. The card still doesn't have enough on it." }]));
     if (r !== 'charge') { await s.say('ミケ', 'すみません 、 通[とお]れません=通る 。', "Excuse me, I can't get through."); await s.say('駅員', 'チャージ は あちら の 機械[きかい] で できます=できる よ 。', 'You can top up at the machine over there.'); }
     await s.charge(); await s.act('gate'); return {};
@@ -153,7 +163,7 @@ const PLATFORM = {
 };
 const EXITS = [['北口[きたぐち]', 'the north exit'], ['南口[みなみぐち]', 'the south exit'], ['東口[ひがしぐち]', 'the east exit'], ['西口[にしぐち]', 'the west exit']];
 
-export const QUESTS = [
+const ALL = [
   {
     id: 'a-konbini', title: 'コンビニで お買[か]い物[もの]', en: 'A quick stop at the konbini', place: 'Four konbini, near and far', scene: 'konbini', icon: '買', level: 1,
     endings: {
@@ -198,7 +208,7 @@ export const QUESTS = [
       await s.say('店員', '袋[ふくろ] は ご利用[りよう]ですか=:will you use (very polite)', 'Would you like a bag?');
       const bag = await BAGS(s), paid = await s.pay(b.total + extra + (bag ? 5 : 0), till);
       if (s.chance(.3)) await TILL_TALK.receipt(s);
-      await s.say('店員', 'ありがとうございました=ありがとうございます 。', 'Thank you very much.'); await s.act('leave');
+      await s.say('店員', 'ありがとうございました=ありがとうございます 。', 'Thank you very much.'); await s.act('leave'); await s.trash('wind');
       if (trip.rain && !has(b, 'kasa')) return 'wet';
       if (hot && has(b, 'ice')) return 'melted';
       if (list.some(k => !has(b, k))) return 'forgot';
@@ -338,22 +348,23 @@ export const QUESTS = [
         const took = await s.choose('The train is stopping. Anything else?', s.shuffle([{ jp: 'かばん を 取[と]ります=取る 。', en: 'I take my bag.', v: true, tone: 'good' }, { jp: 'すぐ 降[お]ります=降りる 。', en: 'I get straight off.', v: false, tone: 'oops', note: 'Your bag is waving from the luggage rack.' }]));
         if (!took) { await s.act('arrive'); await s.say('駅員', '忘[わす]れ物[もの] です か 。 大丈夫[だいじょうぶ] です よ 。', "Lost something? Don't worry."); return 'lost'; }
       }
-      s.at({ scene: to.scene }); await s.act('arrive'); await s.say('アナウンス', `${to.st}=:${to.en} です 。 ${to.st}=:${to.en} です 。`, `This is ${to.en}.`);
+      await s.trash('nobin'); s.at({ scene: to.scene }); await s.act('arrive'); await s.say('アナウンス', `${to.st}=:${to.en} です 。 ${to.st}=:${to.en} です 。`, `This is ${to.en}.`);
       // Getting out again
       if (s.chance(.5)) { const [ex, en] = s.pick(EXITS); await s.say('ミケ', `すみません 、 ${to.want} は どの 出口[でぐち] です か 。`, `Excuse me, which exit is it for ${to.wantEn}?`); await s.say('駅員', `${ex} です 。`, `${cap(en)}.`, { hideEn: true }); await s.blank('Which exit?', '＿＿ から 出[で]ます=出る 。', [ex, ...s.shuffle(EXITS.filter(x => x[0] !== ex)).slice(0, 2).map(x => x[0])], ex, `I leave by ${en}.|北 north, 南 south, 東 east, 西 west.`); }
       if (pass.ticket) {
         await s.act('exit');
         if (!pass.kept) { await s.say('駅員', '切符[きっぷ] は あります=ある か 。', 'Do you have your ticket?'); await s.blank('Explain what happened.', '切符[きっぷ] を ＿＿ 。', ['なくしました', '食[た]べました', '買[か]いません'], 'なくしました', 'I lost my ticket.|なくす is to lose something.'); await s.say('駅員', 'では 、 もう一度[いちど] お金[かね] を 払[はら]ってください=払う 。', "Then please pay the fare again."); await s.pay(to.fare, { who: '駅員' }); return 'noticket'; }
         if (pass.short) { await s.say('駅員', `あと ${pass.short}円[えん] です 。 精算[せいさん]=:fare adjustment を お願[ねが]いします 。`, `That's ${pass.short} yen more. Please pay the difference.`); await s.pay(pass.short, { who: '駅員', quiet: true }); }
-      }
+      } else await s.out(to.fare);
       await s.say('ミケ', '着[つ]きました=着く ！', 'We made it!');
       return kind ? 'kind' : lunch ? 'lunch' : to.v;
     },
   },
-  ...JOURNEYS, ...ERRANDS, ...PEOPLE,
+  ...RIDES, ...MORE_RIDES, ...JOURNEYS, ...ERRANDS, ...PEOPLE, ...MANNERS, ...DAILY, ...STORIES, ...FOOD, ...GESTURES, ...OUTINGS, ...VENDING, ...ABROAD_QUESTS, ...LIFE,
 ];
 // Lessons that lead straight into a trip, with the part that practises them.
 export const TRIPS = {
+  ...LIFE_TRIPS,
   'N5-03': ['a-supa', 'count', 'Ask for the right number of things'], 'N5-06': ['a-konbini', 'where', 'Ask where things are'], 'N5-07': ['a-densha', 'time', 'Ask when the next train comes'], 'N5-10': ['a-konbini', 'order', 'Order a coffee'], 'N5-12': ['a-supa', 'sale', 'Catch the half-price sale'], 'N5-13': ['a-supa', 'describe', 'Help a lost child'], 'N5-16': ['a-densha', 'types', 'Local or express? Pick your train'],
   'N5-19': ['a-supa', 'describe', 'Describe what someone is wearing'], 'N5-26': ['a-konbini', 'count', 'Order steamed buns by the number'], 'N5-27': ['a-supa', 'count', 'Use the right counter'], 'N5-30': ['a-densha', 'time', 'Hear the time of the next train'], 'N5-32': ['a-supa', 'describe', 'Describe what someone is wearing'], 'N5-33': ['a-konbini', 'order', 'Order a coffee'],
   'EK-01': ['a-konbini', 'send', 'Send a parcel from the konbini'], 'EK-02': ['a-supa', 'taste', 'Try a free sample'], 'EK-03': ['a-densha', 'ticket', 'Buy a paper ticket'], 'TK-06': ['a-densha', 'types', 'Local or express? Pick your train'], 'N4-04': ['a-densha', 'change', 'Find out where to change'], 'N4-09': ['a-konbini', 'polite', 'Ask a favour politely'], 'N4-26': ['a-densha', 'delay', "When the train's late"],
@@ -367,3 +378,5 @@ export function yen(n) {
   const th = a ? ({ 1: 'せん', 3: 'さんぜん', 8: 'はっせん' }[a] || D[a] + 'せん') : '', hu = b ? ({ 1: 'ひゃく', 3: 'さんびゃく', 6: 'ろっぴゃく', 8: 'はっぴゃく' }[b] || D[b] + 'ひゃく') : '';
   return th + hu + (c ? (c === 1 ? '' : D[c]) + 'じゅう' : '') + (d === 4 ? 'よ' : D[d]) + 'えん';
 }
+
+export const QUESTS = ALL.filter(q => ["a-konbini","a-supa","a-densha","a-bus","a-tram","a-koban","a-shokudo","d-ramen","d-bakery","d-konbini","m-take","m-sign","g-hands","g-ok","v-buy","v-pay","k-remote","y-which","l-tap","l-shrine"].includes(q.id));

@@ -1,5 +1,6 @@
 // Adding the recorded voice to the server: the button, the progress, and the owner's reminder on the map.
 import { h, fill, api, S, engine, findVoices, speak } from './core.js';
+import { voiceTermsNote } from './voice-credits.js';
 const mb = b => Math.round(b / 1e6) + ' MB';
 // Shows whether the voice is there, fetches it, and follows the download. onReady runs once when it arrives.
 export function voiceBox(onReady) {
@@ -13,7 +14,7 @@ export function voiceBox(onReady) {
     was = 'idle'; if (!r.available) return fill(box, h('p.muted', 'This version doesn\'t have a voice to download yet.'));
     fill(box, r.error && h('p.err', { role: 'alert' }, r.error), h('p', r.ready ? 'There\'s a newer recording, with this version\'s lessons in it.' : 'Kakueki has its own natural voice, recorded for every lesson. ' + (S.user.desktop ? 'It\'s downloaded once from GitHub and kept on this computer.' : 'Your server downloads it once from GitHub, and then everyone connected to it can listen.')), button(`${r.error ? 'Try again' : r.ready ? 'Get the new recording' : 'Get the voice'} (${mb(r.bytes)})`), live);
   }
-  setTimeout(look); return box;
+  setTimeout(look); return h('div.getvoice', box, voiceTermsNote()); // whoever gets the file is told whose it is, before, during and after
 }
 // Extra voices and speech recognition, where the server can fetch them itself. restart is the page's own way of restarting, if it has one.
 const EXTRA = { voices: ['Extra voices', 'Choose who\'s speaking, and hear lessons you write yourself.'], speech: ['Speech recognition', 'Gives Say this a second opinion.'] };

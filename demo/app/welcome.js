@@ -13,7 +13,7 @@ export function welcome() {
     const opts = ['koko', 'neko', 'nene'].map(r => h('button.opt', { type: 'button', onclick: e => {
       if (r !== 'neko') { e.currentTarget.classList.add('near'); said.textContent = 'Nearly! Read from the left: ne, then ko.'; return; }
       opts.forEach(o => { o.disabled = true; o.classList.remove('near'); }); e.currentTarget.classList.add('ok'); fill(cat, mike('love', 124)); word.classList.add('joined');
-      fill(title, 'You just read Japanese!'); fill(said, h('strong', jp('ねこ'), ' means "cat". That\'s me!'), h('span', 'Now say it out loud: ', h('b', 'neko'), '.'), sayBtn('ねこ')); fill(nav, h('button.btn.main.wide', { onclick: () => show(1) }, 'Next')); nav.firstChild.focus({ preventScroll: true });
+      fill(title, 'You just read Japanese!'); fill(said, h('strong', jp('ねこ'), ' means "cat". That\'s me!'), h('span', 'Now say it out loud: ', h('b', 'neko'), '.'), sayBtn('猫')); fill(nav, h('button.btn.main.wide', { onclick: () => show(1) }, 'Next')); nav.firstChild.focus({ preventScroll: true });
     } }, r)), title = h('h1', { tabindex: -1 }, 'Hi, I\'m Mike! Let\'s read a word.'), nav = h('div.stack', h('button.btn.quiet.wide', { onclick: () => show(1) }, 'Skip this'));
     return [stand(cat), title, word, h('div.opts', opts), said, nav];
   };

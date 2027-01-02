@@ -1,0 +1,334 @@
+# a-little-zoo-1 | N5 | 五時[ごじ] です | It's Five O'Clock
+@ kind anime
+@ series the-little-zoo-next-door 1
+@ subtitles on
+@ about Taku's first day at the smallest zoo in Japan. Nobody will tell him what his job is. Then the bell rings, and the bear puts on a coat.
+@ stamp square double #5B4636 #D9805A | 五時です | 17:00 | bear 50 54 130; clockfive 76 28 40 ink=2
+@ cast タク haru B Taku
+@ cast 園長 boss U The director
+@ cast くまだ kumada C Kumada
+@ cast ミミ mimi G Mimi
+@ cast マイマイ maimai T Maimai
+@ cast ポンコツ3号 ponkotsu P Ponkotsu No. 3
+@ word 動物[どうぶつ] | an animal
+@ word 五[ご]ひき | five (animals)
+@ word 四[よん]ひき | four (animals)
+@ word ライオン | a lion
+@ word ガオー | roar
+@ word うわあ | aah
+@ word 百円[ひゃくえん] | 100 yen
+@ word 働[はたら]きます | will work
+@ word お疲[つか]れさまでした | good work today (said when leaving work)
+@ word 隣[となり] | next door, next to
+@ word 怖[こわ]い | scary
+@ word 怖[こわ]くない | not scary
+@ word かわいい | cute
+@ word か | c... (stammering)
+@ word 百三[ひゃくさん] | 103
+@ word お休[やす]み | closed, a day off
+@ word 何[なん]びき | how many (animals)
+@ word 六[ろっ]ぴき | six (animals)
+@ word いろいろ | all sorts
+@ word くま | a bear
+@ word うさぎ | a rabbit
+@ word かたつむり | a snail
+@ word がおー | roar (a small one)
+[xn5czoogate wide time=dawn] A tiny zoo with an open gate. Taku walks up to a ticket window, where a robot is waiting. He bows.
+* noise birds
++ xn5cbooth 252 192 100
+ponkotsu 252 happy
+haru 120 happy from=left by=walk in=1.4
+* wait .4
+haru happy pose=bow
+タク> おはようございます 。 | {おはようございます Good morning}.
+haru plain pose=none
+* sound robot-beep
+* react ponkotsu happy
+ポンコツ3号> 子供[こども] 、 一枚[いちまい] 。 百円[ひゃくえん] です 。 | {一枚 One} {子供 child}. That'll be {百円 100 yen}.
+haru puzzled
+タク> あの 、 大人[おとな] です 。 | {あの Um}, I'm an {大人 adult}.
+* wait .5
+* sound robot-beep
+ポンコツ3号> 子供[こども] 、 一枚[いちまい] 。 | {一枚 One} {子供 child}.
+haru sweat
+タク> … 今日[きょう] から 、 ここ で 働[はたら]きます=働く 。 | ...I'm starting {働きます work} {ここ here} {今日 today}.
+* wait .7
+ponkotsu shock
+* sound beep
+* wait .6
+ponkotsu happy
+* mark five
+ポンコツ3号> あ 。 動物[どうぶつ] は 、 五[ご]ひき です 。 | {あ Oh}. That makes {五ひき five} {動物 animals}.
+haru puzzled
+* wait 1
+* titles
+% いつも と 同[おな]じ | Same as Always
+[xn5cstaff wide] The staff room has one very big window and not much else. The director shows Taku a chair.
+* noise birds
++ chair 190 190 100 back
+haru 120 happy wear=work
+boss 264 happy
+* wait .5
+園長> 今日[きょう] から 、 よろしく お願[ねが]いします=お願いする 。 | Welcome to the team.
+haru proud
+タク> はい ！ わたし の 仕事[しごと] は 、 何[なん] です か 。 | Thank you! {何 What's} {わたし my} {仕事 job}?
+* camera in to=boss zoom=1.7 in=0
+boss sweat
+* wait 1
+* mark job
+園長> … ここ に いて=いる ください=くださる 。 | ...{ください Please} be {ここ here}.
+* camera home in=0
+haru plain
+タク> はい 。 それから ？ | {はい Right}. {それから And then}?
+boss plain
+園長> それ だけ です 。 | {それ That's} {だけ all}.
+haru puzzled
+* wait 1
+boss puzzled
+?> 園長 | タク さん 、 前[まえ] の 仕事[しごと] は 、 何[なん] でした=だ か 。 | {タク Taku}, {何 what} {でした was} your last {仕事 job}? | タク
+- right | いろいろ です 。 本屋[ほんや] や 、 花屋[はなや] や … 。 | All sorts of things. A {本屋 bookstore}, a {花屋 flower shop}...
+- near | はい 、 仕事[しごと] でした=だ 。 | {はい Yes}, it {でした was} a {仕事 job}. | 何[なん] の 仕事[しごと] でした=だ か 。 | {何 What} kind of {仕事 job} {でした was} it?
+- wrong | ライオン でした=だ 。 | I {でした was} a {ライオン lion}. | ライオン ！ … 本当[ほんとう] です か ！ | A {ライオン lion}! ...{本当 Really}?!
+boss happy
+園長> じゃあ 、 大丈夫[だいじょうぶ] です 。 | {じゃあ Then} you'll be {大丈夫 fine}.
+[xn5cstaff wide] Taku sits on the chair, alone. Outside the big window, people stop, look in, and wave.
+* noise birds
+* clock 10:30
++ chair 130 190 100 back
+haru 130 plain pose=sit wear=work
+* wait .8
++ xn5cvisitors 232 92 110 back
+* sound footsteps
+haru puzzled
+* wait 1
+haru happy
+* mark wave
+タク> … 親切[しんせつ] な 人[ひと] が 多[おお]い です ね 。 | ...There are {多い a lot of} friendly {人 people} around here.
+* react haru wave
+* wait .6
+[xn5czoopath wide] The path through the zoo. The lion's house is shut, and a sign on its door says it's closed. Taku and the director stand in front.
+* noise birds
++ xn5cclosed 262 122 70
+haru 130 puzzled wear=work
+boss 196 plain
+* wait .5
+タク> 園長[えんちょう] 、 ライオン は どこ です か 。 | Sir, {どこ where's} the {ライオン lion}?
+boss sweat
+園長> 今日[きょう] は 、 お休[やす]み です 。 | It's the lion's {お休み day off}.
+* wait .6
+タク> 明日[あした] は ？ | What about {明日 tomorrow}?
+園長> … お休[やす]み です 。 | ...{お休み Day off}.
+* wait .6
+タク> あさって は ？ | And the day after?
+* camera in to=boss zoom=1.8 in=0
+boss shock
+* mark lion
+* wait 1.2
+boss happy
+園長> あ 、 昼[ひる]ご飯[はん] の 時間[じかん] です ！ | {あ Oh}, look, it's lunchtime!
+* camera home in=0
+boss offR by=run
+haru puzzled
+* wait .8
+[xn5cstaff wide] Noon. A boxed lunch has come through the very small door. Taku eats, and the people outside clap.
+* noise birds
+* clock 12:00
++ chair 130 190 100 back
+haru 130 shock pose=sit wear=work
+* sound door-open
++ bento 86 112 46 id=lunch
+* wait .9
+* hide lunch
+haru eat hold=bento,both,56
++ xn5cvisitors 232 92 110 back
+* wait .8
+* sound applause
+haru sweat
+* wait .9
+タク> … お 、 おいしい です 。 | ...I-It's {おいしい good}.
+* wait .6
+* clock none
+% 怖[こわ]い くま | The Scary Bear
+[xn5cbearyard wide] The bear's yard, with rocks, a cave and a fence around it. Kumada roars with both arms up. Outside the fence, a child and Taku jump.
+* noise birds
++ xn5cpen 156 198 100
+kumada 236 plain
+kid 52 happy
+haru 108 plain wear=work
+* wait .7
+kumada angry up,up
+* camera shake
+くまだ> ガオー ！ | {ガオー ROAR}! | shout
+kid cry
+haru shock
+タク> うわあ ！ | Aah!
+* sound running
+kid offL by=run
+* wait .7
+* camera in to=kumada zoom=1.9 in=0
+kumada plain down,down
+* wait .6
+kumada cry
+* wait 1.4
+* camera in to=haru zoom=1.8 in=0
+haru puzzled
+タク> … 怖[こわ]い くま です 。 でも 、 泣[な]いています=泣く 。 | ...That's one {怖い scary} {くま bear}. {でも But} it's {泣いています crying}. | think
+[xn5cbearyard wide time=evening] Evening. The gate is shut and the yard is empty of visitors. A bell rings, and Kumada straightens up.
+* noise evening
+* clock 4:59
++ xn5cpen 156 198 100
++ xn5cbell 26 190 80 back id=bell
+kumada 226 angry up,up
+haru 84 sweat wear=work
+* wait 1.2
+* clock 5:00
+* sound till
+* wait .5
+kumada plain down,down
+* wait .6
+* sound cloth
+kumada happy wear=overcoat
+* wait .5
+kumada happy pose=bow
+くまだ> お疲[つか]れさまでした 。 | {お疲れさまでした Good work today}, everyone.
+* wait .8
+haru shock
+kumada happy pose=none
+* wait 1
+タク> … く 、 くま が 、 話[はな]しました=話す ！ | ...Th-the {くま bear} {話しました talked}!
+kumada puzzled
+くまだ> ええ 。 五時[ごじ] です から 。 | Well, {ええ yes}. It's {五時 five o'clock}.
+* clock none
+* wait .6
+[xn5czoopath wide time=evening] The path through the zoo, just after five. Mimi the rabbit walks by with a bag. Maimai the snail sets out, very slowly. Taku stares.
+* noise evening
+haru 60 shock wear=work
+maimai 250 happy
+mimi 150 happy wear=scarf hold=bag,r from=right by=walk in=1.2
+ミミ> お疲[つか]れさまでした 。 | {お疲れさまでした Good work today}.
+haru sweat
+タク> う 、 うさぎ も … ！ | Th-the {うさぎ rabbit}, {も too}...!
+mimi offL by=walk in=1.2
+* wait .4
+マイマイ> お疲[つか]れさまでした 。 わたし も 、 帰[かえ]ります=帰る 。 | {お疲れさまでした Good work today}. {わたし I'm} heading home, {も too}.
+haru puzzled
+タク> … 家[いえ] は 、 遠[とお]い です か 。 | ...Do you live {遠い far away}?
+マイマイ> いいえ 。 隣[となり] です 。 | {いいえ No}. Right {隣 next door}.
+* wait .5
+* camera in to=maimai zoom=1.6 in=0
+* clock 5:10
+* wait .9
+* clock 5:40
+* wait .9
+* camera home in=0
+maimai proud
+マイマイ> … 今日[きょう] は 、 速[はや]い です ！ | ...I'm making good time {今日 today}!
+* wait .6
+* clock none
+[xn5czoogate wide time=evening] Kumada and Taku walk out of the gate together. The bear is wearing a blue coat, and carrying a bag.
+* noise crickets
+haru 96 sweat from=left by=walk in=1.4
+kumada 222 happy wear=overcoat hold=bag,r from=left by=walk in=1.8
+* wait .4
+くまだ> 泣[な]く 子供[こども] を 見[み]ます=見る 。 わたし も 、 泣[な]きます=泣く 。 | When {わたし I} {見ます see} a {子供 child} {泣きます cry}, I cry, {も too}.
+haru happy
+タク> … 優[やさ]しい です ね 。 | ...That's {優しい kind} of you.
+* camera in to=kumada zoom=1.7 in=0
+kumada shock
+くまだ> だめ です ！ 怖[こわ]い くま が 、 わたし の 仕事[しごと] です 。 | {だめ No}, no! {わたし I'm} supposed to be {怖い scary}. It's my {仕事 job}.
+* wait .6
+kumada sweat
+?> くまだ | わたし の 声[こえ] は 、 怖[こわ]い です か 。 | Is {わたし my} {声 voice} {怖い scary}? | タク
+- right | はい 、 とても 怖[こわ]い です 。 | {はい Yes}, it's {とても very} {怖い scary}.
+- near | はい 、 大[おお]きい 声[こえ] です 。 | {はい Yes}, it's a {大きい big} {声 voice}. | 大[おお]きい … 。 怖[こわ]い です か 、 怖[こわ]くない=怖い です か 。 | {大きい Big}... But is it {怖い scary}, or not?
+- wrong | いいえ 、 かわいい です 。 | {いいえ No}, it's {かわいい cute}. | か 、 かわいい … ！ | C-cute...?!
+&= good | いい 仕事[しごと] | Good Work | To a bear whose job is being scary, とても怖いです is the nicest thing anyone can say. お疲れさまでした is what people say when the working day is over.
+^ 「 怖[こわ]い です 」 は 、 いつも は 、 いい 言葉[ことば] じゃありません 。 でも 、 くまだ さん に は 、 とても うれしい 言葉[ことば] です 。
+[xn5czoogate wide time=evening] Kumada's eyes are full of tears again, but he's smiling.
+* noise crickets
+haru 96 happy
+kumada 222 love wear=overcoat hold=bag,r
+* wait .7
+くまだ> … ありがとうございます 。 | ...{ありがとうございます Thank you} so much.
+kumada cry
+* wait .8
+haru sweat
+タク> あ 、 泣[な]かない=泣く で ください=くださる ！ | {あ Oh}, {ください please} don't cry!
+* wait .7
+&= oops | かわいい くま | A Cute Bear | かわいい and 怖い sound a little alike. They aren't. Somebody had to be helped up off the path.
+^ 「 かわいい 」 と 「 怖[こわ]い 」 は 、 全然[ぜんぜん] ちがいます 。 くまだ さん は 、 怖[こわ]い くま に なりたい です 。
+[xn5czoogate wide time=evening] Kumada has sat down on the path with his bag in front of him. Taku pats him on the shoulder.
+* noise crickets
+* sound sad-sting
+kumada 222 sad pose=floor wear=overcoat
++ bag 276 190 90
+haru 152 sweat down,out face=1
+* wait .9
+くまだ> … かわいい … 。 わたし が 、 かわいい … 。 | ...{かわいい Cute}... {わたし Me}, {かわいい#2 cute}...
+タク> あの 、 ちょっと だけ です 。 ちょっと だけ 、 かわいい です 。 | {あの Um}, {だけ only} {ちょっと a little}. {だけ#2 Only} {ちょっと#2 a little} {かわいい cute}.
+kumada cry
+* wait .8
+&= always
+% 隣[となり] の 部屋[へや] | The Room Next Door
+[xn5cflats wide time=night] An apartment house with two front doors, side by side. Kumada stands at 102 with a key. Taku stands at 103 with a key. They look at each other.
+* noise crickets
+kumada 104 plain wear=overcoat hold=key,l,36
+haru 290 plain hold=key,l,36
+* wait .7
+* sound pick
+* wait .5
+kumada shock
+haru shock
+* wait 1
+くまだ> … 百三[ひゃくさん] です か 。 | ...You're in 103?
+タク> … 昨日[きのう] から です 。 | ...{から Since} {昨日 yesterday}.
+* react kumada hop
+kumada love
+くまだ> 隣[となり] です ！ | We're neighbors!
+* wait .5
+くまだ> あの 、 タク さん 。 タク さん の 仕事[しごと] は 、 実[じつ] は … 、 | Um, {タク Taku}. About your {仕事 job}. The truth is...
+* camera in to=haru zoom=1.7 in=0
+haru puzzled
+タク> はい ？ | {はい Yes}?
+* camera in to=kumada zoom=1.7 in=0
+kumada sweat
+* mark hint
+* wait 1.2
+くまだ> … いい 仕事[しごと] です ね 。 おやすみなさい 。 | ...It's a {いい good} {仕事 job}. {おやすみなさい Good night}.
+* sound door-close
+* wait .5
+[room wide time=evening] Taku's new room, with cardboard boxes in it. He writes 4 in a notebook, and stops. Through the wall comes a small, soft roar.
+* noise crickets
++ xn5cboxes 60 190 90 back
+haru 190 plain pose=seiza hold=xn5clog,both,80 feet=slippers
+* wait .8
+タク> くま 、 うさぎ 、 かたつむり 、 ライオン 。 … 四[よん]ひき です 。 | {くま Bear}, {うさぎ rabbit}, {かたつむり snail}, {ライオン lion}. ...{四ひき Four} animals. | think
+* wait .8
+haru puzzled
+* mark count
+タク> … 五[ご]ひき ？ | ...{五ひき Five}? | think
+* wait 1
+くまだ> … がおー 。 | ...{がおー Roar}. | off
+haru shock
+* wait 1.2
+&= next | 隣[となり] の くま | The Bear Next Door
+[xn5cflats wide] Morning. Kumada and Taku come out of their doors at exactly the same moment.
+* noise birds
+* sound door-open
+kumada 104 happy wear=overcoat
+haru 290 sleepy
+* wait .6
+くまだ> 昨日[きのう] の 夜[よる] 、 何[なに]か 聞[き]きました=聞く か ？ | Did you hear {何か anything} last {夜 night}?
+haru sweat
+* wait .6
+? ライオン は 、 本当[ほんとう]に お休[やす]み です か 。 | たぶん 、 何[なに]か 秘密[ひみつ] が あります=ある 。 | はい 、 昼[ひる]ご飯[はん] を 食[た]べています=食べる 。 | はい 、 明日[あした] 来[き]ます=来る 。
+= lion | Today, tomorrow and the day after are all days off. Then the director suddenly remembers lunch. He's changing the subject. | Is the lion really just having a day off?
+^ 園長[えんちょう] は 、 急[きゅう]に 昼[ひる]ご飯[はん] の 話[はなし] を しました 。 ライオン の 話[はなし] を したくない から です 。
+? くまだ さん は 、 どうして 五時[ごじ] に 話[はな]しました=話す か 。 | 仕事[しごと] が 終[お]わった=終わる から です 。 | タク さん が 好[す]き だ から です 。 | 子供[こども] が 来[き]た=来る から です 。
+= | "It's five o'clock", he says, as if that explains it. It does: the bell rings, work is over, and the coat goes on. | Why did Kumada start talking at five?
+^ 五時[ごじ] に 、 仕事[しごと] が 終[お]わります 。 仕事[しごと] の 時間[じかん] は 、 くま は 話[はな]しません 。
+? ロボット は 「 五[ご]ひき 」 と 言[い]いました=言う 。 タク さん が 知[し]っている=知る 動物[どうぶつ] は 、 何[なん]びき です か 。 | 四[よん]ひき です 。 | 五[ご]ひき です 。 | 六[ろっ]ぴき です 。
+= count | Bear, rabbit, snail, lion: 四ひき. Somebody has miscounted. Or somebody hasn't told Taku something. | The robot says there are five animals. How many does Taku count?
+^ くま 、 うさぎ 、 かたつむり 、 ライオン で 、 四[よん]ひき です 。 あと 一[いっ]ぴき は 、 誰[だれ] でしょう か 。
+~ You say お疲れさまでした to people you work with when the day is done. くまが話しました puts が on the one who did it, because that's the surprise.
+^ 「 お疲[つか]れさまでした 」 は 、 仕事[しごと] の 後[あと] の あいさつ です 。 「 くま が 」 の 「 が 」 は 、 びっくり した 気持[きも]ち を 伝[つた]えます 。

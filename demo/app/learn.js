@@ -1,13 +1,15 @@
 // Builds questions for any item and runs lessons, reviews and tests with one player.
 import { tripFor } from './stops.js';
-import { h, add, fill, go, S, $app, shuffle, pick, card, known, record, dueCards, silent, speak, hush, sayBtn, speaker, jp, wordFace, setting, now, say, face, LINES, speedBtn } from './core.js';
+import { h, add, fill, go, S, $app, shuffle, pick, card, known, record, dueCards, silent, speak, hush, sayBtn, speaker, jp, wordFace, inPhrases, setting, now, say, face, LINES, speedBtn } from './core.js';
 import { doors } from './train.js';
+import { psaBreak } from './psa.js';
 import { rideBar, arrivalScene, friendAt, friendArt } from './diorama.js';
 import { cue } from './sound.js';
-import { closeTo, closeOrder } from './near.js';
+import { closeTo, closeOrder, clash, sameSentence } from './near.js';
 import { nextStop as callStop, onBoard } from './board.js';
 import { normKana, toKana, toRomaji, toHira } from './kana.js';
 import { mike } from './mascot.js';
+import { everyone } from './react.js';
 import { parseTokens, plain, hasKanji } from './text.js';
 import { sameText } from './ime.js';
 import { attach } from './keyboard.js';
@@ -15,11 +17,10 @@ import { sayable, sayThis } from './speak.js';
 import { gapThen, lit, sentencesFor, unknown, met, isMate, setMates } from './sentences.js';
 import { explain, pickForm, alike } from './drills.js';
 import { plan, ready, shown, answered as noteAnswer, canNow } from './lesson.js';
+import { teachPlace } from './geo-ask.js';
 
 const pool = (item, f) => S.content.items.filter(i => i.kind === item.kind && i.id !== item.id && f(i));
-// Two meanings that share a word, such as "one" and "one (thing)", can't both be offered: nobody could tell which is right.
-const heard = new WeakMap(), senses = i => heard.get(i) || heard.set(i, String(i.en || '').toLowerCase().replace(/\([^)]*\)/g, '').split(/[;,]/).map(x => x.replace(/^\s*(to|a|an|the)\s+/, '').trim()).filter(Boolean)).get(i);
-export const clash = (a, b) => { const s = senses(a); return senses(b).some(x => s.includes(x)); };
+export { clash, sameSentence };
 function distract(item, label, n = 3, ok = () => true) {
   const base = i => label(i) && label(i) !== label(item) && ok(i) && (i.kind === 'kana' || !clash(i, item));
   // Kana choices come from the same row or from kana already studied, so nobody is asked about signs they have never met.
@@ -38,11 +39,13 @@ const listen = text => ({ prompt: () => h('button.listen', { type: 'button', 'ar
 const kanjiReadings = k => [...k.on, ...k.kun].map(toHira);
 export const kanjiWords = k => S.content.items.filter(i => i.kind === 'vocab' && i.word.includes(k.char));
 
+// Visiting and living phrases come with another way to say them, not a textbook form.
+const other = i => ['VI', 'LV'].includes(i.level);
 // A text as it is written, and as it sounds.
 const spelt = src => { const s = src.replace(/[{}]/g, ''); return [plain(s), parseTokens(s).map(t => t.segs.map(x => x.r ?? x.t).join('')).join('')]; };
 
 export const M = {
-  meaning: i => ({ title: 'What does this mean?', prompt: () => big(face(i)), options: choices(i, x => x.en), answer: i.en, after: say(i) }),
+  meaning: i => ({ title: 'What does this mean?', prompt: () => big(i.phrase ? inPhrases(i.phrase) : face(i)), options: choices(i, x => x.en), answer: i.en, after: say(i) }),
   hear: i => ({ title: 'What did you hear?', ...listen(i.word || i.phrase), options: choices(i, x => x.en, x => x.en, x => x.kana !== i.kana), answer: i.en, reveal: true }),
   read: i => ({ title: 'Type the reading', prompt: () => big(i.word), accept: [i.kana], ime: true, kanaOnly: true, answer: i.kana, after: i.word, hint: i.en }),
   choose: i => ({ title: 'Choose the Japanese', prompt: () => h('div.cue', i.en), options: choices(i, x => x.en, x => h('span', wordFace(x)), x => x.kana !== i.kana), answer: i.word || i.phrase, after: say(i) }),
@@ -51,7 +54,7 @@ export const M = {
   copy: i => ({ title: 'Type what you see', prompt: () => h('div', big(i.word || i.phrase, hasKanji(i.word || i.phrase) && i.kana), h('p.cue', i.en)), accept: [i.word || i.phrase, i.kana], ime: true, answer: i.kana, after: say(i) }),
   finishIt: i => ({ title: 'Finish typing this word', prompt: () => h('div', h('div.cue', i.en), h('div.big.start', { lang: 'ja', 'aria-label': `Starts with ${i.kana[0]}, ${i.kana.length} kana` }, i.kana[0] + '○'.repeat(i.kana.length - 1))), accept: [i.word || i.phrase, i.kana], ime: true, hint: 'Type the whole word, including the part you can see.', answer: (i.word || i.phrase) + (hasKanji(i.word || i.phrase) ? `（${i.kana}）` : ''), after: say(i) }),
   kanaWrite: i => ({ title: `Type "${i.romaji}" in ${i.script}`, prompt: () => h('div.cue', i.romaji), accept: S.content.items.filter(x => x.kind === 'kana' && x.script === i.script && x.romaji === i.romaji).map(x => x.char), ime: true, answer: i.char, after: i.char }),
-  native: i => ({ title: 'How would someone in Tokyo say it?', prompt: () => h('div', h('div.cue', { lang: 'ja' }, i.plain), h('p.muted', i.en)), options: choices(i, x => x.phrase, x => h('span', wordFace(x)), x => x.phrase !== i.plain), answer: i.phrase, after: i.phrase, extra: i.note }),
+  native: i => ({ title: other(i) ? 'Which one says the same thing?' : 'How would someone in Tokyo say it?', prompt: () => h('div', h('div.cue', { lang: 'ja' }, inPhrases(i.plain)), h('p.muted', i.en)), options: choices(i, x => x.phrase, x => h('span', wordFace(x)), x => x.phrase !== i.plain), answer: i.phrase, after: i.phrase, extra: i.note }),
   kanaType: i => ({ title: 'Type the sound in romaji', prompt: () => big(i.char), accept: [i.romaji, ...({ ji: ['zi', 'di'], zu: ['du'], wo: ['o'], shi: ['si'], chi: ['ti'], tsu: ['tu'], fu: ['hu'], n: ['nn'] }[i.romaji] || [])], answer: i.romaji, after: i.char }),
   kanaPick: i => ({ title: `Which one is "${i.romaji}"?`, prompt: () => h('div.cue', i.romaji), options: choices(i, x => x.romaji, x => h('span.jp.kbig', { lang: 'ja' }, x.char)), grid: true, answer: i.char, after: i.char }),
   kanaRead: i => ({ title: 'How does this sound?', prompt: () => big(i.char), options: choices(i, x => x.romaji), grid: true, answer: i.romaji, after: i.char }),
@@ -81,18 +84,6 @@ export const M = {
 };
 // Each question knows its own kind, so a lesson can keep the kinds apart.
 for (const [k, f] of Object.entries(M)) M[k] = (...a) => ({ kind: k, ...f(...a) });
-// Japanese lets phrases move around as long as each particle stays with its word and the predicate comes last.
-const HOLD = new Set(['は', 'が', 'を', 'に', 'で', 'へ', 'も', 'から', 'まで']);
-export function sameSentence(target, given) {
-  if (target.join('') === given.join('')) return 'exact';
-  if (target.length !== given.length || target.some(t => ['と', 'や', 'より', 'の', 'ない', 'なら', 'のに', 'ので'].includes(t))) return false;
-  const chunks = []; let cur = [];
-  for (const t of target) { cur.push(t); if (HOLD.has(t)) { chunks.push(cur.join('\u0001')); cur = []; } }
-  const end = cur.join('\u0001'), g = given.join('\u0001'); if (!end || !g.endsWith(end)) return false;
-  const rest = g.slice(0, -end.length).split('\u0001').filter(Boolean), out = []; cur = [];
-  for (const t of rest) { cur.push(t); if (HOLD.has(t)) { out.push(cur.join('\u0001')); cur = []; } }
-  return !cur.length && [...out].sort().join('|') === [...chunks].sort().join('|') ? 'moved' : false;
-}
 export function buildQ(text, en, extra) {
   const comma = /、/.test(text), toks = parseTokens(text).filter(t => !t.punct), src = text.trim().split(/\s+/).filter(t => !parseTokens(t)[0].punct);
   return { title: 'Put the words in order', prompt: () => h('div.cue', en), tiles: src.map((s, i) => ({ s, t: toks[i]?.surface ?? plain(s) })), check: g => { const r = sameSentence(toks.map(t => t.surface), g); return comma && r === 'moved' ? false : r; }, nearly: g => closeOrder(toks.map(t => t.surface), g), answer: plain(text), after: plain(text), extra };
@@ -108,17 +99,18 @@ export const question = (item, skill = 'recognise', { type } = {}) => pickForm(i
 
 // ---- teaching cards ----
 export function teach(item) {
+  if (item.kind === 'place') return teachPlace(item);
   const c = h('div.teach');
   if (item.kind === 'vocab' || item.kind === 'phrase') {
     add(c, h('p.kicker', item.kind === 'phrase' ? item.register : card(item.id) ? 'Word' : 'New word'), h('div.big' + (face(item).length > 7 ? '.long' : ''), wordFace(item)), h('p.cue', item.en), sayBtn(say(item)));
-    if (item.kind === 'phrase') add(c, h('p.plainform', 'Textbook: ', h('span', { lang: 'ja' }, item.plain)), h('p.note', item.note));
+    if (item.kind === 'phrase') add(c, h('p.plainform', other(item) ? 'In other words: ' : 'Textbook: ', h('span', { lang: 'ja' }, inPhrases(item.plain))), h('p.note', item.note));
     else { const own = item.examples?.length, ex = own ? sentencesFor(item).slice(0, 2) : sentencesFor(item).filter(e => unknown(e.jp) < 3).slice(0, 1); add(c, ex.map(e => h('div.example', h('p', lit(e.jp)), h('p.muted', e.en), sayBtn(plain(e.jp), 'Play the example')))); if (item.note) add(c, h('p.note', item.note)); }
   } else if (item.kind === 'kana') {
     const other = S.items.get('c:' + String.fromCharCode(...[...item.char].map(x => x.charCodeAt(0) + (item.script === 'hiragana' ? 96 : -96))));
     add(c, h('p.kicker', item.script), h('div.big.glyph', { lang: 'ja' }, item.char), h('p.cue', item.romaji), sayBtn(item.char), other && h('p.muted', `${item.script === 'hiragana' ? 'Katakana' : 'Hiragana'} for the same sound: `, h('span', { lang: 'ja' }, other.char)));
   } else if (item.kind === 'kanji') {
     add(c, h('p.kicker', `${card(item.id) ? 'Kanji' : 'New kanji'} · ${item.strokes} ${item.strokes === 1 ? 'stroke' : 'strokes'}`), h('div.big.glyph', { lang: 'ja' }, item.char), h('p.cue', item.en),
-      h('dl.readings', item.kun.length ? [h('dt', 'On its own'), h('dd', { lang: 'ja' }, item.kun.join('、'))] : [], item.on.length ? [h('dt', 'In compounds'), h('dd', { lang: 'ja' }, item.on.join('、'))] : []),
+      h('dl.readings', item.kun.length ? [h('dt', 'Usually on its own (kun)'), h('dd', { lang: 'ja' }, item.kun.join('、'))] : [], item.on.length ? [h('dt', 'Usually in compounds (on)'), h('dd', { lang: 'ja' }, item.on.join('、'))] : []),
       h('ul.words', kanjiWords(item).slice(0, 3).map(w => h('li', h('span', wordFace(w)), h('span.muted', w.en)))));
   } else {
     add(c, h('p.kicker', 'Grammar'), h('div.big.long', { lang: 'ja' }, item.title), h('p.cue', item.en), h('p.note', item.body),
@@ -129,9 +121,10 @@ export function teach(item) {
 // ---- player ----
 // steps: {goal}, {teach: item}, {speak}, question objects, or { item, make } for a question decided when its turn comes. onDone receives [{item, skill, misses}].
 // ctx is what the run remembers: recent kinds of exercise, what went wrong, and which sentences have been used.
-const mix = text => String(text).split(/([ぁ-ゖァ-ヶー一-龠々、。！？「」]+)/).map((t, n) => (n % 2 ? h('span', { lang: 'ja' }, t) : t));
-export function play({ title, steps, back = '#/', immediate = false, source = 'lesson', onDone, retry = true, rate = true, line = LINES[setting('line')] ? setting('line') : 'N5', ctx = { recent: [], miss: new Map(), right: new Map(), used: new Map() } }) {
-  document.body.classList.add('playing'); hush();
+const kept = text => (typeof text === 'string' ? text.split(/(（[ぁ-ゖァ-ヶー]+）)/).map((t, n) => (n % 2 ? h('span.nobr', t) : t)) : text); // a reading in brackets stays on one line
+const mix = text => String(text).split(/([ぁ-ゖァ-ヶー一-龠々（）、。！？「」]+)/).map((t, n) => (n % 2 ? h('span', { lang: 'ja' }, kept(t)) : t));
+export function play({ title, steps, back = '#/', immediate = false, source = 'lesson', onDone, retry = true, rate = true, line = LINES[setting('line')] ? setting('line') : 'N5', words: w = en => en, ctx = { recent: [], miss: new Map(), right: new Map(), used: new Map() } }) {
+  document.body.classList.add('playing'); document.body.classList.toggle('testing', source === 'test'); hush(); // nobody moves during a test
   const total = steps.length, queue = [...steps], results = new Map(); let done = 0, asked = Math.random() * 5 | 0, finished = false, pending = null, later = 0, talking = null, row = 0, wait = 0, halfway = false;
   const ride = (source === 'lesson' || source === 'review') && total > 3, voice = fn => { const ms = wait; wait = 0; if (ms) later = setTimeout(fn, ms); else fn(); }; // words wait for a sound to finish
   const passing = h('p.passing', { role: 'status' }), band = rideBar(total, line, ride && total > 7), bar = add(band.el, passing);
@@ -139,7 +132,7 @@ export function play({ title, steps, back = '#/', immediate = false, source = 'l
   const leave = () => { cleanup(); go(back); };
   // A lesson closed early keeps the answers given so far. Reviews save each answer as it is given.
   const save = () => !immediate && rate ? record([...results.values()].map(r => ({ item: r.item.id, skill: r.skill, rating: r.easy ? 4 : r.misses || r.almost ? 2 : 3, source }))) : null;
-  const cleanup = () => { clearTimeout(later); talking?.(); talking = null; if (!finished) { pending?.(); save(); } finished = true; hush(); document.body.classList.remove('playing'); removeEventListener('keydown', keys); removeEventListener('hashchange', cleanup); };
+  const cleanup = () => { clearTimeout(later); talking?.(); talking = null; if (!finished) { pending?.(); save(); } finished = true; hush(); document.body.classList.remove('playing', 'testing'); removeEventListener('keydown', keys); removeEventListener('hashchange', cleanup); };
   let onKey = null; const keys = e => { if (e.isComposing || document.querySelector('dialog[open]')) return; if (e.key === 'Escape') return leave(); onKey?.(e); };
   addEventListener('keydown', keys); setTimeout(() => !finished && addEventListener('hashchange', cleanup));
   fill($app(), h('div.player', h('header.phead', h('button.x', { 'aria-label': 'Leave ' + title, onclick: leave }, '×'), bar, !silent() && speedBtn()), stage, foot)); if (ride) wait = cue('depart');
@@ -155,24 +148,24 @@ export function play({ title, steps, back = '#/', immediate = false, source = 'l
     const step = queue.shift(); if (!step) return end();
     const s = ready(step, ctx, queue[0]); if (!s) { done++; return next(); } shown(ctx, s);
     // Half the way there is a stop the train passes: a dot that lights up, a few words, and a sound.
-    if (ride && total > 7 && !halfway && !s.speak && done >= total / 2) { halfway = true; bar.classList.add('passed'); passing.textContent = 'Halfway there'; setTimeout(() => (passing.textContent = ''), 2200); wait = cue('pass'); }
+    if (ride && total > 7 && !halfway && !s.speak && done >= total / 2) { halfway = true; bar.classList.add('passed'); fill(passing, w('Halfway there', '半分[はんぶん] まで 来[き]ました 。')); setTimeout(() => (passing.textContent = ''), 2200); wait = cue('pass'); }
     if (s.goal || s.speak) wait = 0;
-    if (s.goal) { const on = () => { done++; next(); }; fill(stage, h('div.teach', s.goal)); fill(foot, cta('Let\'s go', on, '.wide')); enter(on); stage.focus({ preventScroll: true }); return; }
+    if (s.goal) { const on = () => { done++; next(); }; fill(stage, h('div.teach', s.goal)); fill(foot, cta(w('Let\'s go', '出発[しゅっぱつ]'), on, '.wide')); enter(on); stage.focus({ preventScroll: true }); return; }
     if (s.teach) {
-      const skip = card(s.teach.id) ? null : h('button.btn.quiet', { onclick: () => { for (let i = queue.length - 1; i >= 0; i--) if ((queue[i].item || queue[i].teach)?.id === s.teach.id) { queue.splice(i, 1); done++; } results.set(s.teach.id + 'known', { item: s.teach, skill: 'recognise', misses: 0, right: 1, easy: true }); done++; next(); } }, 'I know this');
+      const skip = card(s.teach.id) ? null : h('button.btn.quiet', { onclick: () => { for (let i = queue.length - 1; i >= 0; i--) if ((queue[i].item || queue[i].teach)?.id === s.teach.id) { queue.splice(i, 1); done++; } results.set(s.teach.id + 'known', { item: s.teach, skill: 'recognise', misses: 0, right: 1, easy: true }); done++; next(); } }, w('I know this', '知[し]って います'));
       const on = () => { done++; next(); };
-      fill(stage, h('h1.vh', card(s.teach.id) ? 'Look at this again' : 'Something new'), teach(s.teach)); fill(foot, h('div.row', skip, cta('Continue', on))); enter(on); if (say(s.teach)) voice(() => speak(say(s.teach))); stage.focus({ preventScroll: true }); return;
+      fill(stage, h('h1.vh', card(s.teach.id) ? w('Look at this again', 'もう 一度[いちど] 見[み]ましょう') : w('Something new', '新[あたら]しい 場所[ばしょ]')), teach(s.teach)); fill(foot, h('div.row', skip, cta(w('Continue', '次[つぎ]へ'), on))); enter(on); if (say(s.teach)) voice(() => speak(say(s.teach))); stage.focus({ preventScroll: true }); return;
     }
     if (s.speak) { talking = sayThis(s.speak, { stage, foot, alive: () => !finished && talking, next: () => { talking = null; done++; next(); }, rest: () => { talking = null; done++; for (let i = queue.length - 1; i >= 0; i--) if (queue[i].speak) { queue.splice(i, 1); done++; } next(); } }); return; }
     ask(s);
   }
   function ask(q) {
-    let answered = false, almost = false; const missed = new Set(), tip = given => `${explain(q, given)[0].trim()} Have another go.`.trim();
+    let answered = false, almost = false; const missed = new Set(), tip = given => { const en = `${explain(q, given)[0].trim()} Try again.`.trim(); return q.whyJa ? w(mix(en), `${q.whyJa(given)[0]} もう 一度[いちど] 、 どうぞ 。`) : en; };
     // Another go for a near miss, or for something still new. Never in a test, and never when two choices would leave only the answer.
     const learning = source === 'lesson' || source === 'game' || (q.item && (card(q.item.id, q.skill)?.s || 0) < 5), again = close => !almost && source !== 'test' && (close || learning);
     const nudge = (close, tip) => {
       almost = true; pending = null; hush(); cue('near'); foot.className = 'foot near'; foot.querySelectorAll('.nearly').forEach(e => e.remove());
-      foot.prepend(h('div.peek.nearly', mike('think', 64)), h('div.verdict.nearly', { role: 'status' }, h('i.lamp', { 'aria-hidden': 'true' }), h('strong', h('span', { lang: 'ja' }, 'おしい！'), ' Not quite right'), h('p', mix((close ? 'So close! ' : '') + tip))));
+      foot.prepend(h('div.peek.nearly', mike('think', 64)), h('div.verdict.nearly', { role: 'status' }, h('i.lamp', { 'aria-hidden': 'true' }), h('strong', h('span', { lang: 'ja' }, close ? 'おしい！' : 'もう一度！'), w(' Not quite right', '')), h('p', typeof tip === 'string' ? mix((close ? 'So close! ' : '') + tip) : tip))); everyone([foot, stage], 'almost');
     };
     const finish = (ok, { note, given, override } = {}) => {
       if (answered) return; answered = true; onKey = null; clearTimeout(later); hush(); const first = !q.again; row = ok ? row + !almost : 0;
@@ -187,10 +180,11 @@ export function play({ title, steps, back = '#/', immediate = false, source = 'l
         const tries = (q.tries || 0) + 1, fresh = q.item && !q.fixed && S.items.has(q.item.id), another = retry && (fresh ? tries < 3 : tries < 2 && queue.length > 1);
         if (another) queue.splice(Math.min(queue.length, 3), 0, fresh ? { item: q.item, make: c => ({ ...pickForm(q.item, q.skill === 'produce' ? 'recall' : 'check', c), again: true, tries }) } : { ...q, again: true, tries }); else done++; next();
       };
-      const main = cta('Continue', () => (ok ? good(3) : bad()), ok ? '.ok' : '.no');
+      const main = cta(w('Continue', '次[つぎ]へ'), () => (ok ? good(3) : bad()), ok ? '.ok' : '.no');
       const why = ok ? '' : explain(q, given).filter(Boolean).join(' ').trim(); foot.className = 'foot ' + (ok ? 'ok' : 'no');
-      fill(foot, h('div.peek', mike(!ok ? pick(['happy', 'oops']) : shine ? 'excited' : almost ? 'proud' : pick(['happy', 'cheer', 'sing']), 64)), h('div.verdict', { role: 'status' }, h('i.lamp', { 'aria-hidden': 'true' }), h('strong', ok ? [note || h('span', { lang: 'ja' }, almost ? 'できた！' : pick(['正解！', 'いいね！', 'その通り！'])), almost ? [' ', h('span.nobr', 'You got there')] : shine ? [' ', h('span.nobr', `${shine} in a row`)] : ''] : [h('span', { lang: 'ja' }, 'ドンマイ！'), ' Not this time']), (!ok || q.reveal || ok === 'moved') && h('p', !ok && 'Answer: ', h('span', { lang: 'ja' }, q.brief || q.answer)), q.reveal && h('p.muted', { lang: 'ja' }, q.item.word || q.item.phrase), why ? h('p.why', mix(why)) : q.extra && h('p.muted', q.extra)),
+      fill(foot, h('div.peek', mike(!ok ? pick(['happy', 'oops']) : shine ? 'excited' : almost ? 'proud' : pick(['happy', 'cheer', 'sing']), 64)), h('div.verdict', { role: 'status' }, h('i.lamp', { 'aria-hidden': 'true' }), h('strong', ok ? [note || h('span', { lang: 'ja' }, almost ? 'できた！' : pick(['正解！', 'いいね！', 'その通り！'])), almost ? [' ', h('span.nobr', w('You got there', ''))] : shine ? [' ', h('span.nobr', w(`${shine} in a row`, `${shine} 問[もん] 続[つづ]けて 正解[せいかい]`))] : ''] : [h('span', { lang: 'ja' }, 'ドンマイ！'), w(' Not this time', '')]), (!ok || q.reveal || ok === 'moved') && h('p', !ok && w('Answer: ', '正解[せいかい]： '), h('span', { lang: 'ja' }, w(kept(q.brief || q.answer), q.answerJa))), q.reveal && h('p.muted', { lang: 'ja' }, q.item.word || q.item.phrase), why ? h('p.why', w(mix(why), q.whyJa?.(given).filter(Boolean).join(' '))) : q.extra && h('p.muted', w(q.extra, q.extraJa))),
         h('div.row', immediate && ok && first && !almost && q.item && [h('button.btn.quiet', { onclick: () => good(2) }, 'Hard'), h('button.btn.quiet', { onclick: () => good(4) }, 'Easy')], !ok && override && h('button.btn.quiet', { onclick: () => good(3) }, 'I was right'), main));
+      everyone([foot, stage, band.el], ok ? 'right' : 'wrong');
       const ms = cue(sound); if (q.after && !q.silent) later = setTimeout(() => speak(q.after), ms); main.focus({ preventScroll: true });
       requestAnimationFrame(() => (stage.querySelector('.opt.no') || stage.querySelector('.opt.ok'))?.scrollIntoView({ block: 'nearest' }));
     };
@@ -200,7 +194,7 @@ export function play({ title, steps, back = '#/', immediate = false, source = 'l
         if (answered || bs[i].disabled) return;
         if (!o.ok && bs.length > 2 && again(false)) { bs[i].disabled = true; bs[i].classList.add('near'); bs[i].append(h('span.mark', { 'aria-hidden': 'true' }, '△')); nudge(false, tip(o)); const on = bs.find(b => !b.disabled); on.focus({ preventScroll: true }); requestAnimationFrame(() => bs.at(-1).scrollIntoView({ block: 'nearest' })); return; }
         bs.forEach((b, j) => { b.disabled = true; if (q.options[j].ok) { b.classList.add('ok'); b.append(h('span.mark', { 'aria-hidden': 'true' }, '✓')); } }); if (!o.ok) { bs[i].classList.add('no'); bs[i].append(h('span.mark', { 'aria-hidden': 'true' }, '✗')); } if (o.note) q.extra = o.note; finish(!!o.ok, { given: o }); } }, h('span.key', { 'aria-hidden': 'true' }, i + 1), h('span', o.node)));
-      add(body, h('div.opts' + (q.grid ? '.grid' : '') + (q.chips ? '.chips2' : ''), bs)); fill(foot, );
+      add(body, q.lay ? q.lay(bs) : h('div.opts' + (q.grid ? '.grid' : '') + (q.chips ? '.chips2' : ''), bs)); fill(foot, );
       onKey = e => { const n = +e.key; if (n >= 1 && n <= bs.length) bs[n - 1].click(); };
     } else if (q.accept || q.ime) {
       const input = h('input.type', { type: 'text', autocomplete: 'off', autocapitalize: 'none', spellcheck: 'false', lang: q.ime ? 'ja' : 'en', 'aria-label': q.title, placeholder: q.ime ? 'Type romaji or kana' : 'romaji' });
@@ -241,11 +235,11 @@ export function play({ title, steps, back = '#/', immediate = false, source = 'l
   next();
 }
 
-export function summary({ title, jpTitle, line, list, more = [], back = '#/', mood, talk = false, sound, view = LINES[setting('line')] ? setting('line') : 'N5' }) {
+export function summary({ title, jpTitle, line, list, more = [], back = '#/', mood, talk = false, sound, words: w = en => en, view = LINES[setting('line')] ? setting('line') : 'N5' }) {
   const missed = list.filter(r => r.misses), right = list.filter(r => !r.misses && !r.almost).length, scheduled = missed.some(r => S.items.has(r.item.id)); // made-up game sentences are not in the review schedule
-  fill($app(), h('main.page.finish', arrivalScene(view, mike(mood || (missed.length > list.length / 2 ? 'happy' : list.length && right === list.length ? 'love' : 'cheer'), 104)), h('p.arrive', { lang: 'ja' }, jpTitle || '到着'), h('h1', { tabindex: -1 }, title), h('p.lead', !list.length ? '' : right * 2 >= list.length ? `You got ${right} of ${list.length} right first time` : `${list.length} practised.` + (scheduled && missed.length ? ` You'll see ${missed.length} of them again soon.` : '')), talk && onBoard(),
-    missed.length ? h('section.panel', h('h2', scheduled ? 'Coming back soon' : 'Worth another look'), h('ul.words', missed.map(r => h('li', h('span', { lang: 'ja' }, face(r.item)), h('span.muted', r.item.en || r.item.romaji))))) : null,
-    h('div.stack', more, h('a.btn.wide', { href: back }, 'Back')))); scrollTo(0, 0); if (sound) { cue(sound); $app().querySelector('h1').focus({ preventScroll: true }); }
+  fill($app(), h('main.page.finish', arrivalScene(view, mike(mood || (missed.length > list.length / 2 ? 'happy' : list.length && right === list.length ? 'love' : 'cheer'), 104)), h('p.arrive', { lang: 'ja' }, jpTitle || '到着'), h('h1', { tabindex: -1 }, title), h('p.lead', !list.length ? '' : right * 2 >= list.length ? w(`You got ${right} of ${list.length} right on the first try`, `${list.length} 問[もん] の うち 、 ${right} 問[もん] 、 一回[いっかい] で できました 。`) : w(`${list.length} practiced.` + (scheduled && missed.length ? ` You'll see ${missed.length} of them again soon.` : ''), `${list.length} 問[もん] 、 練習[れんしゅう]しました 。`)), talk && onBoard(),
+    missed.length ? h('section.panel', h('h2', scheduled ? w('Coming back soon', 'また あとで 出[で]ます') : w('Worth another look', 'もう 一度[いちど] 見[み]ましょう')), h('ul.words', missed.map(r => h('li', h('span', { lang: 'ja' }, face(r.item)), h('span.muted', w(r.item.en || r.item.romaji, '')))))) : null,
+    psaBreak('station', 'train'), h('div.stack', more, h('a.btn.wide', { href: back }, w('Back', '戻[もど]る'))))); scrollTo(0, 0); if (sound) { cue(sound); $app().querySelector('h1').focus({ preventScroll: true }); }
 }
 const nextLessons = st => st.lessons.map((ids, i) => ({ ids, i, left: ids.filter(id => !card(id)).length }));
 // Things added after the version you are on don't reopen a finished stop. They wait there, marked as new.
@@ -262,7 +256,7 @@ export function startLesson(stationId, index, { limit, next } = {}) {
   let items = l.ids.map(id => S.items.get(id)); if (l.left && l.left < items.length) items = items.filter(i => !card(i.id)); if (limit) items = items.slice(0, limit);
   const { steps, ctx, line } = plan(items);
   doors(() => play({ title: st.name, steps, ctx, line: st.line, back: '#/station/' + st.id, source: 'lesson', onDone: list => {
-    const left = nextLessons(st).some(x => x.left), on = nextStop(st.line), trip = tripFor(st.id);
+    const left = nextLessons(st).some(x => x.left), on = nextStop(st.line), trip = tripFor(st.id, st);
     const more = next || (left ? h('button.btn.main.wide', { onclick: () => startLesson(st.id) }, 'Next lesson') : on ? h('a.btn.main.wide', { href: '#/station/' + on.id, onclick: () => callStop(on) }, h('span', 'Next stop: ', h('span', { lang: 'ja' }, on.jp))) : null);
     summary({ title: left ? 'Lesson complete' : `You've finished ${st.name}`, jpTitle: left ? 'つぎは' : '到着', mood: left ? null : 'proud', sound: left ? 'arrived' : 'terminus', list: list.filter(r => r.skill === 'recognise'), more: [canNow(line), more, trip && !next && h('a.btn.wide.trip', { href: trip.href }, h('small', 'Try it out'), trip.about)], back: next ? '#/' : '#/station/' + st.id, talk: true, view: st.line });
   } }));

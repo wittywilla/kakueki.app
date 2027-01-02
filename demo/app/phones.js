@@ -2,11 +2,12 @@
 const ROWS = { a: 'あいうえお', k: 'かきくけこ', s: 'さ_すせそ', t: 'た__てと', n: 'なにぬねの', h: 'はひ_へほ', m: 'まみむめも', y: 'や_ゆ_よ', r: 'らりるれろ', w: 'わ____', g: 'がぎぐげご', z: 'ざ_ずぜぞ', d: 'だ__でど', b: 'ばびぶべぼ', p: 'ぱぴぷぺぽ' }, VOWELS = 'aiueo', KANA = {};
 for (const c in ROWS) [...ROWS[c]].forEach((k, i) => { if (k !== '_') KANA[k] = c === 'a' ? [VOWELS[i]] : [c, VOWELS[i]]; });
 Object.assign(KANA, { し: ['sh', 'i'], ち: ['ch', 'i'], つ: ['ts', 'u'], ふ: ['f', 'u'], じ: ['j', 'i'], ぢ: ['j', 'i'], づ: ['z', 'u'], を: ['o'], ん: ['N'], っ: ['cl'], ゔ: ['v', 'u'] });
-const GLIDE = { き: 'ky', し: 'sh', ち: 'ch', に: 'ny', ひ: 'hy', み: 'my', り: 'ry', ぎ: 'gy', じ: 'j', ぢ: 'j', び: 'by', ぴ: 'py', て: 't', で: 'd', ふ: 'f', う: 'w', ゔ: 'v', つ: 'ts' }, SMALL = { ゃ: 'a', ゅ: 'u', ょ: 'o', ぁ: 'a', ぃ: 'i', ぅ: 'u', ぇ: 'e', ぉ: 'o' };
+const GLIDE = { き: 'ky', し: 'sh', ち: 'ch', に: 'ny', ひ: 'hy', み: 'my', り: 'ry', ぎ: 'gy', じ: 'j', ぢ: 'j', び: 'by', ぴ: 'py', て: 't', で: 'd', と: 't', ど: 'd', ふ: 'f', う: 'w', ゔ: 'v', つ: 'ts' }, SMALL = { ゃ: 'a', ゅ: 'u', ょ: 'o', ぁ: 'a', ぃ: 'i', ぅ: 'u', ぇ: 'e', ぉ: 'o' };
 // How a sound is written in kana, so feedback can show "し" rather than "shi".
 const WRITTEN = new Map(Object.entries(KANA).filter(([k]) => !'をぢづ'.includes(k)).map(([k, v]) => [v.join(' '), k]));
 for (const [k, g] of Object.entries(GLIDE)) for (const [s, v] of Object.entries(SMALL)) if (('きしちにひみりぎじびぴ'.includes(k) ? 'ゃゅょ' : 'ぁぃぅぇぉ').includes(s) && !WRITTEN.has(g + ' ' + v)) WRITTEN.set(g + ' ' + v, k + s);
 for (const [g, s] of [['sh', 'しぇ'], ['ch', 'ちぇ'], ['j', 'じぇ']]) WRITTEN.set(g + ' e', s);
+WRITTEN.set('t u', 'とぅ').set('d u', 'どぅ');
 export const MODEL_SOUNDS = { PAD: 0, UNK: 1, SOS: 2, EOS: 3, a: 4, i: 5, u: 6, e: 7, o: 8, I: 9, U: 10, k: 11, g: 12, s: 13, z: 14, t: 15, d: 16, n: 17, h: 18, b: 19, p: 20, m: 21, y: 22, r: 23, w: 24, f: 25, j: 26, v: 27, N: 28, cl: 29, sh: 30, ch: 31, ts: 32, ky: 33, gy: 34, hy: 35, by: 36, py: 37, my: 38, ny: 39, ry: 40, fy: 41, dy: 42, kw: 43, gw: 44, pau: 45, sil: 46 };
 const V = 47, NAMES = Object.fromEntries(Object.entries(MODEL_SOUNDS).map(([a, b]) => [b, a])), id = p => MODEL_SOUNDS[p], REAL = Object.keys(MODEL_SOUNDS).filter(p => !['EOS', 'SOS', 'UNK', 'PAD', 'pau', 'sil', 'I', 'U'].includes(p)).map(id);
 
