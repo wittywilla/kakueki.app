@@ -7,3 +7,4 @@
 /* Choosing where to start */
 .choose{max-width:680px!important;margin-inline:auto!important;text-align:center;padding-top:14px}.choose .mike{margin:0 auto}.choose h1{margin:4px 0}.choose .lead{margin:0 0 16px}.choose .panel{padding:16px}.choose .panel p{margin:4px 0 12px}.choose h2{margin:22px 0 10px}.choose .panel h2{margin:0}.demolevels{display:grid;gap:10px;text-align:left}.demolevels .tile{width:100%;font:inherit;color:inherit;cursor:pointer}.demolevels .tile:disabled{opacity:.6}
 .choose .demolevels+.panel{margin-top:16px}
+.sizes ul{list-style:none;margin:0;padding:0;text-align:start}.sizes li{padding:14px 0;border-top:1px solid var(--line)}.sizes li h3{margin:0 0 6px}.sizes li p{margin:0 0 6px}.sizes li strong{display:block}

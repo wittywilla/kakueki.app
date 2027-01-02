@@ -60,11 +60,20 @@ const draw = (tag, markup) => { const e = h(tag); e.innerHTML = markup; return e
 // The cat train at the platform, with its doors open and people moving about. A tap shuts the doors, everyone hurries to a seat, and off it goes and comes back round.
 export function catTrain(stops) {
   const f = Math.min(stops, FRIENDS.length), words = f ? `${f} ${f === 1 ? 'friend' : 'friends'} on board` : 'Finish a stop and a friend gets on';
-  const b = h('button.dio-train', { type: 'button', 'aria-label': `The cat train. ${words}. Send it off`, title: words, onclick: async () => {
-    if (b.classList.contains('off')) return; b.classList.add('off'); if (!calm()) { sfx('doors'); await riders.board(); if (!b.isConnected) return; b.classList.add('away'); }
-    sfx('leave'); if (!calm()) { await b.animate([{ transform: 'none' }, { transform: 'translateX(130%)' }], { duration: 2200, easing: 'cubic-bezier(.6,0,.9,.6)' }).finished.catch(() => {}); await b.animate([{ transform: 'translateX(-160%)' }, { transform: 'none' }], { duration: 2200, easing: 'cubic-bezier(.1,.5,.3,1)' }).finished.catch(() => {}); }
-    b.classList.remove('off', 'away'); riders.start();
-  } }, draw('span.one', train(f, 1)), draw('span.two', train(f, 2))), riders = atPlatform(b); riders.start(); return b;
+  const b = h('button.dio-train', { type: 'button', 'aria-label': `The cat train. ${words}. Send it off`, title: words, onclick: () => go() }, draw('span.one', train(f, 1)), draw('span.two', train(f, 2))), riders = atPlatform(b);
+  const roll = (from, to, duration, easing) => b.animate([{ transform: from }, { transform: to }], { duration, easing, fill: 'forwards' }), wait = ms => new Promise(ok => setTimeout(ok, ms));
+  // self: it left by itself. Then it's slow and silent, and stays away for a moment.
+  async function go(self) {
+    if (b.classList.contains('off')) return; b.classList.add('off'); if (!calm()) { if (!self) sfx('doors'); await riders.board(); if (!b.isConnected) return; b.classList.add('away'); } if (!self) sfx('leave');
+    if (!calm()) {
+      b.classList.toggle('slow', !!self); const ms = self ? 9000 : 2200, out = roll('none', 'translateX(130%)', ms, self ? 'cubic-bezier(.5,0,.85,.7)' : 'cubic-bezier(.6,0,.9,.6)'); await out.finished.catch(() => {}); if (self) await wait(3000 + Math.random() * 6000); if (!b.isConnected) return;
+      const back = roll('translateX(calc(-100*var(--cqw,1cqw) - 20%))', 'none', ms, self ? 'cubic-bezier(.15,.3,.5,1)' : 'cubic-bezier(.1,.5,.3,1)'); out.cancel(); await back.finished.catch(() => {}); back.cancel();
+    }
+    b.classList.remove('off', 'away', 'slow'); riders.start();
+  }
+  // Every so often it leaves without being asked, unless nobody can see it, someone is on it with the keyboard, or they'd rather things kept still.
+  const later = () => setTimeout(() => { if (!b.isConnected) return; if (!calm() && !document.hidden && !b.closest('.asleep') && !b.matches(':hover, :focus-visible')) go(true); later(); }, 40000 + Math.random() * 80000);
+  later().unref?.(); riders.start(); return b;
 }
 // A friend lives at every stop. The same one as on the map.
 export const friendAt = i => FRIENDS[i % (FRIENDS.length - 1)];

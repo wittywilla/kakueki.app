@@ -48,7 +48,7 @@ const SETUP = {
     alone && DEMO,
     alone && ['Using Kakueki Lite?', '<p>Install it the same way. On your server, open <b>Settings</b>, <b>Manage this server</b>, <b>Connect</b>, and scan the code there.</p>', true]],
 };
-const ALT = '<div class="dl-alt"><h3>Or install an app with AltStore</h3><p>Install AltStore on your iPhone or iPad, using a Mac or Windows computer. Then download the .ipa on your device and open it in AltStore. With a free Apple ID, AltStore has to refresh the app every 7 days. Your progress stays when it does.</p>';
+const ALT = '<div class="dl-alt"><h3>Or install an app with AltStore</h3><p>These are unofficial copies of our own apps, and nobody has tried them on a real device yet. Install AltStore on your iPhone or iPad, using a Mac or Windows computer. Then open <b>Sources</b> in AltStore, tap <b>+</b> and type <b>https://kakueki.app/altstore/altstore.json</b>. Or download the .ipa below on your device and open it in AltStore. With a free Apple ID, AltStore has to refresh the app every 7 days. Your progress stays when it does.</p>';
 // On iPhone and iPad the best way, for now, is your own server in the browser.
 const web = (docs, connect) => trip([
   ['Start your server', '<p><a href="#server">Set one up</a> on a Mac, Windows or Linux computer you own. Your progress is kept there.</p>'],

@@ -34,7 +34,7 @@ connect ||= `https://github.com/${REPO}/blob/${branch}/docs/INSTALL.md#3-connect
 put('index.html', page({ facts, release, docs: `https://github.com/${REPO}/blob/${branch}/docs`, origin: ORIGIN })); put('404.html', missing()); if (release) put('download/index.html', asOf(download({ release, docs: `https://github.com/${REPO}/blob/${branch}/docs`, connect }), release.name)); put('open/index.html', open({ connect }));
 put('open/app.webmanifest', JSON.stringify({ name: 'Open my Kakueki', short_name: 'Kakueki', id: '/open/', start_url: '/open/?start', scope: '/open/', display: 'standalone', background_color: '#FFFBF5', theme_color: '#FFFBF5', icons: [192, 512].map(n => ({ src: `/images/icon-${n}.png`, sizes: `${n}x${n}`, type: 'image/png' })).concat({ src: '/images/maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }) }));
  put('credits/index.html', credits());
-for (const d of ['images', 'sounds', 'demo']) cpSync(at(d), join(OUT, d), { recursive: true, filter: f => !f.endsWith('.part') });
+for (const d of ['images', 'sounds', 'demo', ...(existsSync(at('altstore')) ? ['altstore'] : [])]) cpSync(at(d), join(OUT, d), { recursive: true, filter: f => !f.endsWith('.part') });
 cpSync(at('images/favicon.svg'), join(OUT, 'favicon.svg'));
 // The app is many small files that each ask for more. Naming them all in the page lets the browser fetch them together.
 { const all = new Set(), follow = f => { if (all.has(f)) return; all.add(f); for (const [, , to] of readFileSync(join(OUT, 'demo', f), 'utf8').matchAll(/(from |import\(|import )'(\.[^']+\.js)'/g)) follow(join(dirname(f), to)); }; follow('start.js');

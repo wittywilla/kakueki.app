@@ -36,8 +36,10 @@ writeFileSync(join(out, 'stamp-list.js'), "import { inDemo } from '../stamps.js'
 edit('write.js', ["...['N5', 'N4', 'N3', 'N2', 'N1'].map(l => [l, l + ' kanji', l])", "['N5', 'N5 kanji', 'N5']"]);
 edit('progress-file.js', ["to carry on in the full app, or", "to carry on in the full app (version 0.2.0 or later), or"], ["Save your progress and take it with you.'", "Save your progress now, and load it in version 0.2.0 or later.'"]);
 edit('exam.js', ["'Questions still to come'", "'In the full app'"]);
+// The demo's card says what's here and what's in the full app, where the app's own would show zeros.
+edit('app.js', ["short.length > 0 && h('div.panel.form', h('h2', 'Course content'), h('p.muted', 'What\\'s in Kakueki so far. Your progress is measured against everything the level covers, not just this.'), h('ul.words', short.map(([l, L]) => h('li', h('strong', l), h('span', `${L.vocab.bundled} words, ${L.kanji.bundled} kanji, ${L.grammar.bundled} grammar points`))))),", 'courseCard(),']);
 edit('app.js', ["  if (a === '') home(); else if", "  if (fullOnly(a, b)) fullPage(shell(null, 'column'), a); else if (a === '') home(); else if"]);
-writeFileSync(join(out, 'app.js'), "import { fullOnly, fullPage } from '../full.js';\n" + readFileSync(join(out, 'app.js'), 'utf8'));
+writeFileSync(join(out, 'app.js'), "import { courseCard, fullOnly, fullPage } from '../full.js';\n" + readFileSync(join(out, 'app.js'), 'utf8'));
 // The speech model is served from this website, in pieces small enough for GitHub. demo/listening/ is made by tools/listening.mjs.
 edit('hearing.js',
   ["`/api/listening/${f.name}?v=${f.sha256.slice(0, 12)}`", "`listening/${f.name}?v=${f.sha256.slice(0, 12)}`"],
@@ -70,4 +72,9 @@ own('progress.js', ["'./fsrs.js'", "'./srv-fsrs.js'"]); writeFileSync(join(out, 
   writeFileSync(at, page.replace(line, '<script src="app/older.js"></script>' + sheets.map(f => `<link rel="stylesheet" href="app/${f}">`).join(''))); }
 const git = (...a) => execFileSync('git', ['-C', from, ...a], { encoding: 'utf8' }).trim();
 writeFileSync(join(out, 'FROM.json'), JSON.stringify({ version: JSON.parse(read('package.json')).version, commit: git('rev-parse', 'HEAD'), counts: { words: c.items.filter(i => i.kind === 'vocab').length, kanji: c.items.filter(i => i.kind === 'kanji').length, grammar: c.items.filter(i => i.kind === 'grammar').length, stops: c.stations.length, manga: (await import(pathToFileURL(join(from, 'client/manga-data.js')).href)).MANGA.length, stories: c.journeys.filter(j => j.kind === 'story').length, questions: Object.values(c.exams).reduce((n, x) => n + x.length, 0), talks: c.spoken.talks.length, radio: c.spoken.radio.length, news: c.spoken.news.length }, lines: Object.fromEntries([...new Set(c.stations.map(s => s.line))].map(l => [l, c.stations.filter(s => s.line === l).length])) }, null, 2) + '\n');
+{ // What each level has, here and in the full app.
+  const lists = async dir => Promise.all([['anime-list.js', 'ANIME'], ['manga-data.js', 'MANGA'], ['quests.js', 'QUESTS']].map(async ([f, k]) => (await import(pathToFileURL(join(dir, f)).href))[k]));
+  const sizes = async (x, exams, dir) => { const [anime, manga, quests] = await lists(dir), of = (l, a) => a.filter(i => i.level === l).length, kind = (l, k) => x.items.filter(i => i.kind === k && i.level === l).length; return { quests: quests.length, levels: Object.fromEntries(ALL_LEVELS.map(l => [l, { words: kind(l, 'vocab'), kanji: kind(l, 'kanji'), grammar: kind(l, 'grammar'), lessons: x.stations.filter(s => s.line === l).reduce((n, s) => n + s.lessons.length, 0), talks: of(l, x.spoken.talks), questions: exams[l]?.length || 0, manga: of(l, manga), anime: of(l, anime) }])) }; };
+  writeFileSync(join(out, 'sizes.js'), '// Counted by sync-app.mjs.\nexport const DEMO = ' + JSON.stringify(await sizes(d, { N5: c.exams.N5 }, out)) + ', FULL = ' + JSON.stringify(await sizes(c, c.exams, join(from, 'client'))) + ';\n');
+}
 console.log(`Copied ${d.items.length} items, ${d.stations.length} stops and ${d.journeys.length} stories.`);

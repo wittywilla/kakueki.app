@@ -8,7 +8,7 @@ const named = () => parts.find(p => '#' + p.id === location.hash);
 if (from) {
   const box = $('yours'), slot = box.querySelector('.dl-slot'), tip = box.querySelector('.dl-tip'), name = { ios: 'iPhone or iPad', android: 'Android device', mac: 'Mac', linux: 'Linux computer', windows: 'Windows PC' }[d.id];
   $('yours-h').textContent = `For this ${name}`; box.querySelector('.dl-help').href = '#' + d.id;
-  if (d.id === 'ios') { slot.append(from.querySelector('.trip ~ .dl-acts').cloneNode(true)); tip.textContent = 'There’s no app to download yet. Kakueki runs in your browser, from a computer you own.'; }
+  if (d.id === 'ios') { slot.append(from.querySelector('.trip ~ .dl-acts').cloneNode(true)); tip.textContent = from.querySelector('.dl-alt') ? 'Your browser is the easiest way in. There are also unofficial apps for AltStore, further down.' : 'There’s no app to download yet. Kakueki runs in your browser, from a computer you own.'; }
   else {
     const all = [...from.querySelectorAll('.dl-row:not([data-lite])')], fits = d.arch ? all.filter(r => r.dataset.arch === d.arch) : all, rows = fits.length ? fits : all, ul = document.createElement('ul'); ul.className = 'dl-rows';
     for (const r of rows) { const c = r.cloneNode(true); if (d.id !== 'linux') { const [first, ...rest] = c.querySelectorAll('.btn'); for (const b of rest) b.remove(); first.querySelector('span').firstChild.data = 'Download'; } ul.append(c); } // the other kinds are in the steps below
