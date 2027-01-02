@@ -3,7 +3,7 @@ import { h, fill, go, S, sheet } from './core.js';
 import { play, summary } from './learn.js';
 import { pickForm } from './drills.js';
 import { mike } from './mascot.js';
-import { japan, nameSpot, neighbours } from './japan-art.js';
+import { japan, nameSpot, neighbors } from './japan-art.js';
 import { G, LEVEL, LEVELS, W, describe, describeJa, langPicks, level, marked, met, numOf, onlyJa, places, prefOf, prefs, regionOf, say, setLevel, setPrefs, show, teachPlace } from './geo-ask.js';
 import { MODES } from './geo-play.js';
 
@@ -73,6 +73,6 @@ function atlasPage(page) {
 // One place by itself, at #/places/<id>, so other pages can link to it.
 function placePage(page, p) {
   const back = h('a.btn.wide', { href: '#/places' }, W('Back to the map', '地図[ちず] に 戻[もど]る')); if (!p) return fill(page, h('h1', W('That place isn\'t on the map', 'その 場所[ばしょ] は 地図[ちず] に ありません')), h('a.btn.main.wide', { href: '#/places/all' }, W('See every place', '全部[ぜんぶ] の 場所[ばしょ] を 見[み]る')), back);
-  const link = o => o && h('a.btn.quiet', { href: '#/places/' + o.id.slice(3) }, W(o.en, marked(o))), home = p.type === 'pref' ? [at('r-' + regionOf(numOf(p))), at(p.capital?.replace?.('pl:', '')), ...neighbours(numOf(p)).map(prefOf)] : p.type === 'region' ? p.in.map(prefOf) : p.in.length < 9 ? p.in.map(prefOf) : [];
+  const link = o => o && h('a.btn.quiet', { href: '#/places/' + o.id.slice(3) }, W(o.en, marked(o))), home = p.type === 'pref' ? [at('r-' + regionOf(numOf(p))), at(p.capital?.replace?.('pl:', '')), ...neighbors(numOf(p)).map(prefOf)] : p.type === 'region' ? p.in.map(prefOf) : p.in.length < 9 ? p.in.map(prefOf) : [];
   fill(page, h('h1.vh', W(p.en, marked(p))), h('section.panel.gplace', teachPlace(p)), home.some(Boolean) && h('section', h('h2', W('Nearby', '近[ちか]く')), h('div.gnear', home.map(link))), back);
 }

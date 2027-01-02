@@ -23,7 +23,7 @@ const first = {
     trip: ['いってらっしゃい！', 'Tap in, tap out', 'cheer', 'One beep to get in and one to get out. The card worked out the fare by itself.', '入[はい]る とき に ピッ 、 出[で]る とき に ピッ 。 カード が 全部[ぜんぶ] して くれました=くれる 。'],
     drink: ['ピッでお茶', 'Tea with a tap', 'love', 'The card pays for more than trains. Mike would like to test this on every machine.', 'カード で お茶[ちゃ] も 買[か]えました=買える 。 冷[つめ]たくて=冷たい おいしい です 。'],
     halt: ['小さな駅', 'The station with no gates', 'proud', 'No gates and no staff, only a reader on a post. You found it.', '改札[かいさつ] は ありません でした が 、 機械[きかい] を 見[み]つけました=見つける 。'],
-    forgot: ['タッチを忘れた', 'You forgot to tap out', 'oops', 'Your card thinks you\'re still travelling. Show it at a staffed station, and they\'ll sort it out.', 'カード は まだ 電車[でんしゃ] の 中[なか] だ と 思[おも]って=思う います 。 駅員[えきいん]さん に 見[み]せれば=見せる 、 大丈夫[だいじょうぶ] です 。'],
+    forgot: ['タッチを忘れた', 'You forgot to tap out', 'oops', 'Your card thinks you\'re still traveling. Show it at a staffed station, and they\'ll sort it out.', 'カード は まだ 電車[でんしゃ] の 中[なか] だ と 思[おも]って=思う います 。 駅員[えきいん]さん に 見[み]せれば=見せる 、 大丈夫[だいじょうぶ] です 。'],
     short: ['チャージして、もう一度', 'Topped up and through', 'happy', 'The gate shut, you said what was wrong, and nobody behind you minded.', '残高[ざんだか] が 足[た]りません でした が 、 チャージ して 出[で]られました=出る 。'],
     stopped: ['間に合った！', 'Stopped in time', 'proud', 'Your name was on the card, so the money on it is safe. A new one is on its way.', '名前[なまえ] が 入[はい]って=入る いた ので 、 残高[ざんだか] は 無事[ぶじ] でした 。'],
     across: ['区域をまたいで', 'Across the line', 'proud', 'Two card areas, one puzzled gate and one very clear explanation. They thanked you for it.', '事情[じじょう]=:circumstances を 正確[せいかく] に 説明[せつめい] できました=できる 。 駅員[えきいん]さん に も 感謝[かんしゃ] されました=する 。'],

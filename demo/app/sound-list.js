@@ -107,6 +107,8 @@ export const SOUNDS = [
   {name: "heartbeat", group: "Characters", secs: 1.198},
   {name: "laugh", group: "Characters", secs: 0.9127, title: "Laughter", by: "ezwa", license: "Public domain", from: "https://commons.wikimedia.org/wiki/File:Laughter.ogg", checked: "2027-01-01"},
   {name: "applause", group: "Characters", secs: 2.5944, title: "Applause i", by: "thore", license: "Public domain", from: "https://commons.wikimedia.org/wiki/File:Applause_i.ogg", checked: "2027-01-01"},
+  {name: "stomach-growl", group: "Characters", secs: 1.6061},
+  {name: "wing-flaps", group: "Characters", secs: 1.2517},
   {name: "trash-burn", group: "Trash and objects", secs: 0.5989, vary: 1, title: "Leaf crunch (Gravity Sound)", by: "Gravity Sound", license: "CC BY 4.0", from: "https://commons.wikimedia.org/wiki/File:Leaf_crunch_(Gravity_Sound).wav", checked: "2027-01-01"},
   {name: "trash-can", group: "Trash and objects", secs: 0.815, vary: 1, title: "Can hits 2 (Gravity Sound)", by: "Gravity Sound", license: "CC BY 4.0", from: "https://commons.wikimedia.org/wiki/File:Can_hits_2_(Gravity_Sound).wav", checked: "2027-01-01"},
   {name: "trash-bottle", group: "Trash and objects", secs: 0.8948, vary: 1, title: "Placing glass object on tile (Gravity Sound)", by: "Gravity Sound", license: "CC BY 4.0", from: "https://commons.wikimedia.org/wiki/File:Placing_glass_object_on_tile_(Gravity_Sound).wav", checked: "2027-01-01"},

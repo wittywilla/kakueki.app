@@ -16,8 +16,8 @@ const nearOf = p => PIECES[p].filter(r => r.frame === 'm').map(r => way(r.pts) +
 export const pathOf = p => PIECES[p].map(r => way(r.pts) + 'Z').join('');
 export const nameSpot = p => LAND[p].at.slice(0, 2).map(v => v / 10), roomAt = p => LAND[p].at[2] / 10;
 // Who shares a land border with whom, straight from the map.
-export const NEIGHBOURS = {}; for (const [n] of ARCS) if (n && n[0] !== n[1]) { (NEIGHBOURS[n[0]] ??= new Set()).add(n[1]); (NEIGHBOURS[n[1]] ??= new Set()).add(n[0]); }
-export const neighbours = p => [...(NEIGHBOURS[p] || [])].sort((a, b) => a - b);
+export const NEIGHBORS = {}; for (const [n] of ARCS) if (n && n[0] !== n[1]) { (NEIGHBORS[n[0]] ??= new Set()).add(n[1]); (NEIGHBORS[n[1]] ??= new Set()).add(n[0]); }
+export const neighbors = p => [...(NEIGHBORS[p] || [])].sort((a, b) => a - b);
 export const hasCoast = p => LAND[p].rings[0].some(n => !ARCS[n < 0 ? ~n : n][0]);
 
 const box = (ps, keep = () => true) => { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const p of ps) for (const r of PIECES[p]) if (keep(r, p)) for (const [x, y] of r.pts) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); } return [x0, y0, x1 - x0, y1 - y0]; };

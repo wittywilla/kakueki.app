@@ -16,7 +16,7 @@ const visit = {
     tide: ['潮が引いて', 'Low tide', 'love', 'The sea went out, and you walked to the gate. Your shoes will dry.', '海[うみ] の 水[みず] が なく なって=なる 、 鳥居[とりい]=:shrine gate まで 歩[ある]きました=歩く 。 靴[くつ] は 後[あと] で 乾[かわ]きます=乾く 。'],
     boat: ['海に浮かぶ鳥居', 'The gate on the water', 'happy', 'High tide. It looked as if it was floating, which is why people come.', '水[みず] が 多[おお]い とき 、 鳥居[とりい]=:shrine gate は 海[うみ] に 浮[う]かんで=浮かぶ いる よう に 見[み]えます=見える 。'],
     torii: ['千の鳥居', 'Through the gates', 'cheer', 'You walked until the crowd thinned out and it was only red, then green, then red.', 'たくさん 歩[ある]きました=歩く 。 人[ひと] が 少[すく]なく=少ない なって=なる 、 赤[あか] と 緑[みどり] だけ に なりました=なる 。'],
-    village: ['合掌造り', 'Somebody\'s home', 'happy', 'The roofs are as steep as hands in prayer. A neighbour waved from a window, and you waved back.', '屋根[やね] は 、 手[て] を 合[あ]わせた=合わせる 形[かたち] です 。 窓[まど] から 村[むら] の 人[ひと] が 手[て] を 振[ふ]って=振る くれました=くれる 。'],
+    village: ['合掌造り', 'Somebody\'s home', 'happy', 'The roofs are as steep as hands in prayer. A neighbor waved from a window, and you waved back.', '屋根[やね] は 、 手[て] を 合[あ]わせた=合わせる 形[かたち] です 。 窓[まど] から 村[むら] の 人[ひと] が 手[て] を 振[ふ]って=振る くれました=くれる 。'],
     quiet: ['カメラを置いて', 'You put the camera down', 'proud', 'No photos in there. You remember it better than the ones you took outside.', '中[なか] で は 写真[しゃしん] を 撮[と]りません=撮る でした 。 でも 、 一番[いちばん] よく 覚[おぼ]えて=覚える います 。'],
   },
   play: visits({

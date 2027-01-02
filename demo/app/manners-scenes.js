@@ -53,7 +53,7 @@ export const scenes = ({ r, c, e, p, ln, t, at, times, K, board, stands, wear, g
       + (o.seated || []).map(([k, x, more]) => sits(k, x, 243, .84, '', undefined, ...hands(more, held(o)))).join('')
       + (o.standing || []).map(([k, x, more]) => onBack(more, x, 290, .96) + person(k, x, 290, .96, '', undefined, ...hands(more, held(o))) + straps(more, x, 290, .96)).join('') + end(o),
 
-    // A shopping street seen from the other side of the road: shops, a pavement and the curb.
+    // A shopping street seen from the other side of the road: shops, a sidewalk and the curb.
     street: o => r(0, 0, 480, 216, o.evening ? '#2B3A66' : '#BFE0EE') + (o.evening ? c(92, 38, 13, '#FFF3C4') + c(86, 34, 12, '#2B3A66') + times(9, i => c(150 + i * 36, 18 + (i * 29 % 40), 1.4, '#FFF8E0')) : e(84, 40, 34, 11, '#fff') + e(108, 33, 20, 11, '#fff')) + city(190, 130)
       + [[0, '#D9B98C', '#B5402F', 'そば'], [160, '#C7D2C4', '#2E7D4F', 'くすり'], [320, '#DCCFC0', '#1F3F63', 'ほん']].map(([x, wall, sign, s]) => r(x + 6, 84, 148, 132, wall) + r(x + 6, 84, 148, 22, sign) + t(x + 80, 100, s, '#fff', 14) + r(x + 18, 120, 74, 70, '#8FB3C0', 2) + r(x + 22, 124, 66, 62, o.evening ? '#FFE6A8' : '#CFE5EC', 1) + r(x + 102, 120, 40, 96, '#6C7B82', 2) + r(x + 106, 124, 32, 88, o.evening ? '#F7D98E' : '#BFD9E2', 1)).join('')
       + r(0, 214, 480, 56, '#CFCCC2') + times(9, i => r(i * 56, 214, 1.2, 56, '#B8B4A8')) + r(0, 268, 480, 6, '#A7A49A') + r(0, 274, 480, 26, '#7E8183')

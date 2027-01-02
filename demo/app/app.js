@@ -11,11 +11,14 @@ import { gesturesPage, playGestures } from './gestures.js';
 import { outingPage, playOuting } from './outing.js';
 import { vendingPage, playVending } from './vending.js';
 import { writePage } from './write.js';
-import { h, add, fill, S, $app, api, loadAll, LINES, card, known, dueCards, flush, setting, saveSettings, speak, toast, wordFace, face, sheet, pct, now, hush, engine, findVoices, muted, setMuted, PACES } from './core.js';
+import { h, add, fill, go, S, $app, api, loadAll, LINES, card, known, dueCards, flush, setting, saveSettings, speak, toast, wordFace, face, sheet, pct, now, hush, engine, findVoices, muted, setMuted, PACES } from './core.js';
 import { FRIENDS } from './train.js';
 import { diorama, catTrain, friendAt, friendArt } from './diorama.js';
 import { animal } from './art.js';
 import './fit.js';
+import './press.js';
+import { notebook } from './notebook.js';
+import { bookLink } from './my-stamps.js';
 import './life.js';
 import { react } from './react.js';
 import { motionNote, motionPanel } from './motion.js';
@@ -96,7 +99,7 @@ function home() {
   const picker = h('nav.lines', { 'aria-label': 'Lines' }, Object.keys(LINES).filter(l => S.content.stations.some(s => s.line === l)).map(id => h('button', { 'data-line': id, 'aria-pressed': String(id === line), onclick: e => { line = id; picker.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === e.currentTarget))); drawMap(); const n = nextStop(id); if (n) { const s = mkSign(n); signEl.replaceWith(s); signEl = s; } const v = mkScene(id); sceneEl.replaceWith(v); sceneEl = v; saveSettings({ line: id }); } }, id === 'KANA' ? 'Kana' : LINES[id].name.replace(' Line', ''))));
   // One main thing to do: the next stop, or Today once there's something to review. Reviews sit right under the lesson when some are ready.
   const mkSign = s => sign(s, [h('button.btn.wide' + (S.cards.size ? '' : '.main'), { onclick: () => startLesson(s.id) }, stationState(s).n ? 'Continue lesson' : 'Start lesson'), due > 0 && h('button.btn.wide', { onclick: () => startReview() }, 'Review', h('span.due', `${due} ready`)), !S.cards.size && h('a.btn.quiet.wide', { href: '#/placement' }, 'I already know some Japanese')], [h('span', { lang: 'ja' }, 'つぎは'), ' Next stop']); let signEl = next ? mkSign(next) : h('div');
-  drawMap(); add(page, h('h1.vh', 'Map'), h('div.left', sceneEl, S.cards.size > 0 && todayCard(), signEl, abroadAsk(), courseNotice(), goalRing(), board, voiceNotice()), h('div.right', picker, map));
+  drawMap(); add(page, h('h1.vh', 'Map'), h('div.left', sceneEl, S.cards.size > 0 && todayCard(), signEl, abroadAsk(), courseNotice(), goalRing(), bookLink(), board, voiceNotice()), h('div.right', picker, map));
   add(page, h('div.homefoot', donateLine(), plateLine('#/settings/ai')));
 }
 const PATS = [['love', 'ごろごろ…', 'Purr, purr…'], ['yum', 'もぐもぐ…', 'Munch, munch…'], ['excited', 'わくわく！', 'How exciting!'], ['surprised', 'にゃっ！', 'Meow! You made me jump.'], ['sing', 'ランララン♪', 'La la la!'], ['proud', 'えっへん！', 'Smart hat, isn\'t it?'], ['cheer', 'がんばろう！', 'Let\'s do our best!']]; let pats = 0;
@@ -134,7 +137,7 @@ function settings() {
 }
 function route() {
   if (!S.user) return; hush(); document.body.classList.remove('playing'); const [, a = '', b, c] = location.hash.split('/'); delete $app().dataset.line;
-  if (fullOnly(a, b)) fullPage(shell(null, 'column'), a); else if (a === '') home(); else if (a === 'games') gamesPage(shell('games')); else if (a === 'places') placesPage(shell('games'), b); else if (a === 'library') libraryPage(shell('library'), b || 'stories', c); else if (a === 'read') reader(b); else if (a === 'tests') testsPage(shell('tests'));
+  if (fullOnly(a, b)) fullPage(shell(null, 'column'), a); else if (a === '') home(); else if (a === 'games') gamesPage(shell('games')); else if (a === 'places') placesPage(shell('games'), b); else if (a === 'library') b === 'stamps' ? go('#/stamps') : libraryPage(shell('library'), b || 'stories', c); else if (a === 'stamps') notebook(shell('library'), b, c); else if (a === 'read') reader(b); else if (a === 'tests') testsPage(shell('tests'));
   else if (a === 'test' && ['hiragana', 'katakana', 'kanji'].includes(b)) scriptSetup(shell('tests'), b); else if (a === 'exam') examSetup(shell('tests'), b); else if (a === 'manga') readManga(b); else if (a === 'anime') watchAnime(b); else if (a === 'talk') playTalk(b); else if (a === 'radio') playRadio(b); else if (a === 'news') playNews(b); else if (a === 'brief') playBrief(b); else if (a === 'play') playQuest(b, c); else if (a === 'manners') b && !['rules', 'help'].includes(b) ? playManners('m-' + b) : mannersPage(shell('library'), b); else if (a === 'psa') b === 'story' ? playStory(c) : psaPage(shell('library'), b); else if (a === 'food') foodPage(shell, b, c); else if (a === 'gestures') b && b !== 'guide' ? playGestures('g-' + b) : gesturesPage(shell('library'), b); else if (a === 'karaoke' || a === 'drugstore') b && b !== 'guide' ? playOuting((a === 'karaoke' ? 'k-' : 'y-') + b) : outingPage(shell('library'), a, b); else if (a === 'vending') b && b !== 'facts' ? playVending('v-' + b) : vendingPage(shell('library'), b); else if (a === 'write') writePage(shell('games')); else if (a === 'progress') glance(shell('progress', 'glance')); else if (a === 'station') station(b); else if (a === 'express') expressPage(shell('', 'column'), b, c); else if (a === 'placement') placement(); else if (a === 'at' && S.content.stations.some(s => s.id === b)) playStopGame(S.content.stations.find(s => s.id === b), c); else if (a === 'abroad') abroadPage(shell(null), b, c); else if (a === 'words') words(); else if (a === 'settings') settings(); else if (a === 'connect') connectPage(b, c); else if (a === 'credits') (b === 'voices' ? voiceCredits : soundCredits)(shell(null, 'column')); else if (a === 'welcome') welcome(); else if (a === 'tour') tour(shell(null)); else if (a === 'server') serverPage(shell(null), b, c); else if (a === 'card') { shell(null); cardPage(); } else location.hash = '#/';
   scrollTo(0, 0); document.querySelector('.page')?.focus({ preventScroll: true });
   // The AI plate on the map leads straight to the full notice. Parts of Settings load late and push it down, so it's kept in view until the page settles or the reader moves.

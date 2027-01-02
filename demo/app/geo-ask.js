@@ -3,7 +3,7 @@
 import { h, S, card, shuffle, pick, jp, sayBtn, speak, setting, silent, sheet, speaker } from './core.js';
 import { hasKanji, plain, segments } from './text.js';
 import { ASKED, LEVEL, LEVELS, OFFICE, marked } from './geo-lines.js';
-import { REGION, VIEWS, inView, japan, nameSpot, neighbours, regionOf, silhouette } from './japan-art.js';
+import { REGION, VIEWS, inView, japan, nameSpot, neighbors, regionOf, silhouette } from './japan-art.js';
 import { toSheet } from './japan-sheet.js';
 import { LAKE, RIVER } from './japan-water.js';
 
@@ -66,10 +66,10 @@ const WHERE = [
 ];
 // The regions, in the same way.
 const WHERE_R = { hokkaido: WHERE[0], tohoku: ['The north of Honshu', '本州[ほんしゅう] の 北[きた]'], kanto: ['The east of Honshu, on the Pacific', '本州[ほんしゅう] の 東[ひがし] で 、 太平洋[たいへいよう] の ほう'], chubu: ['The middle of Honshu, from sea to sea', '本州[ほんしゅう] の 真[ま]ん中[なか] で 、 北[きた] と 南[みなみ] に 海[うみ]'], kansai: ['The west of Honshu, from its middle to a wide peninsula in the south', '本州[ほんしゅう] の 真[ま]ん中[なか] より 西[にし] で 、 南[みなみ] に 大[おお]きい 半島[はんとう]'], chugoku: ['The west end of Honshu', '本州[ほんしゅう] の いちばん 西[にし]'], shikoku: ['The smallest of the four main islands, south of western Honshu', '四[よっ]つ の 大[おお]きい 島[しま] の 中[なか] で いちばん 小[ちい]さい 島[しま]'], kyushu: ['The big island in the southwest, and the islands beyond it', '南西[なんせい] の 大[おお]きい 島[しま] と 、 もっと 南西[なんせい] の 島[しま]'] };
-const touching = (p, others) => neighbours(numOf(p)).map(k => others.findIndex(o => numOf(o) === k) + 1).filter(Boolean);
+const touching = (p, others) => neighbors(numOf(p)).map(k => others.findIndex(o => numOf(o) === k) + 1).filter(Boolean);
 // From the middle of a view: which way is it?
 const WAY = [['northwest', 'north', 'northeast'], ['west', 'middle', 'east'], ['southwest', 'south', 'southeast']], third = v => (v < .36 ? 0 : v > .64 ? 2 : 1);
-// What the map shows, in words, without naming the place. others: the same list the buttons are in, so neighbours can be given by number.
+// What the map shows, in words, without naming the place. others: the same list the buttons are in, so neighbors can be given by number.
 export function describe(p, view, others = []) {
   if (p.type === 'pref') { const by = touching(p, others); return `${WHERE[numOf(p) - 1][0]}${by.length ? `, next to number${by.length > 1 ? 's' : ''} ${by.length > 1 ? by.slice(0, -1).join(', ') + ' and ' + by.at(-1) : by[0]}` : ''}`; }
   const own = OWN[p.id.slice(3)], r = regionsOf(p); if (own || p.type === 'region') return (own || WHERE_R[r[0]])[0]; if (!r.length) return cap(compass(p));
@@ -148,7 +148,7 @@ export function teachPlace(p) {
 const same = (a, b) => a.en === b.en || a.word === b.word;
 // Other places to choose from: ones already met and close by come first.
 export function others(p, n, ok = () => true) {
-  const near = new Set(p.type === 'pref' ? neighbours(numOf(p)) : []), r = regionsOf(p), rank = o => (met(o) ? 0 : 4) + (o.in.some(k => near.has(k)) ? 0 : regionsOf(o).some(k => r.includes(k)) ? 1 : 2);
+  const near = new Set(p.type === 'pref' ? neighbors(numOf(p)) : []), r = regionsOf(p), rank = o => (met(o) ? 0 : 4) + (o.in.some(k => near.has(k)) ? 0 : regionsOf(o).some(k => r.includes(k)) ? 1 : 2);
   return shuffle(places(p.type)).filter(o => o !== p && !same(o, p) && ok(o)).sort((a, b) => rank(a) - rank(b)).slice(0, n);
 }
 const langs = () => { show(); return h('button.glang', { type: 'button', onclick: langSheet }, h('span', { 'aria-hidden': 'true' }, '文A'), ' ', W('Language', 'ことば')); };
@@ -183,7 +183,7 @@ export const G = {
   placeMean: p => base(p, { title: [['g-en', '英語[えいご]'], ['g-easy', '日本語[にほんご]'], ['g-ja', '日本語[にほんご]']].map(([k, x]) => h('span.ga.' + k, asked('mean', 'Which name is the same place?', x))), prompt: ask(h('div.big.long', h('span.ga.g-en', { lang: 'ja' }, p.word), h('span.ga.g-easy', W(p.en, p.kana)), h('span.ga.g-ja', W(p.en, p.kana)))), options: opts(p, few()), grid: true }),
   placeHear: p => (silent() ? null : base(p, { title: asked('hear', 'Which place did you hear?'), prompt: ask(h('button.listen', { type: 'button', 'aria-label': 'Play again', onclick: () => speak(p.word) }, speaker())), auto: p.word, options: opts(p, few(), nameA, o => o.kana !== p.kana), grid: true, reveal: true })),
   placeCapital(p) { const c = S.items.get(p.capital); if (!c || numOf(p) === 13 || c.en.startsWith(p.en)) return null; const o = ['sapporo', 'sendai', 'kobe', 'nagoya', 'yokohama', 'matsue', 'takamatsu', 'matsuyama', 'mito', 'utsunomiya', 'maebashi', 'kofu', 'kanazawa', 'tsu', 'otsu', 'naha', 'morioka'].map(k => S.items.get('pl:' + k)).filter(x => x && x !== c), near = shuffle(o).sort((a, b) => Math.abs(a.in[0] - c.in[0]) - Math.abs(b.in[0] - c.in[0])).slice(0, few()); return base(p, { title: asked('capital', `What's the capital of ${p.en}?`, marked(p), OFFICE(numOf(p))), prompt: ask(mapOf(p)), options: shuffle([c, ...near]).map(x => ({ node: nameA(x), ok: x === c, item: x })), grid: true, answer: both(c), answerJa: marked(c), whyJa: g => [g?.item && g.item !== c ? `${marked(g.item)} は 、 ${marked(prefOf(g.item.in[0]))} の まち です 。` : '', `${marked(p)} の ${OFFICE(numOf(p))} は 、 ${marked(c)} に あります 。`], after: c.word, why: g => [g?.item && g.item !== c ? `${g.item.en} is the capital of ${prefOf(g.item.in[0]).en}.` : '', `The capital of ${p.en} is ${both(c)}.`] }); },
-  placeNear(p) { if (p.type !== 'pref' || !neighbours(numOf(p)).length) return null; const ns = neighbours(numOf(p)), a = prefOf(pick(ns)), far = shuffle(places('pref')).filter(o => o !== p && !ns.includes(numOf(o))).sort((x, y) => near2(x, p) - near2(y, p)).slice(0, few()); return base(p, { title: asked('near', `Which one shares a border with ${p.en}?`, marked(p)), prompt: ask(mapOf(p)), options: shuffle([a, ...far]).map(o => ({ node: nameA(o), ok: o === a, item: o })), grid: true, answer: both(a), answerJa: marked(a), whyJa: g => [g?.item && g.item !== a ? `${marked(g.item)} は 、 ${marked(p)} の となり では ありません 。` : '', `${marked(p)} の となり は 、 ${ns.map(n => marked(prefOf(n))).join(' と ')} です 。`], after: a.word, why: g => [g?.item && g.item !== a ? `${g.item.en} doesn't touch ${p.en}.` : '', `${p.en} touches ${ns.map(n => prefOf(n).en).join(', ')}.`] }); },
+  placeNear(p) { if (p.type !== 'pref' || !neighbors(numOf(p)).length) return null; const ns = neighbors(numOf(p)), a = prefOf(pick(ns)), far = shuffle(places('pref')).filter(o => o !== p && !ns.includes(numOf(o))).sort((x, y) => near2(x, p) - near2(y, p)).slice(0, few()); return base(p, { title: asked('near', `Which one shares a border with ${p.en}?`, marked(p)), prompt: ask(mapOf(p)), options: shuffle([a, ...far]).map(o => ({ node: nameA(o), ok: o === a, item: o })), grid: true, answer: both(a), answerJa: marked(a), whyJa: g => [g?.item && g.item !== a ? `${marked(g.item)} は 、 ${marked(p)} の となり では ありません 。` : '', `${marked(p)} の となり は 、 ${ns.map(n => marked(prefOf(n))).join(' と ')} です 。`], after: a.word, why: g => [g?.item && g.item !== a ? `${g.item.en} doesn't touch ${p.en}.` : '', `${p.en} touches ${ns.map(n => prefOf(n).en).join(', ')}.`] }); },
 };
 const near2 = (a, b) => (met(a) ? 0 : 200) + Math.hypot(...spotOf(a).map((v, i) => v - spotOf(b)[i]));
 // Readings that look possible but aren't right. First the ones people really try, from the other readings of the same kanji; then the other ways to say 山, 島 and 川; then other places that end the same way.
@@ -211,4 +211,4 @@ export function misread(p) {
 }
 // For the lesson player: how often each kind of question suits this place. s is how well it's known, 0 to 3.
 export const placeForms = (p, s) => [[alone(p) || s > 0 ? 4 : 2, 'placeFind'], [4, 'placeName'], [p.clues.length ? 2 + s : 0, 'placeClue'], [p.type === 'climate' ? 0 : 1 + s, 'placeRead'], [onlyJa() ? 0 : s > 1 ? .5 : 2, 'placeMean'], [silent() ? 0 : 2, 'placeHear'], [p.type === 'pref' ? s : 0, 'placeCapital'], [p.type === 'pref' ? s : 0, 'placeNear']].filter(x => x[0] > 0).map(([w, k]) => [w, k, () => G[k](p)]);
-export { ASKED, LEVEL, LEVELS, asked, marked, VIEWS, regionOf, neighbours, silhouette, spotOf, clueQ, ask };
+export { ASKED, LEVEL, LEVELS, asked, marked, VIEWS, regionOf, neighbors, silhouette, spotOf, clueQ, ask };

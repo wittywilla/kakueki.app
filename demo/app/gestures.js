@@ -1,6 +1,6 @@
 // Symbols and gestures: what ○, × and △ mean in Japan, what people's hands are saying, and games to practice both.
 // Everything the app says is a pair, { en, ja }, so it can all be in Japanese at every level. Nothing is timed, and nothing here ever asks for the camera.
-import { h, fill, S, api, setting, jp, speak, sheet, sayBtn, shuffle, unsaved, dayId, silent } from './core.js';
+import { h, fill, S, setting, jp, speak, sheet, sayBtn, shuffle, unsaved, dayId, silent, send } from './core.js';
 import { arena } from './games.js';
 import { plain, parseTokens } from './text.js';
 import { mike } from './mascot.js';
@@ -199,9 +199,9 @@ const PLAY = { 'g-signs': lesson('signs'), 'g-hands': lesson('hands'), 'g-ok': p
 async function finish(k, q, r) {
   const { g, ja, t } = k, end = q.endings[r.end], first = !S.data.scenes?.[q.id]?.[r.end]; g.quit(); sfx('finished');
   S.data.scenes = { ...S.data.scenes, [q.id]: { ...S.data.scenes?.[q.id], [r.end]: (S.data.scenes?.[q.id]?.[r.end] || 0) + 1 } };
-  try { const a = await api('scenes', { id: q.id, ending: r.end, day: dayId() }); S.data.scenes = a.scenes; S.data.wallet = a.wallet; } catch { unsaved(); }
+  try { const a = await send('scenes', { id: q.id, ending: r.end, day: dayId() }); S.data.scenes = a.scenes; S.data.wallet = a.wallet; } catch (e) { unsaved(e); }
   const count = { en: `You got ${r.right} of ${r.of} on the first try.`, ja: `${r.of}問[もん]の うち 、 ${r.right}問[もん] 、 一度[いちど]で わかりました 。` };
-  fill(document.getElementById('app'), h('main.page.finish.ending.gsend', { tabindex: -1 }, h('div.stamped', mike(end[2], 130), h('div.slam', stampPic(q.id, r.end))), h('p.kicker', t(first ? 'earned' : 'had')), h('h1', { lang: 'ja' }, jp(end[0])), !ja && h('p.lead', end[1]), !ja && h('p', h('strong', 'How you earned it: '), howEarned(q.id, r.end) + '.'), h('p', t(count)),
+  fill(document.getElementById('app'), h('main.page.finish.ending.gsend', { tabindex: -1 }, h('div.stamped', mike(end[2], 130), h('div.slam', { 'data-stamp-shown': `s:${q.id}:${r.end}` }, stampPic(q.id, r.end))), h('p.kicker', t(first ? 'earned' : 'had')), h('h1', { lang: 'ja' }, jp(end[0])), !ja && h('p.lead', end[1]), !ja && h('p', h('strong', 'How you earned it: '), howEarned(q.id, r.end) + '.'), h('p', t(count)),
     h('div.stack', h('button.btn.main.wide', { onclick: () => playGestures(q.id) }, t('again')), h('a.btn.wide', { href: '#/gestures/guide' }, t('guide')), h('a.btn.wide', { href: '#/gestures' }, t('home')))));
   scrollTo(0, 0); document.querySelector('.gsend').focus({ preventScroll: true });
 }

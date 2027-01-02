@@ -77,7 +77,7 @@ export const lifeArt = ({ box, P, D, C, E, R, L, T, at, tilt, who, heart, star, 
       torii: ['Walked through a tunnel of red gates', at(50, 50, 1.7, torii) + at(50, 54, 1.05, torii) + at(50, 57, .6, torii)], village: ['Visited a village of steep thatched roofs', D('M22 68L50 24L78 68z', 'wash') + L('M18 70L50 20L82 70', 5) + R(44, 54, 12, 14, 0, 'ink') + R(45, 40, 10, 8, 0)], quiet: ['Put your camera away where photos aren\'t allowed', R(28, 36, 44, 30, 4, 'wash') + C(50, 51, 10) + R(42, 30, 16, 7, 1, 'ink') + L('M26 74L74 26', 4)],
     },
     'l-drill': {
-      shake: ['Practised staying safe in an earthquake', R(24, 34, 52, 6, 1, 'ink') + L('M29 40v36M71 40v36', 4) + who('kitten', 50, 56, .8, 'gasp')], fire: ['Put out a practice fire', R(28, 36, 18, 38, 7, 'ink') + L('M37 36v-8h-8M44 32q16 2 16 20', 3) + at(68, 62, 1, flame)],
+      shake: ['Practiced staying safe in an earthquake', R(24, 34, 52, 6, 1, 'ink') + L('M29 40v36M71 40v36', 4) + who('kitten', 50, 56, .8, 'gasp')], fire: ['Put out a practice fire', R(28, 36, 18, 38, 7, 'ink') + L('M37 36v-8h-8M44 32q16 2 16 20', 3) + at(68, 62, 1, flame)],
       bag: ['Packed a bag for emergencies', R(30, 36, 40, 38, 9, 'wash') + L('M40 36q0-10 10-10t10 10', 3) + R(38, 52, 24, 13, 2, 'ink') + T(50, 61.500, '非常', 8, P)], shelter: ['Checked in at a shelter and lent a hand', D('M22 50L50 26l28 24v26H22z', 'wash') + who('pup', 40, 58, .55, 'ok') + who('granny', 61, 58, .55, 'joy')],
     },
     'l-bath': {
@@ -99,13 +99,13 @@ export const lifeArt = ({ box, P, D, C, E, R, L, T, at, tilt, who, heart, star, 
       moon: ['Looked at the autumn moon', C(50, 40, 20, 'wash') + who('bunny', 50, 45, .5, 'ok', 0) + [[40, 74], [50, 74], [60, 74], [45, 66], [55, 66]].map(([x, y]) => C(x, y, 5)).join('')], yearend: ['Said goodbye to the year', D('M34 64q0-36 16-36t16 36z', 'wash') + R(29, 64, 42, 5, 2, 'ink') + C(50, 24, 4) + L('M76 36q5 10 0 20M24 36q-5 10 0 20', 2.6)],
     },
     'l-rite': {
-      wedding: ['Said congratulations at a friends\' wedding', envelope + D('M50 54q-12-10-15 0q3 10 15 0q12-10 15 0q-3 10-15 0z', '') + T(50, 42, '寿', 14)], wake: ['Said goodbye to a neighbour', envelope + L('M30 54h40M50 48v12', 2.6) + L('M50 76v-8', 1.6)],
+      wedding: ['Said congratulations at a friends\' wedding', envelope + D('M50 54q-12-10-15 0q3 10 15 0q12-10 15 0q-3 10-15 0z', '') + T(50, 42, '寿', 14)], wake: ['Said goodbye to a neighbor', envelope + L('M30 54h40M50 48v12', 2.6) + L('M50 76v-8', 1.6)],
       reply: ['Said yes to a wedding invitation', R(24, 32, 52, 36, 2, 'wash') + L('M24 32l26 20l26-20', 2.6) + at(50, 62, .6, heart())], table: ['Made friends at a wedding table', E(50, 54, 20, 12, 'wash') + [[24, 44], [76, 44], [32, 74], [68, 74]].map(([x, y]) => C(x, y, 6, 'ink')).join('') + T(50, 59, '7', 13)],
       speech: ['Gave a short speech at a wedding', R(44, 24, 12, 22, 6, 'ink') + L('M36 38q0 16 14 16t14-16M50 54v16M40 72h20', 3) + at(75, 34, .6, heart()) + at(25, 34, .6, heart())], letter: ['Wrote a letter of condolence', R(32, 24, 36, 50, 1, 'wash') + L('M40 34v30M50 34v30M60 34v22', 2.4)],
     },
     'l-gift': {
       sick: ['Visited a friend in hospital', who('panda', 38, 44, .9, 'joy') + R(56, 52, 22, 15, 2, 'wash') + L('M67 55v9M62.500 59.500h9', 3) + at(68, 34, .7, heart())],
-      omiyage: ['Brought back something for everyone', R(24, 34, 52, 36, 2, 'wash') + [0, 1, 2].flatMap(x => [0, 1].map(y => C(35 + x * 15, 44 + y * 16, 5.5))).join('') + L('M24 28h52', 3)], thanks: ['Thanked a neighbour for their oranges', [[38, 60], [62, 60], [50, 42]].map(([x, y]) => C(x, y, 11, 'wash') + D(`M${x} ${y - 10}q6-7 9-3q-3 5-9 3z`, 'ink')).join('')],
+      omiyage: ['Brought back something for everyone', R(24, 34, 52, 36, 2, 'wash') + [0, 1, 2].flatMap(x => [0, 1].map(y => C(35 + x * 15, 44 + y * 16, 5.5))).join('') + L('M24 28h52', 3)], thanks: ['Thanked a neighbor for their oranges', [[38, 60], [62, 60], [50, 42]].map(([x, y]) => C(x, y, 11, 'wash') + D(`M${x} ${y - 10}q6-7 9-3q-3 5-9 3z`, 'ink')).join('')],
     },
   };
 };

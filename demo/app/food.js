@@ -1,6 +1,6 @@
 // Food and who can eat it: the front page, the guide, and the players for every activity.
 // Everything the app says is a pair, { en, ja }, so it can all be in Japanese at every level. Nothing is timed, and nothing is ever taken away.
-import { h, fill, go, S, api, setting, jp, speak, silent, sheet, sayBtn, shuffle, unsaved, dayId } from './core.js';
+import { h, fill, go, S, setting, jp, speak, silent, sheet, sayBtn, shuffle, unsaved, dayId, send } from './core.js';
 import { arena } from './games.js';
 import { plain } from './text.js';
 import { mike } from './mascot.js';
@@ -159,8 +159,8 @@ const COVER = { 'f-say': ['diner', { who: [{ kind: 'snow' }, { kind: 'tanuki', o
 async function finish(k, q, r) {
   const { g, ja, lv, t } = k, end = q.endings[lv], first = !S.data.scenes?.[q.id]?.[lv]; g.quit(); sfx('win');
   S.data.scenes = { ...S.data.scenes, [q.id]: { ...S.data.scenes?.[q.id], [lv]: (S.data.scenes?.[q.id]?.[lv] || 0) + 1 } };
-  try { const a = await api('scenes', { id: q.id, ending: lv, day: dayId() }); S.data.scenes = a.scenes; S.data.wallet = a.wallet; } catch { unsaved(); }
-  fill(document.getElementById('app'), h('main.page.finish.ending.fdend', { tabindex: -1 }, h('div.stamped', quiet(mike(end[2], 130)), h('div.slam', stampPic(q.id, lv))), h('p.kicker', t(first ? 'earned' : 'had')), h('h1', { lang: 'ja' }, jp(READ[end[0]] || end[0])), !ja && h('p.lead', end[1]), !ja && h('p', end[3]), !ja && h('p', h('strong', 'How you earned it: '), howEarned(q.id, lv) + '.'), h('p', t({ en: `You got ${r.right} of ${r.of} first time.`, ja: `${r.of}回[かい]の うち 、 ${r.right}回[かい] 、 一度[いちど]で できました 。` })),
+  try { const a = await send('scenes', { id: q.id, ending: lv, day: dayId() }); S.data.scenes = a.scenes; S.data.wallet = a.wallet; } catch (e) { unsaved(e); }
+  fill(document.getElementById('app'), h('main.page.finish.ending.fdend', { tabindex: -1 }, h('div.stamped', quiet(mike(end[2], 130)), h('div.slam', { 'data-stamp-shown': `s:${q.id}:${lv}` }, stampPic(q.id, lv))), h('p.kicker', t(first ? 'earned' : 'had')), h('h1', { lang: 'ja' }, jp(READ[end[0]] || end[0])), !ja && h('p.lead', end[1]), !ja && h('p', end[3]), !ja && h('p', h('strong', 'How you earned it: '), howEarned(q.id, lv) + '.'), h('p', t({ en: `You got ${r.right} of ${r.of} first time.`, ja: `${r.of}回[かい]の うち 、 ${r.right}回[かい] 、 一度[いちど]で できました 。` })),
     h('p.muted', t(NOTICE)), h('div.stack', h('button.btn.main.wide', { onclick: () => playFood(q.id) }, t('again')), q.id === 'f-help' && h('a.btn.wide', { href: '#/food/guide/help' }, t({ en: 'Calling 119, step by step', ja: '119番[ばん]の かけ方[かた]' })), q.id === 'f-help' && callLink(t), h('a.btn.wide', { href: '#/food/guide' }, t('guide')), h('a.btn.wide', { href: '#/food' }, t('home')))));
   scrollTo(0, 0); document.querySelector('.fdend').focus({ preventScroll: true });
 }

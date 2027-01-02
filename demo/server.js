@@ -7,6 +7,8 @@ import { CREDITS } from './app/cast.js';
 import { MANGA } from './app/manga-data.js';
 import { QUESTS } from './app/quests.js';
 import { addProgress, DEMO_BYTES, KEEP, noteOf, progressFile, readProgress, undoProgress } from './app/srv-progress-file.js';
+import { catalogue } from './app/stamp-list.js';
+import { earned } from './app/stamp-rules.js';
 import { EARN, SHOP, MILESTONES, GOAL, GOAL_POINTS } from './app/shop.js';
 
 const KEY = 'kakueki-demo-2', DAY = 864e5, real = window.fetch.bind(window), pad = n => String(n).padStart(2, '0'), dayOf = t => { const d = new Date(t); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
@@ -51,16 +53,25 @@ function undoLoad(b) {
   const n = db.loads?.[0]; if (!n || n.id !== b.id) throw new Fail(404, 'There\'s nothing to undo here any more.'); const back = undoProgress(rows(), n);
   return whole(() => { drop(back.drop); put(back.put); db.settings = back.settings; db.brought = marks().filter(m => !back.marks.includes(m)); db.loads = db.loads.slice(1); return { ok: true, stayed: back.stay, last: lastLoad() }; });
 }
+// Stamps, by the app's own rules. They're worked out from what's been done here, and kept, so none is ever lost. What came from a file earns none until it's done again.
+function press() {
+  const from = new Set(marks()), have = new Map(Object.entries(db.stamps ??= {})); db.met ??= Object.fromEntries(cards().filter(c => c.s !== 20).map(c => [c.item, c.last]));
+  const got = earned(catalogue(content), {
+    scenes: () => Object.entries(db.scenes).flatMap(([id, e]) => Object.keys(e).filter(x => !from.has(`s:${id}:${x}`)).map(ending => ({ id, ending }))), journeys: () => Object.entries(db.journeys).filter(([id]) => !from.has('j:' + id)).map(([id, j]) => ({ id, last: j.last })),
+    exams: () => db.exams.map(({ level, ts, estimate }) => ({ level, ts, result: { estimate } })), writing: () => Object.entries(db.writing).filter(([item]) => !from.has('w:' + item)).map(([item, w]) => ({ item, ...w })), days: () => wallet().taps, met: () => new Map(Object.entries(db.met)),
+  }, have, content); for (const r of got) db.stamps[r.id] = r.ts; return got;
+}
+const EARNS = new Set(['reviews', 'tap', 'writing', 'scenes', 'journeys', 'exam']);
 // Before there's any progress here at all: is this a file that can be loaded? Gives back what's wrong, or nothing.
 export const wrongWith = async text => { await files; try { readProgress(text, refuse, DEMO_BYTES); return null; } catch (e) { return e.message; } };
 const API = {
   status: () => ({ user: { name: 'Guest' }, version: 'demo', signup: false, needsSetup: false }),
   content: () => content,
-  state: () => ({ now: Date.now(), user: { name: 'Guest', owner: false, demo: '/#shuuten' }, // demo: where the full app is
+  state: () => press() && ({ now: Date.now(), stamps: db.stamps, ownStamps: { server: null, name: '', list: [], secret: 0 }, user: { name: 'Guest', owner: false, demo: '/#shuuten' }, // demo: where the full app is
     settings: db.settings, cards: cards(), progress: progress(content, cards(), Date.now()), wallet: wallet(), recall: { n: db.reviews.length, ok: db.reviews.filter(r => r[2] > 1).length }, reviews: db.reviews, journeys: db.journeys, scenes: db.scenes, watched: shape(db.watched || []), courseError: null, writing: db.writing, exams: db.exams, examInfo: Object.fromEntries(['N5', 'N4', 'N3', 'N2', 'N1'].map(l => [l, (exams[l] || []).reduce((a, x) => { const p = (a[x.paper] ??= {}); p[x.section] = (p[x.section] || 0) + 1; return a; }, {})])) }),
   reviews(b) {
     const out = new Map(), now = Date.now(), target = Math.min(.97, Math.max(.75, +db.settings.retention || .9));
-    for (const r of [...b.reviews].sort((x, y) => x.ts - y.ts)) { const k = r.item + '\n' + r.skill, c = db.cards[k], ts = Math.max(Math.min(now, r.ts || now), c?.last || 0); if (!content.items.some(i => i.id === r.item)) continue; db.reviews.push([ts, c ? 0 : 1, r.rating]); db.cards[k] = { item: r.item, skill: r.skill, ...review(c, r.rating, ts, target) }; out.set(k, db.cards[k]); }
+    for (const r of [...b.reviews].sort((x, y) => x.ts - y.ts)) { const k = r.item + '\n' + r.skill, c = db.cards[k], ts = Math.max(Math.min(now, r.ts || now), c?.last || 0); if (!content.items.some(i => i.id === r.item)) continue; db.reviews.push([ts, c ? 0 : 1, r.rating]); db.cards[k] = { item: r.item, skill: r.skill, ...review(c, r.rating, ts, target) }; db.met ??= {}; db.met[r.item] ??= ts; out.set(k, db.cards[k]); }
     if (out.size && b.day) { tap(b.day); if (db.reviews.filter(r => dayOf(r[0]) === b.day).length >= GOAL) credit('goal:' + b.day, GOAL_POINTS); }
     return { cards: [...out.values()], wallet: wallet(), progress: progress(content, cards(), now) };
   },
@@ -87,6 +98,6 @@ window.fetch = async (input, init = {}) => {
   if (url.pathname.startsWith('/strokes/')) return real(new URL('./app' + url.pathname, import.meta.url));
   if (!url.pathname.startsWith('/api/')) return real(input, init);
   await ready; const name = url.pathname.slice(5), json = (x, status = 200) => new Response(JSON.stringify(x), { status, headers: { 'Content-Type': 'application/json' } });
-  try { if (!Object.hasOwn(API, name)) throw new Fail(404, 'The demo leaves this out. The full app has it.'); const out = json(await API[name](init.body ? JSON.parse(init.body) : null, url)); if (init.body) save(); return out; } catch (e) { return json({ error: e.message }, e.status || 500); }
+  try { if (!Object.hasOwn(API, name)) throw new Fail(404, 'The demo leaves this out. The full app has it.'); const got = await API[name](init.body ? JSON.parse(init.body) : null, url), newStamps = init.body && EARNS.has(name) ? press() : []; if (init.body) save(); return json(newStamps.length ? { ...got, newStamps } : got); } catch (e) { return json({ error: e.message }, e.status || 500); }
 };
 export const reset = () => { try { for (const k of Object.keys(localStorage)) if (k === KEY || k.startsWith('kk-')) localStorage.removeItem(k); } catch {} };

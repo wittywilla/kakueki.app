@@ -11,6 +11,8 @@ const INK = '#2A2433', RED = '#D2485A', WOOD = '#DDAA70', DARKWOOD = '#B98050', 
 // SET_HOLDS says how a thing is held, when its shape doesn't make that plain: 'level' has to stay upright (food, drinks), 'hang' hangs from a handle, 'flat' is like a book, 'long' is a pole, 'umbrella' is an open umbrella.
 // SET_TURNED is for a flag with writing on it: the same flag flying the other way, since writing can't be mirrored.
 export const SET_PROPS = {}, SET_GRIPS = {}, SET_DIMS = {}, SET_PLACES = {}, SET_HOLDS = {}, SET_TURNED = {};
+// SET_SOUND gives a new place its own background noise and floor, so a script doesn't have to say them each time: SET_SOUND.mybakery = { noise: 'cafe', floor: 'wood', inside: 1 }. The noises are in story-names.js, and the floors are soft, wood, stone, grass, gravel, sand, snow, train, wet and hard. Rain and wind can't be heard `inside`.
+export const SET_SOUND = {};
 const add = (name, art, [w, h], grip) => { SET_PROPS[name] = art; SET_DIMS[name] = [w, h]; if (grip) SET_GRIPS[name] = grip; };
 
 // ---------- Paper things ----------
@@ -94,9 +96,9 @@ add('console', p('M-190 0v-30l26-16h328l26 16V0z', '#55607C', 2.6) + L('M-164-46
 const all = f => `<rect x="-60" y="-260" width="460" height="520" fill="${f}"/>`, near = f => `<g transform="translate(-59.500 -6) scale(1.350)">${f}</g>`, floor = (f, line = 152) => flat(-60, line, 460, 110, f) + L(`M-60 ${line}H400`, 2.4);
 // A table top, for looking closely at something lying on it.
 SET_PLACES.tabletop = () => all('#E9C492') + many(9, i => L(`M-60 ${-4 + i * 27}q90 ${i % 2 ? 7 : -6} 190 0t270 0`, 1.4, '#CFA26C')) + L('M-60 86H400', 2, '#B98050') + o(286, 40, 9, 5, '#DDB07A', 0) + o(286, 40, 4, 2.2, '#C9955F', 0);
-// The other platform: outdoors, with a hedge and a fence behind, so nobody mixes up the two sides.
+// The other platform: outdoors, with tracks on both sides, so there's a yellow line at the back and one along the front edge, and people stand between them. It has a hedge and a fence behind, so nobody mixes up the two sides.
 const across = () => all('#DDF0F7') + o(40, 128, 74, 44, '#9CCB8B', 2) + o(150, 136, 70, 36, '#8CBF7C', 2) + o(268, 126, 84, 46, '#9CCB8B', 2) + many(14, i => b(-20 + i * 28, 96, 6, 58, W, 1, 1.6)) + b(-60, 106, 460, 6, W, 0, 1.6) + b(-60, 132, 460, 6, W, 0, 1.6) + flat(-60, -60, 460, 74, '#4F7FA0') + L('M-60 14H400', 2.6) + L('M-60 20H400', 1.2) + b(20, 14, 13, 140, '#3F6EA8', 0, 2.2) + b(300, 14, 13, 140, '#3F6EA8', 0, 2.2) + L('M76 20v14M136 20v14', 2) + b(56, 34, 100, 26, W, 2, 2.2) + flat(57.200, 51, 97.600, 7.500, '#3FA37A') + say(106, 48, 12, '２番線', INK);
-SET_PLACES.platform = wide => wide ? across() + floor('#E3DCCF') + flat(-60, 158, 460, 9, '#FFD15C') + L('M-60 158H400M-60 167H400', 1.2) : near(across());
+SET_PLACES.platform = wide => wide ? across() + floor('#E3DCCF') + flat(-60, 158, 460, 9, '#FFD15C') + L('M-60 158H400M-60 167H400', 1.2) + flat(-60, 192, 460, 6, '#FFD15C') + L('M-60 192H400M-60 198H400', 1.2) : near(across());
 // The lost property office: shelves up to the ceiling, and a label on everything.
 const tag = (x, y) => L(`M${x} ${y - 7}v5`, 1) + b(x - 5, y - 2, 10, 7, CREAM, 1, 1);
 const thing = [

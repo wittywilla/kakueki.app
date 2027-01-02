@@ -1,5 +1,5 @@
 // Visiting a shrine, visiting a temple, and how people practice at home. One story for each level.
-// Everything here follows what shrine and temple organisations say on their own pages, read on January 1, 2027. docs/LIFE.md lists them.
+// Everything here follows what shrine and temple organizations say on their own pages, read on January 1, 2027. docs/LIFE.md lists them.
 // Nobody is asked to pray or to say what they believe: watching is always a good answer. Customs differ, so the stories teach reading the sign and asking.
 import { L, O, story } from './life-say.js';
 import { PINS2 } from './life-art2.js';

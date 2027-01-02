@@ -1,6 +1,6 @@
 // The karaoke place and the drugstore: their pages, and the tools every game there is told with.
 // Everything the app says is a pair, [Japanese, English], so it can all be in Japanese at every level. Nothing is timed, and a slip is explained and put right.
-import { h, fill, S, api, setting, jp, speak, sheet, sayBtn, shuffle, unsaved, dayId } from './core.js';
+import { h, fill, S, setting, jp, speak, sheet, sayBtn, shuffle, unsaved, dayId, send } from './core.js';
 import { arena } from './games.js';
 import { plain } from './text.js';
 import { mike } from './mascot.js';
@@ -99,9 +99,9 @@ function ruleCard(id, ja) {
 async function finish(k, q, end) {
   const { ja, t } = k, [jt, en, mood, story] = q.endings[end], was = S.data.scenes?.[q.id]?.[end] || 0; k.g.quit(); sfx('win');
   S.data.scenes = { ...S.data.scenes, [q.id]: { ...S.data.scenes?.[q.id], [end]: was + 1 } };
-  try { const a = await api('scenes', { id: q.id, ending: end, day: dayId() }); S.data.scenes = a.scenes; S.data.wallet = a.wallet; } catch { unsaved(); }
+  try { const a = await send('scenes', { id: q.id, ending: end, day: dayId() }); S.data.scenes = a.scenes; S.data.wallet = a.wallet; } catch (e) { unsaved(e); }
   const again = h('button.btn.main.wide', { onclick: () => playOuting(q.id) }, t('again'));
-  fill(document.getElementById('app'), h('main.page.finish.ending.otend', { tabindex: -1 }, h('div.stamped', quiet(ja, mike(mood, 130)), h('div.slam', stampPic(q.id, end))), h('p.kicker', t(was ? 'had' : 'earned')), h('h1', words(jt)), !ja && [h('p.lead', en), h('p', h('strong', t('how') + ': '), howEarned(q.id, end) + '.'), h('p', story)],
+  fill(document.getElementById('app'), h('main.page.finish.ending.otend', { tabindex: -1 }, h('div.stamped', quiet(ja, mike(mood, 130)), h('div.slam', { 'data-stamp-shown': `s:${q.id}:${end}` }, stampPic(q.id, end))), h('p.kicker', t(was ? 'had' : 'earned')), h('h1', words(jt)), !ja && [h('p.lead', en), h('p', h('strong', t('how') + ': '), howEarned(q.id, end) + '.'), h('p', story)],
     q.place === 'drugstore' && h('p.muted', t(care(q))), h('div.stack', again, h('a.btn.wide', { href: '#/' + q.place }, t(q.place)))));
   scrollTo(0, 0); document.querySelector('.otend').focus({ preventScroll: true });
 }

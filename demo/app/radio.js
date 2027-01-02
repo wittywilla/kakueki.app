@@ -1,4 +1,4 @@
-// 駅前ラジオ, Ekimae Radio: short programmes from a small studio by the station. Listening comes first, and the script stays hidden until it's asked for.
+// 駅前ラジオ, Ekimae Radio: short programs from a small studio by the station. Listening comes first, and the script stays hidden until it's asked for.
 import { h, fill, go, silent } from './core.js';
 import { arena } from './games.js';
 import { mike } from './mascot.js';
@@ -34,7 +34,7 @@ export function playRadio(id) {
   const result = () => { g.foot.className = 'foot'; g.keys = null; air.who(''); fill(g.stage, h('div.q.talkintro', air.el, h('h1', right === t.ask.length ? 'You caught everything!' : 'That\'s all for today'), h('p.cue', `${right} of ${t.ask.length} right first time.`), h('p.muted', 'Want to see what they said? Tap any word in the script to look it up.'))); fill(g.foot, h('div.stack', h('button.btn.main.wide', { onclick: () => read(end, 'Finish') }, 'Read the script'), h('button.btn.wide', { onclick: end }, 'Finish'))); g.foot.querySelector('.main').focus({ preventScroll: true }); };
   async function end() {
     await finished(id); if (!g.live) return; const list = spoken().radio, next = list.slice(list.indexOf(t) + 1).find(x => !heard(x.id)) || list.find(x => !heard(x.id)); sfx('win');
-    theEnd(g, t, { pic: mike(right === t.ask.length ? 'love' : 'cheer', 140), title: 'See you next time!', lead: `You've listened to ${list.filter(x => heard(x.id)).length} of ${list.length} programmes.`, links: [next && h('a.btn.main.wide', { href: '#/radio/' + next.id }, `Next: ${next.en}`), h('button.btn.wide', { onclick: () => playRadio(id) }, 'Listen again'), h('a.btn.wide', { href: '#/library/radio' }, 'All programmes')] });
+    theEnd(g, t, { pic: mike(right === t.ask.length ? 'love' : 'cheer', 140), title: 'See you next time!', lead: `You've listened to ${list.filter(x => heard(x.id)).length} of ${list.length} programs.`, links: [next && h('a.btn.main.wide', { href: '#/radio/' + next.id }, `Next: ${next.en}`), h('button.btn.wide', { onclick: () => playRadio(id) }, 'Listen again'), h('a.btn.wide', { href: '#/library/radio' }, 'All programs')] });
   }
   intro();
 }

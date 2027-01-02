@@ -45,11 +45,11 @@ export function readBackup(text, fail) {
     rows[n] = list.map(r => Object.fromEntries(FIELDS[n].split(' ').map(k => [k, r[k]])));
   }
   const days = new Map(); if (!own) for (const r of rows.reviews) { const d = dayOf(r.ts); days.set(d, (days.get(d) || 0) + 1); }
-  return { rows, brought: f.brought || [], settings: f.settings, exported: typeof f.exported === 'string' ? f.exported : null, wallet: own, days: [...days.keys()], goals: [...days].filter(([, n]) => n >= GOAL).map(([d]) => d) };
+  return { rows, stamps: { stamps: f.stamps, stampPictures: f.stampPictures }, brought: f.brought || [], settings: f.settings, exported: typeof f.exported === 'string' ? f.exported : null, wallet: own, days: [...days.keys()], goals: [...days].filter(([, n]) => n >= GOAL).map(([d]) => d) };
 }
 
 // ---- combining ----
-export const KNOWN = { furigana: 'string', course: 'number', courseAsked: 'number', follow: 'string', typing: 'string', speaking: 'string', theme: 'string', romaji: 'boolean', goal: 'number', retention: 'number', vox: 'number', level: 'string', line: 'string', voice: 'string', rate: 'number', kanjiKana: 'boolean', tour: 'boolean', lessons: 'string', express: 'boolean', expressBoard: 'boolean', expressClock: 'boolean', expressPace: 'number', path: 'string' };
+export const KNOWN = { furigana: 'string', course: 'number', courseAsked: 'number', follow: 'string', typing: 'string', speaking: 'string', theme: 'string', romaji: 'boolean', goal: 'number', retention: 'number', vox: 'number', level: 'string', line: 'string', voice: 'string', rate: 'number', kanjiKana: 'boolean', tour: 'boolean', lessons: 'string', bookName: 'string', bookCover: 'string', express: 'boolean', expressBoard: 'boolean', expressClock: 'boolean', expressPace: 'number', path: 'string' };
 export const allowed = body => Object.entries(body).filter(([k, v]) => Object.hasOwn(KNOWN, k) && KNOWN[k] === typeof v && String(v).length < 200);
 // Which of two rows stays: the first of these that differs decides, and the higher one wins. So the order they come in never matters.
 const RANK = {

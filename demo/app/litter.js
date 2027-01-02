@@ -1,6 +1,6 @@
 // Plays the stories in psa-sets.js. You decide, something happens, and then it's explained. After that you can put it right, or go back and choose again.
 // Endings are only ever added. Nothing here takes away points, streaks, stamps or progress, and nobody is told off.
-import { h, fill, S, api, jp, speak, sayBtn, shuffle, unsaved, dayId } from './core.js';
+import { h, fill, S, jp, speak, sayBtn, shuffle, unsaved, dayId, send } from './core.js';
 import { arena } from './games.js';
 import { plain } from './text.js';
 import { mike } from './mascot.js';
@@ -51,7 +51,7 @@ export function playStory(id) {
   }
   async function save(end) {
     const mine = S.data.scenes?.[q.id] || {}, first = !mine[end]; S.data.scenes = { ...S.data.scenes, [q.id]: { ...mine, [end]: (mine[end] || 0) + 1 } };
-    try { const a = await api('scenes', { id: q.id, ending: end, day: dayId() }); S.data.scenes = a.scenes; S.data.wallet = a.wallet; } catch { unsaved(); } return first;
+    try { const a = await send('scenes', { id: q.id, ending: end, day: dayId() }); S.data.scenes = a.scenes; S.data.wallet = a.wallet; } catch (e) { unsaved(e); } return first;
   }
   async function run(from) {
     const path = [], fresh = new Set(); let at = from, n;
@@ -67,7 +67,7 @@ export function playStory(id) {
   }
   function finish(end, first) {
     const [, en, face, text] = q.endings[end], got = S.data.scenes[q.id]; g.quit(); sfx('win');
-    fill(document.getElementById('app'), h('main.page.finish.ending.ltend', h('div.stamped', mike(face, 130), h('div.slam', stampPic(q.id, end))), h('p.kicker', k.t(first ? 'got' : 'had')), h('h1', { tabindex: -1 }, jp(q.names[end])), !k.ja && h('p.lead', en), !k.ja && h('p', text), h('div.stack', h('button.btn.main.wide', { onclick: () => playStory(id) }, k.t('once')), h('a.btn.wide', { href: '#/psa' }, k.t('back'))),
+    fill(document.getElementById('app'), h('main.page.finish.ending.ltend', h('div.stamped', mike(face, 130), h('div.slam', { 'data-stamp-shown': `s:${q.id}:${end}` }, stampPic(q.id, end))), h('p.kicker', k.t(first ? 'got' : 'had')), h('h1', { tabindex: -1 }, jp(q.names[end])), !k.ja && h('p.lead', en), !k.ja && h('p', text), h('div.stack', h('button.btn.main.wide', { onclick: () => playStory(id) }, k.t('once')), h('a.btn.wide', { href: '#/psa' }, k.t('back'))),
       h('section', h('h2', k.t('rest')), h('ul.endings', Object.entries(q.endings).map(([e, v]) => h('li', { class: got[e] ? 'got' : '' }, stampPic(q.id, e, !!got[e]), got[e] ? [h('strong', jp(q.names[e])), !k.ja && h('small', howEarned(q.id, e))] : [h('strong', '？？？'), h('small', k.t('unknown'))])))))); scrollTo(0, 0); document.querySelector('.ltend h1').focus({ preventScroll: true });
   }
   // The levels come before the small print, so the "More" button doesn't lie on them.

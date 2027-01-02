@@ -1,13 +1,17 @@
 {
   "version": "0.2.0-alpha",
-  "commit": "21013a4798a19d86a871b8a7fb9591b5de5341e5",
+  "commit": "edfdbf5985b57aeea040d1572a99c0e11c92d15c",
   "counts": {
     "words": 4167,
     "kanji": 1120,
     "grammar": 585,
     "stops": 329,
     "manga": 153,
-    "stories": 65
+    "stories": 47,
+    "questions": 1915,
+    "talks": 215,
+    "radio": 37,
+    "news": 77
   },
   "lines": {
     "KANA": 38,

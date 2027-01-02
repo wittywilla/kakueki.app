@@ -5,7 +5,7 @@ export const PATHS = {
   visit: { jp: '旅行', name: 'Visiting Japan', about: 'A trip, short or long', title: 'Ten things for your first trip', lead: 'Most useful first. Pick any of them, in any order.',
     parts: [['Before you fly', ['emergency', 'understand', 'food', 'arrival']], ['Where you sleep and what you eat', ['hotel', 'inn', 'shopping']], ['Out and about', ['sights', 'clinic', 'disaster']]] },
   move: { jp: '引っ越し', name: 'Moving to Japan', about: 'For work, study, family or a change', title: 'Your first month', lead: 'Roughly the order most people need them. Yours may be different, and that\'s fine.',
-    parts: [['Before you go', ['emergency', 'understand', 'home', 'status']], ['Your first two weeks', ['cityhall', 'insurance', 'phone', 'bank']], ['Settling in', ['movein', 'neighbours', 'clinic', 'disaster']]] },
+    parts: [['Before you go', ['emergency', 'understand', 'home', 'status']], ['Your first two weeks', ['cityhall', 'insurance', 'phone', 'bank']], ['Settling in', ['movein', 'neighbors', 'clinic', 'disaster']]] },
   live: { jp: '暮らし', name: 'Already living there', about: 'The next step from getting by', title: 'Feeling at home', lead: 'For things that come up once you\'ve settled in.',
     parts: [['Work and money', ['work', 'contract', 'atwork', 'tax']], ['Looking after yourself', ['clinic', 'talk', 'rights', 'fairness']], ['Everything else', ['licence', 'school', 'pets', 'leaving']]] },
   joy: { jp: '楽しみ', name: 'Just for the joy of it', about: 'No plans, just curious', title: 'A taste of Japan from home', lead: 'Little scenes that are fun even if you never pack a bag.',

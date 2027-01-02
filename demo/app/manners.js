@@ -1,6 +1,6 @@
 // Manners: photo games and everyday etiquette. The camera is pretend. Nothing here ever asks for the device's camera or photos.
 // Everything the app says is a pair, { en, ja }, so it can all be in Japanese at every level. Nothing is timed.
-import { h, fill, S, api, setting, jp, speak, sheet, sayBtn, shuffle, unsaved, dayId } from './core.js';
+import { h, fill, S, setting, jp, speak, sheet, sayBtn, shuffle, unsaved, dayId, send } from './core.js';
 import { arena } from './games.js';
 import { plain } from './text.js';
 import { mike } from './mascot.js';
@@ -112,9 +112,9 @@ const GAMES = { 'm-take': playTake, 'm-post': playPost(POSTS), 'm-sign': playQui
 async function finish(k, q, r) {
   const { g, ja, t, J, head } = k, end = q.endings[r.end], first = !S.data.scenes?.[q.id]?.[r.end]; g.quit(); sfx('win');
   S.data.scenes = { ...S.data.scenes, [q.id]: { ...S.data.scenes?.[q.id], [r.end]: (S.data.scenes?.[q.id]?.[r.end] || 0) + 1 } };
-  try { const a = await api('scenes', { id: q.id, ending: r.end, day: dayId() }); S.data.scenes = a.scenes; S.data.wallet = a.wallet; } catch { unsaved(); }
+  try { const a = await send('scenes', { id: q.id, ending: r.end, day: dayId() }); S.data.scenes = a.scenes; S.data.wallet = a.wallet; } catch (e) { unsaved(e); }
   const count = { en: `You got ${r.right} of ${r.of} on the first try.`, ja: `${r.of}問[もん]の うち 、 ${r.right}問[もん]は 一回[いっかい]で 正解[せいかい]でした 。` };
-  fill(document.getElementById('app'), h('main.page.finish.ending.mnend', { tabindex: -1 }, h('div.stamped', mike(end[2], 130), h('div.slam', stampPic(q.id, r.end))), h('p.kicker', t(first ? 'earned' : 'had')), h('h1', { lang: 'ja' }, jp(end[0])), !ja && h('p.lead', end[1]), !ja && h('p', h('strong', 'How you earned it: '), howEarned(q.id, r.end) + '.'), r.right ? h('p', t(count)) : null,
+  fill(document.getElementById('app'), h('main.page.finish.ending.mnend', { tabindex: -1 }, h('div.stamped', mike(end[2], 130), h('div.slam', { 'data-stamp-shown': `s:${q.id}:${r.end}` }, stampPic(q.id, r.end))), h('p.kicker', t(first ? 'earned' : 'had')), h('h1', { lang: 'ja' }, jp(end[0])), !ja && h('p.lead', end[1]), !ja && h('p', h('strong', 'How you earned it: '), howEarned(q.id, r.end) + '.'), r.right ? h('p', t(count)) : null,
     h('p.muted', t(LAWYER)), h('div.stack', h('button.btn.main.wide', { onclick: () => playManners(q.id) }, t('again')), h('a.btn.wide', { href: '#/manners/rules' }, t('rules')), h('a.btn.wide', { href: '#/manners' }, t('home')))));
   scrollTo(0, 0); document.querySelector('.mnend').focus({ preventScroll: true });
 }

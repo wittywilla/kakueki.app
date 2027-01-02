@@ -32,7 +32,7 @@ export const KIND_IDS = Object.keys(KIND);
 export const kindPic = id => `<svg viewBox="6 6 108 164" lang="ja" aria-hidden="true">${KIND[id]()}</svg>`;
 
 // The street where machines stand, 400 by 240 like the other rooms in art.js. o: night, cold, machine.
-// The ground line is level with the back of the pavement, and the machine stands against the wall, as they do.
+// The ground line is level with the back of the sidewalk, and the machine stands against the wall, as they do.
 export function vendingScene(o = {}) {
   const sky = o.night ? '#26324F' : o.cold ? '#CBD8E2' : '#BDE4F4', wall = o.night ? '#5C5A72' : '#EADFC9', far = o.night ? '#33405F' : '#A9C1CE';
   return r(-400, 0, 1200, 190, sky) + [-360, -250, -140, 20, 300, 330, 430, 540, 660].map((x, i) => r(x, 84 - i % 3 * 16, 86, 110 + i % 3 * 16, far) + [0, 1, 2].map(k => r(x + 12 + k * 24, 98 - i % 3 * 16, 11, 14, o.night && (i + k) % 2 ? '#FFE39A' : '#ffffff55', 1)).join('')).join('')

@@ -1,6 +1,6 @@
 // Vending machines: the front page, the facts with their sources, and the start and finish of each game.
 // Everything is optional. Money here is pretend, nobody's points are ever used, and nothing is taken away.
-import { h, fill, S, api, jp, unsaved, dayId } from './core.js';
+import { h, fill, S, jp, unsaved, dayId, send } from './core.js';
 import { mike } from './mascot.js';
 import { sfx } from './sound.js';
 import { stampPic } from './scenes.js';
@@ -20,9 +20,9 @@ const cat = (mood, size, ja) => { const el = mike(mood, size); if (ja) el.setAtt
 async function finish(k, q, r) {
   const { g, ja, t } = k, end = q.endings[r.end], first = !S.data.scenes?.[q.id]?.[r.end]; g.quit(); sfx('finished');
   S.data.scenes = { ...S.data.scenes, [q.id]: { ...S.data.scenes?.[q.id], [r.end]: (S.data.scenes?.[q.id]?.[r.end] || 0) + 1 } };
-  try { const a = await api('scenes', { id: q.id, ending: r.end, day: dayId() }); S.data.scenes = a.scenes; S.data.wallet = a.wallet; } catch { unsaved(); }
+  try { const a = await send('scenes', { id: q.id, ending: r.end, day: dayId() }); S.data.scenes = a.scenes; S.data.wallet = a.wallet; } catch (e) { unsaved(e); }
   const count = P(`You got ${r.right} of ${r.of} on the first try.`, `${r.of}回[かい] の うち 、 ${r.right}回[かい] 、 一度[いちど] で できました 。`);
-  fill(document.getElementById('app'), h('main.page.finish.ending.vmend', { tabindex: -1 }, h('div.stamped', cat(end[2], 130, ja), h('div.slam', stampPic(q.id, r.end))), h('p.kicker', t(first ? 'earned' : 'had')), h('h1', { lang: 'ja' }, end[0]), !ja && h('p.lead', end[1]), !ja && h('p', end[3]), !ja && h('p', h('strong', 'How you earned it: '), howEarned(q.id, r.end) + '.'), h('p', t(count)),
+  fill(document.getElementById('app'), h('main.page.finish.ending.vmend', { tabindex: -1 }, h('div.stamped', cat(end[2], 130, ja), h('div.slam', { 'data-stamp-shown': `s:${q.id}:${r.end}` }, stampPic(q.id, r.end))), h('p.kicker', t(first ? 'earned' : 'had')), h('h1', { lang: 'ja' }, end[0]), !ja && h('p.lead', end[1]), !ja && h('p', end[3]), !ja && h('p', h('strong', 'How you earned it: '), howEarned(q.id, r.end) + '.'), h('p', t(count)),
     h('div.stack', h('button.btn.main.wide', { onclick: () => playVending(q.id) }, t('again')), h('a.btn.wide', { href: '#/vending/facts' }, t('facts')), h('a.btn.wide', { href: '#/vending' }, t('home')))));
   scrollTo(0, 0); document.querySelector('.vmend').focus({ preventScroll: true });
 }

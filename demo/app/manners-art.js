@@ -42,7 +42,7 @@ const SUNHAT = p('M-15-20q0-19 15-19t15 19z', '#F0B94A') + p('M-15.500-25.500q15
 // What someone holds goes over their clothes and under their paws, in their own units (shoulders at 15,26).
 const grips = (figure, held) => { if (!held) return figure; const i = figure.lastIndexOf('<g class="a-arms">'); return figure.slice(0, i) + held + figure.slice(i); };
 const wear = (figure, clothes) => figure.replace('<g class="a-head">', clothes + '<g class="a-head">');
-const KIMONO = f => p('M-24 58q-1-24 7-35l17-3l17 3q8 11 7 35z', f) + p('M-12 18L3 38M12 18L-9 42', 'none', 'stroke="#FFF6EA" stroke-width="4" stroke-linejoin="round"') + p('M-9 42L-9 57', 'none', 'stroke="#00000030" stroke-width="1.500"') + r(-22, 36, 44, 11, '#E3B23C', 2) + r(-22, 40.500, 44, 2.200, '#B5402F') + [[-17, 51], [15, 52], [6, 54]].map(([x, y]) => c(x, y, 1.800, '#FFFFFFB0')).join('');
+const KIMONO = f => p('M-24 58q-1-24 7-35l17-3l17 3q8 11 7 35z', f) + p('M-12 18L-1 32.700M12 18L-9 42', 'none', 'stroke="#FFF6EA" stroke-width="4" stroke-linejoin="round"') + p('M-9 42L-9 57', 'none', 'stroke="#00000030" stroke-width="1.500"') + r(-22, 36, 44, 11, '#E3B23C', 2) + r(-22, 40.500, 44, 2.200, '#B5402F') + [[-17, 51], [15, 52], [6, 54]].map(([x, y]) => c(x, y, 1.800, '#FFFFFFB0')).join('');
 const ARMBAND = '<g transform="translate(25.8 34) rotate(-42)">' + r(-6.300, -4.500, 12.600, 9, '#2E7D4F', 2) + r(-6.300, -1, 12.600, 2, '#fff') + '</g>'; // Round the upper arm of someone standing with their arms down.
 const BROOM = at(-2, 0, 1, ln('M30 6L36 48', '#A9814F', 3) + p('M31 46l9-1q5 8 5 13h-16q-1-6 2-12z', '#C9A25A') + ln('M33 48l-1 9M37 47l1 10M40 47l3 9', '#9A7638', 1));
 

@@ -44,7 +44,7 @@ export const LINES = {
   VI: { name: 'Travel Line', jp: '旅線', about: 'What to say on a trip' }, LV: { name: 'Living Line', jp: '暮らし線', about: 'Settling in and everyday paperwork' },
 };
 export const S = { user: null, settings: {}, cards: new Map(), items: new Map(), content: null, data: null, byWord: new Map() };
-export const setting = k => S.settings[k] ?? { furigana: 'smart', romaji: false, goal: 10, retention: 0.9, level: 'N5', voice: '', rate: 0.75, kanjiKana: false, theme: 'auto', follow: 'fade', typing: 'advanced', speaking: 'on', course: 1, courseAsked: 0 }[k];
+export const setting = k => S.settings[k] ?? { furigana: 'smart', romaji: false, goal: 10, retention: 0.9, level: 'N5', voice: '', rate: 1, kanjiKana: false, theme: 'auto', follow: 'fade', typing: 'advanced', speaking: 'on', course: 1, courseAsked: 0 }[k];
 export const cardKey = (item, skill) => item + '\n' + skill;
 export const card = (item, skill = 'recognise') => S.cards.get(cardKey(item, skill));
 export const known = id => { const c = card(id); return !!c && c.rating > 1; };
@@ -53,7 +53,7 @@ export async function api(path, body) {
   const r = await fetch('/api/' + path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {});
   const data = await r.json().catch(() => ({}));
   if (!r.ok) { const e = new Error(data.error || 'Something went wrong. Please try again.'); e.status = r.status; e.data = data; if (r.status !== 401 && r.status !== 423) dispatchEvent(new CustomEvent('kk-api', { detail: `${path.split('?')[0]} (${r.status})` })); throw e; }
-  return data;
+  if (data.newStamps) dispatchEvent(new CustomEvent('kk-stamps', { detail: data.newStamps })); return data;
 }
 const store = { get: k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
 // The course is too big for localStorage in Safari, which stops at 5 MB, so it has a database of its own.
@@ -83,6 +83,7 @@ function useState(d) {
   S.cards = new Map(d.cards.map(c => [cardKey(c.item, c.skill), c]));
   // Answers given offline and not yet sent still count on this device.
   for (const r of queue()) local(r);
+  for (const { path, body: b } of later()) { if (path === 'scenes') { const q = (d.scenes[b.id] ??= {}); q[b.ending] ??= 1; } if (path === 'journeys') d.journeys[b.id] ??= { best: b.score, total: b.total, times: 1 }; }
   document.documentElement.dataset.theme = setting('theme');
 }
 export const now = () => Date.now() + (S.skew || 0);
@@ -96,7 +97,7 @@ export function record(list) {
   store.set(qKey(), [...queue(), ...rows]); rows.forEach(local); return flush();
 }
 export function flush() {
-  return sending ??= (async () => {
+  catchUp(); return sending ??= (async () => {
     await null; // Lets `sending` be assigned first; with an empty queue the clean-up below would otherwise run too early.
     try {
       let q; while ((q = queue().slice(0, 500)).length) {
@@ -108,7 +109,11 @@ export function flush() {
     } catch (e) { if (e.status) toast(e.message); } finally { sending = null; }
   })();
 }
-addEventListener('online', () => S.user && flush());
+// Something finished with no connection is kept on this device and sent later, with its stamp to follow.
+const lKey = () => 'kk-later-' + (S.user?.name || '').toLowerCase(), later = () => store.get(lKey()) || []; let posting = null;
+export async function send(path, body) { try { return await api(path, body); } catch (e) { if (!e.status && !S.user?.inside) { store.set(lKey(), [...later(), { path, body }].slice(-200)); e.kept = true; } throw e; } }
+const catchUp = () => posting ??= (async () => { await null; try { let x; while ((x = later()[0])) { try { await api(x.path, x.body); } catch (e) { if (!e.status || e.status === 401 || e.status >= 500) break; } store.set(lKey(), later().slice(1)); } } finally { posting = null; } })();
+addEventListener('online', () => S.user && (flush(), catchUp()));
 // Games only touch the schedule when it is fair: a due card, or a slip on something already learned.
 export function noteGame(item, skill, ok, source) {
   const c = card(item, skill); if (!c) return;
@@ -117,7 +122,7 @@ export function noteGame(item, skill, ok, source) {
 export const dueCards = () => [...S.cards.values()].filter(c => c.due <= now() && S.items.has(c.item)).sort((a, b) => a.due - b.due);
 export async function saveSettings(patch) { Object.assign(S.settings, patch); document.documentElement.dataset.theme = setting('theme'); try { await api('settings', patch); } catch (e) { toast('Not saved: ' + e.message); } }
 
-export const unsaved = () => toast(S.user?.inside ? 'You finished, but Kakueki couldn\'t save it on this device.' : 'You finished, but we couldn\'t reach the server to save it.');
+export const unsaved = e => toast(e?.kept ? 'You\'re offline. This is saved on your device, and we\'ll send it once you\'re back.' : S.user?.inside ? 'You finished, but Kakueki couldn\'t save it on this device.' : 'You finished, but we couldn\'t reach the server to save it.');
 
 let toastTimer, toastSize;
 // In a lesson or a game it sits just above the panel with the feedback, or beside it on a low, wide screen, and moves when the panel grows.

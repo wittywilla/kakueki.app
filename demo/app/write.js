@@ -4,7 +4,7 @@ import { h, fill, go, S, api, card, shuffle, pick, now, dayId, toast, sayBtn, sa
 import { arena } from './games.js';
 import { pathPoints, resample, judge, mark, explain, explainAll, advance, describe, choicesFor, extraGoes, PLACE, RETEACH, STAGES, MASTERED, BOX } from './strokes.js';
 import { mike } from './mascot.js';
-const SETS = [['hiragana', 'Hiragana', 'あ'], ['katakana', 'Katakana', 'ア'], ...['N5', 'N4', 'N3', 'N2', 'N1'].map(l => [l, l + ' kanji', l])];
+const SETS = [['hiragana', 'Hiragana', 'あ'], ['katakana', 'Katakana', 'ア'], ['N5', 'N5 kanji', 'N5']];
 const cache = new Map();
 const load = async set => { if (!cache.has(set)) { const r = await fetch(`/strokes/${set}.json`); if (r.status === 404) return null; if (!r.ok) throw new Error('unavailable'); cache.set(set, await r.json()); } return cache.get(set); };
 const inSet = set => S.content.items.filter(i => (i.kind === 'kana' ? i.script : i.kind === 'kanji' && i.level) === set && [...i.char].length === 1);

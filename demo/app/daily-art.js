@@ -75,7 +75,7 @@ export function folk(kind, x, y, k = 1.02, o = {}) {
 }
 for (const kind of Object.keys(NEW)) MORE_FACES[kind] = (x, y, k) => folk(kind, x, y, k, { sit: true });
 Object.assign(FRAMES, {
-  // The bags and the net stand against the wall, people stay on the pavement, and the road starts behind the curb.
+  // The bags and the net stand against the wall, people stay on the sidewalk, and the road starts behind the curb.
   'gomi-room': o => { const n = o.bags ?? 2, snow = o.town === 'snow', dark = o.night, seam = dark ? '#424968' : snow ? '#D9E4EA' : '#A8AEB2'; return (dark ? nightSky + town(150, '#3A4675', '#323D69') : sky(o.weather || 'sun', 150) + (LOOK[o.town] || LOOK.city)(150)) + r(0, 148, 400, 92, dark ? '#4A5170' : snow ? '#E9F0F4' : '#B9BEC2') + r(0, 145, 400, 6, dark ? '#69718F' : snow ? '#F8FBFC' : '#D9DDDF')
     + wide(ln('M0 176h400M0 206h400' + [0, 1, 2, 3, 4].map(i => `M${40 + i * 80} 151v25M${i * 80} 176v30M${40 + i * 80} 206v22`).join(''), seam, 1)) + wide(r(0, 228, 400, 5, dark ? '#7C84A3' : '#E4E7E8')) + wide(r(0, 233, 400, 30, dark ? '#333A56' : snow ? '#C9D3D9' : '#7F868B'))
     + r(136, 80, 168, 68, dark ? '#6E7596' : '#E4DCCB', 2) + [0, 1, 2].map(i => ln(`M137 ${98 + i * 16}h166`, dark ? '#626A8C' : '#D3C8B2', 1)).join('') + r(132, 75, 176, 7, dark ? '#555D7E' : '#A59880', 2) + (snow ? p('M130 77q2-10 20-9q70-5 140 0q18-1 20 9z', '#FFFFFF') : '') + r(142, 92, 42, 36, dark ? '#A9B2CC' : '#FFFFFF', 2, edge(dark ? '#3F5A58' : '#5A7F5E', 2)) + t(163, 105, 'ごみ', dark ? '#173A26' : '#2E6B44', 11) + ln('M147 112h32M147 119h22', dark ? '#6F8C88' : '#9CC7AE', 2)

@@ -1,14 +1,22 @@
-// Puts the right download for this device at the top of the page. Without this, the full list below still works.
+// The Download page: this device's file at the top, and one device's steps at a time below. Without this, every device is listed and all the links still work.
 import { device } from './device.js';
-const box = document.getElementById('yours'), ask = navigator.userAgentData?.getHighEntropyValues?.(['architecture']).catch(() => null);
-const more = await Promise.race([ask, new Promise(r => setTimeout(r, 600))]), d = device({ ua: navigator.userAgent, touch: navigator.maxTouchPoints, arch: more?.architecture || '' }), from = d && document.getElementById(d.id);
+const $ = id => document.getElementById(id), parts = [...document.querySelectorAll('.dl')], links = [...document.querySelectorAll('.dl-nav a')];
+const ask = navigator.userAgentData?.getHighEntropyValues?.(['architecture']).catch(() => null), more = await Promise.race([ask, new Promise(r => setTimeout(r, 600))]);
+const d = device({ ua: navigator.userAgent, touch: navigator.maxTouchPoints, arch: more?.architecture || '' }), from = d && $(d.id);
+const show = id => { for (const p of parts) p.hidden = p.id !== id; for (const a of links) a.hash === '#' + id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); };
+const named = () => parts.find(p => '#' + p.id === location.hash);
 if (from) {
-  const all = [...from.querySelectorAll('.dl-row:not([data-lite])')], fits = d.arch ? all.filter(r => r.dataset.arch === d.arch) : all, rows = fits.length ? fits : all, ul = document.createElement('ul'); ul.className = 'dl-rows';
-  for (const r of rows) ul.append(r.cloneNode(true));
-  const slot = d.id === 'ios' ? [...from.querySelectorAll('.dl-ed, .dl-steps, .dl-steps + p, .dl-steps ~ .dl-acts')].slice(0, 4).map(n => n.cloneNode(true)) : [ul]; // here the browser is the way in, so its steps go first
-  const name = { ios: 'iPhone or iPad', android: 'Android device' }[d.id] || (d.id === 'mac' ? 'Mac' : d.id === 'linux' ? 'Linux computer' : 'Windows PC');
-  box.querySelector('h2').textContent = `For this ${name}`; box.querySelector('.dl-slot').replaceChildren(...slot);
-  const note = box.querySelector('.dl-tip'); if (d.id === 'mac' && rows.length > 1) note.textContent = 'Not sure which chip you have? Open the Apple menu and choose About This Mac.'; else if (d.id === 'windows' && d.arch === 'arm' && !fits.length) note.textContent = 'This PC has an ARM chip. Windows can usually run this version too, but we haven’t tested it.'; else note.remove();
-  const a = box.querySelector('.dl-help'); a.href = '#' + d.id; if (d.id === 'ios') a.parentNode.remove(); if (from.querySelector('[data-lite]')) box.querySelector('.dl-lite').hidden = false; box.hidden = false;
+  const box = $('yours'), slot = box.querySelector('.dl-slot'), tip = box.querySelector('.dl-tip'), name = { ios: 'iPhone or iPad', android: 'Android device', mac: 'Mac', linux: 'Linux computer', windows: 'Windows PC' }[d.id];
+  $('yours-h').textContent = `For this ${name}`; box.querySelector('.dl-help').href = '#' + d.id;
+  if (d.id === 'ios') { slot.append(from.querySelector('.trip ~ .dl-acts').cloneNode(true)); tip.textContent = 'There’s no app to download yet. Kakueki runs in your browser, from a computer you own.'; }
+  else {
+    const all = [...from.querySelectorAll('.dl-row:not([data-lite])')], fits = d.arch ? all.filter(r => r.dataset.arch === d.arch) : all, rows = fits.length ? fits : all, ul = document.createElement('ul'); ul.className = 'dl-rows';
+    for (const r of rows) { const c = r.cloneNode(true); if (d.id !== 'linux') { const [first, ...rest] = c.querySelectorAll('.btn'); for (const b of rest) b.remove(); first.querySelector('span').firstChild.data = 'Download'; } ul.append(c); } // the other kinds are in the steps below
+    slot.append(ul); tip.textContent = d.id === 'mac' && rows.length > 1 ? 'Not sure which chip you have? Open the Apple menu and choose About This Mac.' : d.id === 'windows' && d.arch === 'arm' && !fits.length ? 'This PC has an ARM chip. Windows can usually run this version too, but we haven’t tested it.' : '';
+  }
+  box.hidden = false;
 }
-if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' }); // the box above just pushed everything down
+show((named() || from || parts[0]).id); document.documentElement.classList.add('one');
+const go = () => { const p = named(); if (!p) return; show(p.id); p.scrollIntoView({ behavior: 'instant' }); $('dl-' + p.id).focus({ preventScroll: true }); };
+addEventListener('hashchange', go); if (named()) go();
+for (const a of document.querySelectorAll('a[href^="#"]')) a.addEventListener('click', () => { if (a.hash === location.hash) go(); }); // pressing the same link again

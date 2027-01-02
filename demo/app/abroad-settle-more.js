@@ -124,7 +124,7 @@ export default {
     fillIn('Fill out the cancellation letter for Kim.', ['Kim got the contract on May 10', 'Today is May 14', 'Kim bought one water filter', 'Kim wants to cancel'], ['契約書[けいやくしょ] の 受領日[じゅりょうび]', 'Date the contract was received', '五月[ごがつ] 十日[とおか]', '五月[ごがつ] 十四日[じゅうよっか]', '四月[しがつ] 十日[とおか]'], ['商品名[しょうひんめい]', 'Product', '浄水器[じょうすいき] 一台[いちだい]', '掃除機[そうじき] 一台[いちだい]', '浄水器[じょうすいき] 二台[にだい]'], ['通知[つうち] の 内容[ないよう]', 'What this letter is for', '契約[けいやく] の 解除[かいじょ]', '契約[けいやく] の 更新[こうしん]', '商品[しょうひん] の 追加[ついか]']),
     gap('Finish the letter.', '上記[じょうき] の 契約[けいやく] を 解除[かいじょ] いたします=いたす ので、商品[しょうひん] を お引[ひ]き取[と]り ＿＿ よう お願[ねが]い いたします=いたす。', ['くださいます', 'いたします=いたす', 'まいります=まいる'], 'I am canceling the contract above, and ask you to collect the product.|The seller does the collecting, so it needs くださる. いたす and まいる are for your own side.')),
 },
-'v-neighbours': {
+'v-neighbors': {
   greet: part('NEW', 'entry', 'rabbit', 'Hello, all day long', 'You keep meeting the same neighbor at the door. Each time, there\'s a different hello.', 'Said hello at the right time of day', ['sun', 'moon', 'bunny'], ['毎日のあいさつ', 'Same time tomorrow', 'wave', 'By Friday, they were saying it first.'],
     ask('It\'s eight in the morning.', yes('おはようございます。', 'Good morning.'), no('こんばんは。', 'Good evening.', 'That\'s for after dark. In the morning, it\'s おはようございます.'), no('おやすみなさい。', 'Good night.', 'You only just got up. In the morning, it\'s おはようございます.')),
     either(

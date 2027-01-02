@@ -4,7 +4,7 @@
 import { CAST, suits } from './cast.js'; import { parseTokens } from './text.js';
 import { PEOPLE, ANIMALS, lookOf, made, topOf } from './anime-people.js';
 import { LEVELS, FIGURES, MOODS, POSES, ARMS, WEAR, HATS, VIEWS, BACKGROUNDS, TIMES, WEATHER, CUTS, SOUNDS, NOISES, CAMERA, WAYS, PATHS, HOW, REACTIONS, STAMP_SHAPES, STAMP_BORDERS, WHO, PROPS, HELD, CLOCK, MAX } from './story-names.js';
-const ID = /^(?!constructor$)[a-z0-9][a-z0-9-]{0,47}$/, NUM = /^-?(\d+\.?\d*|\.\d+)$/, KANJI = /[\u3400-\u9FFF々〆]/, KANA = /^[ぁ-ゖァ-ヺーゝゞヽヾ・ー]+$/, SHORT = /^[\p{L}\p{N}！？!?…★♥♪ー〜]{1,4}$/u;
+const ID = /^(?!constructor$)[a-z0-9][a-z0-9-]{0,47}$/, NUM = /^-?(\d+\.?\d*|\.\d+)$/, KANJI = /[\u3400-\u9FFF々〆〇]/, KANA = /^[ぁ-ゖァ-ヺーゝゞヽヾ・ー]+$/, SHORT = /^[\p{L}\p{N}！？!?…★♥♪ー〜]{1,4}$/u;
 const PLACE = { R: 248, L: 92, C: 170, 'C!': 176 }, OFF = { offL: 'left', offR: 'right' }, SFX_AT = [[6, 9, -9, 1.9], [60, 10, 8, 1.9], [8, 12, -6, 2], [58, 8, 10, 2]];
 const sets = Object.fromEntries(Object.entries({ LEVELS, FIGURES, MOODS, POSES, ARMS, WEAR, HATS, VIEWS, BACKGROUNDS, TIMES, WEATHER, CUTS, SOUNDS, NOISES, CAMERA, WAYS, PATHS, HOW, REACTIONS, STAMP_SHAPES, STAMP_BORDERS, PROPS, HELD }).map(([k, v]) => [k, new Set(v)]));
 // The closest name on a list, for "Did you mean…?".
@@ -46,7 +46,7 @@ const text = (s, what, max) => { s = (s || '').trim(); if (!s) no(`${what} is mi
 // Japanese, with a reading on every kanji: 駅[えき] へ 行[い]きます=行く 。
 function japanese(s, what, max = MAX.text) {
   s = text(s, what, max); const bare = s.replace(/=:[\x20-\x7E]*?(?= [^\x20-\x7E]|$)/g, '').replace(/=\S+/g, '');
-  const left = bare.replace(/[\u3400-\u9FFF々〆ヶ]+\[([^\]]*)\]/g, (all, r) => (KANA.test(r) ? '' : no(`The reading in ${all} should be in kana.`))), k = /[\u3400-\u9FFF々〆]+/.exec(left);
+  const left = bare.replace(/[\u3400-\u9FFF々〆〇ヶ]+\[([^\]]*)\]/g, (all, r) => (KANA.test(r) ? '' : no(`The reading in ${all} should be in kana.`))), k = /[\u3400-\u9FFF々〆〇]+/.exec(left);
   if (k) no(`${k[0]} needs its reading in square brackets, like 駅[えき].`); if (/[[\]]/.test(left)) no('There\'s a square bracket without its partner, or one that isn\'t right after a kanji.'); return s;
 }
 const either = (s, what, max) => (/[\u3040-\u30FF\u3400-\u9FFF]/.test(s || '') ? japanese(s, what, max) : text(s, what, max));

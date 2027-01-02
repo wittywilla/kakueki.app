@@ -205,7 +205,7 @@ box> 次[つぎ] の 日[ひ] の 朝[あさ]|The next morning
 [room mid] Mike opens the door to the next room, just a little.
 mike C! puzzled; + doorslit 0 0 100
 ミケ> あれ ？ いい 匂[にお]い が します=する 。|Huh? Something smells good.
-[flash wide] Haru, Mei and the old neighbour throw their arms up. A huge cake stands on the table.
+[flash wide] Haru, Mei and the old neighbor throw their arms up. A huge cake stands on the table.
 haru 50 happy up,up; mei 126 happy up,up; gran 300 happy wave,down; + table 212 164 52; cake 212 126 92
 ! キラキラ
 ハル> 誕生日[たんじょうび] 、 おめでとう ！|Happy birthday!

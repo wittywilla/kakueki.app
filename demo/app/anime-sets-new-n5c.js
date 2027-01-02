@@ -18,7 +18,7 @@ const SEASON = {
 };
 const pane = (x, y, w, h, curtain, s) => b(x, y, w, h, '#BFE3F2', 1, 2.4) + p(`M${x + 1} ${y + 1}h${w * .22}q-2 ${h * .5} ${-w * .06} ${h - 2}h${-w * .16}z`, curtain, 1.2) + p(`M${x + w - 1} ${y + 1}h${-w * .22}q2 ${h * .5} ${w * .06} ${h - 2}h${w * .16}z`, curtain, 1.2) + L(`M${x + w / 2} ${y}v${h}`, 2) + (s.snow ? p(`M${x - 5} ${y + h + 1}q${w / 2 + 5}-8 ${w + 10} 0v3h${-w - 10}z`, W, 1.6) : b(x - 4, y + h, w + 8, 4, '#E6D9C4', 1, 1.6));
 const yard = s => all(s.sky) + (s.sun ? o(118, -16, 17, 17, '#FFE08A', 0) : '') + (s.snow ? '' : [[96, 22, 1], [20, -30, .8]].map(([x, y, k]) => at(x, y, k, p('M-22 6q-9-1-7-8q2-6 9-5q3-9 13-8q9 1 10 8q9-2 11 5q1 8-8 8z', '#FFFFFF', 0))).join(''))
-  // The neighbours' roofs, a hedge and a cherry tree.
+  // The neighbors' roofs, a hedge and a cherry tree.
   + p('M-60 92l30-18h54l26 18z', s.snow ? W : '#8FA7B5', 1.8) + flat(-60, 92, 108, 62, '#EFE6D6') + L('M-60 92H48', 1.4)
   + many(10, i => o(-44 + i * 22, 124 + (i % 2) * 3, 17, 15, s.hedge, 1.6)) + flat(-60, 126, 212, 28, s.hedge) + (s.snow ? p('M-60 114q14-9 28-4t30-2t32 0t32-3t32 0t32 1t28 2v6q-20 5-40 0t-44 1t-46-1t-40 1t-44 0z', W, 1.6) : '')
   + p('M26 156q5-30 1-58q-8-14-22-24q16 4 26 16q2-16-2-34q9 16 8 34q10-12 26-18q-16 12-20 30q-3 26 3 54z', '#9C7558', 2)

@@ -1,4 +1,4 @@
-// Every topic about visiting and living in Japan: who it's for, where its phrases are, and which quest practises it.
+// Every topic about visiting and living in Japan: who it's for, where its phrases are, and which quest practices it.
 // for: v visiting, m moving there, l living there. stop: the phrase lesson, as line and English name. see: other topics, quests or stops that go with it.
 import { ABROAD_QUESTS } from './abroad-quests.js';
 export const GROUPS = { help: 'Getting help', stay: 'Places to stay', eat: 'Food and shopping', out: 'Out and about', health: 'Health', home: 'Your home', paper: 'Paperwork', money: 'Money and phone', work: 'Work', family: 'Family', you: 'You and your rights' };
@@ -29,8 +29,8 @@ export const TOPICS = [
   T('phone', 'money', 'ml', '携帯[けいたい] の 契約[けいやく]', 'Phone contracts', 'Plans, extras, small print and cracked screens', 'LV', 'mobile sim plan data contract cancel number repair screen', ['online', 'bank']),
   T('work', 'work', 'ml', '仕事探[しごとさが]し', 'Finding work', 'Ads, résumés, interviews, and questions they shouldn\'t ask', 'LV', 'job interview cv resume part-time hello work application visa baito', ['contract', 'atwork', 'a-office']),
   T('contract', 'work', 'ml', '契約[けいやく] と 給料[きゅうりょう]', 'Work contracts and pay slips', 'Check the terms, read your pay slip, and ask about overtime', 'LV', 'salary wage pay slip overtime vacation holiday leave minimum wage contract deduction tax', ['work', 'rights', 'tax']),
-  T('movein', 'home', 'ml', '引[ひ]っ越[こ]し と 電気[でんき]・水道[すいどう]', 'Moving in', 'Gas, water, electricity, trash, mail and leaks', 'LV', 'gas water electricity utilities rubbish garbage recycling leak repair post mail forwarding nhk', ['neighbours', 'cityhall']),
-  T('neighbours', 'home', 'ml', '近所付[きんじょづ]き合[あ]い', 'Neighbors', 'First hellos, noise, and clean-up Sundays', 'LV', 'neighbor neighbour noise association greeting community', ['a-neighbours', 'manners']),
+  T('movein', 'home', 'ml', '引[ひ]っ越[こ]し と 電気[でんき]・水道[すいどう]', 'Moving in', 'Gas, water, electricity, trash, mail and leaks', 'LV', 'gas water electricity utilities rubbish garbage recycling leak repair post mail forwarding nhk', ['neighbors', 'cityhall']),
+  T('neighbors', 'home', 'ml', '近所付[きんじょづ]き合[あ]い', 'Neighbors', 'First hellos, noise, and clean-up Sundays', 'LV', 'neighbor neighbor noise association greeting community', ['a-neighbours', 'manners']),
   T('status', 'paper', 'ml', 'ビザ・在留[ざいりゅう] カード', 'Visas and residence cards', 'Extending your stay, a lost card, and a postcard from immigration', 'LV', 'visa immigration residence card renewal extend status permit re-entry permanent', ['cityhall', 'work']),
   T('mynumber', 'paper', 'ml', 'マイナンバー', 'My Number', 'The number, the card, and who may ask for it', 'LV', 'my number card pin privacy identity', ['cityhall', 'tax']),
   T('insurance', 'paper', 'ml', '保険[ほけん] と 年金[ねんきん]', 'Health insurance and pension', 'Joining, changing jobs, and what to do if you can\'t pay', 'LV', 'health insurance pension exemption premium unemployed student', ['clinic', 'cityhall']),
@@ -44,7 +44,7 @@ export const TOPICS = [
   T('school', 'family', 'ml', '学校[がっこう]', 'Children and school', 'Enrolling, sick days, and letters from school', 'LV', 'school nursery daycare kindergarten enroll enrol lunch teacher parent child allowance', ['kids', 'cityhall']),
   T('babies', 'family', 'ml', '妊娠[にんしん]・出産[しゅっさん]', 'Having a baby', 'The handbook, check-ups, and registering a birth', 'LV', 'pregnancy pregnant birth baby midwife maternity paternity handbook', ['clinic', 'school']),
   T('licence', 'paper', 'ml', '運転[うんてん] 免許[めんきょ]', 'Driver\'s licenses', 'International permits, switching a license, and road signs', 'LV', 'driving license licence car international permit test road signs', ['cityhall']),
-  T('pets', 'family', 'ml', 'ペット', 'Pets', 'The vet, registering a dog, and bringing a pet to Japan', 'LV', 'dog cat vet animal microchip rabies quarantine', ['home', 'neighbours']),
+  T('pets', 'family', 'ml', 'ペット', 'Pets', 'The vet, registering a dog, and bringing a pet to Japan', 'LV', 'dog cat vet animal microchip rabies quarantine', ['home', 'neighbors']),
   T('leaving', 'paper', 'l', '帰国[きこく] の 手続[てつづ]き', 'Leaving Japan', 'Notices, deposits, last taxes, and goodbyes', 'LV', 'moving out leaving pension refund deposit tax goodbye close account', ['home', 'tax']),
 ];
 export const topic = id => TOPICS.find(t => t.id === id);

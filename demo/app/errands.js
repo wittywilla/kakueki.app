@@ -193,7 +193,7 @@ const clinic = {
 const hall = {
   id: 'a-hall', title: '区役所[くやくしょ]で', en: 'At the ward office', place: 'The ward office, second floor', scene: 'hall', icon: '役', level: 2,
   endings: {
-    settled: ['ようこそ、この町へ', 'Welcome to the neighbourhood', 'cheer', 'You\'re official. You also got a rubbish calendar, which matters more than you think.'],
+    settled: ['ようこそ、この町へ', 'Welcome to the neighborhood', 'cheer', 'You\'re official. You also got a rubbish calendar, which matters more than you think.'],
     library: ['本の虫', 'A card for the library', 'love', 'Ten books at once, for two weeks. Mike has already sat on three of them.'],
     papers: ['書類、完了', 'Papers in order', 'proud', 'One sheet, one stamp, twelve minutes. A new record.'],
     window: ['窓口めぐり', 'A tour of the counters', 'surprised', 'Counter 3 sent you to 7, and 7 sent you to 5. You\'ve now met everyone.'],

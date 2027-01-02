@@ -285,7 +285,7 @@ export const FOOD_WORDS = Object.fromEntries(`
 納豆|natto, fermented soybeans
 グレープフルーツ|grapefruit
 薬剤師|pharmacist
-厚生労働省|Ministry of Health, Labour and Welfare
+厚生労働省|Ministry of Health, Labor and Welfare
 ヒンドゥー教|Hinduism
 ジャイナ教|Jainism
 玉ねぎ|onion

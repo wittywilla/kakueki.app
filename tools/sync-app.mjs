@@ -14,7 +14,7 @@ const LINES = new Set(['KANA', 'N5', 'EK', 'TK']), LEVELS = new Set(['N5']), SKI
 rmSync(out, { recursive: true, force: true }); mkdirSync(join(out, 'strokes'), { recursive: true });
 for (const f of readdirSync(join(from, 'client'))) if (!SKIP.has(f) && !/^manga-n[1-4]\.js$/.test(f) && /\.(js|css|svg)$/.test(f)) cpSync(join(from, 'client', f), join(out, f));
 
-for (const d of ['anime', 'sounds']) cpSync(join(from, 'client', d), join(out, d), { recursive: true });
+for (const d of ['anime', 'sounds', 'book']) cpSync(join(from, 'client', d), join(out, d), { recursive: true });
 cpSync(join(from, 'client/fonts'), join(out, 'fonts'), { recursive: true }); // for computers with no Japanese letters
 
 // Each change must match exactly once, so a change in the app stops this rather than breaking the demo quietly.
@@ -32,6 +32,12 @@ edit('app.js',
 edit('anime-list.js', ['export const ANIME = [', 'const ALL = [']); writeFileSync(join(out, 'anime-list.js'), readFileSync(join(out, 'anime-list.js'), 'utf8') + `\nexport const ANIME = ALL.filter(a => ${JSON.stringify(SERIES)}.includes(a.series) && ['NEW', 'N5'].includes(a.level));\n`);
 { const { ANIME } = await import(pathToFileURL(join(from, 'client/anime-list.js')).href), keep = new Set(ANIME.filter(a => SERIES.includes(a.series)).map(a => a.file)); for (const f of readdirSync(join(out, 'anime'))) if (f.endsWith('.txt') && f !== 'series.txt' && !keep.has(f)) rmSync(join(out, 'anime', f)); }
 edit('quests.js', ['export const QUESTS = [', 'const ALL = [']); writeFileSync(join(out, 'quests.js'), readFileSync(join(out, 'quests.js'), 'utf8') + `\nexport const QUESTS = ALL.filter(q => ${JSON.stringify(QUESTS)}.includes(q.id));\n`);
+// The stamp book shows the stamps that can be earned in the sample.
+edit('stamp-list.js', ['export const catalogue = content => { let l = made.get(content.stations); if (!l) made.set(content.stations, l = build(content)); return l; };', 'export const catalogue = content => { let l = made.get(content.stations); if (!l) made.set(content.stations, l = build(content).filter(inDemo(content))); return l; };']);
+writeFileSync(join(out, 'stamp-list.js'), "import { inDemo } from '../stamps.js';\n" + readFileSync(join(out, 'stamp-list.js'), 'utf8'));
+edit('write.js', ["...['N5', 'N4', 'N3', 'N2', 'N1'].map(l => [l, l + ' kanji', l])", "['N5', 'N5 kanji', 'N5']"]);
+edit('progress-file.js', ["to carry on in the full app, or", "to carry on in the full app (version 0.2.0 or later), or"], ["Save your progress and take it with you.'", "Save your progress now, and load it in version 0.2.0 or later.'"]);
+edit('exam.js', ["'Questions still to come'", "'In the full app'"]);
 edit('app.js', ["  if (a === '') home(); else if", "  if (fullOnly(a, b)) fullPage(shell(null, 'column'), a); else if (a === '') home(); else if"]);
 writeFileSync(join(out, 'app.js'), "import { fullOnly, fullPage } from '../full.js';\n" + readFileSync(join(out, 'app.js'), 'utf8'));
 // The speech model is served from this website, in pieces small enough for GitHub. demo/listening/ is made by tools/listening.mjs.
@@ -61,6 +67,9 @@ for (const f of ['fsrs.js', 'exam.js']) writeFileSync(join(out, 'srv-' + f), rea
 const own = (f, ...pairs) => { let s = read('server/' + f); for (const [a, b] of [...pairs, ["from './content.js'", "from './srv-content.js'"]]) { if (s.split(a).length !== 2) throw new Error(`server/${f} has changed. Look at: ${a}`); s = s.replace(a, () => b); } writeFileSync(join(out, 'srv-' + f), s); };
 writeFileSync(join(out, 'srv-content.js'), `// Made by sync-app.mjs from server/content.js in the app.\nexport const LEVELS = ${JSON.stringify(ALL_LEVELS)}, REFERENCE = ${JSON.stringify(REFERENCE)};\n`);
 own('progress.js', ["'./fsrs.js'", "'./srv-fsrs.js'"]); own('carried.js', ["'../client/shop.js'", "'./shop.js'"], ["'../client/express-rules.js'", "'./express-rules.js'"], ["'../client/watched-rules.js'", "'./watched-rules.js'"]); own('progress-file.js', ["'./carried.js'", "'./srv-carried.js'"]);
+// The demo's page loads every style the app's page does, in the same order, so a new part of the app never turns up undressed.
+{ const sheets = [...read('client/index.html').matchAll(/<link rel="stylesheet" href="\/([\w-]+\.css)">/g)].map(m => m[1]).filter(f => !SKIP.has(f) && f !== 'server-stamps.css'), at = join(out, '../index.html'), page = readFileSync(at, 'utf8'), line = /^(?:<script src="app\/older\.js"><\/script>)?<link rel="stylesheet" href="app\/.*$/m; if (sheets.length < 25 || !line.test(page)) throw new Error('The list of styles has changed. Look at client/index.html and demo/index.html.');
+  writeFileSync(at, page.replace(line, '<script src="app/older.js"></script>' + sheets.map(f => `<link rel="stylesheet" href="app/${f}">`).join(''))); }
 const git = (...a) => execFileSync('git', ['-C', from, ...a], { encoding: 'utf8' }).trim();
-writeFileSync(join(out, 'FROM.json'), JSON.stringify({ version: JSON.parse(read('package.json')).version, commit: git('rev-parse', 'HEAD'), counts: { words: c.items.filter(i => i.kind === 'vocab').length, kanji: c.items.filter(i => i.kind === 'kanji').length, grammar: c.items.filter(i => i.kind === 'grammar').length, stops: c.stations.length, manga: (await import(pathToFileURL(join(from, 'client/manga-data.js')).href)).MANGA.length, stories: c.journeys.length }, lines: Object.fromEntries([...new Set(c.stations.map(s => s.line))].map(l => [l, c.stations.filter(s => s.line === l).length])) }, null, 2) + '\n');
+writeFileSync(join(out, 'FROM.json'), JSON.stringify({ version: JSON.parse(read('package.json')).version, commit: git('rev-parse', 'HEAD'), counts: { words: c.items.filter(i => i.kind === 'vocab').length, kanji: c.items.filter(i => i.kind === 'kanji').length, grammar: c.items.filter(i => i.kind === 'grammar').length, stops: c.stations.length, manga: (await import(pathToFileURL(join(from, 'client/manga-data.js')).href)).MANGA.length, stories: c.journeys.filter(j => j.kind === 'story').length, questions: Object.values(c.exams).reduce((n, x) => n + x.length, 0), talks: c.spoken.talks.length, radio: c.spoken.radio.length, news: c.spoken.news.length }, lines: Object.fromEntries([...new Set(c.stations.map(s => s.line))].map(l => [l, c.stations.filter(s => s.line === l).length])) }, null, 2) + '\n');
 console.log(`Copied ${d.items.length} items, ${d.stations.length} stops and ${d.journeys.length} stories.`);

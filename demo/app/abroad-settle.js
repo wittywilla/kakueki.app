@@ -130,7 +130,7 @@ quest('v-movein', '引', '引[ひ]っ越[こ]し の 日[ひ]', 'Moving day', 'B
     ask('What now?', yes('分[わ]かりました=分かる。 今[いま]、止[と]めます=止める。', 'All right. I\'ll turn it off now.'), yes('すみません、「元栓[もとせん]」 は 何[なん] です か。', 'Sorry, what\'s a 元栓?'), no('自分[じぶん] で 直[なお]します=直す。', 'I\'ll fix it myself.', 'Let the landlord arrange it. Repairs you do without asking can cause trouble later.')),
     say('管理人さん', '午後[ごご] に 業者[ぎょうしゃ] を 呼[よ]びます=呼ぶ。', 'I\'ll get someone to come this afternoon.')),
 }),
-quest('v-neighbours', '隣', '近所[きんじょ] の 人[ひと]', 'The people next door', 'A hello, a small towel, and a broom.', {
+quest('v-neighbors', '隣', '近所[きんじょ] の 人[ひと]', 'The people next door', 'A hello, a small towel, and a broom.', {
   hello: part('N5', 'entry', 'rabbit', 'Say hello next door', 'You\'ve just moved in. You ring the bell next door, holding a box of cookies.', 'Met the neighbors', ['house', 'gift', 'bunny'], ['お隣さんになった', 'Officially neighbors', 'love', 'They gave you six tomatoes. From the balcony, they said, and far too many.'],
     say('隣の人', 'はい、どちら さま です か。', 'Yes, who is it?'),
     gap('Say who you are.', '隣[となり] に ＿＿ きました=来る、ミケ です。', ['引[ひ]っ越[こ]して=引っ越す', '遊[あそ]んで=遊ぶ', '泳[およ]いで=泳ぐ'], 'I\'m Mike. I\'ve just moved in next door.|引っ越してきました is the whole story in two words.'),
