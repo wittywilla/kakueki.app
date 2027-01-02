@@ -1,0 +1,30 @@
+/* Report a problem: the button on every screen, the form, and the list of reports. */
+.kk-report{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;border:0;padding:0;background:none;color:var(--soft);font:inherit;cursor:pointer;position:relative}
+.rp-ic{display:inline-flex;width:26px;height:26px}.rp-ic svg{width:100%;height:100%}
+.kk-report.atop{flex-direction:column;gap:0;min-width:52px;min-height:48px;font-size:min(.85rem,18px);line-height:1.2;color:inherit}.kk-report.atop .rp-ic{height:1.7rem}
+.kk-report.foot{display:flex;margin:18px auto 6px;padding:0 14px;text-decoration:underline;text-underline-offset:3px}.kk-report.foot .rp-ic{width:22px;height:22px}
+.rp-new::after{content:"";position:absolute;right:4px;top:4px;width:11px;height:11px;border-radius:50%;background:var(--bad);border:2px solid var(--bg)}
+@media(hover:hover){.kk-report:hover{color:var(--go)}}
+.sheet.rp{max-width:620px;text-align:left}.rp .sheet-in{text-align:left;padding-top:0}.rp[data-test]::backdrop{background:var(--night)}
+.rp-head{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:2;padding:10px 0 8px;background:var(--bg)}.rp-head h2{flex:1;margin:0;font-size:1.35rem;outline:none}.rp-head .mike{flex:none}
+.rp-form{display:grid;gap:14px}.rp-form>*,.rp-rest>*{margin:0;min-width:0}.rp-form h3{font-size:1.05rem}.rp-at{color:var(--soft)}.rp-at b{color:var(--ink);overflow-wrap:break-word}
+.rp-kinds{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rp-kind{position:relative;display:flex;align-items:center;gap:10px;min-height:54px;padding:8px 12px;border:2px solid var(--rim);border-radius:14px;background:var(--panel);cursor:pointer;line-height:1.3}
+.rp-kind input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.rp-kic{flex:none;display:inline-flex;width:24px;height:24px;color:var(--go)}.rp-kic svg{width:100%;height:100%}
+.rp-kind.on{border-color:var(--go);box-shadow:inset 0 0 0 2px var(--go)}.rp-kind:focus-within{outline:3px solid var(--go);outline-offset:2px}
+.rp-rest{display:grid;gap:14px}.rp-rest[hidden]{display:none}.rp-more:empty{display:none}.rp-chips{display:flex;flex-wrap:wrap;gap:8px}.rp-chip{min-height:44px;padding:6px 14px;border:2px solid var(--rim);border-radius:22px;background:var(--panel);color:var(--ink);font:inherit;text-align:left;cursor:pointer}.rp-chip[aria-pressed=true]{background:var(--go);border-color:var(--go);color:var(--on-go)}
+.rp-given{margin:10px 0 0}.rp-field{display:grid;gap:8px}.rp-field label{font-weight:700}.rp-field .type{width:100%;min-height:84px;margin:0;font-size:1rem}.rp-field [aria-invalid]{border-color:var(--bad)}.rp-rules{margin:0;padding-left:1.2em;color:var(--soft);font-size:.92rem}.rp-rules li{margin:2px 0}
+.rp-shot{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.rp-shot img{display:block;max-width:100%;max-height:260px;border:2px solid var(--edge);border-radius:12px}.rp-shot .btn{min-height:44px;padding:0 14px}
+.rp-all summary{min-height:44px;align-content:center;cursor:pointer;font-weight:600}.rp-all .switch{margin:10px 0}.rp-cap{margin:12px 0 0;font-weight:700}
+.rp-who{display:grid;gap:8px}.rp-who legend{margin-bottom:6px}.rp-who label{display:flex;gap:12px;align-items:flex-start;min-height:44px;cursor:pointer}.rp-who input{flex:none;width:22px;height:22px;margin:2px 0 0;accent-color:var(--go)}.rp-who small{display:block;color:var(--soft)}.rp-who p{margin:0}
+.rp-pub{margin:10px 0 0;padding:10px 14px;border-radius:14px;background:var(--fill)}.rp-pub[data-public]{background:var(--lemon)}
+.rp-err:empty{display:none}.rp-err{padding:12px 14px;border-radius:14px;background:var(--bad-bg);color:var(--ink)}.rp-err p{margin:0}.rp-err ul{margin:8px 0 0;padding-left:1.1em}.rp-err .btn{min-height:44px;padding:0 10px;text-decoration:underline;color:var(--ink)}
+.rp-send{display:grid;gap:6px;position:sticky;bottom:0;padding:10px 0;background:var(--bg);z-index:1}.rp-send small{color:var(--soft)}.rp-mine{display:inline-block;padding:11px 0}.rp-mine[hidden]{display:none}
+.rp-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}.rp-list>li{display:grid;gap:6px;padding:16px;border-radius:18px;background:var(--panel);border:2px solid var(--edge);overflow-wrap:break-word;min-width:0}.rp-list>li>*{margin:0;min-width:0}.rp-list h3{font-size:1.05rem}.rp-state{font-weight:600}.rp-words{white-space:pre-wrap}.rp-reply{padding:10px 14px;border-radius:14px;background:var(--mint)}.rp-reply p{margin:4px 0 0;white-space:pre-wrap}.rp-list small{color:var(--soft)}.rp-list .acts{display:flex;flex-wrap:wrap;gap:8px}.rp-list .acts .btn{min-height:44px;padding:0 14px}
+@media(max-width:400px){.rp-kind{padding:8px;gap:8px;font-size:.95rem}.kk-report.atop{min-width:46px}}@media(max-width:359.98px){.rp-kinds{grid-template-columns:1fr}.phead .kk-report{min-width:40px}.top .kk-report.atop{min-width:42px}.top .kk-report.atop>span:last-child{font-size:.72rem}}
+@media(max-height:520px){.rp-send{position:static}.rp-head{padding:7px 0 2px}.rp-head .mike{display:none}}
+/* On the owner's page. */
+.reports [data-new]{box-shadow:inset 4px 0 0 var(--go)}.rp-count{margin:0;color:var(--soft)}.rp-fresh{margin-right:8px;color:var(--go)}.rp-said{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:12px}.rp-said p{margin:4px 0}.rp-pic img{display:block;max-width:min(100%,420px);max-height:300px;border-radius:10px;border:1px solid var(--edge)}.rp-replied{margin:0;padding:8px 12px;border-radius:10px;background:var(--fill,transparent);white-space:pre-wrap}
+.rp-sum{margin:0;text-align:center;font-size:.9rem;color:var(--soft)}.rp-sum b{color:var(--ink,inherit)}
+@media(max-width:559.98px){.kk-report.lean{min-width:44px}.kk-report.lean>span:last-child{display:none}}
+.rp-change{display:none}.rp-kinds.one{grid-template-columns:minmax(0,1fr) auto;align-items:center}.rp-kinds.one .rp-kind:not(.on){display:none}.rp-kinds.one .rp-change{display:block;min-height:44px;padding:0 12px;text-decoration:underline;text-underline-offset:3px}
+.rp ruby,#toast ruby{line-height:1.9}.reports .acts .btn{padding-inline:12px}.reports .acts .end{margin-left:0}

@@ -44,7 +44,7 @@ add('n1consent', consent, [64, 56]);
 add('n1consentflat', `<g transform="matrix(1 0 -.5 .3 0 0)">${consent.replace(/<text.*?<\/text>/g, '')}</g>`, [90, 18]);
 // One end of the ruler, with the corner that lost to a pillar.
 add('n1rulerchip', p('M-70-20H44L52-10l-5 6 7 9v15H-70z', '#F2D27A', 2.6) + many(9, i => L(`M${-58 + i * 12}-20v${i % 5 === 0 ? 16 : 9}`, 1.6)) + say(-58, 12, 9, '25', INK) + say(2, 12, 9, '30', INK), [72, 22]);
-add('n1boxlabel', b(-66, -34, 132, 68, '#C08F58', 1, 2.6) + L('M-64-12q60 4 128 0M-64 14q66-5 128 1', 1, '#9C6E3E') + b(-46, -22, 92, 44, W, 1, 2) + `<g transform="rotate(-2)">${say(0, -3, 13, '月見沢分校', INK)}${say(-6, 14, 9, '一のはこ', INK)}</g>`, [68, 36]);
+add('n1boxlabel', b(-66, -34, 132, 68, '#C08F58', 1, 2.6) + L('M-64-12q60 4 128 0M-64 14q66-5 128 1', 1, '#9C6E3E') + b(-46, -22, 92, 44, W, 1, 2) + say(0, -3, 13, '月見沢分校', INK) + say(0, 14, 9, '一のはこ', INK), [68, 36]);
 
 // ---------- Things ----------
 // A ledger bound in dark green cloth: thick, with the edges of its pages showing. Shut, and open in both hands.
@@ -57,19 +57,24 @@ add('n1frameback', b(-34, -25, 68, 50, '#C98F5A', 1, 2.6) + b(-28, -19, 56, 38, 
 // Notes to himself, in a hand as straight as a timetable, and the newest of them.
 const pin = (x, y, w, h, fill, lines, t = 0) => `<g transform="translate(${x} ${y}) rotate(${t})">` + b(-w / 2, -h / 2, w, h, fill, 1, 1.8) + lines.map((s, i) => say(0, -h / 2 + 11 + i * 10, 7.5, s, INK)).join('') + o(0, -h / 2 + 2, 2, 2, RED, 1) + '</g>';
 add('n1notes', pin(-42, -42, 46, 26, CREAM, ['ガスを', '止める'], -2) + pin(14, -46, 50, 26, W, ['薬は', '朝と夜'], 2) + pin(-40, -6, 50, 26, W, ['燃えるごみ', '火・金'], 3) + pin(18, -8, 42, 26, '#FFF1B8', ['鍵は', '右の棚'], -3) + pin(-36, 30, 44, 26, '#FFF1B8', ['電気を', '消す'], -2) + pin(20, 32, 54, 36, '#FFD9DC', ['月島さん', '六時半', '線'], 1), [70, 62]);
+add('n1notestaiyaki', `<g transform="translate(-34 0)">${SET_PROPS.n1notes}</g>` + pin(68, -14, 66, 42, '#FFFFFF', ['たい焼き', '三つ', '二時 窓'], 2), [104, 62]);
 add('n1notenew', pin(0, 0, 54, 36, '#FFD9DC', ['月島さん', '六時半', '線'], -2), [30, 20]);
 // A photo frame on its face, so only the back and its stand can be seen.
 add('n1framedown', p('M-26 0l6-9h40l6 9z', DARKWOOD, 2.2) + p('M-9-9l3-5h12l3 5z', '#8C5C3A', 1.8) + L('M-19-4h38', 1.2, '#8C5C3A'), [28, 15]);
 // The photo that was lying on its face, standing up: a young woman beside a track, laughing, with a fish-shaped cake in her hand.
 const fish = (x, y, k, t = 0) => `<g transform="translate(${x} ${y}) rotate(${t}) scale(${k})">${SET_PROPS.taiyaki}</g>`;
 add('n1sumiko', b(-44, -56, 88, 112, '#C98F5A', 1, 2.8) + b(-36, -48, 72, 96, '#F1E2C2', 0, 1.8) + `<svg x="-35" y="-47" width="70" height="94" viewBox="-35 -47 70 94">` + flat(-35, -47, 70, 62, '#E4D2AC') + p('M-35 6q20-16 40-6t34-6v60H-79z', '#C2AE88', 1.4) + L('M-35 34L35 26M-35 44L35 36', 2, '#8F7C60') + p('M-20 48q-2-34 20-34t20 34z', '#F8EFDC', 2) + p('M-15-10q-4-22 15-22t15 22q3 18-4 24h-22q-7-6-4-24z', '#4A3A30', 2) + o(0, -8, 12, 12.500, '#F2DDBB', 2) + p('M-12-9q1-13 12-13t12 13q-6-7-12-7t-12 7z', '#4A3A30', 1.4) + L('M-7-8q2-3 4 0M3-8q2-3 4 0', 1.6) + p('M-4-2q4 6 8 0z', '#8A4A3A', 1.2) + '</svg>' + fish(19, 22, .36, -20) + o(11, 27, 4.5, 4.5, '#F2DDBB', 1.6), [46, 58], [0, 50, 46, 0]);
-// Two cakes that have each been broken in half, and the halves traded: a head and a tail on each side of the plate.
-const half = (x, y, head) => `<svg x="${head ? x : x}" y="${y - 20}" width="28" height="40" viewBox="${head ? -28 : 0} -20 28 40">${SET_PROPS.taiyaki}</svg>` + p(`M${head ? x + 28 : x} ${y - 9}q-3 4 0 8t0 9`, 'none', 2.4, '#7A3A2A');
-add('n1halves', o(0, 6, 80, 24, W, 2.4) + o(0, 4, 66, 17, '#EEF1F3', 0) + half(-64, 0, true) + half(-32, 3, false) + half(4, 0, true) + half(36, 3, false), [82, 32]);
+// Two cakes that have each been broken in half, and the halves traded: two heads on one side of the plate, two tails on the other.
+const half = (x, y, head) => `<svg x="${x}" y="${y - 20}" width="28" height="40" viewBox="${head ? -28 : 0} -20 28 40">${SET_PROPS.taiyaki}</svg>` + p(`M${head ? x + 28 : x} ${y - 9}q-3 4 0 8t0 9`, 'none', 2.4, '#7A3A2A');
+add('n1halves', o(0, 6, 80, 30, W, 2.4) + o(0, 4, 68, 23, '#EEF1F3', 0) + half(-44, -9, true) + half(-38, 9, true) + half(12, -9, false) + half(18, 9, false), [82, 38]);
+// A cup of green tea nobody has drunk, with no steam left.
+add('n1coldtea', p('M-14-15q0 22 4 32q10 5 20 0q4-10 4-32z', '#7FA38F', 2.6) + o(0, -15, 14, 4.500, '#F6F1E4', 2.2) + o(0, -14, 10.500, 2.800, '#B9C77A', 0) + L('M-12.500-3q12.500 5 25 0', 1.8, '#F6F1E4'), [17, 23]);
+// A sharp wooden pencil.
+add('n1pencil', SET_PROPS.redpencil.replace('#D8323C', '#E3B23C').replaceAll('#D8323C', '#2A2433'), SET_DIMS.redpencil, SET_GRIPS.redpencil);
 // The fish-shaped cake stall: the drinks stall with another sign.
 add('n1fishstall', SET_PROPS.stall.replaceAll('おのみもの', 'たい焼き'), SET_DIMS.stall);
 // A country bus stop: a round sign, and a timetable with three buses on it.
-add('n1busstop', b(-15, -8, 30, 8, '#B5AEA1', 2, 2.4) + L('M0-8V-96', 6) + L('M0-8V-96', 2.6, '#C3CDD6') + o(0, -108, 19, 19, '#F4F6F8', 2.4) + flat(-18, -113, 36, 10, '#3F6EA8') + say(0, -105, 8, '湖畔', W) + b(-17, -84, 34, 42, CREAM, 1, 2) + say(0, -75, 6, '時刻表', INK) + L('M-15-71h30', 1, M) + [[-62, '8 10'], [-54, '12 30'], [-46, '17 20']].map(([y, t]) => say(0, y, 6, t, INK)).join(''), [22, 128]);
+add('n1busstop', b(-15, -8, 30, 8, '#B5AEA1', 2, 2.4) + L('M0-8V-96', 6) + L('M0-8V-96', 2.6, '#C3CDD6') + o(0, -108, 19, 19, '#F4F6F8', 2.4) + flat(-18, -113, 36, 10, '#3F6EA8') + say(0, -105, 8, '湖畔', W) + b(-17, -84, 34, 42, CREAM, 1, 2) + say(0, -75, 6, '時刻表', INK) + L('M-15-71h30', 1, M) + [[-62, '9 05'], [-54, '16 00'], [-46, '17 20']].map(([y, t]) => say(0, y, 6, t, INK)).join(''), [22, 128]);
 
 // A kitchen clock at thirteen minutes past midnight.
 add('n1clock013', o(0, 0, 30, 30, '#F4EEE0', 3) + many(12, i => `<path d="M0-26v5" stroke="${K}" stroke-width="2" transform="rotate(${i * 30})"/>`) + `<path d="M0 3V-14" stroke="${K}" stroke-width="3.600" stroke-linecap="round" transform="rotate(6.5)"/><path d="M0 4V-21" stroke="${K}" stroke-width="2.400" stroke-linecap="round" transform="rotate(78)"/>` + o(0, 0, 2.6, 2.6, K, 0), [32, 32]);
@@ -120,7 +125,7 @@ add('n1card', b(-62, -58, 124, 116, '#F1E2C2', 2, 2.6) + say(0, -43, 9, '月見�
 // A line of the crew ledger: how long the train should have stopped, and how long it did.
 add('n1stoplog', b(-86, -50, 172, 100, OLD, 2, 2.6) + say(0, -32, 11, '月見沢 停車', INK) + L('M-78-24H78M-78 0H78M-78 24H78M-26-24V44', 1.4, FADED) + say(-52, -6, 11, '所定', FADED) + say(-52, 18, 11, '実際', FADED) + say(-52, 40, 11, '事由', FADED) + say(26, -5, 15, '四分', INK) + say(26, 19, 15, '三分', RED) + say(26, 41, 11, '指令による', INK), [88, 52]);
 // The loan form from the lost-and-found office, and the receiver of an old black telephone.
-add('n1loanform', b(-34, -46, 68, 92, W, 2, 2.6) + say(0, -31, 10, '借用書', INK) + L('M-28-25h56', 1.4) + say(0, -12, 7.5, '録音機 一台', INK) + say(0, 1, 7.5, '写真機 一台', INK) + say(0, 14, 7.5, '補助員 一台', INK) + say(0, 27, 7.5, '小麦粉 1kg', INK) + L('M-28-8h56M-28 5h56M-28 18h56M-28 31h56', .8, '#B9BEC6') + b(18, 34, 10, 8, W, 1, 1), [36, 48], [-29, 26, 46, 0]);
+add('n1loanform', b(-34, -46, 68, 92, W, 2, 2.6) + say(0, -31, 9.5, '物品申請書', INK) + L('M-28-25h56', 1.4) + say(0, -12, 7.5, '録音機 一台', INK) + say(0, 1, 7.5, '写真機 一台', INK) + say(0, 14, 7.5, '補助員 一台', INK) + say(0, 27, 7.5, '小麦粉 1kg', INK) + L('M-28-8h56M-28 5h56M-28 18h56M-28 31h56', .8, '#B9BEC6') + b(18, 34, 10, 8, W, 1, 1), [36, 48], [-29, 26, 46, 0]);
 add('n1receiver', p('M-12-36q-9 0-9 9v8q0 5 6 5h8v44h-8q-6 0-6 5v8q0 9 9 9h6q15-5 15-44T-6-36z', '#3A3F4C', 2.6) + L('M-12 48q-10 8-2 14t-4 12', 2.6, '#3A3F4C'), [24, 52], [6, 4, 50, 0]);
 // A stone doorsill with its two grooves, worn hollow in one place: halfway along. Then a railway lantern, as it came out of the mud, and the name scratched into the bottom of it.
 add('n1sill', b(-88, -30, 176, 62, '#A9A49A', 3, 2.8) + L('M-84-8H84M-84 10H84', 5, '#7C776E') + `<ellipse cx="2" cy="1" rx="22" ry="19" fill="#8E897F"/><ellipse cx="2" cy="3" rx="13" ry="11" fill="#7C776E"/>` + L('M-70-22l12 3M52-21l16-3M-52 24l18-2M44 25l14-3', 1.4, '#7C776E') + o(-76, 24, 9, 4, '#8A7A58', 0) + o(70, 27, 12, 4, '#8A7A58', 0), [90, 34]);
@@ -135,12 +140,21 @@ add('n1moonred', b(-86, -56, 172, 112, '#FFF6E2', 3, 2.8) + L('M0-56V56', 2.4) +
 add('n1lostsign', b(-88, -34, 176, 68, '#C99A66', 4, 3) + L('M-80-16q60 6 158-3M-82 20q70-6 160 2', 1.2, '#A87B4C') + say(0, 11, 31, '遺失列車係', INK) + o(-78, -25, 3, 3, '#6B4A2B', 1.2) + o(78, -25, 3, 3, '#6B4A2B', 1.2), [90, 36]);
 // A pocket notebook full of full moons.
 add('n1moonbook', b(-74, -50, 148, 100, '#FFF6E2', 2, 2.6) + L('M0-50v100', 1.8) + many(70, i => { const c = i % 14, r = Math.floor(i / 14); return i < 66 ? o((c < 7 ? -64 : -56) + c * 9.2, -38 + r * 15, 3.2, 3.2, '#F4D35E', 1.1) : ''; }) + L('M-68 44h60M8 44h60', .9, '#CDB995'), [76, 52]);
+// The same lantern before it was cleaned: the name is there, under the rust.
+add('n1lanternrust', SET_PROPS.n1lanternname + `<g opacity=".72">${o(-16, -8, 17, 9, '#7A4E30', 0) + o(14, 12, 19, 8, '#8A5A3C', 0) + o(-2, 16, 9, 6, '#6B4228', 0) + o(20, -14, 10, 6, '#7A4E30', 0)}</g>`, [78, 58]);
+// A no-entry board on a post.
+add('n1noentry', b(-3, 6, 6, 62, '#8A929A', 1, 2.2) + b(-38, -50, 76, 60, W, 2, 2.6) + o(0, -29, 15, 15, RED, 2) + b(-10, -32, 20, 6, W, 0, 1.2) + say(0, 2, 12, '立入禁止', RED), [40, 68]);
+// A fallen log to sit on.
+add('n1log', b(-60, -10, 120, 20, '#9C7248', 9, 2.6) + o(56, 0, 7, 10, '#E3C393', 2.2) + o(56, 0, 3.500, 5.500, 'none', 1.4) + L('M-46-3h34M-20 4h46M4-4h30', 1.4, '#7A5636'), [64, 12]);
 // A cassette recorder on its back, with its microphone.
 add('n1recorder', b(-34, -14, 68, 30, '#4B5563', 3, 2.4) + b(-20, -9, 32, 16, '#C3CDD6', 1, 1.8) + o(-12, -1, 4, 4, W, 1.4) + o(4, -1, 4, 4, W, 1.4) + many(4, i => b(-28 + i * 10, 10, 8, 5, i ? '#E9E4D8' : RED, 1, 1.2)) + many(3, i => L(`M18 ${-7 + i * 5}h11`, 1.6, '#9DABB6')), [36, 18]);
 // A family grave, with the name cut into the stone and flowers on both sides.
 add('n1grave', b(-30, -10, 60, 10, '#B9BEC2', 0, 2.2) + b(-22, -24, 44, 14, '#C9CED2', 0, 2.2) + b(-14, -76, 28, 52, '#D6DADD', 1, 2.4) + down(0, -62.500, 9, '佐々木家', INK) + [-25, 25].map(x => b(x - 3, -24, 6, 14, '#A8AEB3', 1, 1.6) + L(`M${x}-24v-12M${x}-26l-5-9M${x}-26l5-9`, 1.6, '#5E9E5C') + o(x, -38, 3, 3, '#F4D35E', 1.2) + o(x - 5, -35, 3, 3, W, 1.2) + o(x + 5, -35, 3, 3, W, 1.2)).join(''), [34, 78]);
 
 // ---------- Places ----------
+// The records room with everything packed: the same shelves with nothing on them.
+const bareShelf = (x, w) => b(x, -98, w, 250, '#E9D3AC', 0, 2.4) + many(6, i => b(x + 4, -94 + i * 41, w - 8, 35, '#D6B98A', 0, 1.4) + flat(x + 5, -93 + i * 41, w - 10, 8, '#B9976A'));
+SET_PLACES.n1barelib = wide => { const r = flat(-60, -260, 460, 520, '#F6E8CF') + bareShelf(-14, 138) + bareShelf(214, 138) + p('M140 112V46q0-28 28-28t28 28v66z', '#CDEBF7', 2.4) + L('M168 18v94M140 66h56', 1.6) + b(132, 110, 72, 6, '#C9975F', 1, 2) + flat(-60, 152, 460, 110, '#E8C49A') + L('M-60 152H400', 2.4); return wide ? r : `<g transform="translate(-59.500 -6) scale(1.350)">${r}</g>`; };
 // The records room's big window by day and at dusk. The old one in anime-sets.js always has a moon in it.
 const hour = (s, sky, hill, grass, weed, sun) => s.replaceAll('#26305C', sky).replaceAll('#1B2547', hill).replaceAll('#3A4630', grass).replaceAll('#7FA06A', weed).replaceAll('#FFF3C4', sun).replace(/<ellipse[^>]*rx="1\.5"[^>]*\/>/g, '');
 SET_PLACES.n1lineday = () => hour(SET_PLACES.oldline(), '#CDEBF7', '#93B59B', '#B5D59A', '#5E9E5C', '#FFFFFF');

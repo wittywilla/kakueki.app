@@ -10,10 +10,14 @@ const from = resolve(process.argv[2] || '../Kakueki'), out = join(dirname(fileUR
 // The demo is a sample. These are the parts it has; everything else says it's in the full app. Every line and sound they use is on the website: see tools/voice.mjs.
 const SERIES = ['hello-mike', 'my-first-local-train', 'the-little-zoo-next-door', 'can-you-swim', 'wheres-my-right'];
 const QUESTS = ['a-konbini', 'a-supa', 'a-densha', 'a-bus', 'a-tram', 'a-koban', 'a-shokudo', 'd-ramen', 'd-bakery', 'd-konbini', 'm-take', 'm-sign', 'g-hands', 'g-ok', 'v-buy', 'v-pay', 'k-remote', 'y-which', 'l-tap', 'l-shrine'];
-const LINES = new Set(['KANA', 'N5', 'EK', 'TK']), LEVELS = new Set(['N5']), SKIP = new Set(['sw.js', 'index.html', 'manifest.webmanifest', 'secret.js', 'account.js', 'report.js', 'server.js', 'icon.svg', 'inside.js', 'join.js', 'join.css', 'address.js']);
+const LINES = new Set(['KANA', 'N5', 'EK', 'TK']), LEVELS = new Set(['N5']), SKIP = new Set(['sw.js', 'index.html', 'manifest.webmanifest', 'secret.js', 'account.js', 'report.js', 'server.js', 'icon.svg', 'inside.js', 'join.js', 'join.css', 'address.js', 'sync.js', 'away.js', 'away-link.js', 'away.css', 'erase.js', 'parental.js', 'room.js', 'station.js', 'graded.js', 'lesson-notes.js']);
+// The parts that need a server, or are only in the full app, still have to answer to their names. What each one gives when it isn't just nothing:
+const QUIET = { topicShown: '() => true', askFirst: 'async () => true', shut: '() => false', toOffer: '() => []', setupExtras: '() => []', accountButtons: '() => []', canSync: '() => false', linked: '() => false', canJoin: '() => false', canAway: 'async () => false', ISSUES: "''", notesFor: '() => []', reportIssue: "() => open('https://github.com/wittywilla/Kakueki/issues', '_blank', 'noopener')" };
 rmSync(out, { recursive: true, force: true }); mkdirSync(join(out, 'strokes'), { recursive: true });
-for (const f of readdirSync(join(from, 'client'))) if (!SKIP.has(f) && !/^manga-n[1-4]\.js$/.test(f) && /\.(js|css|svg)$/.test(f)) cpSync(join(from, 'client', f), join(out, f));
+for (const f of readdirSync(join(from, 'client'))) if (!SKIP.has(f) && !/^manga-n[1-4]\.js$/.test(f) && !/^server-.*\.js$/.test(f) && /\.(js|css|svg)$/.test(f)) cpSync(join(from, 'client', f), join(out, f));
 
+for (const f of SKIP) if (/\.js$/.test(f) && f !== 'sw.js' && !/^(secret|address)\.js$/.test(f)) { const names = [...read('client/' + f).matchAll(/^export (?:async )?(?:const|let|function) (\w+)/gm)].map(m => m[1]), more = [...read('client/' + f).matchAll(/^export (?:const|let) (.*)$/gm)].flatMap(([, l]) => [...l.matchAll(/, (\w+) = (?:async )?(?:\(|\w+ =>)/g)].map(m => m[1]));
+  writeFileSync(join(out, f), `// Made by sync-app.mjs. The demo leaves ${f} out.\n` + [...new Set([...names, ...more])].map(n => `export const ${n} = ${QUIET[n] || (/Page$/.test(n) ? "() => { location.hash = '#/'; }" : '() => null')};\n`).join('')); }
 for (const d of ['anime', 'sounds', 'book']) cpSync(join(from, 'client', d), join(out, d), { recursive: true });
 cpSync(join(from, 'client/fonts'), join(out, 'fonts'), { recursive: true }); // for computers with no Japanese letters
 
@@ -21,13 +25,7 @@ cpSync(join(from, 'client/fonts'), join(out, 'fonts'), { recursive: true }); // 
 const edit = (f, ...pairs) => { let s = readFileSync(join(out, f), 'utf8'); for (const [a, b] of pairs) { if (s.split(a).length !== 2) throw new Error(`${f} has changed. Look at: ${a.slice(0, 70)}`); s = s.replace(a, () => b); } writeFileSync(join(out, f), s); };
 edit('app.js',
   ["if ('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('/sw.js').catch(() => {});\n", ''],
-  ["import { reportIssue } from './report.js';\n", "const reportIssue = () => open('https://github.com/wittywilla/Kakueki/issues', '_blank', 'noopener');\n"],
-  ["import { serverPage } from './server.js';\n", "const serverPage = () => { location.hash = '#/'; };\n"],
-  ["import { auth, accountButtons } from './account.js';\n", "const auth = () => {}, accountButtons = () => [];\n"],
-  ["import { insidePanel, ISSUES } from './inside.js';\n", "const insidePanel = () => null, ISSUES = '';\n"],
-  ["import { arrive, connectPage, connectPanel } from './join.js';\n", "const arrive = () => {}, connectPage = () => { location.hash = '#/'; }, connectPanel = () => null;\n"],
-  ['const picker = h(\'nav.lines\', { \'aria-label\': \'Lines\' }, Object.keys(LINES).map(', 'const picker = h(\'nav.lines\', { \'aria-label\': \'Lines\' }, Object.keys(LINES).filter(l => S.content.stations.some(s => s.line === l)).map('],
-  ["'It goes to the owner of this server. You\\'ll see everything that\\'s sent.'", "'Opens GitHub in a new tab.'"]);
+  ['const picker = h(\'nav.lines\', { \'aria-label\': \'Lines\' }, Object.keys(LINES).map(', 'const picker = h(\'nav.lines\', { \'aria-label\': \'Lines\' }, Object.keys(LINES).filter(l => S.content.stations.some(s => s.line === l)).map(']);
 // Only the sample's anime, quests and sections. A quest with its own page keeps working; the big sections lead to a page about the full app.
 edit('anime-list.js', ['export const ANIME = [', 'const ALL = [']); writeFileSync(join(out, 'anime-list.js'), readFileSync(join(out, 'anime-list.js'), 'utf8') + `\nexport const ANIME = ALL.filter(a => ${JSON.stringify(SERIES)}.includes(a.series) && ['NEW', 'N5'].includes(a.level));\n`);
 { const { ANIME } = await import(pathToFileURL(join(from, 'client/anime-list.js')).href), keep = new Set(ANIME.filter(a => SERIES.includes(a.series)).map(a => a.file)); for (const f of readdirSync(join(out, 'anime'))) if (f.endsWith('.txt') && f !== 'series.txt' && !keep.has(f)) rmSync(join(out, 'anime', f)); }
@@ -50,7 +48,7 @@ edit('core.js',
   ['let vox = { voices: [], listen: false }, stopPlayer', "let vox = { voices: [{ id: 0, name: 'Kakueki', credit: CREDITS, recorded: true }], listen: false }, stopPlayer"],
   ["if (r !== 'failed') return r;\n", "if (r !== 'failed') return r; console.warn('No recording for: ' + text);\n"]);
 writeFileSync(join(out, 'core.js'), "import { voiceKey } from '../voice-key.js';\nimport { CAST, CREDITS } from './cast.js';\n" + readFileSync(join(out, 'core.js'), 'utf8'));
-edit('manga-data.js', ['export const MANGA = ', 'const ALL = '], ...[4, 3, 2, 1].map(n => [`import { N${n} } from './manga-n${n}.js';\n`, '']), ['MANGA.push(...parseManga(LONG), ...[N5, N4, N3, N2, N1].flatMap(parseManga));', 'ALL.push(...parseManga(LONG), ...parseManga(N5));']); writeFileSync(join(out, 'manga-data.js'), readFileSync(join(out, 'manga-data.js'), 'utf8') + "\nexport const MANGA = ALL.filter(m => m.level === 'N5');\n");
+edit('manga-data.js', ['export const MANGA = ', 'const ALL = '], ...[4, 3, 2, 1].map(n => [`import { N${n} } from './manga-n${n}.js';\n`, '']), ['MANGA.push(...parseManga(LONG), ...[N5, N4, N3, N2, N1].flatMap(parseManga), ...parseManga(HEART_MANGA));', 'ALL.push(...parseManga(LONG), ...parseManga(N5));']); writeFileSync(join(out, 'manga-data.js'), readFileSync(join(out, 'manga-data.js'), 'utf8') + "\nexport const MANGA = ALL.filter(m => m.level === 'N5');\n");
 
 // What the trips can say is worked out the same way for the website's recordings.
 writeFileSync(join(out, '../../tools/quest-lines.mjs'), '// Copied from the app by sync-app.mjs. Change it there.\n' + read('scripts/quest-lines.js'));
@@ -66,7 +64,7 @@ for (const f of ['fsrs.js', 'exam.js']) writeFileSync(join(out, 'srv-' + f), rea
 // The app's own files, which find each other under these names here. Each must match, or this stops.
 const own = (f, ...pairs) => { let s = read('server/' + f); for (const [a, b] of [...pairs, ["from './content.js'", "from './srv-content.js'"]]) { if (s.split(a).length !== 2) throw new Error(`server/${f} has changed. Look at: ${a}`); s = s.replace(a, () => b); } writeFileSync(join(out, 'srv-' + f), s); };
 writeFileSync(join(out, 'srv-content.js'), `// Made by sync-app.mjs from server/content.js in the app.\nexport const LEVELS = ${JSON.stringify(ALL_LEVELS)}, REFERENCE = ${JSON.stringify(REFERENCE)};\n`);
-own('progress.js', ["'./fsrs.js'", "'./srv-fsrs.js'"]); own('carried.js', ["'../client/shop.js'", "'./shop.js'"], ["'../client/express-rules.js'", "'./express-rules.js'"], ["'../client/watched-rules.js'", "'./watched-rules.js'"]); own('progress-file.js', ["'./carried.js'", "'./srv-carried.js'"]);
+own('progress.js', ["'./fsrs.js'", "'./srv-fsrs.js'"]); writeFileSync(join(out, 'srv-overall.js'), read('server/overall.js').replace("from './exam.js'", "from './srv-exam.js'")); own('carried.js', ["'../client/shop.js'", "'./shop.js'"], ["'../client/express-rules.js'", "'./express-rules.js'"], ["'../client/watched-rules.js'", "'./watched-rules.js'"], ["'./fsrs.js'", "'./srv-fsrs.js'"], ["'./overall.js'", "'./srv-overall.js'"]); own('progress-file.js', ["'./carried.js'", "'./srv-carried.js'"]);
 // The demo's page loads every style the app's page does, in the same order, so a new part of the app never turns up undressed.
 { const sheets = [...read('client/index.html').matchAll(/<link rel="stylesheet" href="\/([\w-]+\.css)">/g)].map(m => m[1]).filter(f => !SKIP.has(f) && f !== 'server-stamps.css'), at = join(out, '../index.html'), page = readFileSync(at, 'utf8'), line = /^(?:<script src="app\/older\.js"><\/script>)?<link rel="stylesheet" href="app\/.*$/m; if (sheets.length < 25 || !line.test(page)) throw new Error('The list of styles has changed. Look at client/index.html and demo/index.html.');
   writeFileSync(at, page.replace(line, '<script src="app/older.js"></script>' + sheets.map(f => `<link rel="stylesheet" href="app/${f}">`).join(''))); }

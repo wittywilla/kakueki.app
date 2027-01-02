@@ -1,4 +1,5 @@
 // 駅前新聞, Ekimae Shimbun: read an article, answer questions on it, put its words back, then say what you think.
+import { here } from './where.js';
 import { h, add, fill, go, S, card, record, shuffle, speak, hush, silent, sayBtn, sheet, PARTICLES } from './core.js';
 import { arena } from './games.js';
 import { parseTokens, plain } from './text.js';
@@ -47,7 +48,7 @@ export function gaps(t, { byWord, has = () => false, most = 4 }) {
 }
 export function playNews(id) {
   const t = news().find(x => x.id === id); if (!t) return void go('#/library/news');
-  const g = arena('Ekimae Shimbun', '#/library/news'); g.score(t.level); let right = 0;
+  const g = arena('Ekimae Shimbun', '#/library/news'); here({ title: t.en, level: t.level }); g.score(t.level); let right = 0;
   const where = a => h('button.btn', { onclick: () => { const l = t.lines[a.at]; sheet('Here\'s where it says so', h('p.sentence', J(l.jp)), h('p.muted', l.en)); } }, 'Show me where');
   const read = (button, done) => page(g, t, { button, done }), first = () => read('I\'m ready for the questions', ask);
   const ask = () => quiz(g, t, { one: 'What did it say?', again: back => read('Back to the question', back), look: 'Look at the article', miss: 'That\'s not what the article says.', good: 'You read that closely.', more: where, done: n => { right = n; words(); } });

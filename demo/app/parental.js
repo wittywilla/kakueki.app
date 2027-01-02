@@ -1,0 +1,22 @@
+// Made by sync-app.mjs. The demo leaves parental.js out.
+export const controls = () => null;
+export const shut = () => false;
+export const topicShown = () => true;
+export const ready = () => null;
+export const askFirst = async () => true;
+export const box = () => null;
+export const pinField = () => null;
+export const pinForm = () => null;
+export const twoPins = () => null;
+export const askPin = () => null;
+export const choices = () => null;
+export const parentsPanel = () => null;
+export const parentsLink = () => null;
+export const freshPin = () => null;
+export const parentsPage = () => { location.hash = '#/'; };
+export const theirs = () => null;
+export const openTheirs = () => null;
+export const askTheirs = () => null;
+export const meet = () => null;
+export const asksPin = () => null;
+export const isOpen = () => null;

@@ -37,12 +37,104 @@
 @ season 1 13 | 紙[かみ] の 上[うえ] の 線[せん] | The Line on the Paper
 @ season 2 13 | 乗客[じょうきゃく] たち | The Passengers
 @ about In an old timetable there's a train drawn by hand, in red, with no number. Officially, it never ran.
+// Five easy N5 series. Their story bibles are in docs/anime/.
+## ten-little-umbrellas | N5 | 傘[かさ] が 十本[じゅっぽん] | Ten Little Umbrellas
+@ studio スタジオ 乗[の]り 越[こ]し | Studio Norikoshi
+@ theme ten-little-umbrellas
+@ season 1 6 | 赤[あか]い かさ | The Red Umbrella
+@ about Ten umbrellas are waiting in a station's lost and found. Each one has a story, and the cat already knows how the last one ends.
+## sunday-is-closed | N5 | 日曜日[にちようび] は 休[やす]み です | Sunday Is Closed
+@ studio スタジオ 乗[の]り 越[こ]し | Studio Norikoshi
+@ theme sunday-is-closed
+@ season 1 7 | 一週間[いっしゅうかん] | The Whole Week
+@ about Maimai the snail goes everywhere by express, and arrives on the day it's closed. Luckily, that's when the people who work there have time to talk.
+
+## my-left-your-right | N5 | わたし の 左[ひだり] 、 あなた の 右[みぎ] | My Left, Your Right
+@ studio スタジオ 乗[の]り 越[こ]し | Studio Norikoshi
+@ theme my-left-your-right
+@ season 1 6 | 右[みぎ] の うち へ | To the House on the Right
+@ about Two children have one letter to deliver. It says "to the house on the right". But whose right?
 ## hello-mike | NEW | こんにちは 、 ミケ | Hello, Mike
 @ studio スタジオ 乗[の]り 越[こ]し | Studio Norikoshi
 @ theme hello-mike
 @ watch in order
 @ season 1 4 | 新聞[しんぶん] の うしろ | Behind the Newspaper
 @ about Mike the station cat says hello to everybody, every day. One person never answers.
+
+## the-color-shop | N5 | 色[いろ] の 店[みせ] | The Color Shop
+@ studio スタジオ 乗[の]り 越[こ]し | Studio Norikoshi
+@ theme the-color-shop
+@ season 1 6 | 灰色[はいいろ] | Gray
+@ about At the end of an alley there's a shop that sells colors. You don't pay with money. You pay by telling a memory. One evening, a gray cat comes in and asks for red.
+
+## my-family-is-big | N5 | 大家族[だいかぞく] | My Family Is Big
+@ studio スタジオ 乗[の]り 越[こ]し | Studio Norikoshi
+@ theme my-family-is-big
+@ season 1 6 | 十人目[じゅうにんめ] | Number Ten
+@ about Nine rabbits, one toilet. One morning all nine are standing in the line, and somebody's in there.
+## yes-no | NEW | はい ！ いいえ ！ | Yes! No!
+@ studio スタジオ 乗[の]り 越[こ]し | Studio Norikoshi
+@ theme yes-no
+@ watch in order
+@ after hello-mike
+@ season 1 4 | ユウ の みせ | Yu's Shop
+@ about A very small shopkeeper, a very fussy customer, and two words. He says no to everything in the shop, except whatever the shopkeeper is standing on.
+## one-two-cat | NEW | いち 、 に 、 ねこ | One, Two, Cat
+@ studio スタジオ 乗[の]り 越[こ]し | Studio Norikoshi
+@ theme one-two-cat
+@ watch in order
+@ after yes-no
+@ season 1 4 | もう ひとり の ねこ | The Other Cat
+@ about Mike counts fish, ducks and friends. The number is never right, and the reason is small, gray and always hungry.
+## here-you-are | NEW | どうぞ 、 ありがとう | Here You Are, Thank You
+@ studio スタジオ 乗[の]り 越[こ]し | Studio Norikoshi
+@ theme here-you-are
+@ watch in order
+@ after one-two-cat
+@ season 1 4 | 一[ひと]つ の りんご | One Apple
+@ about One apple is passed on, and on, and on, until it comes home. Maimai gets there just too late, and does the kindest thing of all.
+## what-color | NEW | なにいろ ？ | What Color Is It?
+@ studio スタジオ 乗[の]り 越[こ]し | Studio Norikoshi
+@ theme what-color
+@ watch in order
+@ after here-you-are
+@ season 1 4 | イロ と サカイ | Iro and Sakai
+@ about A chameleon tries to hide in a museum at night. A guard is afraid of the dark. Neither of them is very good at it.
+## delicious | NEW | おいしい ！ | Delicious!
+@ studio スタジオ 乗[の]り 越[こ]し | Studio Norikoshi
+@ theme delicious
+@ watch in order
+@ after what-color
+@ season 1 4 | ポンコツ の しつもん | Ponkotsu's Question
+@ about A robot that can't eat wants to know what "delicious" means. Hot? Cold? Red? The answer isn't in the bowl.
+## big-bench | NEW | おおきい ベンチ 、 ちいさい ベンチ | Big Bench, Small Bench
+@ studio スタジオ 乗[の]り 越[こ]し | Studio Norikoshi
+@ theme big-bench
+@ watch in order
+@ after delicious
+@ season 1 4 | 丘[おか] の うえ の ベンチ | The Bench on the Hill
+@ about A mouse has a bench with a view. An elephant would like to sit down, too. It takes some building.
+## its-gone | NEW | あれ ？ ない ！ | Huh? It's Gone!
+@ studio スタジオ 乗[の]り 越[こ]し | Studio Norikoshi
+@ theme its-gone
+@ watch in order
+@ after big-bench
+@ season 1 4 | ヤマダ さん の あさ | Yamada's Morning
+@ about Yamada is late, and everything is gone: the glasses, the phone, even a whole house. You can see where they are. Yamada can't.
+## i-like-it | NEW | す 、 す 、 すき | I, I, I Like It
+@ studio スタジオ 乗[の]り 越[こ]し | Studio Norikoshi
+@ theme i-like-it
+@ watch in order
+@ after its-gone
+@ season 1 4 | はる なつ あき ふゆ | Spring, Summer, Fall, Winter
+@ about Two shy sparrows on one wire. One of them has a very short word to say, and needs a whole year for it.
+## good-night | NEW | おやすみ 、 えき | Good Night, Station
+@ studio スタジオ 乗[の]り 越[こ]し | Studio Norikoshi
+@ theme good-night
+@ watch in order
+@ after i-like-it
+@ season 1 4 | さいご の でんき | The Last Light
+@ about The last train has gone, and the station goes to sleep, one light at a time. Nearly everybody you've met comes by to say good night, or good morning.
 ## the-new-transfer | N2 | 異動[いどう] の 季節[きせつ] | The New Transfer
 @ studio スタジオ 乗[の]り 越[こ]し | Studio Norikoshi
 @ theme the-new-transfer
@@ -73,6 +165,70 @@
 @ watch in order
 @ season 1 10 | 四番[よんばん] の 電話[でんわ] | The Fourth Phone
 @ about Three people in a basement answer the complaints for a company whose kettles sing. Every Thursday at three, somebody rings to say that hers is singing the wrong song.
+
+## half-past-three | N5 | 三時半[さんじはん] の 玄関[げんかん] | Half Past Three
+@ studio スタジオ 乗[の]り 越[こ]し | Studio Norikoshi
+@ theme half-past-three
+@ watch in order
+@ season 1 8 | 三[みっ]つ目[め] の ドア | The Third Door
+@ about A baker leaves for work as a night guard comes home. They share an apartment, and three minutes a day. So who's eating the bread?
+
+## koko | N5 | ココ 、 これ は なに ？ | What's This, Koko?
+@ studio スタジオ 乗[の]り 越[こ]し | Studio Norikoshi
+@ theme koko
+@ watch in order
+@ season 1 8 | げん さん の 「 あれ 」 | What Gen Meant
+@ about A tiny robot arrives in a box, and asks the name of everything in the house. But there's one name it knows already.
+
+## bento | N5 | 机[つくえ] の 上[うえ] の お弁当[べんとう] | The Bento on My Desk
+@ studio スタジオ 乗[の]り 越[こ]し | Studio Norikoshi
+@ theme bento
+@ watch in order
+@ season 1 8 | 大[おお]きい 子供[こども] | Big Children
+@ about Aoki eats alone at a new job. Then somebody starts leaving lunchboxes on the desk. They're old, they're small, and they've each got a name on them.
+
+## summer | N5 | 夏休[なつやす]み 、 あと 一日[いちにち] | One More Day of Summer
+@ studio スタジオ 乗[の]り 越[こ]し | Studio Norikoshi
+@ theme summer
+@ watch in order
+@ season 1 8 | 十番[じゅうばん] | Number Ten
+@ about Four friends made a list of ten things to do this summer, and did none of them. It's August 31. And one of the four has something to say before tomorrow.
+
+## mikes-lunch | N5 | ミケ の 昼[ひる]ごはん | Mike's Lunch
+@ studio スタジオ 乗[の]り 越[こ]し | Studio Norikoshi
+@ theme mikes-lunch
+@ watch in order
+@ season 1 8 | だれ の 昼[ひる]ごはん ？ | Whose Lunch?
+@ about Every day at noon, Mike buys one fish with one coin. And every day, Mike's stomach growls all the way home. So who's eating the fish?
+
+## check-your-pockets | N5 | ポケット を 見[み]て ください | Check Your Pockets
+@ studio スタジオ 乗[の]り 越[こ]し | Studio Norikoshi
+@ theme check-your-pockets
+@ watch in order
+@ season 1 8 | わたし より | From Me
+@ about At the dry cleaner's, Mei checks everybody's pockets but her own. Then she finds a note in her coat that knows what today is like. It's in her own handwriting, and she doesn't remember writing it.
+
+## the-cat-who-took-the-bus | N5 | バス に 乗[の]った 猫[ねこ] | The Cat Who Took the Bus
+@ studio スタジオ 乗[の]り 越[こ]し | Studio Norikoshi
+@ theme the-cat-who-took-the-bus
+@ watch in order
+@ season 1 8 | 右回[みぎまわ]り | Around to the Right
+@ about Every morning, a small orange cat gets on the Number 3 bus, and every day she gets off somewhere new. Chinatsu drives the bus, and she's never late. But she has started to write things down.
+
+## room-405 | N5 | 四百五号室[よんひゃくごごうしつ] の 音[おと] | The Sounds of Room 405
+@ studio スタジオ 乗[の]り 越[こ]し | Studio Norikoshi
+@ theme room-405
+@ watch in order
+@ season 1 8 | 馬[うま] が います | There's a Horse
+@ about A horse at midnight. Rain on a clear night. Ten people running, and one name on the door. Everybody in the building knows who lives in Room 405, and everybody's wrong.
+
+## the-quiet-drum | N5 | 静[しず]か な 太鼓[たいこ] | The Quiet Drum
+@ studio スタジオ 乗[の]り 越[こ]し | Studio Norikoshi
+@ theme the-quiet-drum
+@ watch in order
+@ season 1 8 | 聞[き]く 人[ひと] | The One Who Listens
+@ about The biggest drum in the festival goes to the quietest child in town. Hibiki is scared of everybody looking. But Hibiki can hear things that nobody else can.
+
 ## the-landlords-handbook | N2 | 大家[おおや]さん の 心得[こころえ] | The Landlord's Handbook
 @ studio スタジオ 乗[の]り 越[こ]し | Studio Norikoshi
 @ theme the-landlords-handbook
@@ -133,6 +289,11 @@
 @ theme minutes-of-the-meeting
 @ season 1 8 | 最後[さいご] の 議事録[ぎじろく] | The Last Minutes
 @ about A toy company is going under, and according to the minutes everything's fine. Each episode, somebody else takes the notes, and leaves something out.
+## the-piano-in-the-station | N2 | 待合室[まちあいしつ] の ピアノ | The Piano in the Station
+@ studio スタジオ 乗[の]り 越[こ]し | Studio Norikoshi
+@ theme the-piano-in-the-station
+@ season 1 8 | また 明日[あした] | See You Tomorrow
+@ about One piano in a small station, and many players. They all know the same tune, and every one of them stops one note before the end.
 ## the-appraisers-eye | N2 | 鑑定人[かんていにん] の 目[め] | The Appraiser's Eye
 @ studio スタジオ 乗[の]り 越[こ]し | Studio Norikoshi
 @ theme the-appraisers-eye
@@ -168,3 +329,8 @@
 @ watch in order
 @ season 1 6 | 二[ふた]つ で 、 一[ひと]つ | Two Make One
 @ about A red sneaker wakes up at the bus station's lost and found. It's the left one. It hops off to look for its right, and to find out why its sole is so clean.
+## one-stop-at-a-time | N4 | 一駅[ひとえき] ずつ | One Stop at a Time
+@ studio スタジオ 乗[の]り 越[こ]し | Studio Norikoshi
+@ theme one-stop-at-a-time
+@ season 1 2 | ふつう の 日[ひ] | Ordinary Days
+@ about Two separate stories about people on a hard stretch of the line, and the people sitting next to them.

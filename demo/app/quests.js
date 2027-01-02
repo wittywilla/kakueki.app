@@ -8,6 +8,7 @@ import { LIFE, LIFE_TRIPS } from './life-all.js';
 import { ABROAD_QUESTS } from './abroad-quests.js';
 import { MANNERS } from './manners-list.js';
 import { OUTINGS } from './outing-list.js';
+import { HEART } from './heart-list.js';
 import { DAILY } from './daily.js';
 import { STORIES } from './psa-sets.js';
 import { FOOD } from './food-list.js';
@@ -360,7 +361,7 @@ const ALL = [
       return kind ? 'kind' : lunch ? 'lunch' : to.v;
     },
   },
-  ...RIDES, ...MORE_RIDES, ...JOURNEYS, ...ERRANDS, ...PEOPLE, ...MANNERS, ...DAILY, ...STORIES, ...FOOD, ...GESTURES, ...OUTINGS, ...VENDING, ...ABROAD_QUESTS, ...LIFE,
+  ...RIDES, ...MORE_RIDES, ...JOURNEYS, ...ERRANDS, ...PEOPLE, ...MANNERS, ...DAILY, ...STORIES, ...FOOD, ...GESTURES, ...OUTINGS, ...HEART, ...VENDING, ...ABROAD_QUESTS, ...LIFE,
 ];
 // Lessons that lead straight into a trip, with the part that practices them.
 export const TRIPS = {

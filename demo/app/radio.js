@@ -1,4 +1,5 @@
 // 駅前ラジオ, Ekimae Radio: short programs from a small studio by the station. Listening comes first, and the script stays hidden until it's asked for.
+import { here } from './where.js';
 import { h, fill, go, silent } from './core.js';
 import { arena } from './games.js';
 import { mike } from './mascot.js';
@@ -25,7 +26,7 @@ ${cast.map((w, i) => { const f = spoken().people[w].face, x = cast.length === 1 
 }
 export function playRadio(id) {
   const t = spoken().radio.find(x => x.id === id); if (!t) return void go('#/library/radio');
-  const g = arena('Ekimae Radio', '#/library/radio'), air = studio(t); g.score(t.level); let right = null;
+  const g = arena('Ekimae Radio', '#/library/radio'), air = studio(t); here({ title: t.en, level: t.level }); g.score(t.level); let right = null;
   const names = [...new Set(t.lines.map(l => l.who))].map((w, i) => [i > 0 && ', ', ja(w), ` (${spoken().people[w].en.split(',')[0]})`]);
   const intro = () => { fill(g.stage, h('div.q.talkintro', air.el, h('p.kicker', t.about), h('h1', { lang: 'ja' }, t.title.replace(/\[[^\]]*\]|=\S*| /g, '')), h('p.cue', t.en), h('p.muted', 'On air: ', names))); fill(g.foot, silent() ? [h('p.muted', 'There\'s no sound right now, so you\'ll read this one.'), h('button.btn.main.wide', { onclick: () => read(ask) }, 'Read the programme')] : h('button.btn.main.wide', { onclick: tune }, 'Tune in')); g.foot.querySelector('.main').focus({ preventScroll: true }); };
   const play = (title, button, done) => listen(g, t, { scene: air, title, button, done }), tune = () => play(t.en, 'I\'m ready for the questions', ask);

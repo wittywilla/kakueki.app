@@ -7,7 +7,6 @@
 … 今日 から 、 ここ で 働きます 。 | ...{から From} {今日 today}, (I) {働きます will work} {で at} {ここ this place}.
 あ 。 動物 は 、 五ひき です 。 | {あ Oh}. (The) {動物 animals} {です are} {五ひき five}.
 今日 から 、 よろしく お願いします 。 | {から From} {今日 today}, {よろしく+お願いします I look forward to working with you}.
-はい ！ わたし の 仕事 は 、 何 です か 。 | {はい Yes}! {何 What} {です is} {わたし+の my} {仕事 job}{か ?}
 … ここ に いて ください 。 | ...{ください Please} {いて be} {に in} {ここ this place}.
 それ だけ です 。 | (It) {です is} {だけ only} {それ that}.
 タク さん 、 前 の 仕事 は 、 何 でした か 。 | {タク+さん Taku-san}, {何 what} {でした was} (your) {前+の previous} {仕事 job}{か ?}
@@ -29,9 +28,7 @@
 … 家 は 、 遠い です か 。 | ...{です Is} (your) {家 home} {遠い far}{か ?}
 いいえ 。 隣 です 。 | {いいえ No}. (It) {です is} {隣 next door}.
 … 今日 は 、 速い です ！ | ...{今日 Today} (I) {です am} {速い fast}!
-泣く 子供 を 見ます 。 わたし も 、 泣きます 。 | (I) {見ます see} (a) {泣く crying} {子供 child}. {わたし I}, {も too}, {泣きます cry}.
 … 優しい です ね 。 | ...(You) {です are} {優しい kind}, {ね aren't you}?
-だめ です ！ 怖い くま が 、 わたし の 仕事 です 。 | (It) {です is} {だめ no good}! (A) {怖い scary} {くま bear} {です#2 is} {わたし+の my} {仕事 job}.
 わたし の 声 は 、 怖い です か 。 | {です Is} {わたし+の my} {声 voice} {怖い scary}{か ?}
 … ありがとうございます 。 | ...{ありがとうございます Thank you very much}.
 あ 、 泣かない で ください ！ | {あ Oh}, {ください please} {泣かない+で don't cry}!
@@ -49,8 +46,7 @@
 よかった 。 | {よかった That was good}.
 … 門 です 。 やっと 、 家 に 帰ります 。 | ...(It) {です is} (the) {門 gate}. {やっと Finally}, (I) {帰ります will go back} {に to} (my) {家 home}.
 … マイマイ さん 。 もう 、 朝 です 。 | ...{マイマイ+さん Maimai-san}. (It) {です is} {もう already} {朝 morning}.
-園長 。 わたし も 、 掃除 を しましょうか 。 | {園長 Director}. {しましょうか Shall} {わたし I}, {も too}, {しましょうか do} (the) {掃除 cleaning}?
-だめ です ！ … いつも の とおり で 、 いい です 。 | (It) {です is} {だめ no good}! ...{で With} {いつも+の the usual} {とおり way}, (it) {です#2 is} {いい good}.
+園長 。 わたし も 、 掃除 を しましょう か 。 | {園長 Director}. {しましょう Shall} {わたし I}, {も too}, {しましょう do} (the) {掃除 cleaning}?
 いつも ？ まだ 、 二日目 です 。 | {いつも Always}? (It) {です is} {まだ still} (the) {二日目 second day}.
 かわいい ！ | {かわいい Cute}!
 … タク さん 。 今日 、 うち で 練習 を します 。 | ...{タク+さん Taku-san}. {今日 Today}, (I) {します will do} {練習 practice} {で at} {うち my home}.
@@ -58,7 +54,7 @@
 いい です よ 。 何時 が いい です か 。 | (It) {です is} {いい good}, {よ you know}. {何時 What time} {です#2 is} {いい#2 good}{か ?}
 七時 から 八時 まで 、 ご飯 を 作ります 。 | {から From} {七時 seven} {まで to} {八時 eight}, (I) {作ります will make} {ご飯 dinner}.
 そして 、 ミミ さん は 、 九時 に 寝ます 。 | {そして And} {ミミ+さん Mimi-san} {寝ます goes to sleep} {に at} {九時 nine}.
-何時 に 来ますか 。 | {に At} {何時 what time} {来ますか will} (you) {来ますか come}?
+何時 に 来ます か 。 | {に At} {何時 what time} {来ます will} (you) {来ます come}?
 怖い 物 は 、 何 です か 。 | {何 What} {です is} (a) {怖い scary} {物 thing}{か ?}
 … 歯医者 です 。 | ...(It) {です is} (the) {歯医者 dentist}.
 じゃあ 、 わたし は 、 歯医者 です 。 どうぞ ！ | {じゃあ Then}, {わたし I} {です am} (the) {歯医者 dentist}. {どうぞ Go ahead}!
@@ -89,9 +85,9 @@
 わたし は 、 うさぎ です 。 | {わたし I} {です am} (a) {うさぎ rabbit}.
 … いい です ね ！ | ...(It) {です is} {いい good}, {ね isn't it}!
 … ミミ さん 。 今日 は 、 休み です ね 。 | ...{ミミ+さん Mimi-san}. {今日 Today} {です is} (a) {休み day off}, {ね right}?
-どうして 、 ここ に いますか 。 | {どうして Why} {いますか are} (you) {に in} {ここ this place}?
+どうして 、 ここ に います か 。 | {どうして Why} {います are} (you) {に in} {ここ this place}?
 … 行く 所 が 、 わかりません 。 | ...(The) {所 place} (to) {行く go}, (I) {わかりません don't know}.
-休み の 日 は 、 いつも 、 何 を しますか 。 | {何 What} {しますか do} (you) {いつも always} {しますか do} {の on} {休み day-off} {日 days}?
+休み の 日 は 、 いつも 、 何 を します か 。 | {何 What} {します do} (you) {いつも always} {します do} {の on} {休み day-off} {日 days}?
 … 忘れました 。 | ...(I) {忘れました forgot}.
 何 が したい です か 。 | {何 What} {です are} (you) {したい wanting to do}{か ?}
 耳 が 、 疲れました 。 毎日 、 全部 聞こえます 。 | (My) {耳 ears} {疲れました got tired}. {毎日 Every day}, (I) {聞こえます can hear} {全部 everything}.
@@ -117,7 +113,7 @@
 はい 、 明日 は 行きます 。 でも 、 来週 も 、 一日 休みます 。 | {はい Yes}, {明日 tomorrow} (I) {行きます will go}. {でも But} {来週 next week}, {も too}, {一日 one day}, (I) {休みます will take off}.
 はい 、 休んで ください ！ | {はい Yes}, {ください please} {休んで rest}!
 … ライオン の 休み は 、 長い です ね 。 | ...(The) {ライオン lion}{の 's} {休み day off} {です is} {長い long}, {ね isn't it}?
-… 誰 か いますか ？ | ...{いますか Is} {誰+か somebody} {いますか there}?
+… 誰 か います か ？ | ...{います Is} {誰+か somebody} {います there}?
 … や 、 優しい 人 です ね 。 | ...{や K}-(it) {です is} (a) {優しい kind} {人 person}, {ね isn't it}?
 
 // the-little-zoo-next-door-04
@@ -126,7 +122,6 @@
 … 大人 です 。 | ...(I) {です am} (an) {大人 adult}.
 … 園長 。 ライオン は 、 どこ です か 。 | ...{園長 Director}. {どこ Where} {です is} (the) {ライオン lion}{か ?}
 … いません 。 二年 前 から 、 いません 。 | ...(He) {いません isn't here}. {から Since} {二年 two years} {前 ago}, (he) {いません#2 isn't here}.
-ライオン が いない どうぶつえん に 、 お客さん は 来ません 。 | {に To} (a) {どうぶつえん zoo} (where) {いない there is no} {ライオン lion}, {お客さん visitors} {来ません don't come}.
 だから 、 「 今日 は お休み 」 と 言いました 。 毎日 、 言いました 。 | {だから So} (I) {言いました said}, "{今日 Today} (is) {お休み a day off}," {と that's what}. {毎日 Every day}, (I) {言いました#2 said} (it).
 レオ は 、 言いました 。 「 疲れました 。 休みたい です 。 」 | {レオ Leo} {言いました said} (it). "(I) {疲れました got tired}. (I) {です am} {休みたい wanting to rest}."
 園長 は 、 何 と 言いました か 。 | {何+と What} {言いました did} (the) {園長 director} {言いました say}{か ?}
@@ -134,16 +129,14 @@
 でも 、 毎月 、 葉書 が 来ます 。 | {でも But} {毎月 every month}, (a) {葉書 postcard} {来ます comes}.
 … いつも 、 これ だけ です 。 | ...(It) {です is} {いつも always} {だけ only} {これ this}.
 レオ は 、 どこ に いる と 思います か 。 | {に In} {どこ where} {思います do} (you) {と+思います think} {レオ Leo} {いる is}{か ?}
-そう です 。 レオ は 、 今 、 とても 元気 です 。 | {そう That's right}, (it) {です is}. {レオ Leo} {です#2 is} {とても very} {元気 well} {今 now}.
 だから 、 明日 から 、 わたし が ライオン です 。 | {だから So} {から from} {明日 tomorrow}, {わたし I} {です am} (the) {ライオン lion}.
 … ガオー 。 どう です か 。 | ...{ガオー Roar}. {どう How} {です is} (it){か ?}
 園長 は 、 ライオン じゃない です 。 園長 です 。 | (The) {園長 director} {じゃない+です is not} (a) {ライオン lion}. (You) {です#2 are} (the) {園長#2 director}.
 そして 、 お客さん は 、 今 、 たくさん 来ます よ 。 | {そして And} {今 now}, {お客さん visitors} {来ます come}, {たくさん a lot}, {よ you know}.
 … それ は … 。 | ...{それ That} is...
 どうして です か 。 | {どうして Why} {です is} (it){か ?}
-… わたし の 仕事 は 、 今年 、 六つ です 。 いつも 、 すぐ 終わります 。 | ...{わたし+の My} {仕事 jobs}, {今年 this year}, {です are} {六つ six}. (They) {いつも always} {終わります end} {すぐ right away}.
 … ここ の 仕事 は 、 終わりません よ 。 | ...{ここ+の This place's} {仕事 job} {終わりません won't end}, {よ you know}.
-ドア に 、 何 と 書きますか 。 | {に On} (the) {ドア door}, {何+と what} {書きますか shall} (I) {書きますか write}?
+ドア に 、 何 と 書きます か 。 | {に On} (the) {ドア door}, {何+と what} {書きます shall} (I) {書きます write}?
 … 手紙 です ！ レオ に 、 手紙 が 来ました ！ | ...(It) {です is} (a) {手紙 letter}! {に To} {レオ Leo}, (a) {手紙#2 letter} {来ました came}!
 … いつ まで です か 。 | ...{まで Until} {いつ when} {です is} (it){か ?}
 … 五時 まで です 。 | ...(It) {です is} {まで until} {五時 five o'clock}.
@@ -154,6 +147,36 @@
 「 あつい 。 人 は 、 元気 です か 。 」 | "{あつい Hot}. {です Is} (the) {人 person} {元気 well}{か ?}"
 … いい 天気 です ね 。 | ...(It) {です is} {いい good} {天気 weather}, {ね isn't it}?
 … 今日 は 、 誰 も 来ません ね 。 | ...{今日 Today}, {誰+も nobody} {来ません comes}, {ね right}?
+
+// the-little-zoo-next-door-02
+だめ です ！ … いつも と 同じ で 、 いい です 。 | (It) {です is} {だめ no good}! ...{同じ+で The same} {と as} {いつも always} {です#2 is} {いい fine}.
+
+// the-little-zoo-next-door-05
+くまだ さん ！ まだ 、 五時 じゃ ありません よ ！ | {くまだ+さん Kumada-san}! (It) {じゃ+ありません isn't} {五時 five o'clock} {まだ yet}, {よ you know}!
+マイマイ さん 。 もう 、 十一時 です よ 。 | {マイマイ+さん Maimai-san}. (It) {です is} {もう already} {十一時 eleven o'clock}, {よ you know}.
+… 三びき です よ 。 くまだ さん 、 ミミ さん 、 マイマイ さん 。 | ...(It) {です is} {三びき three animals}, {よ you know}. {くまだ+さん Kumada-san}, {ミミ+さん#2 Mimi-san}, {マイマイ+さん#3 Maimai-san}.
+だめ です ！ | (It) {です is} {だめ no good}!
+だめ です ！！ | (IT) {です IS} {だめ NO GOOD}!!
+… どうして 、 外 へ 行きたい です か 。 | ...{どうして Why} {行きたい+です do} (you) {行きたい+です want to go} {外+へ outside}{か ?}
+… くまだ さん を 、 見て いません ね 。 | ...(They) {見て+いません are not looking at} {くまだ+さん Kumada-san}, {ね right}?
+… 窓 です ！ いい 窓 です から ！ | ...(It) {です is} (the) {窓 window}! {から Because} (it) {です#2 is} (a) {いい nice} {窓#2 window}!
+… あの 人 も 、 お弁当 です 。 | ...{あの That} {人 person} {も too}, (it) {です is} (a) {お弁当 boxed lunch}.
+
+// the-little-zoo-next-door-06
+「 昼寝 が 好き です 。 」 | "(They) {です are} {好き fond} (of) {昼寝 naps}."
+くまだ さん 。 もう 、 だめ です 。 | {くまだ+さん Kumada-san}. (It) {です is} {もう already} {だめ no good}.
+… 人 は 、 珍しく ない です よ 。 | ...{人 People} {です are} {珍しく+ない not unusual}, {よ you know}.
+… タク さん 。 怒って います か 。 | ...{タク+さん Taku-san}. {怒って+います Are} (you) {怒って+います angry}{か ?}
+… 鉛筆 です 。 何 か 、 書いて います 。 | ...(It) {です is} (a) {鉛筆 pencil}. (They) {書いて+います are writing} {何+か something}.
+… 三びき 、 です か 。 | ...{です Is} (it) {三びき three animals}{か ?}
+タク さん … 。 仕事 を 、 やめます か 。 | {タク+さん Taku-san}... {やめます Will} (you) {やめます quit} (your) {仕事 job}{か ?}
+わたし は 、 昼寝 より 、 もっと 好き な もの が あります 。 | {わたし Me}, {あります there is} {もの something} (I) {好き+な like} {もっと more} {より than} {昼寝 naps}.
+… 何 が 好き です か 。 | ...{何 What} {です are} (you) {好き fond} (of){か ?}
+わたし たち も … 好き です ！ | {わたし+たち We} {も too}... {です are} {好き fond} (of you)!
+… いす さん 、 おはようございます 。 | ...{いす+さん Chair-san}, {おはようございます good morning}.
+「 人 。 ここ の みんな が 好き です 。 」 | "{人 Person}. {です Is} {好き fond} (of) {みんな everyone} {ここ here}."
+タク さん … 。 明日 … 。 | {タク+さん Taku-san}... {明日 Tomorrow}...
+… 「 明日 は 、 来なくて いい です 」 です か 。 前 の 仕事 は 、 五つ とも 、 そう でした 。 | ...{です#2 Is} (it) "{明日 Tomorrow} {です is} {いい fine} {来なくて not coming}"{か ?} {前+の Previous} {仕事 jobs}, {五つ five} {とも all}, {でした were} {そう so}.
 
 // lines other series have too
 じゃあ 、 大丈夫 です 。 | {じゃあ Then} (it) {です is} {大丈夫 all right}.

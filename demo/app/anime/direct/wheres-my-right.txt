@@ -12,23 +12,18 @@
 わたし は 、 手袋 です 。 左 です 。 | {わたし I} {です am} (a) {手袋 glove}. (I) {です#2 am} (a) {左 left}.
 わたし も ！ わたし も 、 左 です ！ 名前 も 、 ヒダリ です ！ | {わたし Me}, {も too}! {わたし#2 I}, {も#2 too}, {です am} (a) {左 left}! (My) {名前 name}, {も#3 too}, {です#2 is} {ヒダリ Left}!
 … 簡単 な 名前 です ね 。 | ...(It) {です is} (a) {簡単+な simple} {名前 name}, {ね isn't it}?
-あなた の 人 は 、 どんな 匂い です か 。 | {あなた+の Your} {人 person}, {どんな what kind of} {匂い smell} {です is} (it){か ?}
 … わかりません 。 | ...(I) {わかりません don't know}.
 わかりません か ？ 靴 です よ ね 。 | {わかりません Don't} (you) {わかりません know}? (You) {です are} (a) {靴 shoe}, {よ+ね right}{か ?}
 ミギ は 、 毎朝 、 出かけました 。 夜 、 帰りました 。 | {ミギ Right} {出かけました went out} {毎朝 every morning}. {夜 At night}, (it) {帰りました came home}.
 … あなた は ？ | ...(And) {あなた you}?
 わたし は 、 家 に いました 。 | {わたし I} {いました was} {に at} {家 home}.
 … 右 だけ 。 変 です ね 。 | ...{だけ Only} (the) {右 right}. (It) {です is} {変 strange}, {ね isn't it}?
-わたし は 、 ここ に 三か月 います 。 明日 が 、 最後 の 日 です 。 | {わたし I} {います am} {に in} {ここ this place}, {三か月 three months}. {明日 Tomorrow} {です is} (the) {最後+の last} {日 day}.
 最後 … ？ | (The) {最後 last}...?
 わたし は 、 どうして ここ に います か 。 | {どうして Why} {います am} {わたし I} {に in} {ここ this place}{か ?}
-… 忘れました か 。 | ...{忘れました Did} (they) {忘れました forget} (me){か ?}
 おやすみ 、 ヒダリ さん 。 | {おやすみ Good night}, {ヒダリ+さん Left-san}.
 すみません 。 これ と 、 同じ 手袋 は 、 ありません か 。 | {すみません Excuse me}. {ありません Isn't there} (a) {手袋 glove} {同じ the same} {と as} {これ this}{か ?}
 あります よ 。 左 です ね 。 | {あります There is}, {よ you know}. (It) {です is} (the) {左 left}, {ね right}?
 ヒダリ さん 。 来ました よ ！ わたし の 右 が 、 来ました ！ | {ヒダリ+さん Left-san}. (It) {来ました came}, {よ you know}! {わたし+の My} {右 right} {来ました#2 came}!
-… あなた は 、 待ちます か 。 | ...{待ちます Will} {あなた you} {待ちます wait}{か ?}
-わたし は 、 何 を します か 。 | {何 What} {します will} {わたし I} {します do}{か ?}
 … わたし は 、 花 じゃ ありません ！ | ...{わたし I} {じゃ+ありません am not} (a) {花 flower}!
 左 は 、 町 。 右 は 、 湖 。 | (The) {左 left}, (the) {町 town}. (The) {右 right}, (the) {湖 lake}.
 わたし は 、 ヒダリ です 。 だから … 、 左 ！ | {わたし I} {です am} {ヒダリ Left}. {だから So}... {左 left}!
@@ -39,10 +34,8 @@
 … 変 です ね 。 | ...(It) {です is} {変 strange}, {ね isn't it}?
 何 が です か ！ | {何 What} {です is} (it)!
 とても 、 きれい です 。 あなた 、 一度 も 、 歩いて いません ね 。 | (You) {です are} {とても very} {きれい clean}. {あなた You} {いません haven't} {歩いて walked}, {一度+も not even once}, {ね right}?
-… でも 、 赤い 靴 は 、 わたし も 見ました よ 。 右 の 靴 を 。 | ...{でも But} (a) {赤い red} {靴 shoe}, {わたし I}, {も too}, {見ました saw} (one), {よ you know}. (A) {右+の right} {靴#2 shoe}.
 どこ で ！？ | {どこ+で WHERE}?!
 待って ください ！！ | {ください PLEASE} {待って WAIT}!!
-… 水 が 、 入ります 。 | ...{水 Water} {入ります is coming in}.
 
 // wheres-my-right-02
 わたし は 、 船 じゃ ありません ！！ | {わたし I} {じゃ+ありません AM NOT} (A) {船 BOAT}!!
@@ -67,12 +60,7 @@
 … 一 、 二 、 三 。 … 靴 は 、 一つ ？ | ...{一 One}, {二 two}, {三 three}. ...(The) {靴 shoe}, {一つ one}?
 はい 。 一つ です よ 。 | {はい Yes}. (It) {です is} {一つ one}, {よ you know}.
 お母さん 、 見て ！ 赤い 靴 。 左 だけ ！ | {お母さん Mom}, {見て look}! (A) {赤い red} {靴 shoe}. {だけ Only} (the) {左 left}!
-本当 だ 。 ナオ と 、 同じ です ね 。 | (It) {だ is} {本当 true}. (It) {です is} {と+同じ the same as} {ナオ Nao}, {ね isn't it}?
-その 靴 は 、 誰 の です か 。 | {誰+の Whose} {です is} {その that} {靴 shoe}{か ?}
-… 赤い 靴 、 いい です ね 。 | ...{赤い Red} {靴 shoes} {です are} {いい good}, {ね aren't they}?
 わたし も 、 あなた が 好き です ！ | {わたし I}, {も too}, {です am} {好き fond of} {あなた you}!
-その 靴 、 どう します か 。 | {その That} {靴 shoe}, {どう+します what will} (we) {どう+します do}{か ?}
-ここ は 、 大丈夫 です 。 ここ で 、 待って ね 。 | {ここ This place} {です is} {大丈夫 all right}. {待って Wait} {で at} {ここ#2 this place}, {ね okay}?
 … すみません 。 誰か の 靴 です ね 。 | ...{すみません Sorry}. (You) {です are} {誰か somebody}{の 's} {靴 shoe}, {ね right}?
 あなた の 右 は 、 どこ です か 。 | {どこ Where} {です is} {あなた+の your} {右 right}{か ?}
 … わたし も 、 左 だけ です 。 | ...{わたし I}, {も too}, {です am} {だけ only} {左 left}.
@@ -83,12 +71,8 @@
 … いい もの が 、 あります ね 。 | ...{あります There is} (a) {いい good} {もの thing}, {ね isn't there}?
 あ ！ 右 の 靴 は 、 どこ … | {あ Oh}! {どこ Where} (is the) {右+の right} {靴 shoe}...
 わたし は 、 鳥 じゃ ありません ！！ | {わたし I} {じゃ+ありません AM NOT} (A) {鳥 BIRD}!!
-… 赤い 靴 は 、 わたし も 見ました よ 。 右 の 靴 を 。 | ...(A) {赤い red} {靴 shoe}, {わたし I}, {も too}, {見ました saw} (one), {よ you know}. (A) {右+の right} {靴#2 shoe}.
-家 へ 、 どうぞ 。 | {へ To} (my) {家 home}, {どうぞ please come}.
 
 // wheres-my-right-03
-もうすぐ 、 わたし の 家 です よ 。 | {もうすぐ Soon} (it) {です is} {わたし+の my} {家 home}, {よ you know}.
-ようこそ 。 わたし の 家 です 。 | {ようこそ Welcome}. (It) {です is} {わたし+の my} {家 home}.
 あなた は 、 ここ 。 | {あなた You}, {ここ here}.
 あの 、 わたし は 、 光りません よ 。 | {あの Um}, {わたし I} {光りません don't shine}, {よ you know}.
 … ひも ？ | ...(My) {ひも lace}?
@@ -119,7 +103,6 @@
 … 新しい 、 左 です か 。 | ...{です Is} (it) (a) {新しい new} {左 left}{か ?}
 … あの 右 の 家 、 わかります よ 。 | ...{あの That} {右 right}{の 's} {家 house}, (I) {わかります know} (it), {よ you know}.
 会いたい です か 。 | {です Are} (you) {会いたい wanting to meet} (it){か ?}
-じゃあ 、 行きましょう 。 空 は 、 速い です よ 。 | {じゃあ Then} {行きましょう let's go}. (The) {空 sky} {です is} {速い fast}, {よ you know}.
 … 行きましょう か 。 | ...{行きましょう Shall we go}{か ?}
 ここ です 。 ひも は … 、 あなた の です 。 | (It) {です is} {ここ this place}. (The) {ひも lace}... (It) {です#2 is} {あなた+の yours}.
 ありがとうございます 、 カラス さん 。 | {ありがとうございます Thank you very much}, {カラス+さん Crow-san}.
@@ -132,7 +115,6 @@
 空 から 、 来ました ！ | (I) {来ました came} {から from} (the) {空 sky}!
 ヒダリ さん ！！ おかえりなさい ！！ | {ヒダリ+さん LEFT-SAN}!! {おかえりなさい WELCOME HOME}!!
 おかえり 。 遅かった です ね 。 | {おかえり Welcome home}. (You) {遅かった+です were late}, {ね weren't you}?
-外 は 、 どう でした か ！ わたし は 、 二年 、 この 棚 に います 。 | {どう How} {でした was} (the) {外 outside}! {わたし I} {います am} {に on} {この this} {棚 shelf}, {二年 two years}.
 わたし は 、 五年 です 。 | (For) {わたし me}, (it) {です is} {五年 five years}.
 外 は 、 とても 大きい です 。 空 は 、 速い です 。 | (The) {外 outside} {です is} {とても very} {大きい big}. (The) {空 sky} {です#2 is} {速い fast}.
 空 は 、 速い … 。 | (The) {空 sky}, {速い fast}...
@@ -146,15 +128,12 @@
 外 です 。 右 は 、 みんな 、 毎日 、 走ります 。 | (It) {です is} {外 outside}. (The) {右 rights}, {みんな all of them}, {走ります run} {毎日 every day}.
 左 は 、 どうして 走りません か 。 | {どうして Why} {走りません don't} (the) {左 lefts} {走りません run}{か ?}
 わたし も 、 走りたい です 。 | {わたし I}, {も too}, {です am} {走りたい wanting to run}.
-でも 、 あなた は 、 外 へ 行きました 。 左 で 、 初めて です よ 。 | {でも But} {あなた you} {行きました went} {へ to} (the) {外 outside}. {で As} (a) {左 left}, (it) {です is} (a) {初めて first}, {よ you know}.
 わたし は 、 忘れ物 です 。 | {わたし I} {です am} (a) {忘れ物 forgotten thing}.
 アサ さん は 、 あの 紙 を 見ました 。 それ から 、 あなた を かばん に 入れました 。 | {アサ+さん Asa-san} {見ました saw} {あの that} {紙 paper}. {それ+から And then}, (she) {入れました put} {あなた you} {に in} (her) {かばん bag}.
 … 「 左 の 靴 を 、 ください 。 」 | ..."{ください Please give me} (a) {左+の left} {靴 shoe}."
-この 人 は 、 何 が ほしい です か 。 | {何 What} {です is} {この this} {人 person} {ほしい wanting}{か ?}
 わたし も 、 左 です ！！ | {わたし I}, {も too}, {です AM} (A) {左 LEFT}!!
 … 紙 の 靴 … 。 | ...{紙+の Paper} {靴 shoes}...
 … 一 、 二 。 一 、 二 。 … 音 が 、 違います 。 | ...{一 One}, {二 two}. {一#2 One}, {二#2 two}. ...(The) {音 sounds} {違います are different}.
-ここ です 。 あの 右 の 家 です 。 | (It) {です is} {ここ this place}. (It) {です#2 is} {あの that} {右 right}{の 's} {家 house}.
 … 話 が 、 あります 。 | ...{あります There is} (a) {話 story to tell}.
 
 // wheres-my-right-05
@@ -174,7 +153,6 @@
 … じゃあ 、 左 の 靴 は 、 いりません ね 。 | ...{じゃあ Then} (a) {左+の left} {靴 shoe} {いりません isn't needed}, {ね right}?
 はい 。 右 だけ です 。 | {はい Yes}. (It) {です is} {だけ only} (the) {右 right}.
 どうして 、 わたし を 買いました か ！ | {どうして Why} {買いました did} (she) {買いました buy} {わたし me}!
-お店 は 、 いつも 、 二つ 、 売ります 。 右 だけ は 、 ありません 。 | (The) {お店 shop} {いつも always} {売ります sells} {二つ two}. {だけ Only} (the) {右 right}, {ありません there isn't}.
 … 誰 も 、 悪くない です ね 。 | ...{誰+も Nobody} {悪くない+です is bad}, {ね right}?
 二つ 買います 。 一つ 使います 。 … 人 は 、 変 です ね ！ | (They) {買います buy} {二つ two}. (They) {使います use} {一つ one}. ...{人 People} {です are} {変 strange}, {ね aren't they}!
 ヒダリ の 話 も 、 聞きたい です 。 | {ヒダリ Left}{の 's} {話 story}, {も too}, (I) {です am} {聞きたい wanting to hear}.
@@ -182,11 +160,9 @@
 空 も 飛びました 。 | (In the) {空 sky}, {も too}, (I) {飛びました flew}.
 … それ は 、 わかりません 。 | ...{それ That}, (I) {わかりません don't know}.
 人 の 匂い も 、 わかります 。 石けん と 、 雨 。 ナオ さん です 。 | (A) {人 person}{の 's} {匂い smell}, {も too}, (I) {わかります know}. {石けん Soap} {と and} {雨 rain}. (It) {です is} {ナオ+さん Nao-san}.
-この 紙 は 、 バス停 に ありました 。 アサ さん が 、 見ました 。 | {この This} {紙 paper} {ありました was} {に at} (the) {バス停 bus stop}. {アサ+さん Asa-san} {見ました saw} (it).
 … ナオ さん です ！！ | ...(IT) {です IS} {ナオ+さん NAO-SAN}!!
 … 誰か の 靴 です ね 。 | ...(You) {です are} {誰か somebody}{の 's} {靴 shoe}, {ね right}?
 わたし は … 、 ナオ さん の 靴 でした 。 | {わたし I}... {でした was} {ナオ+さん Nao-san}{の 's} {靴 shoe}.
-まだ 、 ナオ さん の 靴 です よ 。 | (You) {です are} {まだ still} {ナオ+さん Nao-san}{の 's} {靴 shoe}, {よ you know}.
 どう やって 、 アサ さん に 教えます か 。 | {どう+やって How} {教えます will} (I) {教えます tell} {に to} {アサ+さん Asa-san}{か ?}
 … 高い 。 | ...(It is) {高い high}.
 … 紙 の 下 に 、 行きます 。 | ...{に To} {下 under} {の of} (the) {紙 paper}, (I) {行きます will go}.
@@ -198,14 +174,12 @@
 // wheres-my-right-06
 はい 。 … 怖い です か 。 | {はい Yes}. ...{です Are} (you) {怖い scared}{か ?}
 怖くない です 。 … 少し だけ 。 | (I) {怖くない+です am not scared}. ...{だけ Only} {少し a little}.
-… ナオ さん は 、 わたし を 好き です か ね 。 | ...{です Is} {ナオ+さん Nao-san} {好き fond of} {わたし me}, {か+ね I wonder}?
 はじめまして ！ ナオ です ！ | {はじめまして Nice to meet you}! (I) {です am} {ナオ Nao}!
 アサ です 。 はじめまして 。 | (I) {です am} {アサ Asa}. {はじめまして Nice to meet you}.
 … わあ 。 左 、 光って います ね ！ | ...{わあ Wow}. (Your) {左 left} {います is} {光って shining}, {ね isn't it}!
 かっこいい です よ ね 。 | (It) {です is} {かっこいい cool}, {よ+ね right}?
 わたし の 左 も 、 かっこいい です よ 。 長靴 です 。 | {わたし+の My} {左 left}, {も too}, {です is} {かっこいい cool}, {よ you know}. (It) {です#2 is} (a) {長靴 boot}.
 … これ 、 どうぞ 。 | ...{これ This}, {どうぞ please take it}.
-あなた … ！ 待って いました か ！ | {あなた You}...! {いました Were} (you) {待って waiting}!
 雨 の 日 、 この 靴 を 見ました 。 でも 、 「 誰か の 靴 」 でした 。 | (On a) {日 day} {の of} {雨 rain}, (I) {見ました saw} {この this} {靴 shoe}. {でも But} (it) {でした was} "{誰か somebody}{の#2 's} {靴#2 shoe}".
 … 「 誰か 」 は 、 ナオ さん です よ 。 | ..."{誰か Somebody}" {です is} {ナオ+さん Nao-san}, {よ you know}.
 お金 は 、 いくら です か 。 | {いくら How much} {です is} (the) {お金 money}{か ?}
@@ -219,15 +193,26 @@
 さ来年 は ？ | (And) {さ来年 the year after next}?
 一つ です ！ | (It) {です is} {一つ one}!
 ヒダリ ！ わたし は 、 「 二 」 です ！ | {ヒダリ Left}! {わたし I} {です am} "{二 two}"!
-あなた 、 汚い です ね 。 | {あなた You} {です are} {汚い dirty}, {ね aren't you}?
 … きれい です よ 。 | ...(It) {です is} {きれい beautiful}, {よ you know}.
-ひも は 、 いりません 。 鈴 も 、 いりません 。 … また 、 聞きます から 。 | (The) {ひも lace}, (I) {いりません don't need} (it). (The) {鈴 bell}, {も too}, (I) {いりません#2 don't need} (it). ...{から Because} (I) {聞きます will hear} (it) {また again}.
 また 、 日曜日 に ！ | {また Again} {に on} {日曜日 Sunday}!
 … ヒダリ 。 寂しい です か 。 | ...{ヒダリ Left}. {です Are} (you) {寂しい lonely}{か ?}
 いいえ 。 わたし は 、 半分 じゃ ありません 。 一つ です 。 | {いいえ No}. {わたし I} {じゃ+ありません am not} {半分 half}. (I) {です am} {一つ one}.
 … 日曜日 は 、 二つ です 。 | ...{日曜日 Sunday} {です is} {二つ two}.
 … 外 です ！！ 外 です よ ！！ | ...(IT) {です IS} {外 OUTSIDE}!! (IT) {です#2 IS} {外#2 OUTSIDE}, {よ YOU KNOW}!!
 … おやすみ 、 ヒダリ さん 。 | ...{おやすみ Good night}, {ヒダリ+さん Left-san}.
+
+// wheres-my-right-02
+… 赤い 靴 、 いい なあ 。 | ...{赤い Red} {靴 shoes}, {いい nice}{なあ , wow}.
+
+// wheres-my-right-05
+毎日 、 アサ さん と 一緒 です 。 | {毎日 Every day}, (I) {です am} {一緒 together} {と with} {アサ+さん Asa-san}.
+同じ 紙 が 、 バス停 に も あります 。 アサ さん は 、 そこ で 見ました 。 | (The) {同じ same} {紙 paper} {あります is} {に at} (the) {バス停 bus stop} {も too}. {アサ+さん Asa-san} {見ました saw} (it) {そこ+で there}.
+今 も 、 ナオ さん の 靴 です よ 。 | {今 Now} {も too}, (you) {です are} {ナオ+さん+の Nao-san's} {靴 shoe}, {よ you know}.
+でも 、 アサ さん は 、 すぐ 忘れます よ 。 | {でも But} {アサ+さん Asa-san} {忘れます forgets} {すぐ soon}, {よ you know}.
+
+// wheres-my-right-06
+… ナオ さん は 、 わたし が 好き です か ね 。 | ...{です Is} {ナオ+さん Nao-san} {好き fond} (of) {わたし me}, {か+ね I wonder}?
+ヒダリ さん 、 裏 が 、 汚い です ね 。 | {ヒダリ+さん Hidari-san}, (your) {裏 sole} {です is} {汚い dirty}, {ね right}?
 
 // lines other series have too
 ここ は 、 どこ です か 。 | {どこ Where} {です is} {ここ this place}{か ?}

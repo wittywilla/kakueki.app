@@ -1,10 +1,13 @@
 // Kana and kanji tests, plus JLPT-style practice papers.
+import { heldFor } from './hold.js';
+import { here } from './where.js';
 import { h, add, fill, go, S, $app, api, shuffle, card, known, record, speak, hush, muted, setting, saveSettings, toast, LINES, pct } from './core.js';
 import { play, summary, M } from './learn.js';
 import { KANA, KANA_ROWS } from './kana.js';
 import { mike } from './mascot.js';
-const LEVELS = ['N5', 'N4', 'N3', 'N2', 'N1'];
-const seg = (label, options, value, set) => h('fieldset.seg', h('legend', label), h('div', options.map(([v, t]) => h('button', { type: 'button', 'aria-pressed': String(v === value()), onclick: e => { set(v); for (const b of e.currentTarget.parentNode.children) b.setAttribute('aria-pressed', String(b === e.currentTarget)); } }, t))));
+import { gradedTiles } from './graded.js';
+export const LEVELS = ['N5', 'N4', 'N3', 'N2', 'N1'];
+export const seg = (label, options, value, set) => h('fieldset.seg', h('legend', label), h('div', options.map(([v, t]) => h('button', { type: 'button', 'aria-pressed': String(v === value()), onclick: e => { set(v); for (const b of e.currentTarget.parentNode.children) b.setAttribute('aria-pressed', String(b === e.currentTarget)); } }, t))));
 
 export function testsPage(page) {
   const P = S.data.progress, last = l => S.data.exams.find(e => e.level === l);
@@ -12,7 +15,7 @@ export function testsPage(page) {
   const kj = LEVELS.reduce((a, l) => a + P.levels[l].kanji.learned, 0);
   fill(page, h('header.phero', h('div', h('h1', 'Tests'), h('p.muted', 'See what\'s stuck. Anything you miss goes into your reviews.')), mike('think', 104)),
     h('section', h('h2', 'Kana and kanji'), h('div.tiles', script('hiragana', 'Hiragana', 'あ', P.other.hiragana), script('katakana', 'Katakana', 'ア', P.other.katakana), script('kanji', 'Kanji', '字', null, `${kj} learned`))),
-    h('section', h('h2', 'JLPT practice'), h('p.muted', 'Our own questions, laid out like the real test.'), h('div.tiles', LEVELS.map(l => { const n = Object.values(S.data.examInfo[l]).flatMap(p => Object.values(p)).reduce((a, b) => a + b, 0), e = last(l); return h('a.tile', { href: n ? '#/exam/' + l : '#/tests', 'data-line': l, 'aria-disabled': n ? null : 'true' }, h('span.roundel', l), h('span', h('strong', l + ' practice'), h('small', !n ? 'In the full app' : e ? `Last time: ${e.right} of ${e.count}` : `${n} questions`))); }))));
+    gradedTiles(), h('section', h('h2', 'JLPT practice'), h('p.muted', 'Our own questions, laid out like the real test.'), h('div.tiles', LEVELS.map(l => { const n = Object.values(S.data.examInfo[l]).flatMap(p => Object.values(p)).reduce((a, b) => a + b, 0), e = last(l); return h('a.tile', { href: n ? '#/exam/' + l : '#/tests', 'data-line': l, 'aria-disabled': n ? null : 'true' }, h('span.roundel', l), h('span', h('strong', l + ' practice'), h('small', !n ? 'In the full app' : e ? `Last time: ${e.right} of ${e.count}` : `${n} questions`))); }))));
 }
 export function scriptSetup(page, script) {
   const kanji = script === 'kanji', name = script[0].toUpperCase() + script.slice(1), all = S.content.items.filter(i => (kanji ? i.kind === 'kanji' : i.script === script));
@@ -36,13 +39,14 @@ function transcript(q, bs) {
   const who = { N: 'Narrator', A: 'Speaker A', B: 'Speaker B' };
   return h('details.script', { ontoggle: e => { if (q.spokenOptions && e.currentTarget.open) bs.forEach((b, n) => b.lastChild.replaceWith(rich(q.options[n]))); } }, h('summary', 'Read it instead'), q.script.map(l => h('p', h('b', who[l.voice] || l.voice), ' ', rich(l.text))));
 }
-const SECTION = { language: 'Language', reading: 'Reading', listening: 'Listening' };
-const TYPE = { 'kanji-reading': 'How is the underlined word read?', orthography: 'How is the underlined word written?', context: 'Choose the word that fits', paraphrase: 'Choose the closest meaning', usage: 'Choose the correct use', grammar: 'Choose the grammar that fits', composition: 'Which piece goes in the ★ slot?', 'text-grammar': 'Choose what fits the text', 'short-passage': 'Read and answer', 'mid-passage': 'Read and answer', 'info-search': 'Find the information', task: 'Listen for what to do', point: 'Listen for the key point', utterance: 'What do you say?', 'quick-response': 'Choose the best reply', 'word-formation': 'Complete the word', 'long-passage': 'Read and answer', 'integrated-reading': 'Compare the texts and answer', gist: 'Listen for the main idea', 'integrated-listening': 'Listen, compare and answer' };
-function rich(text) { const el = h('span', { lang: 'ja' }); for (const p of String(text).split(/(<u>.*?<\/u>)/)) add(el, p.startsWith('<u>') ? h('u', p.slice(3, -4)) : p); return el; }
-async function playScript(q, alive) {
+export const SECTION = { language: 'Language', reading: 'Reading', listening: 'Listening' };
+export const TYPE = { 'kanji-reading': 'How is the underlined word read?', orthography: 'How is the underlined word written?', context: 'Choose the word that fits', paraphrase: 'Choose the closest meaning', usage: 'Choose the correct use', grammar: 'Choose the grammar that fits', composition: 'Which piece goes in the ★ slot?', 'text-grammar': 'Choose what fits the text', 'short-passage': 'Read and answer', 'mid-passage': 'Read and answer', 'info-search': 'Find the information', task: 'Listen for what to do', point: 'Listen for the key point', utterance: 'What do you say?', 'quick-response': 'Choose the best reply', 'word-formation': 'Complete the word', 'long-passage': 'Read and answer', 'integrated-reading': 'Compare the texts and answer', gist: 'Listen for the main idea', 'integrated-listening': 'Listen, compare and answer' };
+export function rich(text) { const el = h('span', { lang: 'ja' }); for (const p of String(text).split(/(<u>.*?<\/u>)/)) add(el, p.startsWith('<u>') ? h('u', p.slice(3, -4)) : p); return el; }
+// Says false if a line can't be played, so a question is never left half said.
+export async function playScript(q, alive) {
   hush(); const vs = { N: {}, A: { pitch: 1.12, role: 'A' }, B: { pitch: .78, role: 'B' } };
-  for (const l of q.script) { if (!alive()) return; await speak(l.text, { ...vs[l.voice], pace: .95, keep: true }); }
-  if (q.spokenOptions) for (let i = 0; i < q.options.length; i++) { if (!alive()) return; await speak(`${['いち', 'に', 'さん', 'よん'][i]}。${q.options[i]}`, { keep: true }); }
+  for (const l of q.script) { if (!alive()) return; if (await speak(l.text, { ...vs[l.voice], pace: .95, keep: true }) === false) return false; }
+  if (q.spokenOptions) for (let i = 0; i < q.options.length; i++) { if (!alive()) return; if (await speak(`${['いち', 'に', 'さん', 'よん'][i]}。${q.options[i]}`, { keep: true }) === false) return false; }
 }
 export function examSetup(page, level) {
   const info = S.data.examInfo[level]; if (!info || !Object.keys(info).length) return void (go('#/tests'));
@@ -54,26 +58,26 @@ export function examSetup(page, level) {
     past.length > 0 && h('section', h('h2', 'Past results'), h('ul.words', past.slice(0, 8).map(e => h('li', h('span', new Date(e.ts).toLocaleDateString('en', { day: 'numeric', month: 'short' })), h('span', `${e.right} of ${e.count}` + (e.estimate ? `, about ${e.estimate.score} of 180` : '')))))));
 }
 // The last two integrated-listening items share one conversation; only the closing question differs.
-const talk = q => q?.script?.length > 1 ? JSON.stringify(q.script.slice(0, -1)) : null;
+export const talk = q => q?.script?.length > 1 ? JSON.stringify(q.script.slice(0, -1)) : null;
 async function run(level, filter, timed) {
   let qs; try { qs = (await api('exam?level=' + level)).questions.filter(filter); } catch (e) { return toast(e.status ? e.message : 'You need to be online to take a practice test. Try again once you\'re connected.'); }
   const order = ['language', 'reading', 'listening']; qs.sort((a, b) => order.indexOf(a.section) - order.indexOf(b.section));
-  document.body.classList.add('playing'); const ans = {}, start = Date.now(), limit = Math.max(60, qs.reduce((a, q) => a + ({ reading: 150, listening: 75 }[q.section] || 40), 0)); let i = 0, live = true, playing = 0;
+  document.body.classList.add('playing'); const ans = {}, start = Date.now(), before = heldFor(), spent = () => (Date.now() - start - heldFor() + before) / 1000 | 0, limit = Math.max(60, qs.reduce((a, q) => a + ({ reading: 150, listening: 75 }[q.section] || 40), 0)); let i = 0, live = true, playing = 0;
   const clock = h('span.score'), stage = h('main.stage'), foot = h('footer.foot'), stop = () => { live = false; playing++; clearInterval(tick); hush(); document.body.classList.remove('playing'); removeEventListener('hashchange', stop); removeEventListener('keydown', keys); };
   const keys = e => { if (document.querySelector('dialog[open]') || e.metaKey || e.ctrlKey || e.altKey) return; const n = +e.key; if (n) stage.querySelectorAll('.opt')[n - 1]?.click(); else if (e.key === 'Enter' && e.target.tagName !== 'BUTTON') foot.querySelector('.main')?.click(); };
   addEventListener('keydown', keys);
-  const show = () => { const s = timed ? limit - ((Date.now() - start) / 1000 | 0) : (Date.now() - start) / 1000 | 0; if (timed && s <= 0) return void send(); clock.textContent = `${s / 60 | 0}:${String(s % 60).padStart(2, '0')}`; }, tick = setInterval(show, 1000);
+  const show = () => { const s = timed ? limit - spent() : spent(); if (timed && s <= 0) return void send(); clock.textContent = `${s / 60 | 0}:${String(s % 60).padStart(2, '0')}`; }, tick = setInterval(show, 1000);
   setTimeout(() => live && addEventListener('hashchange', stop)); show();
   fill($app(), h('div.player', { 'data-line': level }, h('header.phead', h('button.x', { 'aria-label': 'Leave the test', onclick: () => { if (confirm('Leave the test? You\'ll lose your answers.')) { stop(); go('#/tests'); } } }, '×'), h('strong.gname', level + ' practice'), clock), stage, foot));
   const draw = () => {
-    playing++; hush(); const me = playing, q = qs[i], alive = () => live && me === playing;
+    here({ area: 'test', title: level + ' practice test', level, id: qs[i].id, type: qs[i].type || qs[i].section, step: i + 1, of: qs.length }); playing++; hush(); const me = playing, q = qs[i], alive = () => live && me === playing;
     const bs = q.options.map((t, n) => h('button.opt', { 'aria-pressed': String(ans[q.id] === n), onclick: () => { ans[q.id] = n; bs.forEach((b, j) => b.setAttribute('aria-pressed', String(j === n))); } }, h('span.key', n + 1), q.spokenOptions ? `Option ${n + 1}` : rich(t)));
     fill(stage, h('div.q.exam', h('p.kicker', `${SECTION[q.section]} · ${i + 1} of ${qs.length}`), h('h1.qtitle', TYPE[q.type] || 'Choose the best answer'), talk(q) && talk(q) === talk(qs[i - 1]) && h('p.note', 'This is the same conversation as before, but the question at the end is different.'), q.script && h('button.btn', { onclick: () => { if (muted()) return toast('Sound is off. Turn it on in Settings to hear this.'); const id = ++playing; playScript(q, () => live && id === playing); } }, 'Play audio'), q.script && transcript(q, bs), q.passage && h('div.passage', rich(q.passage)), q.stem && h('p.stem', rich(q.stem)), h('div.opts', bs))); stage.scrollTop = 0;
     const lastQ = i === qs.length - 1; fill(foot, h('div.row', i > 0 && h('button.btn.quiet', { onclick: () => { i--; draw(); } }, 'Back'), h('button.btn.main', { onclick: () => { if (!lastQ) { i++; return draw(); } const left = qs.filter(x => ans[x.id] === undefined).length; if (!left || confirm(`You haven't answered ${left} of these. Finish anyway?`)) send(); } }, lastQ ? 'Finish' : 'Next')));
   };
   let sent = false; const send = async () => {
     if (sent) return; sent = true; clearInterval(tick);
-    try { const r = await api('exam', { level, ids: qs.map(q => q.id), answers: ans, seconds: (Date.now() - start) / 1000 | 0 }); stop(); S.data = { ...S.data, ...(await api('state').catch(() => ({}))) }; results(level, qs, r); }
+    try { const r = await api('exam', { level, ids: qs.map(q => q.id), answers: ans, seconds: spent() }); stop(); S.data = { ...S.data, ...(await api('state').catch(() => ({}))) }; results(level, qs, r); }
     catch (e) { sent = false; toast('Not graded: ' + e.message + ' Press Finish to try again.'); }
   };
   draw();

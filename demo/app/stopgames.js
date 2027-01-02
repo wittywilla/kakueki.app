@@ -1,6 +1,7 @@
 // Games built from one stop's own words, so every stop has its own version of each.
 // To add one: { id, name, jp, about, fits(items), play(items, title, back) }. It must work by keyboard, with a screen reader, without sound and without a time limit.
 // Right and wrong are always said in words and with a mark (✓ ✗), never by colour alone. Nothing here runs on a clock.
+import { here } from './where.js';
 import { h, fill, S, shuffle, pick, speak, say, noteGame, face, jp } from './core.js';
 import { arena } from './games.js';
 import { sfx } from './sound.js';
@@ -12,7 +13,7 @@ const read = i => h('div.big' + (face(i).length > 7 ? '.long' : ''), { lang: 'ja
 const hear = i => say(i) && speak(say(i));
 const words = items => items.filter(i => i.kind !== 'grammar'), single = items => items.filter((i, k, a) => a.findIndex(x => means(x) === means(i) || face(x) === face(i)) === k);
 // The little line along the top: one dot for each question, filled when it went well, crossed when it didn't, and a train on the one being asked.
-const dots = (list, total) => h('div.gline', { role: 'img', 'aria-label': `Question ${Math.min(list.length + 1, total)} of ${total}` }, Array.from({ length: total }, (_, k) => h('i' + (k < list.length ? (list[k].misses ? '.miss' : '.hit') : k === list.length ? '.now' : ''))));
+const dots = (list, total) => here({ step: Math.min(list.length + 1, total), of: total }) || h('div.gline', { role: 'img', 'aria-label': `Question ${Math.min(list.length + 1, total)} of ${total}` }, Array.from({ length: total }, (_, k) => h('i' + (k < list.length ? (list[k].misses ? '.miss' : '.hit') : k === list.length ? '.now' : ''))));
 // A first miss turns yellow and leaves the other choices open.
 const nearly = (b, msg) => { b.disabled = true; b.classList.add('near'); b.append(h('span.mark', { 'aria-hidden': 'true' }, '△')); fill(msg, h('strong', h('span', { lang: 'ja' }, 'おしい！'), ' Not quite right.'), ' Try again.'); };
 const verdict = (ok, ...rest) => [h('strong', { class: ok ? 'good' : 'bad' }, ok ? '✓ せいかい！' : '✗ Not quite.'), ' ', ...rest];

@@ -29,7 +29,7 @@ const LOOK = {
   maimai: { skin: pot('#BFE08A'), shell: pot('#F29A55', G, '#F29A55', G, '#B8622A'), cap: pot('#FFD15C', G, G, '#26406E', '#D2485A'), sign: pot(W, W, W, W, '#D2485A') },
   mike: { fleece: { ...pot('#FFFBF5', G, '#F9AE57', G, '#66525B', '#F39CA6') }, cap: pot(W, G, G, '#3E6FB0'), band: pot('#E9575A'), peak: pot(W, G, G, G, '#34456B'), collar: pot(W, G, G, G, '#3E8FC4'), badge: pot('#FFCB4D') }, // the app's own Mike (mascot.js)
 };
-const HATS = { sun: pot('#F6E0B0', '#3B3346'), flat: pot('#8C7A5A', G, '#8C7A5A'), rail: pot('#F4C24D', G, G, '#26324F'), news: pot('#F4F1EA'), ears: pot(W, G, '#E8604C') };
+const HATS = { sun: pot('#F6E0B0', '#3B3346'), flat: pot('#8C7A5A', G, '#8C7A5A'), rail: pot('#F4C24D', G, G, '#26324F'), news: pot('#F4F1EA'), ears: pot(W, G, '#E8604C'), oneear: pot(W, G, '#E8604C') };
 const WEAR = { overcoat: { top: pot(CLOTH, '#6C8FBF'), sleeve: pot('#6C8FBF', '#6C8FBF'), fall: pot('#6C8FBF', '#6C8FBF') }, uniform: { top: pot('#F4C24D', G, G, '#33415F'), sleeve: pot('#33415F', G, G, '#33415F'), leg: pot('#33415F', G, G, '#33415F') }, work: { top: pot(CLOTH, G, G, G, '#3F6EA8'), sleeve: pot(CLOTH) }, coat: { top: pot(CLOTH, '#9CC9E8', G, G, '#3F6EA8'), sleeve: pot(CLOTH), fall: pot(CLOTH) }, apron: { top: null, fall: pot('#F0806C', '#F0806C') }, yukata: { top: pot('#FFF6EC', G, '#5B7CC0', G, '#E8604C'), sleeve: pot('#5B7CC0', G, '#5B7CC0'), fall: pot('#5B7CC0', G, '#5B7CC0') }, scarf: { top: pot('#FFF6EC', '#C98A5A', '#E8604C'), sleeve: pot('#C98A5A', '#C98A5A'), fall: pot('#C98A5A', '#C98A5A') }, blanket: { top: pot(W, G, G, 'url(#ck2)'), sleeve: pot(W, G, G, 'url(#ck2)'), fall: pot(W, G, G, 'url(#ck2)') } };
 // Props: each has its own colours, and anything without an entry gets a warm, neutral set.
 const THINGS = {
@@ -78,7 +78,11 @@ const LAND = {
   // Glass shows the hour: blue by day, orange at dusk, and a moon at night where the cloud was.
   library: (s, time) => shape(s, 'M146 112V34', { night: '#2E3468', evening: '#F7C48D' }[time] || '#CDEBF7').replace(/<g transform="translate\(168 62\)[^>]*>.*?<\/g>/, g => (time === 'night' ? `<circle cx="180" cy="32" r="7" fill="#FFF3C4"/>` : g)),
 };
+// The park with yellow and orange trees, and leaves on the grass.
+const LEAF = (x, y, t, c) => `<path transform="translate(${x} ${y}) rotate(${t})" d="M-5 0q5-6 10 0q-5 6-10 0z" fill="${c}" stroke="${LINE}" stroke-width=".8"/>`;
+const autumn = s => { let n = 0; return s.replace(/(d="M-32-38q-15-3[^"]*" fill=")[^"]*/g, (_, d) => d + (n++ < 2 ? '#F0BE54' : '#E58A4E')); }, leaves = [[24, 176, 10], [58, 190, -30], [92, 172, 40], [126, 186, -12], [212, 174, 24], [248, 190, -40], [286, 172, 8], [318, 186, 34]].map(([x, y, t], i) => LEAF(x, y, t, i % 2 ? '#E58A4E' : '#F0BE54')).join('');
 export const place = (name, wide, time) => {
+  if (name === 'h4autumn') return autumn(place('park', wide, time)) + (wide ? leaves : '');
   if (SET_PLACES[name]) return backdrop(name, wide).replaceAll(`stroke="${K}"`, `stroke="${LINE}"`);
   let art = dip(backdrop(name, wide), WALL[name] || PLAIN); if (LAND[name]) art = shape(LAND[name](art, time, wide), CLOUD, '#FFFFFF');
   return (DARK[name] ? art.replaceAll(NIGHT, DARK[name]) : art).replaceAll(`stroke="${K}"`, `stroke="${LINE}"`);

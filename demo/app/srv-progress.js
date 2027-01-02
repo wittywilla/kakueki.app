@@ -20,6 +20,7 @@ export function progress(content, cards, now) {
   };
   const groups = new Map();
   for (const i of content.items) {
+    if (i.own) continue; // an owner's own words aren't part of what a level covers
     const key = i.kind === 'kana' ? i.script : `${i.level}/${i.kind}`;
     if (!groups.has(key)) groups.set(key, []); groups.get(key).push(i);
   }

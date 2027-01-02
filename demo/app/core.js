@@ -48,12 +48,20 @@ export const setting = k => S.settings[k] ?? { furigana: 'smart', romaji: false,
 export const cardKey = (item, skill) => item + '\n' + skill;
 export const card = (item, skill = 'recognise') => S.cards.get(cardKey(item, skill));
 export const known = id => { const c = card(id); return !!c && c.rating > 1; };
+export const era = () => S.data?.era || '', ours = r => (r.era || '') === era();
 
-export async function api(path, body) {
-  const r = await fetch('/api/' + path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {});
+// Which stretch of progress this is. A reset starts a new one, and nothing made before it is ever sent again (server/ERASING.md).
+// Parental controls: when something needs the PIN, this asks for it and tries once more. parental.js sets it.
+let onLocked = null; export const whenLocked = fn => { onLocked = fn; };
+export async function api(path, body, asked) {
+  if (body && S.data?.era !== undefined) body = { era: S.data.era, ...body };
+  // Browsers word a lost connection in their own ways, such as "Failed to fetch". People get one plain sentence instead.
+  const r = await fetch('/api/' + path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {}).catch(() => { throw new Error('We can\'t reach the server. Check your connection, then try again.'); });
   const data = await r.json().catch(() => ({}));
-  if (!r.ok) { const e = new Error(data.error || 'Something went wrong. Please try again.'); e.status = r.status; e.data = data; if (r.status !== 401 && r.status !== 423) dispatchEvent(new CustomEvent('kk-api', { detail: `${path.split('?')[0]} (${r.status})` })); throw e; }
-  if (data.newStamps) dispatchEvent(new CustomEvent('kk-stamps', { detail: data.newStamps })); return data;
+  if (r.status === 423 && data.need === 'pin' && onLocked && !asked && await onLocked(data.lock)) return api(path, body, true);
+  if (!r.ok) { const e = new Error(data.error || 'Something went wrong. Please try again.'); e.status = r.status; e.data = data; if (r.status === 409 && data.reset) dispatchEvent(new Event('kk-reset')); else if (r.status !== 401 && r.status !== 423 && !/^(sync|carry|join)/.test(path)) dispatchEvent(new CustomEvent('kk-api', { detail: `${path.split('?')[0]} (${r.status})` })); throw e; }
+  if (data.newStamps) dispatchEvent(new CustomEvent('kk-stamps', { detail: data.newStamps }));
+  if (body) dispatchEvent(new CustomEvent('kk-saved', { detail: path })); return data; // client/sync.js sends it on
 }
 const store = { get: k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
 // The course is too big for localStorage in Safari, which stops at 5 MB, so it has a database of its own.
@@ -63,15 +71,21 @@ const keep = (mode, ask) => new Promise((yes, no) => {
 });
 export async function loadAll() {
   try {
-    const [content, data] = await Promise.all([S.content || api('content'), api('state')]);
+    const [content, data] = await Promise.all([S.content?.whole || S.content || api('content'), api('state')]);
     const mine = data.user.inside; // the app that carries everything has all this already
-    if (content !== S.content && !mine) keep('readwrite', s => s.put(content, 'content')).then(() => localStorage.removeItem('kk-content')).catch(() => {});
-    useContent(content); useState(data); if (!mine) store.set('kk-state', data);
+    if (content !== (S.content?.whole || S.content) && !mine) keep('readwrite', s => s.put(content, 'content')).then(() => localStorage.removeItem('kk-content')).catch(() => {});
+    useContent(shelf(content, data)); useState(data); if (!mine) store.set('kk-state', data);
   } catch (e) {
     if (e.status) throw e;
     const c = await keep('readonly', s => s.get('content')).catch(() => null) || store.get('kk-content'), d = store.get('kk-state'); if (!c || !d) throw e;
-    useContent(c); useState(d); toast('You\'re offline. We\'ll save your answers once you\'re back.');
+    useContent(shelf(c, d)); useState(d); toast('You\'re offline. We\'ll save your answers once you\'re back.');
   }
+}
+// A parent can keep reading to easier levels. What's harder is left out here, once, so no page has to think about it. Lessons are never touched.
+export const easyEnough = (level, most) => !most || (typeof level === 'number' ? level : 6 - +level[1]) <= 6 - +most[1];
+function shelf(c, d) {
+  const most = (d.controls?.on && d.controls.most) || null; if (S.content && (S.content.whole || S.content) === c && (S.content.most || null) === most) return S.content; if (!most) return c;
+  const ok = x => easyEnough(x.level, most), sp = c.spoken; return { ...c, whole: c, most, journeys: c.journeys.filter(ok), ...(sp && { spoken: Object.fromEntries(Object.entries(sp).map(([k, v]) => [k, Array.isArray(v) ? v.filter(ok) : v])) }) };
 }
 function useContent(c) {
   if (S.content === c) return;
@@ -84,17 +98,17 @@ function useState(d) {
   // Answers given offline and not yet sent still count on this device.
   for (const r of queue()) local(r);
   for (const { path, body: b } of later()) { if (path === 'scenes') { const q = (d.scenes[b.id] ??= {}); q[b.ending] ??= 1; } if (path === 'journeys') d.journeys[b.id] ??= { best: b.score, total: b.total, times: 1 }; }
-  document.documentElement.dataset.theme = setting('theme');
+  document.documentElement.dataset.theme = setting('theme'); dispatchEvent(new Event('kk-state'));
 }
 export const now = () => Date.now() + (S.skew || 0);
 const qKey = () => 'kk-queue-' + (S.user?.name || '').toLowerCase();
-const queue = () => store.get(qKey()) || [];
+const queue = () => (store.get(qKey()) || []).filter(ours); // answers from before a reset are left out, and go the next time this is saved
 const local = r => { const k = cardKey(r.item, r.skill), c = S.cards.get(k); S.cards.set(k, { ...(c || { item: r.item, skill: r.skill, s: 1, d: 5, reps: 0, lapses: 0 }), rating: r.rating, last: r.ts, due: r.ts + (r.rating === 1 ? 600000 : Math.max(86400000, (c?.s || 1) * 86400000)) }); };
 export const dayId = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 let sending = null;
 export function record(list) {
-  const rows = list.map(r => ({ id: uid(), ts: now(), ...r })); if (!rows.length) return Promise.resolve();
-  store.set(qKey(), [...queue(), ...rows]); rows.forEach(local); return flush();
+  const rows = list.map(r => ({ id: uid(), ts: now(), era: era(), ...r })); if (!rows.length) return Promise.resolve();
+  store.set(qKey(), [...queue(), ...rows]); rows.forEach(local); dispatchEvent(new Event('kk-studied')); return flush();
 }
 export function flush() {
   catchUp(); return sending ??= (async () => {
@@ -106,12 +120,12 @@ export function flush() {
         for (const c of r.cards) S.cards.set(cardKey(c.item, c.skill), c);
         S.data.progress = r.progress; S.data.wallet = r.wallet; for (const x of q) S.data.reviews.push([x.ts, 0, x.rating]);
       }
-    } catch (e) { if (e.status) toast(e.message); } finally { sending = null; }
+    } catch (e) { if (e.status && !e.data?.reset) toast(e.message); } finally { sending = null; }
   })();
 }
 // Something finished with no connection is kept on this device and sent later, with its stamp to follow.
-const lKey = () => 'kk-later-' + (S.user?.name || '').toLowerCase(), later = () => store.get(lKey()) || []; let posting = null;
-export async function send(path, body) { try { return await api(path, body); } catch (e) { if (!e.status && !S.user?.inside) { store.set(lKey(), [...later(), { path, body }].slice(-200)); e.kept = true; } throw e; } }
+const lKey = () => 'kk-later-' + (S.user?.name || '').toLowerCase(), later = () => (store.get(lKey()) || []).filter(x => ours(x.body)); let posting = null;
+export async function send(path, body) { try { return await api(path, body); } catch (e) { if (!e.status && !S.user?.inside) { store.set(lKey(), [...later(), { path, body: { era: era(), ...body } }].slice(-200)); e.kept = true; } throw e; } }
 const catchUp = () => posting ??= (async () => { await null; try { let x; while ((x = later()[0])) { try { await api(x.path, x.body); } catch (e) { if (!e.status || e.status === 401 || e.status >= 500) break; } store.set(lKey(), later().slice(1)); } } finally { posting = null; } })();
 addEventListener('online', () => S.user && (flush(), catchUp()));
 // Games only touch the schedule when it is fair: a due card, or a slip on something already learned.
@@ -120,7 +134,7 @@ export function noteGame(item, skill, ok, source) {
   if (!ok || c.due <= now()) record([{ item, skill, rating: ok ? 3 : 1, source }]);
 }
 export const dueCards = () => [...S.cards.values()].filter(c => c.due <= now() && S.items.has(c.item)).sort((a, b) => a.due - b.due);
-export async function saveSettings(patch) { Object.assign(S.settings, patch); document.documentElement.dataset.theme = setting('theme'); try { await api('settings', patch); } catch (e) { toast('Not saved: ' + e.message); } }
+export async function saveSettings(patch) { const was = S.settings; S.settings = { ...was, ...patch }; document.documentElement.dataset.theme = setting('theme'); try { await api('settings', patch); } catch (e) { if (e.status === 423) S.settings = was; else toast('Not saved: ' + e.message); } }
 
 export const unsaved = e => toast(e?.kept ? 'You\'re offline. This is saved on your device, and we\'ll send it once you\'re back.' : S.user?.inside ? 'You finished, but Kakueki couldn\'t save it on this device.' : 'You finished, but we couldn\'t reach the server to save it.');
 
@@ -134,7 +148,7 @@ export function toast(msg) {
 export function sheet(title, ...kids) {
   const root = document.getElementById('sheet-root'), back = document.activeElement; root.replaceChildren();
   const close = () => { d.close(); };
-  const d = h('dialog.sheet', { 'aria-label': title, onclick: e => e.target === d && close(), onclose: () => { root.replaceChildren(); back?.isConnected && back.focus?.({ preventScroll: true }); } }, h('div.sheet-in', ...kids, h('button.btn.quiet.wide', { onclick: close }, 'Close')));
+  const d = h('dialog.sheet', { 'aria-label': title, onclick: e => e.target === d && close(), onclose: () => { d.remove(); /* only this one: another may have opened since */ back?.isConnected && back.focus?.({ preventScroll: true }); } }, h('div.sheet-in', ...kids, h('button.btn.quiet.wide', { onclick: close }, 'Close')));
   root.append(d); d.showModal(); return close;
 }
 
@@ -143,6 +157,8 @@ export function sheet(title, ...kids) {
 // One shared player: phones only allow sound from an element the learner has already started.
 const player = new Audio(); let vox = { voices: [{ id: 0, name: 'Kakueki', credit: CREDITS, recorded: true }], listen: false }, stopPlayer = null, turn = null;
 const lineAt = q => { const k = voiceKey(q.get('text') + (q.get('kana') ? '|' + q.get('kana') : ''), Object.hasOwn(CAST, q.get('role') || '') ? q.get('role') : 'n'); return `voice/${k[0]}/${k}.mp3?v=2`; };
+// An owner's own lessons can come with recordings. The course lists them, each with a stamp that changes when it's made again, so a phone that kept the old one fetches the new one.
+export const stampOf = (text, role) => { const said = S.content?.said, t = said && String(text).replace(/[\s{}]/g, ''); return said && (said[`${role || 'n'}|${t}`] || said['n|' + t]); };
 // In the app that carries everything, a line is read out of one big file, so it's fetched whole and played from memory. Only the newest one is held.
 let held = ''; const whole = async url => { const r = await fetch(url); if (!r.ok) throw new Error('No recording'); return r.blob(); };
 export const engine = () => vox;
@@ -168,7 +184,7 @@ function speakVox(text, { rate, pace: fixed, kana, role, me }) {
   const mine = vox.voices.find(v => v.id === S.settings.vox) || vox.voices[0], by = re => vox.voices.find(v => !v.recorded && re.test(v.name));
   const v = mine.recorded ? mine : (role === 'A' && by(/四国めたん|春日部つむぎ/)) || (role === 'B' && by(/玄野武宏/)) || mine, speed = Math.max(.5, (fixed || pace()[0]) * rate); lineRate = rate; lineFixed = !!fixed || !v.recorded;
   // The recorded voice is sped up or slowed down here. An engine makes the line at the speed asked for.
-  const q = new URLSearchParams({ text, voice: v.id }); if (kana) q.set('kana', kana); if (v.recorded) { if (role) q.set('role', role); } else q.set('speed', speed.toFixed(2));
+  const q = new URLSearchParams({ text, voice: v.id }); if (kana) q.set('kana', kana); if (v.recorded) { if (role) q.set('role', role); const s = !kana && stampOf(text, role); if (s) q.set('v', s); } else q.set('speed', speed.toFixed(2));
   stopPlayer?.(false); const mineNow = turn = {}; document.dispatchEvent(new CustomEvent('kk-voice', { detail: true })); // background noise drops while someone speaks
   if (me) player.onplaying = () => { const step = () => { if (reading !== me) return; if (player.duration) me.frac(player.currentTime / player.duration); requestAnimationFrame(step); }; step(); };
   // Only the line that's playing now may clear the player. A line that was cut off reports back late, and mustn't touch the one after it.
@@ -219,7 +235,7 @@ async function speakNow(text, opt) {
 }
 export const hush = () => { reading?.end(); stopPlayer?.(false); };
 // The recording of one line, for comparing with what someone says.
-export async function lineAudio(text) { const v = vox.voices.find(x => x.recorded) || vox.voices[0], r = await fetch(lineAt(new URLSearchParams({ text, voice: v.id }))); if (!r.ok) throw new Error('No recording'); return r.blob(); }
+export async function lineAudio(text) { const v = vox.voices.find(x => x.recorded) || vox.voices[0], s = stampOf(text), r = await fetch(lineAt(new URLSearchParams({ text, voice: v.id, ...(s && { v: s }) }))); if (!r.ok) throw new Error('No recording'); return r.blob(); }
 // Any sound file or browser recording as plain 16 kHz mono numbers.
 export async function toPcm(blob) {
   const b = await new OfflineAudioContext(1, 1, 16000).decodeAudioData(await blob.arrayBuffer()), out = new Float32Array(b.length); for (let c = 0; c < b.numberOfChannels; c++) b.getChannelData(c).forEach((x, i) => { out[i] += x / b.numberOfChannels; }); return out;

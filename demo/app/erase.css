@@ -1,0 +1,6 @@
+/* Settings: resetting progress and deleting an account. */
+#erase .er-part{display:grid;gap:6px}#erase .er-part+.er-part{margin-top:10px}#erase .er-part>p{margin:0}#erase .er-part>.btn{padding-block:8px;overflow-wrap:break-word;overflow-wrap:anywhere}
+/* Switched off by the owner. Grey, but still easy to read, and the dashes say it without colour. */
+.btn.er-off{color:var(--soft);background:var(--fill);border-style:dashed;box-shadow:none;cursor:not-allowed}.btn.er-off:active{transform:none;translate:none}
+.erase{text-align:left}.erase h2:focus,.auth h1:focus{outline:none}.erase h3{margin:16px 0 4px}.erase p{margin:6px 0}.er-list{margin:0;padding-left:1.2em}.er-list li{margin:2px 0;overflow-wrap:break-word;overflow-wrap:anywhere}
+.er-ask{padding:12px 14px;border-radius:14px;background:var(--fill)}.er-copy{display:grid;gap:6px;margin:18px 0}.erase .form .er-go{margin-top:12px;color:var(--bad);border-color:var(--bad);background:var(--bad-bg)}

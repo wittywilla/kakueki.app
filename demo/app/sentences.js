@@ -46,7 +46,7 @@ export const split = src => { const m = /^([^{]*)\{([^}]+)\}([^{]*)$/.exec(src);
 // A sentence with the word being taught picked out.
 export const lit = src => { const p = split(src); return p ? h('span', { lang: 'ja' }, p[0] && jp(p[0]), h('mark.hit', jp(p[1])), p[2] && jp(p[2])) : jp(bare(src)); };
 // A gap with the rest of the sentence after it. A closing bracket or full stop stays on the gap's line.
-export function gapThen(rest, gap = h('span.gap', h('span.vh', { lang: 'en' }, ' blank '))) { const m = /^\s*([」』。、？！]+)(.*)$/s.exec(rest || ''); return m ? [h('span.nobr', gap, jp(m[1])), m[2].trim() && jp(m[2])] : [gap, rest?.trim() && jp(rest)]; }
+export function gapThen(rest, gap = h('span.gap', h('span.vh', { lang: 'en' }, ' blank '))) { const m = /^\s*([」』。、？！]+)(.*)$/s.exec(rest || ''); return m ? [h('span.nobr', gap, h('span.jp', { lang: 'ja' }, m[1])), m[2].trim() && jp(m[2])] : [gap, rest?.trim() && jp(rest)]; }
 export const gapped = src => { const p = split(src); return h('p.sentence', p[0] && jp(p[0]), gapThen(p[2])); };
 
 // ---- particles ----

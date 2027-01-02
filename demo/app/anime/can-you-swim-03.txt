@@ -25,7 +25,7 @@
 @ word 写真[しゃしん] | a photo
 @ word 先生[せんせい] | a teacher, a coach
 @ word シズ | Shizu (a name)
-@ word 五時半[ごじはん] | half past five
+@ word 四時半[よじはん] | half past four
 @ word ペンギン | a penguin
 @ word ポスター | a poster
 @ word 泳[およ]ぎません | don't swim
@@ -36,13 +36,13 @@
 penda 128 sleepy empty=1
 noa 44 plain pose=crouch wear=swim
 + xn5crowboat 90 198 130
-ペンダ> … 五時半[ごじはん] です 。 まだ 、 夜[よる] です 。 | ...It's {五時半 half past five}. That's {まだ still} {夜 nighttime}.
-ノア> 朝[あさ] です 。 | It's {朝 morning}.
+ペンダ> … 四時半[よじはん] です 。 まだ 、 夜[よる] です 。 | ...(It) {です is} {四時半 half past four}. (It) {です#2 is} {まだ still} {夜 night}.
+ノア> 朝[あさ] です 。 | (It) {です is} {朝 morning}.
 * wait .5
 penda puzzled
-ペンダ> シズ さん は 、 本当[ほんとう] に 来[き]ます=来る か 。 | Is {シズ Shizu} {本当 really} going to {来ます come}?
+ペンダ> シズ さん は 、 本当[ほんとう] に 来[き]ます=来る か 。 | Will {シズ Shizu} {本当 really} {来ます come}?
 noa shock
-ノア> … 来[き]ました=来る ！ | ...She's {来ました here}! | whisper
+ノア> … 来[き]ました=来る ！ | ...(She) {来ました is here}! | whisper
 penda shock
 * wait .7
 [xn5cshallow wide time=dawn] Shizu, in a straw hat, stands in the sea. The water comes up to her ankles. Far out behind her, there's a little green island.
@@ -50,12 +50,12 @@ penda shock
 shizu 130 plain wear=swim hat=sun
 + xn5cankle 170 190 100
 * wait 1.2
-ペンダ> 泳[およ]ぎます=泳ぐ か ？ | Is she {泳ぎます going to swim}? | off
+ペンダ> 泳[およ]ぎます=泳ぐ か ？ | Is (she) {泳ぎます going to swim}? | off
 * wait 1.4
-ノア> … 泳[およ]ぎません=泳ぐ ね 。 | ...I guess not. | off
+ノア> … 泳[およ]ぎません=泳ぐ ね 。 | ...(She) {泳ぎません isn't going to swim}, {ね huh}? | off
 * wait .8
 shizu happy
-シズさん> おはよう 、 島[しま] さん 。 … じゃあ 、 また 明日[あした] 。 | {おはよう Good morning}, {島 island}. ...{じゃあ Well}, see you {明日 tomorrow}.
+シズさん> おはよう 、 島[しま] さん 。 … じゃあ 、 また 明日[あした] 。 | {おはよう Good morning}, {島 island}. ...{じゃあ Well}, {また see you} {明日 tomorrow}.
 * mark ankles
 * wait 1
 * titles
@@ -67,13 +67,13 @@ noa 44 shock pose=crouch wear=swim
 + xn5crowboat 90 198 130
 shizu 296 plain wear=swim hat=sun from=right by=walk in=1.5
 * wait 1.2
-シズさん> … いい 朝[あさ] です ね 。 | ...{いい Nice} {朝 morning}, {ね isn't it}?
+シズさん> … いい 朝[あさ] です ね 。 | ...(It) {です is} a {いい nice} {朝 morning}, {ね isn't it}?
 * wait 1
 shizu happy
-シズさん> ペンダ さん 。 その 船[ふね] は 、 小[ちい]さい です よ 。 | {ペンダ Penda}. That's a {小さい small} {船 boat}.
+シズさん> ペンダ さん 。 その 船[ふね] は 、 小[ちい]さい です よ 。 | {ペンダ Penda}. {その That} {船 boat} {です is} {小さい small}, {よ you know}.
 penda shock
 * wait 1
-ペンダ> … お 、 おはよう ございます 。 | ...G-good {おはよう morning}.
+ペンダ> … お 、 おはよう ございます 。 | ...G-{おはよう good morning}.
 noa laugh
 * wait .6
 [xn5cshore mid] Penda and Noa have come out of hiding. Shizu gives Noa a rice ball.
@@ -81,19 +81,19 @@ noa laugh
 penda 74 sweat empty=1
 noa 164 happy hold,down wear=swim hold=xn5conigiri,l
 shizu 268 happy wear=swim hat=sun
-ノア> シズ さん 、 よく 来[き]ます=来る か ？ | Do you {来ます come} here {よく a lot}, {シズ Shizu}?
+ノア> シズ さん 、 よく 来[き]ます=来る か ？ | {シズ Shizu}, do (you) {来ます come} (here) {よく often}?
 シズさん> はい 。 春[はる] から 、 毎朝[まいあさ] 。 | {はい Yes}. {毎朝 Every morning}, {から since} {春 spring}.
 penda puzzled
-ペンダ> どこ まで 、 行[い]きます=行く か 。 | {どこ How far} do you {行きます go}?
-シズさん> 足首[あしくび] まで 。 | {まで Up to} my {足首 ankles}.
+ペンダ> どこ まで 、 行[い]きます=行く か 。 | {どこ+まで How far} do (you) {行きます go}?
+シズさん> 足首[あしくび] まで 。 | {まで Up to} (my) {足首 ankles}.
 * wait .9
 ペンダ> … 春[はる] から ？ | ...{から Since} {春 spring}?
-シズさん> はい 。 | {はい That's right}.
+シズさん> はい 。 | {はい Yes}.
 * wait .6
 noa puzzled
-ノア> どうして 、 足首[あしくび] まで です か 。 | {どうして Why} only your {足首 ankles}?
+ノア> どうして 、 足首[あしくび] まで です か 。 | {どうして Why} {まで up to} (your) {足首 ankles}?
 shizu plain
-シズさん> 一人[ひとり] の 時[とき] は 、 足首[あしくび] まで 。 海[うみ] は 、 怖[こわ]い です から ね 。 | {時 When} I'm {一人 alone}, I stop at the {足首 ankles}. {海 The sea} can be {怖い scary}, you know.
+シズさん> 一人[ひとり] の 時[とき] は 、 足首[あしくび] まで 。 海[うみ] は 、 怖[こわ]い です から ね 。 | {時 When} (I) am {一人 alone}, {まで up to} (my) {足首 ankles}. {から Because} {海 the sea} {です is} {怖い scary}, {ね you know}.
 * mark alone
 penda love
 * wait .8
@@ -103,35 +103,36 @@ penda love
 shizu 168 happy down,point wear=swim hat=sun
 noa 102 plain wear=swim
 penda 36 plain empty=1
-シズさん> あれ は 、 わたし の 窓[まど] です 。 | {あれ That's} {わたし my} {窓 window}.
-シズさん> 四十年[よんじゅうねん] 、 あの 窓[まど] から 、 島[しま] を 見[み]ました=見る 。 | For {四十年 forty years}, I've {見ました looked out at} {島 the island} {から from} {あの that} {窓 window}.
+シズさん> あれ は 、 わたし の うち の 窓[まど] です 。 | {あれ That} {です is} the {窓 window} of {わたし my} {うち house}.
+シズさん> 四十年[よんじゅうねん] 、 あの 窓[まど] から 、 島[しま] を 見[み]て=見る います=いる 。 | For {四十年 forty years}, (I) {見て+います have been looking at} {島 the island} {から from} {あの that} {窓 window}.
 penda puzzled
-ペンダ> 島[しま] に 、 誰[だれ]か います=いる か 。 | Does {誰か somebody} {います live} on {島 the island}?
-シズさん> いいえ 。 誰[だれ]も いません=いる 。 | {いいえ No}. {誰も Nobody}.
+ペンダ> 島[しま] に 、 誰[だれ]か います=いる か 。 | {います Is} {誰か anybody} on {島 the island}?
+シズさん> いいえ 。 誰[だれ]も いません=いる 。 | {いいえ No}. {誰も Nobody} {いません is there}.
 noa puzzled
-ノア> じゃあ 、 何[なに]か あります=ある か 。 | {あります Is} there {何か something} there, {じゃあ then}?
+ノア> じゃあ 、 何[なに]か あります=ある か 。 | {じゃあ Then}, {あります is} there {何か something}?
 シズさん> 木[き] が 三本[さんぼん] あります=ある 。 | {あります There are} {三本 three} {木 trees}.
 * wait 1
-ペンダ> … どうして 、 行[い]きたい=行く です か 。 | ...{どうして Why} do you {行きたい want to go}?
+ペンダ> … どうして 、 行[い]きたい=行く です か 。 | ...{どうして Why} do (you) {行きたい want to go}?
 [xn5cshore mid] Shizu thinks for a moment. The little island sits on the line where the sea ends.
 * noise waves
-shizu 104 plain wear=swim hat=sun
+shizu 76 plain wear=swim hat=sun
 * camera in to=250 zoom=1.3 in=4
 * wait 1
-シズさん> 島[しま] から 、 わたし の 窓[まど] を 見[み]たい=見る です 。 一度[いちど] だけ 。 | {わたし I'd} {見たい like to see} my {窓 window} {から from} {島 the island}. {だけ Just} {一度 once}.
+シズさん> 島[しま] から 、 うち の 窓[まど] を 見[み]たい=見る です 。 一度[いちど] だけ 。 | (I) {見たい want to see} (my) {うち+の house's} {窓 window} {から from} {島 the island}. {だけ Just} {一度 once}.
 * mark window
 * wait 1.6
 * camera home in=0
 shizu happy
-penda 264 plain empty=1 from=right by=walk in=1
+noa 166 plain wear=swim from=right by=walk in=.8
+penda 262 plain empty=1 from=right by=walk in=1.1
 * wait .5
 シズさん> … さあ 。 | ...{さあ Well, now}.
-?> シズさん | 今日[きょう] は 、 何人[なんにん] います=いる か 。 | {何人 How many} of us {います are} there {今日 today}? | ペンダ
-- right | 三人[さんにん] です ！ | There are {三人 three}!
-- near | 二人[ふたり] です 。 | There are {二人 two}. | ノア さん も 、 います=いる よ 。 もう 一度[いちど] 。 | {ノア Noa} {います is} here {も too}, you know. Count {一度 again}.
-- wrong | 一人[ひとり] です 。 | There's {一人 one}. | あら 。 わたし たち は 、 見[み]えません=見える か 。 | {あら Oh, my}. {見えません Can't you see} us?
+?> シズさん | 今日[きょう] は 、 何人[なんにん] います=いる か 。 | {何人 How many} (of us) {います are} there {今日 today}? | ペンダ
+- right | 三人[さんにん] です ！ | There {です are} {三人 three}!
+- near | 二人[ふたり] です 。 | There {です are} {二人 two}. | ノア さん も 、 います=いる よ 。 もう 一度[いちど] 。 | {ノア Noa} {います is} (here), {も too}, {よ you know}. {もう One more} {一度 time}.
+- wrong | 一人[ひとり] です 。 | There {です is} {一人 one}. | あら 。 わたし たち は 、 見[み]えません=見える か 。 | {あら Oh, my}. Are {わたし+たち we} {見えません invisible}?
 * wait .4
-シズさん> じゃあ 、 今日[きょう] は 、 膝[ひざ] まで ！ | {じゃあ Then} {今日 today}, we go {まで up to} the {膝 knees}!
+シズさん> じゃあ 、 今日[きょう] は 、 膝[ひざ] まで ！ | {じゃあ Then} {今日 today}, {まで up to} the {膝 knees}!
 penda shock
 * sound pop
 * wait 1
@@ -142,17 +143,17 @@ penda 84 puzzled empty=1
 noa 166 happy wear=swim
 shizu 282 happy wear=swim hat=sun
 + xn5cankle 170 190 100
-ペンダ> あの … 。 わたし の 膝[ひざ] は 、 どこ です か 。 | {あの Um}... {どこ Where} are {わたし my} {膝 knees}?
+ペンダ> あの … 。 わたし の 膝[ひざ] は 、 どこ です か 。 | {あの Um}... {どこ Where} {です are} {わたし my} {膝 knees}?
 noa puzzled
 shizu puzzled
 * wait 1.3
 noa happy
-ノア> 本[ほん] で 読[よ]みました=読む 。 ペンギン の 膝[ひざ] は 、 お腹[なか] の 中[なか] です 。 | I {読みました read} about it in a {本 book}. A penguin's {膝 knees} are {中 inside} its {お腹 belly}.
+ノア> 本[ほん] で 読[よ]みました=読む 。 ペンギン の 膝[ひざ] は 、 お腹[なか] の 中[なか] です 。 | (I) {読みました read} (it) in a {本 book}. A {ペンギン penguin}'s {膝 knees} {です are} {中 inside} the {お腹 belly}.
 penda shock
 * mark knees
 * sound record-scratch
 * wait 1.3
-ペンダ> … お腹[なか] ？ | ...My {お腹 belly}?
+ペンダ> … お腹[なか] ？ | ...(My) {お腹 belly}?
 * wait .6
 [xn5cshallow wide] All three are farther in now. The water is up to Shizu's knees, and up to the middle of Penda's belly.
 * noise waves
@@ -161,42 +162,44 @@ noa 166 happy wear=swim
 shizu 282 laugh wear=swim hat=sun
 + xn5cankle 170 172 100 id=sea
 * wait .6
-ペンダ> 膝[ひざ] です ！ ここ は 、 膝[ひざ] です ！ | {膝 Knees}! These are my {膝#2 knees}!
+ペンダ> 膝[ひざ] です ！ ここ は 、 膝[ひざ] です ！ | {膝 Knees}! {ここ Here} {です#2 are} (my) {膝#2 knees}!
 penda shock down,down
 * wait 1
 penda happy
-ペンダ> … あ 。 少[すこ]し 、 楽[たの]しい です 。 | ...{あ Oh}. This is {少し a little} bit {楽しい fun}.
+ペンダ> … あ 。 少[すこ]し 、 楽[たの]しい です 。 | ...{あ Oh}. (This) {です is} {少し a little} {楽しい fun}.
 * wait .5
 * sound whoosh
-シズさん> あ 、 帽子[ぼうし] ！ | {あ Oh}, my {帽子 hat}!
+シズさん> あ 、 帽子[ぼうし] ！ | {あ Oh}, (my) {帽子 hat}!
 * wait .3
-[xn5cshallow wide] Shizu's straw hat floats on the water, a few meters out. Shizu has both hands on her bare head, and Penda stares at the hat.
+[xn5cshallow wide] Shizu's straw hat floats on the water, a long way out. Shizu has both hands on her bare head, and Penda stares at the hat.
 * noise waves
 penda 84 shock empty=1
 noa 166 plain wear=swim
 shizu 290 shock up,up wear=swim hat=none
-+ xn5csunhat 226 136 70 id=hat
++ xn5csunhat 236 112 34 id=hat
 + xn5cankle 170 172 100
 * wait .7
-noa 212 plain by=run in=.5
+noa offR by=run in=.5
 * sound splash
-* wait .4
+* wait .5
 * hide hat
-noa happy hold,down hold=xn5csunhat,l,84
+* sound splash
+* wait .3
+noa 186 happy down,hold wear=swim hold=xn5csunhat,r,84 from=right by=run in=.5
 * sound splash
 * wait .4
-ノア> はい 、 帽子[ぼうし] 。 | Here's your {帽子 hat}.
+ノア> はい 、 帽子[ぼうし] 。 | {はい Here}, (your) {帽子 hat}.
 * wait 1.4
 penda puzzled
-シズさん> … ノア さん 。 とても 、 速[はや]い です ね 。 | ...{ノア Noa}. You're {とても very} {速い fast}.
+シズさん> … ノア さん 。 とても 、 速[はや]い です ね 。 | ...{ノア Noa}. (You) {です are} {とても very} {速い fast}.
 noa sweat
 * wait .7
-ノア> … テレビ で 、 見[み]ました=見る 。 | ...I {見ました saw} it on {テレビ TV}.
+ノア> … テレビ で 、 見[み]ました=見る 。 | ...(I) {見ました saw} (it) on {テレビ TV}.
 shizu happy down,down
-シズさん> いい テレビ です ね 。 | That's a {いい good} {テレビ TV}.
+シズさん> いい テレビ です ね 。 | (That) {です is} {いい good} {テレビ TV}.
 * mark tv
 * wait 1
-% いい 写真[しゃしん] | A Great Photo
+% いい 写真[しゃしん] | A Good Photo
 [xn5cshore wide] Penda is back on the sand. Coach Kai comes running along the beach, with both arms in the air.
 * noise waves
 penda 76 tired empty=1
@@ -207,21 +210,21 @@ kaisen 220 love up,up from=right by=run in=1.2
 * wait .5
 kaisen shock
 penda shock
-カイ先生> ペンダ さん ！！ 海[うみ] で 、 練習[れんしゅう] です か ！！ | {ペンダ PENDA}!! ARE YOU {練習 PRACTICING} IN {海 THE SEA}?!
+カイ先生> ペンダ さん ！！ 海[うみ] で 、 練習[れんしゅう] です か ！！ | {ペンダ PENDA}!! {です ARE} (YOU) {練習 PRACTICING} IN {海 THE SEA}?!
 * wait .5
-?> カイ先生 | 今日[きょう] は 、 どこ まで 泳[およ]ぎました=泳ぐ か 。 | {どこ HOW FAR} DID YOU {泳ぎました SWIM} {今日 TODAY}? | ペンダ
-- right | 泳[およ]ぎません=泳ぐ でした 。 お腹[なか] まで 、 歩[ある]きました=歩く 。 | I {泳ぎません didn't swim}. I {歩きました walked} in, {まで up to} my {お腹 belly}.
-- near | 膝[ひざ] まで です 。 | {まで Up to} my {膝 knees}. | 膝[ひざ] ？ … ペンダ さん の 膝[ひざ] は 、 どこ です か ！？ | YOUR {膝 KNEES}? ...{どこ WHERE} ARE YOUR {膝#2 KNEES}?!
+?> カイ先生 | 今日[きょう] は 、 どこ まで 泳[およ]ぎました=泳ぐ か 。 | {どこ+まで HOW FAR} DID (YOU) {泳ぎました SWIM} {今日 TODAY}? | ペンダ
+- right | 泳[およ]ぎません=泳ぐ でした 。 少[すこ]し 、 歩[ある]きました=歩く 。 | (I) {泳ぎません+でした didn't swim}. (I) {歩きました walked} {少し a little}.
+- near | 膝[ひざ] まで です 。 | {まで Up to} (my) {膝 knees}. | 膝[ひざ] ？ … ペンダ さん の 膝[ひざ] は 、 どこ です か ！？ | {膝 KNEES}? ...{どこ WHERE} {です ARE} (YOUR) {膝#2 KNEES}, {ペンダ PENDA}?!
 - wrong | あの 島[しま] まで です 。 | {まで All the way to} {あの that} {島 island}. | 島[しま] ！？ … 島[しま] まで ！？ | {島 THE ISLAND}?! ...{まで ALL THE WAY TO} {島#2 THE ISLAND}?!
 &= before
 [xn5cdrypit wide] Coach Kai crouches by a small heap of yellow sand on the floor of the empty pool. Penda and Noa stand beside him.
 * noise none
 + xn5csand 168 194 120
-kaisen 236 puzzled pose=crouch face=-1
+kaisen 236 puzzled pose=crouch face=-1 feet=slippers
 penda 70 shock empty=1 hat=swim
 noa 306 plain wear=swim hat=swim
 カイ先生> … 砂[すな] ？ | ...{砂 Sand}?
-ノア> … 海[うみ] に 、 あります=ある 。 | ...{あります There is} some at {海 the sea}.
+ノア> … 海[うみ] に 、 あります=ある 。 | ...There {あります is} (some) at {海 the sea}.
 * wait .4
 &= good | 歩[ある]きました | I Walked | 泳ぎませんでした is "I didn't swim". It's the first time Penda has said so to Coach Kai, and he loved it.
 ^ ペンダ さん は 、 泳[およ]ぎません でした 。 でも 、 海[うみ] に 入[はい]りました 。
@@ -230,11 +233,11 @@ noa 306 plain wear=swim hat=swim
 kaisen 236 cry
 penda 96 puzzled empty=1
 * wait .7
-カイ先生> 歩[ある]きました=歩く か ！！ それ も 、 素敵[すてき] です ！！ | YOU {歩きました WALKED}!! {それ THAT'S} {素敵 WONDERFUL} {も TOO}!!
+カイ先生> 歩[ある]きました=歩く か ！！ それ も 、 素敵[すてき] です ！！ | (YOU) {歩きました WALKED}!! {それ THAT} {です IS} {素敵 WONDERFUL}, {も TOO}!!
 penda love
 * sound sparkle
 * wait 1
-&= oops | 島[しま] まで ？ | To the Island? | あの島まで is "as far as that island". Nobody swims that before breakfast. Kai believed every word.
+&= oops for=2 | 島[しま] まで ？ | To the Island? | あの島まで is "as far as that island". Nobody swims that before breakfast. Kai believed every word.
 ^ 島[しま] は 、 遠[とお]い です 。 でも 、 先生[せんせい] は 、 ペンダ さん の 言葉[ことば] を 信[しん]じました 。
 [xn5cshore mid] Coach Kai looks out at the island. Then he looks at Penda. Then he looks at the island again.
 * noise waves
@@ -244,20 +247,27 @@ penda 284 sweat empty=1
 カイ先生> … 朝[あさ]ご飯[はん] の 前[まえ] に ！？ | ...{前 BEFORE} {朝ご飯 BREAKFAST}?!
 * camera shake
 penda cry
-ペンダ> … すみません 。 歩[ある]きました=歩く 。 | ...{すみません I'm sorry}. I {歩きました walked}.
+ペンダ> … すみません 。 歩[ある]きました=歩く 。 | ...{すみません I'm sorry}. (I) {歩きました walked}.
 * wait .8
 &= always
-% テレビ の 人[ひと] | The Girl on TV
+[xn5cshore wide] Coach Kai points at the sea with both hands. Penda is already shaking their head.
+* noise waves
+penda 84 shock empty=1
+kaisen 246 love point,point
+カイ先生> ペンダ さん ！！ もう 一度[いちど] 、 海[うみ] に 入[はい]って=入る ください=くださる ！！ | {ペンダ PENDA}!! {ください PLEASE} {入って GO INTO} {海 THE SEA} {もう ONE MORE} {一度 TIME}!!
+penda cry
+* wait 1
+% テレビ の 人[ひと] | The Person on TV
 [xn5cshore mid] Coach Kai holds up his phone. On the screen, Penda stands in the sea with both wings in the air and both eyes shut.
 * noise waves
 + xn5cphonephoto 92 106 150
 kaisen 236 love down,hold hold=phone,r
 * sound camera-shutter
 * wait 1
-カイ先生> いい 写真[しゃしん] です ！！ とても 、 いい 写真[しゃしん] です ！！ | WHAT A {写真 PHOTO}!! WHAT A {いい GREAT}, {とても GREAT} {写真#2 PHOTO}!!
-ペンダ> … その 写真[しゃしん] 、 どこ で 使[つか]います=使う か 。 | ...What are you going to {使います do with} {その that} {写真 photo}? | off
+カイ先生> いい 写真[しゃしん] です ！！ とても 、 いい 写真[しゃしん] です ！！ | (IT) {です IS} A {いい GOOD} {写真 PHOTO}!! A {とても VERY} {いい#2 GOOD} {写真#2 PHOTO}!!
+ペンダ> … その 写真[しゃしん] 、 どこ で 使[つか]います=使う か 。 | ...{どこ Where} will (you) {使います use} {その that} {写真 photo}? | off
 kaisen laugh
-カイ先生> 大丈夫[だいじょうぶ] です ！！ | {大丈夫 DON'T WORRY} ABOUT IT!!
+カイ先生> 大丈夫[だいじょうぶ] です ！！ | (IT) {です IS} {大丈夫 FINE}!!
 * mark photo
 * wait .9
 [xn5cshore wide] The others have gone home. Shizu and Noa stand side by side on the sand, with the island behind them.
@@ -265,13 +275,13 @@ kaisen laugh
 noa 76 plain wear=swim
 shizu 148 happy wear=swim hat=sun
 * wait .8
-シズさん> ノア さん 。 テレビ の 人[ひと] は 、 もう 、 泳[およ]ぎません=泳ぐ か 。 | {ノア Noa}. That {人 girl} on {テレビ TV}. {泳ぎません Doesn't she swim} {もう any more}?
+シズさん> ノア さん 。 テレビ の 人[ひと] は 、 もう 、 泳[およ]ぎません=泳ぐ か 。 | {ノア Noa}. The {人 person} on {テレビ TV} {泳ぎません doesn't swim} {もう anymore}?
 noa shock
 * wait 1.5
 noa sad
-ノア> … 笛[ふえ] が 、 怖[こわ]い です 。 | ...She's {怖い scared} of the {笛 whistle}.
+ノア> … 笛[ふえ] が 、 怖[こわ]い です 。 | ...(She) {です is} {怖い scared} of the {笛 whistle}.
 * wait 1.2
-シズさん> そう です か 。 … 海[うみ] に 、 笛[ふえ] は ありません=ある ね 。 | {そう I see}. ...There {ありません aren't any} {笛 whistles} in {海 the sea}.
+シズさん> そう です か 。 … 海[うみ] に 、 笛[ふえ] は ありません=ある ね 。 | {そう I see}. ...There {ありません are no} {笛 whistles} in {海 the sea}, {ね right}?
 noa plain
 * mark girl
 * wait 1.2
@@ -283,16 +293,16 @@ noa happy
 + xn5cswimposter 76 116 92
 penda 196 shock empty=1
 * wait .9
-ペンダ> … これ は 、 わたし です か 。 | ...Is {これ this} {わたし me}?
+ペンダ> … これ は 、 わたし です か 。 | ...{です Is} {これ this} {わたし me}?
 * wait .8
 ? シズ さん は 、 どうして 足首[あしくび] まで です か 。 | 一人[ひとり] です から 。 | 水[みず] が 冷[つめ]たい です から 。 | 海[うみ] が 嫌[きら]い です から 。
 = alone | She isn't timid. She's careful: the sea is no place to swim by yourself. With three, she went in up to her knees. | Why does Shizu stop at her ankles?
 ^ シズ さん は 、 いつも 一人[ひとり] でした 。 今日[きょう] は 、 三人[さんにん] でした 。
-? シズ さん は 、 島[しま] で 何[なに] を 見[み]たい=見る です か 。 | 自分[じぶん] の 窓[まど] です 。 | 木[き] と 鳥[とり] です 。 | 友達[ともだち] の 家[いえ] です 。
+? シズ さん は 、 島[しま] から 、 何[なに] を 見[み]たい=見る です か 。 | 自分[じぶん] の うち の 窓[まど] です 。 | 木[き] と 鳥[とり] です 。 | 友達[ともだち] の 家[いえ] です 。
 = window | Nobody lives there. She's looked at the island from her window for forty years, and wants to look back. | What does Shizu want to see from the island?
-^ 四十年[よんじゅうねん] 、 窓[まど] から 島[しま] を 見[み]ました 。 だから 、 島[しま] から 窓[まど] を 見[み]たい です 。
+^ 四十年[よんじゅうねん] 、 窓[まど] から 島[しま] を 見[み]て います 。 だから 、 島[しま] から 窓[まど] を 見[み]たい です 。
 ? 「 テレビ の 人[ひと] 」 は 、 誰[だれ] です か 。 | ノア さん です 。 | シズ さん です 。 | 先生[せんせい] です 。
-= girl | Shizu saw how fast Noa fetched the hat. She asks about "the girl on TV" so that Noa can answer without giving herself away. | Who is the girl on TV?
+= girl | Shizu saw how fast Noa fetched the hat. She asks about "the person on TV" so that Noa can answer without giving herself away. | Who is the person on TV?
 ^ ノア さん は 、 とても 速[はや]い です 。 でも 、 笛[ふえ] が 怖[こわ]い です 。
 ~ まで is "as far as" or "up to": 足首まで, 島まで. から is "from" or "since": 春から, 窓から.
 ^ 「 春[はる] から 、 今日[きょう] まで 」 、 シズ さん は 、 毎朝[まいあさ] 、 海[うみ] へ 来[き]ました 。

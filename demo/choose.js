@@ -15,6 +15,6 @@ export const choose = () => new Promise(done => {
   } });
   fill(document.getElementById('app'), h('main.page.choose', { tabindex: -1 }, mike('wave', 116), h('h1', 'Where shall we start?'), h('p.lead', 'Tell Mike how much Japanese you know. You can change it later.'),
     h('div.panel', h('h2', 'Not sure?'), h('p', 'Answer 8 to 25 quick questions and we\'ll find your stop.'), h('button.btn.main.wide', { onclick: () => pick('zero', '#/placement') }, 'Check my level')),
-    h('h2', 'Or choose for yourself'), h('div.levels', LEVELS.map(([id, jp, name, about]) => h('button.tile', { onclick: () => pick(id) }, h('span.roundel', { lang: 'ja', 'aria-hidden': 'true' }, jp), h('span', h('strong', name), h('span', about))))),
+    h('h2', 'Or choose for yourself'), h('div.demolevels', LEVELS.map(([id, jp, name, about]) => h('button.tile', { onclick: () => pick(id) }, h('span.roundel', { lang: 'ja', 'aria-hidden': 'true' }, jp), h('span', h('strong', name), h('span', about))))),
     h('div.panel', h('h2', 'Already started?'), h('p', 'Load the progress you saved in another browser, or in Kakueki. The file stays in this browser.'), h('button.btn.wide', { onclick: () => file.click() }, 'Load progress'), file)));
 });

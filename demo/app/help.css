@@ -1,0 +1,7 @@
+/* Help inside the app. One box holds everything, so it all lines up on a wide screen. */
+.helpbox>.type{width:100%}
+.answers section{margin-top:22px}.answers h2{margin:0 0 8px;font-size:1.15rem}
+.answer{background:var(--panel);border-radius:16px;margin:0 0 8px;box-shadow:0 1px 0 var(--edge)}.answer summary{display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 16px;font-weight:600;cursor:pointer;list-style:none;border-radius:16px;line-height:1.35}.answer summary::-webkit-details-marker{display:none}
+.answer summary::after{content:"";flex:none;width:9px;height:9px;margin:-4px 4px 0 auto;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}.answer[open] summary::after{margin-top:5px;transform:rotate(-135deg)}
+.answer>div{padding:0 16px 8px;line-height:1.55}.answer p{margin:0 0 10px}.answer ol{margin:0 0 10px;padding-left:1.5em}.answer li{margin:4px 0}.morehelp{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-weight:600;text-underline-offset:3px}
+.type+.vh+.answers{margin-top:14px}.helpmore{margin-top:24px}.helpmore small{text-align:center}

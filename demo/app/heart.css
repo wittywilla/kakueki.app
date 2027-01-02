@@ -1,0 +1,13 @@
+/* "How are you, really?" Calm, plain and roomy. */
+.htopen{display:flex;align-items:center;gap:14px;border:2px solid var(--go);border-radius:16px;background:var(--panel);color:var(--ink);text-decoration:none;padding:10px 16px;margin:14px 0;min-height:72px}.htopen .mike{flex:none;width:56px;height:auto}.htopen strong{display:block;font-size:1.15rem;line-height:1.6}.htopen small{display:block;color:var(--soft);line-height:1.5}.htopen:has(rt) :is(strong,small){line-height:2.1}
+.htnow{border-left:6px solid var(--bad);background:var(--fill);border-radius:8px;padding:10px 14px}.httalk p:has(rt),.htheads:has(rt),.htbefore p:has(rt),.htskip:has(rt){line-height:2.1}
+.htlines{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}.htline{border:2px solid var(--rim);border-radius:16px;background:var(--panel);padding:12px 16px;min-width:0}.htline h3{margin:0;font-size:1.1rem;line-height:1.5}.htline h3:has(rt){line-height:2}.htline h3 small{display:block;font-weight:500;color:var(--soft)}.htplace{margin:0;font-weight:700}
+.htgo{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.htgo .btn{min-height:48px;text-decoration:none}.htgo b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.htline dl{margin:0}.htrow{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:8px;padding:4px 0;border-top:1px solid var(--rim);line-height:1.5}.htrow:has(rt){line-height:2}.htrow dt{color:var(--soft)}.htrow dd{margin:0;overflow-wrap:break-word;overflow-wrap:anywhere}
+.hteven{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}.hteven .btn{min-height:54px;width:100%;margin:0}.htskip{margin:6px 0 0;text-align:center;font-size:.95rem}
+.htheads{border-left:6px solid var(--go);background:var(--fill);border-radius:8px;padding:10px 12px;margin:12px 0}
+.httalkbtn{white-space:nowrap}.phead .httalkbtn{min-height:44px;padding-inline:10px;font-size:.92rem}.otend .httalkbtn{margin-top:10px}
+.htbefore{text-align:center;max-width:620px}.htbefore:focus{outline:none}.htbefore .mike{margin:0 auto}.htbefore .hteven{margin:18px 0 6px}.htbefore h1:has(rt){line-height:1.9}
+dialog.htsheet{max-width:min(960px,100vw);width:100%}
+@media(max-width:420px){.phead:has(.httalkbtn) .gname{display:none}.phead .httalkbtn{white-space:normal;line-height:1.2;font-size:.85rem}}
+.httalk h2{margin-top:22px}.htsheet .htline,.htsheet .htnow{text-align:left}.hteven .btn{padding-inline:8px}.hteven .phrase{white-space:nowrap}

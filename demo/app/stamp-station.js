@@ -1,2 +1,11 @@
-// Stamps from My Station, each in the format of stamp-format.js. The section shows once there's one here.
-export const STATION_STAMPS = [];
+// A few stamps for special moments at My Station, in the shared stamp format. Each is earned by the scenes row with the same id, saved by station-talk.js.
+// None of them has a deadline, and staying away never loses one.
+const S = (id, ja, en, how, story, words, design) => ({ id: 's:' + id, section: 'station', ja, en, how, story, words, from: '#/station-life', earn: { when: 'scene', id }, design });
+export const STATION_STAMPS = [
+  S('st-hello', 'はじめまして', 'Nice to meet you', 'Talk to somebody at My Station', 'One small hello, and the platform already feels friendlier.', [['はじめまして', 'nice to meet you']], { shape: 'flower', border: 'single', ink: '#B3352B', parts: [{ part: 'bubble', x: 50, y: 50, size: 170 }], bottom: 'MY STATION' }),
+  S('st-came', '声[こえ]を かけられた', 'They said hello first', 'Chat with somebody who comes up to you', 'You were only standing there. It turns out that’s enough.', [['声[こえ]をかける', 'to speak to someone']], { shape: 'soft', border: 'beads', ink: '#B0336B', parts: [{ part: 'bunny', x: 38, y: 54, size: 130, mood: 'joy' }, { part: 'bubble', x: 68, y: 32, size: 90 }], bottom: 'HELLO THERE' }),
+  S('st-night', '夜[よる]の 駅[えき]', 'The station at night', 'Talk to somebody at the station between ten at night and five in the morning', 'The last train has gone, and somewhere a robot is humming.', [['終電[しゅうでん]', 'the last train']], { shape: 'round', border: 'double', ink: '#3D4FB5', parts: [{ part: 'moon', x: 36, y: 32, size: 90 }, { part: 'robot', x: 54, y: 58, size: 140 }], bottom: 'GOOD NIGHT' }),
+  S('st-maimai', '急行[きゅうこう]に 間[ま]に合[あ]った', 'Maimai caught the express', 'Be there when Maimai gets on an express train', 'It took most of the morning to cross the platform. Worth every minute.', [['急行[きゅうこう]', 'express'], ['間[ま]に合[あ]う', 'to be in time']], { shape: 'ticket', border: 'rails', ink: '#A3271F', parts: [{ part: 'train', x: 50, y: 50, size: 150 }], top: '急行', bottom: 'MAIMAI' }),
+  S('st-everyone', 'みんなと 友[とも]だち', 'Friends with everyone', 'Meet all twelve people at My Station', 'Twelve hellos, twelve different answers, and one cabbage leaf.', [['友[とも]だち', 'friend']], { shape: 'scallop', border: 'double', ink: '#1B7F4B', parts: [{ part: 'mike', x: 50, y: 42, size: 120, mood: 'love' }, { part: 'bear', x: 26, y: 62, size: 85 }, { part: 'penguin', x: 74, y: 62, size: 95 }], bottom: 'TWELVE FRIENDS' }),
+];
+export const STATION_SCENES = STATION_STAMPS.map(s => s.earn.id);

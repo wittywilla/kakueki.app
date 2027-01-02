@@ -81,6 +81,8 @@ const FACES = { penda: '-9 -7 9 -7 2.6 - 37,-36 #57447D', ponkotsu: '-11 -14 12 
 export const STAFF_KINDS = [...Object.keys(STAFF), 'tanuki'];
 export const crew = (kind, feet = true) => alive(STAFF[kind](feet), kind, FACES[kind]); // one of them alone, around 0,0
 const staff = (o, x, y, k, feet) => (STAFF[o.staff] ? `<g transform="translate(${x} ${y}) scale(${k})"><g class="npc" id="npc">${alive(STAFF[o.staff](feet), o.staff, FACES[o.staff])}</g></g>` : animal('tanuki', x, y, k, 'npc', feet && '#8A6A4C', `<g transform="translate(13 -27) rotate(28)">${p('M0 0q-10-10 0-22q10 12 0 22z', '#6FAF5A') + ln('M0 2v-18', '#4B8A3C', 1.500)}</g>`, feet && 'down'));
+// One member of staff on their own, for My Station.
+export const staffArt = kind => staff({ staff: kind }, 0, 0, 1, true).replace(' id="npc"', '');
 const thrice = code => [-400, 0, 400].map(x => `<g transform="translate(${x} 0)">${code}</g>`).join('');
 const cloud = (x, y, k = 1, colour = '#fff') => `<g transform="translate(${x} ${y}) scale(${k})">${e(0, 0, 24, 10, colour) + e(-10, -6, 12, 9, colour) + e(9, -8, 14, 11, colour)}</g>`;
 const SKY = { sun: ['#BDE4F4', '#EAF7FB'], rain: ['#8FA3B1', '#C2CDD4'], evening: ['#F5B183', '#FCE3C0'], night: ['#1B2748', '#3A4870'] };

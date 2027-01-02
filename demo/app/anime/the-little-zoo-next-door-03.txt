@@ -1,4 +1,4 @@
-# a-little-zoo-3 | N5 | うさぎ は お休[やす]み です | The Rabbit Is Off Today
+# a-little-zoo-3 | N5 | うさぎ は お休[やす]み です | The Rabbit Has the Day Off
 @ kind anime
 @ series the-little-zoo-next-door 3
 @ subtitles on
@@ -28,14 +28,14 @@ haru 290 happy
 * wait .5
 くまだ> ミミ さん 、 仕事[しごと] へ 行[い]きましょう=行く 。 | {ミミ Mimi}, {行きましょう let's go} to {仕事 work}.
 mimi plain
-ミミ> 今日[きょう] 、 わたし は 休[やす]みます=休む 。 | {わたし I'm} taking the day {休みます off}.
+ミミ> 今日[きょう] 、 わたし は 休[やす]みます=休む 。 | {今日 Today}, {わたし I} {休みます am taking the day off}.
 kumada shock
 haru shock
 * sound record-scratch
 * wait 1
-くまだ> … うさぎ は 、 どう します=する か 。 | ...What about the {うさぎ rabbit}?
+くまだ> … うさぎ は 、 どう します=する か 。 | ...{どう What} will (we) {します do} about the {うさぎ rabbit}?
 mimi puzzled
-ミミ> うさぎ が 、 休[やす]みます=休む 。 それ だけ です 。 | The {うさぎ rabbit} takes the day {休みます off}. {それ That's} {だけ all}.
+ミミ> うさぎ が 、 休[やす]みます=休む 。 それ だけ です 。 | The {うさぎ rabbit} {休みます is taking the day off}. {それ That} {です is} {だけ all}.
 * wait .8
 * titles
 % ぴょん | Boing
@@ -44,10 +44,10 @@ mimi puzzled
 boss 170 shock head,head
 haru 268 sweat wear=work
 * wait .4
-園長> うさぎ が いません=いる ！ もう 、 十時[じゅうじ] です ！ | There's {いません no} {うさぎ rabbit}! And it's {もう already} {十時 ten}!
+園長> うさぎ が いません=いる ！ もう 、 十時[じゅうじ] です ！ | The {うさぎ rabbit} {いません isn't here}! (It) {です is} {もう already} {十時 ten}!
 ponkotsu 76 happy from=left by=slide in=1.2
 * sound robot-beep
-ポンコツ3号> わたし は 、 うさぎ です 。 | {わたし I} am a {うさぎ rabbit}.
+ポンコツ3号> わたし は 、 うさぎ です 。 | {わたし I} {です am} a {うさぎ rabbit}.
 boss puzzled down,down
 haru puzzled
 * wait .9
@@ -59,7 +59,7 @@ haru puzzled
 * camera in to=boss zoom=1.7 in=0
 * wait 1.2
 boss love
-園長> … いい です ね ！ | ...I like it!
+園長> … いい です ね ！ | ...(That) {です is} {いい good}!
 * camera home in=0
 haru sweat
 * wait .7
@@ -67,58 +67,59 @@ haru sweat
 * noise birds
 * clock 10:20
 + bench 226 180 96 back
-mimi 226 tired pose=sit wear=scarf hold=bag,both
+mimi 226 tired pose=sit wear=scarf hold=bag,both g=187
 haru 60 puzzled wear=work from=left by=walk in=1.2
 * wait .4
-タク> … ミミ さん 。 今日[きょう] は 、 休[やす]み です ね 。 | ...{ミミ Mimi}. {ね Isn't it} your {休み day off}?
-ミミ> はい 。 | It is.
-タク> どうして 、 ここ に いますか=いる 。 | So {どうして why} {いますか are you} {ここ here}?
+タク> … ミミ さん 。 今日[きょう] は 、 休[やす]み です ね 。 | ...{ミミ Mimi}. {今日 Today} {です is} (your) {休み day off}, {ね right}?
+ミミ> はい 。 | {はい Yes}.
+タク> どうして 、 ここ に います=いる か 。 | {どうして Why} {います are} (you) {ここ here}?
 * wait 1.2
 mimi sad
-ミミ> … 行[い]く 所[ところ] が 、 わかりません=わかる 。 | ...I {わかりません don't know} {所 where} to {行く go}.
-タク> 休[やす]み の 日[ひ] は 、 いつも 、 何[なに] を しますか=する 。 | {何 What} do you {いつも usually} do on your {日 days} {休み off}?
+ミミ> … 行[い]く 所[ところ] が 、 わかりません=わかる 。 | ...(I) {わかりません don't know} {所 where} to {行く go}.
+タク> 休[やす]み の 日[ひ] は 、 いつも 、 何[なに] を します=する か 。 | {何 What} do (you) {いつも usually} {します do} on (your) {日 days} {休み off}?
 * wait .6
-ミミ> … 忘[わす]れました=忘れる 。 | ...I forget.
+ミミ> … 忘[わす]れました=忘れる 。 | ...(I) {忘れました forgot}.
 haru sweat
 * wait .6
 haru puzzled
-タク> 何[なに] が したい=する です か 。 | {何 What} would you like to do?
+タク> 何[なに] が したい=する です か 。 | {何 What} do (you) {したい want to do}?
 * camera in to=mimi zoom=1.6 in=0
 mimi tired
-ミミ> 耳[みみ] が 、 疲[つか]れました=疲れる 。 毎日[まいにち] 、 全部[ぜんぶ] 聞[き]こえます 。 | My {耳 ears} are {疲れました tired}. I {聞こえます hear} {全部 everything}, {毎日 every day}.
-ミミ> でも 、 まだ 、 寝[ね]たくない=寝る です 。 | {でも But} I {寝たくない don't want to sleep} {まだ yet}.
+ミミ> 耳[みみ] が 、 疲[つか]れました=疲れる 。 毎日[まいにち] 、 全部[ぜんぶ] 聞[き]こえます 。 | (My) {耳 ears} {疲れました are tired}. {毎日 Every day}, (I) {聞こえます hear} {全部 everything}.
+ミミ> でも 、 まだ 、 寝[ね]たくない=寝る です 。 | {でも But} (I) {寝たくない don't want to sleep} {まだ yet}.
 * camera home in=0
 mimi plain
-?> ミミ | どこ が いい です か 。 | {どこ Where} should I go? | タク
+?> ミミ | どこ が いい です か 。 | {どこ Where} {です is} {いい good}? | タク
 - right | 図書館[としょかん] は 、 どう です か 。 | {どう How about} the {図書館 library}?
-- near | 家[いえ] は 、 どう です か 。 | {どう How about} {家 home}? | 家[いえ] に は 、 ベッド だけ あります=ある 。 寝[ね]たくない=寝る です よ 。 | {だけ All} I {あります have} at {家 home} is a {ベッド bed}. And I {寝たくない don't want to sleep}.
+- near | 家[いえ] は 、 どう です か 。 | {どう How about} {家 home}? | 家[いえ] は 、 ベッド だけ です 。 寝[ね]たくない=寝る です よ 。 | {家 Home} {です is} {だけ just} a {ベッド bed}. (I) {寝たくない don't want to sleep}.
 - wrong | カラオケ は 、 どう です か 。 | {どう How about} {カラオケ karaoke}? | … わたし の 耳[みみ] を 、 見[み]て=見る ください=くださる 。 | ...{ください Please} {見て look} at {わたし my} {耳 ears}.
 % 静[しず]か な 所[ところ] | A Quiet Place
 [library wide] The library. Mimi sits with a big book, and her ears slowly come down. Taku sits across from her.
 * noise none
-+ chair 246 190 90 back
-+ chair 96 190 90 back
-mimi 246 plain pose=sit wear=scarf ears=up hold=book,both face=-1
-haru 96 happy pose=sit wear=work face=1
++ chair 246 170 90 back
++ chair 96 170 90 back
+mimi 246 plain pose=sit wear=scarf ears=up hold=book,both face=-1 g=187
+haru 96 happy pose=sit wear=work face=1 g=187
+ミミ> … 図書館[としょかん] に 来[き]ました=来る 。 | ...(We) {来ました came} to the {図書館 library}.
 * wait 1.5
 * sound page-turn
 mimi happy ears=down
 * wait 1.5
-ミミ> … 静[しず]か です 。 | ...It's {静か quiet}. | whisper
+ミミ> … 静[しず]か です 。 | ...(It) {です is} {静か quiet}. | whisper
 * wait 1
 * camera in to=mimi zoom=1.8 in=0
 mimi puzzled ears=up
 * sound pop
 * wait .8
-ミミ> … あ 。 聞[き]こえます 。 | ...{あ Oh}. I {聞こえます can hear} something. | whisper
+ミミ> … あ 。 聞[き]こえます 。 | ...{あ Oh}. (I) {聞こえます can hear} (something). | whisper
 * camera home in=0
 haru puzzled
-タク> 何[なに] が です か 。 | Hear {何 what}? | whisper
+タク> 何[なに] が です か 。 | {何 What}? | whisper
 ミミ> どうぶつえん です 。 | The {どうぶつえん zoo}. | whisper
 * wait .5
 [xn5czoopath wide] The path at the zoo. Ponkotsu stands by the rabbit's house in paper ears. Two visitors look at each other.
 * noise birds
-ponkotsu 150 plain
+ponkotsu 150 happy
 + xn5cpaperears 150 62 90
 + xn5cfamily 270 186 190
 * wait .6
@@ -127,29 +128,30 @@ ponkotsu 150 plain
 * wait .7
 * sound beep
 * camera shake
+ponkotsu plain
 ポンコツ3号> … エラー 。 | ...{エラー Error}.
 * wait 1
 [xn5cstaff wide] The staff room. The chair is empty. Outside the big window, people look in, and nobody's waving. The director runs in.
 * noise birds
-+ chair 130 190 100 back
++ chair 130 170 100 back
 + xn5clookers 246 92 110 back
 * wait .8
 * sound running
 boss 210 shock from=right by=run in=.8
-園長> タク さん ！ タク さん ！ どこ です か ！ | {タク Taku}! {タク#2 Taku}! {どこ Where} are you?
+園長> タク さん ！ タク さん ！ どこ です か ！ | {タク Taku}! {タク#2 Taku}! {どこ Where} {です are} (you)?
 * wait .5
 boss sweat face=1
 * wait .8
-園長> … すみません 。 もうすぐ 来[き]ます=来る 。 十二時[じゅうにじ] に は 、 来[き]ます=来る ！ | ...I'm so {すみません sorry}. He'll {来ます be here} {もうすぐ soon}. He'll {来ます#2 be here} by {十二時 twelve}!
+園長> … すみません 。 もうすぐ 来[き]ます=来る 。 十二時[じゅうにじ] に は 、 来[き]ます=来る ！ | ...{すみません Sorry}. (He) will {来ます come} {もうすぐ soon}. At {十二時 twelve}, (he) will {来ます#2 come}!
 * mark empty
 * wait .6
 [library mid] Mimi has her ears straight up, listening hard. Taku leans in.
 * noise none
 mimi 236 tired wear=scarf ears=up
 haru 104 puzzled wear=work
-ミミ> 「 うさぎ は どこ ？ 」 | "{どこ Where's} the {うさぎ rabbit}?" | whisper
+ミミ> 「 うさぎ は どこ ？ 」 | "{どこ Where} is the {うさぎ rabbit}?" | whisper
 * wait .5
-ミミ> 「 人[ひと] は どこ ？ 」 | "{どこ Where's} the {人 person}?" | whisper
+ミミ> 「 人[ひと] は どこ ？ 」 | "{どこ Where} is the {人 person}?" | whisper
 haru shock
 タク> … 人[ひと] ？ | ...{人 Person}? | whisper
 * camera in to=mimi zoom=1.5 in=0
@@ -157,34 +159,34 @@ mimi shock
 * mark person
 * wait 1.2
 mimi sweat
-ミミ> … 「 うさぎ は どこ ？ 」 です 。 二回[にかい] 、 聞[き]こえました=聞こえる 。 | ..."{どこ Where's} the {うさぎ rabbit}?" I {聞こえました heard} it {二回 twice}. | whisper
+ミミ> … 「 うさぎ は どこ ？ 」 です 。 二回[にかい] 、 聞[き]こえました=聞こえる 。 | ..."{どこ Where} is the {うさぎ rabbit}?" (I) {聞こえました heard} (it) {二回 twice}. | whisper
 * camera home in=0
 haru puzzled
 * wait .8
 [library wide] Mimi has closed her book and holds it tight. She doesn't look at Taku.
 * noise none
-+ chair 246 190 90 back
-+ chair 96 190 90 back
-mimi 246 sad pose=sit wear=scarf ears=down hold=book,both face=1
-haru 96 plain pose=sit wear=work face=1
++ chair 246 170 90 back
++ chair 96 170 90 back
+mimi 246 sad pose=sit wear=scarf ears=down hold=book,both face=1 g=187
+haru 96 plain pose=sit wear=work face=1 g=187
 * wait .8
-ミミ> 五年[ごねん] 、 休[やす]みません=休む でした 。 | I haven't taken a day off in {五年 five years}. | whisper
-ミミ> 今日[きょう] 、 休[やす]みました=休む 。 … すぐ 、 新[あたら]しい うさぎ が います=いる 。 | I {休みました took} one {今日 today}. ...And {すぐ right away}, {います there's} a {新しい new} {うさぎ rabbit}. | whisper
+ミミ> 五年[ごねん] 、 休[やす]みません=休む でした 。 | (I) {休みません+でした took no days off} for {五年 five years}. | whisper
+ミミ> 今日[きょう] 、 休[やす]みました=休む 。 … すぐ 、 新[あたら]しい うさぎ が います=いる 。 | {今日 Today}, (I) {休みました took the day off}. ...{すぐ Right away}, {います there is} a {新しい new} {うさぎ rabbit}. | whisper
 haru sweat
-タク> 五年[ごねん] も ！ | Five whole years!
+タク> 五年[ごねん] も ！ | {も A whole} {五年 five years}!
 * wait .6
 ミミ> … ねえ 、 タク さん 。 | ...{ねえ Hey}, {タク Taku}. | whisper
-?> ミミ | あの うさぎ は 、 わたし より いい です か 。 | Is {あの that} {うさぎ rabbit} better {より than} {わたし I} am? | タク
-- right | いいえ 、 ミミ さん の 方[ほう] が いい です 。 | {いいえ No}, you're better.
-- near | あの うさぎ は 、 おもしろい です 。 | {あの That} rabbit's {おもしろい funny}. | おもしろい … 。 わたし より 、 いい です か 。 | {おもしろい Funny}... But better {より than} {わたし me}?
-- wrong | はい 、 わたし より いい です 。 | {はい Yes}, better {より than} {わたし I} am. | タク さん より ？ … わたし より は ？ | Better {より than} you? ...And what about {わたし me}?
+?> ミミ | あの うさぎ は 、 わたし より いい です か 。 | {です Is} {あの that} {うさぎ rabbit} {いい better} {より than} {わたし me}? | タク
+- right | いいえ 、 ミミ さん の 方[ほう] が いい です 。 | {いいえ No}, {ミミ you} {です are} {いい better}.
+- near | あの うさぎ は 、 おもしろい です 。 | {あの That} {うさぎ rabbit} {です is} {おもしろい funny}. | おもしろい … 。 わたし より 、 いい です か 。 | {おもしろい Funny}... {です Is} (it) {いい better} {より than} {わたし me}?
+- wrong | はい 、 わたし より いい です 。 | {はい Yes}, (it) {です is} {いい better} {より than} {わたし me}. | タク さん より ？ … わたし より は ？ | {より Than} {タク you}? ...What about {より#2 than} {わたし me}?
 &= before
 [xn5cbearroom mid time=evening] Kumada smiles too much, with both hands behind his back. Taku looks at him.
 * noise crickets
 kumada 226 sweat back,back
 haru 112 puzzled
-タク> 窓[まど] と 、 人[ひと] と 、 お弁当[べんとう] … 。 誰[だれ] です か 。 | A {窓 window}, a {人 person}, a boxed {お弁当 lunch}... {誰 Who} is it?
-くまだ> … や 、 優[やさ]しい 人[ひと] です ね 。 | ...S-Someone nice, I think.
+タク> 窓[まど] と 、 人[ひと] と 、 お弁当[べんとう] … 。 誰[だれ] です か 。 | A {窓 window}, and a {人 person}, and a {お弁当 boxed lunch}... {誰 Who} {です is} (it)?
+くまだ> … や 、 優[やさ]しい 人[ひと] です ね 。 | ...(They) {です are} a k-{優しい kind} {人 person}, {ね right}?
 * wait .4
 [xn5cflats wide time=night] Mimi stands outside in the dark. Kumada and Taku stand very close together.
 * noise crickets
@@ -197,14 +199,14 @@ kumada 112 sweat
 ^ 「 ミミ さん の 方[ほう] が いい 」 は 、 「 ミミ さん が 、 もっと いい 」 の 意味[いみ] です 。 ミミ さん は 、 ゆっくり 休[やす]みました 。
 [library wide time=evening] Late in the day. Mimi is asleep over her book with her ears down. She's smiling.
 * noise none
-+ chair 246 190 90 back
-mimi 246 sleepy pose=sit wear=scarf ears=down hold=book,both face=-1
++ chair 246 170 90 back
+mimi 246 sleepy pose=sit wear=scarf ears=down hold=book,both face=-1 g=187
 * sound page-turn
 * wait 1.4
 ミミ> … にんじん … 。 | ...{にんじん Carrots}... | whisper
 * wait 1
-&= oops | うさぎ と うさぎ | Two Rabbits | より marks the one that loses. わたしより いいです means "better than me", so Mimi went straight back to settle it.
-^ 「 わたし より いい 」 は 、 「 わたし は 、 あの うさぎ ほど よくない 」 の 意味[いみ] です 。 ミミ さん は 、 すぐ 仕事[しごと] に 戻[もど]りました 。
+&= oops for=2 | うさぎ と うさぎ | A Rabbit and a Rabbit | より marks the one that loses. わたしより いいです means "better than me", so Mimi went straight back to see. Five minutes later, she was gone again.
+^ 「 わたし より いい 」 の 「 わたし 」 は 、 タク さん です 。 ミミ さん は 、 すぐ 見[み]に 行[い]きました 。 でも 、 五分[ごふん] で 帰[かえ]りました 。
 [xn5czoopath wide] At the zoo, Ponkotsu in paper ears stands on the left and Mimi, in her scarf, on the right. They glare.
 * noise birds
 ponkotsu 110 angry
@@ -227,14 +229,14 @@ mimi 226 angry hip,hip wear=scarf
 haru 166 happy
 mimi 286 puzzled wear=scarf hold=bag,l from=right by=walk in=1.4
 * wait .5
-タク> 今日[きょう] は 、 手紙[てがみ] が 多[おお]かった です よ 。 | You got a lot of {手紙 letters} {今日 today}.
+タク> 今日[きょう] は 、 手紙[てがみ] が 多[おお]かった です よ 。 | (There) {多かった were a lot of} {手紙 letters} {今日 today}.
 * clock none
 * wait .5
 [tabletop close] The cards, close up, around a sign that says "closed". Nearly every one of them has a heart on it.
 * noise evening
 + xn5cnotes 170 96 270
 * wait 1
-ミミ> 「 うさぎ さん 、 ゆっくり 休[やす]んで=休む ね 。 」 | "Dear {うさぎ Rabbit}, have a good {休んで rest}." | off
+ミミ> 「 うさぎ さん 、 ゆっくり 休[やす]んで=休む ね 。 」 | "{うさぎ Rabbit}, {ゆっくり+休んで have a good rest}." | off
 * wait .8
 [xn5czoopath wide time=evening] Mimi is looking at the cards with shining eyes. The director looks nervous. Taku stands between them.
 * noise evening
@@ -243,14 +245,14 @@ haru 166 happy
 boss 40 sweat
 mimi 276 love wear=scarf hold=bag,l
 * wait 1
-園長> … ミミ さん 。 明日[あした] は … 。 | ...{ミミ Mimi}. What about {明日 tomorrow}...?
+園長> … ミミ さん 。 明日[あした] は … 。 | ...{ミミ Mimi}. {明日 Tomorrow}...
 mimi happy
-ミミ> はい 、 明日[あした] は 行[い]きます=行く 。 でも 、 来週[らいしゅう] も 、 一日[いちにち] 休[やす]みます=休む 。 | {はい Yes}, I'll be there {明日 tomorrow}. {でも But} I'm taking {一日 a day} off {来週 next week}, {も too}.
+ミミ> はい 、 明日[あした] は 行[い]きます=行く 。 でも 、 来週[らいしゅう] も 、 一日[いちにち] 休[やす]みます=休む 。 | {はい Yes}, (I) will {行きます go} {明日 tomorrow}. {でも But} (I) will {休みます take off} {一日 one day} {来週 next week}, {も too}.
 boss happy
-園長> はい 、 休[やす]んで=休む ください=くださる ！ | {はい Yes}, {ください please} do!
+園長> はい 、 休[やす]んで=休む ください=くださる ！ | {はい Yes}, {ください please} {休んで take the day off}!
 * wait .5
 mimi puzzled
-ミミ> … ライオン の 休[やす]み は 、 長[なが]い です ね 。 | ...That lion's been {休み off} a {長い long} time, hasn't it?
+ミミ> … ライオン の 休[やす]み は 、 長[なが]い です ね 。 | ...The {ライオン lion's} {休み time off} {です is} {長い long}, {ね isn't it}?
 * camera in to=boss zoom=1.7 in=0
 boss shock
 * sound clock-tick
@@ -262,7 +264,7 @@ boss shock
 * wait 1.5
 haru 90 puzzled from=left by=walk in=1.4
 * wait .8
-タク> … 誰[だれ] か いますか=いる ？ | ...Is somebody there?
+タク> … 誰[だれ] か います=いる か ？ | ...Is {誰+か somebody} {います there}?
 * wait .5
 * hide light
 * light night

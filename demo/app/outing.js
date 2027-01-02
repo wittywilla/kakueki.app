@@ -21,8 +21,8 @@ import { GUIDE_NOTE } from './drug-guide-data.js';
 const NAMES = { NEW: ['はじめて', 'New to Japanese'], N5: ['N5', 'Beginner'], N4: ['N4', 'Upper beginner'], N3: ['N3', 'Intermediate'], N2: ['N2', 'Upper intermediate'], N1: ['N1', 'Advanced'] };
 const keep = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch { return null; } };
 // The same two choices as in the other activities with levels, so they're only made once.
-const onlyJa = () => keep('kk-only-ja') === '1';
-const level = () => { const k = keep('kk-ride-level'), mine = setting('level'); return LEVELS.includes(k) ? k : mine === 'N5' && S.cards.size < 30 ? 'NEW' : LEVELS.includes(mine) ? mine : 'N5'; };
+export const onlyJa = () => keep('kk-only-ja') === '1';
+export const level = () => { const k = keep('kk-ride-level'), mine = setting('level'); return LEVELS.includes(k) ? k : mine === 'N5' && S.cards.size < 30 ? 'NEW' : LEVELS.includes(mine) ? mine : 'N5'; };
 
 // What the app itself says.
 const SAY = {
@@ -38,38 +38,38 @@ const ABOUT = {
 };
 
 const words = src => jp(src);
-const text = (x, ja, o) => { const p = Array.isArray(x) ? x : SAY[x]; return ja ? jp(p[0], o) : p[1]; };
-const str = (x, ja) => { const p = Array.isArray(x) ? x : SAY[x]; return ja ? plain(p[0]) : p[1]; };
+export const text = (x, ja, o) => { const p = Array.isArray(x) ? x : SAY[x]; return ja ? jp(p[0], o) : p[1]; };
+export const str = (x, ja) => { const p = Array.isArray(x) ? x : SAY[x]; return ja ? plain(p[0]) : p[1]; };
 
 // The phone on the wall of a karaoke room: two short electronic rings.
 const roomPhone = (c, out) => { for (const at of [0, .55]) for (let i = 0; i < 8; i++) { const t = c.currentTime + at + i * .045, o = c.createOscillator(), g = c.createGain(); o.frequency.value = i % 2 ? 1180 : 960; g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(.07, t + .008); g.gain.linearRampToValueAtTime(.0001, t + .043); o.connect(g).connect(out); o.start(t); o.stop(t + .05); } };
 
-// One screen: a picture above, or beside, the words.
-function table(q) {
-  const ja = onlyJa(), lv = level(), g = arena(ja ? plain(q.title) : q.en, '#/' + q.place); let en = lv === 'NEW', slips = 0;
+// One screen: a picture above, or beside, the words. Other activities can borrow it: q.kit brings their own pictures, people, rules and labels.
+export function table(q) {
+  const kit = q.kit || {}, people = kit.people || PEOPLE, picture = kit.view || view, ja = onlyJa(), lv = level(), g = arena(ja ? plain(q.title) : q.en, '#/' + q.place); let en = lv === 'NEW', slips = 0;
   const pic = h('div.otpic', { 'aria-hidden': 'true' }), panel = h('div.panel.talkbox.otsay'); fill(g.stage, h('div.scene.ot', { 'data-place': q.place, 'data-ja': ja }, pic, panel)); g.stage.classList.add('sceneplay'); if (ja) g.stage.parentNode.querySelector('.x').setAttribute('aria-label', '閉じる'); g.off(() => ambience(null));
   const word = info => sheet(info.word, h('div.big', { lang: 'ja' }, info.word, info.kana !== info.word && h('span.reading', info.kana)), !ja && h('p.cue', info.en), sayBtn(info.word));
   // In kana, あと is "ten minutes left" here. The course only knows 後, "after".
   const J = (src, tap = true) => jp(src, tap ? { tap: (info, k) => word(k.surface === 'あと' ? { ...info, en: wordHelp('あと') } : info), more: k => { const e = wordHelp(k.surface); return e && { word: k.surface, kana: k.kana, en: e }; } } : {});
   const t = (x, o) => text(x, ja, o), s = x => str(x, ja);
   const enBtn = h('button.btn.quiet', { 'aria-pressed': String(en), onclick: () => { en = !en; enBtn.setAttribute('aria-pressed', String(en)); g.stage.querySelectorAll('.tr').forEach(x => (x.hidden = !en)); } }, 'English');
-  g.stage.parentNode.querySelector('.score').replaceWith(h('div.row.tools', !ja && enBtn));
+  g.stage.parentNode.querySelector('.score').replaceWith(h('div.row.tools', kit.tools?.(ja), !ja && enBtn));
   const live = v => (g.live ? v : new Promise(() => {})); // leaving simply stops the story here
   const tr = (e, tag = 'p') => !ja && h(tag + '.tr', { hidden: !en }, e);
   const voice = (who, src) => speak(plain(src), { role: who && ROLE[who], el: panel.querySelector('.sentence') });
   const next = (k = 'next') => new Promise(ok => { const b = h('button.btn.main.wide', { onclick: () => ok() }, t(k)); fill(g.foot, b); b.focus({ preventScroll: true }); }).then(live);
   const head = (mood, ...kids) => h('div.othead', h('div.otmike', { 'aria-hidden': 'true' }, mike(mood, 60)), h('div.otbub', kids));
   const show = (...kids) => { fill(panel, ...kids); panel.scrollTop = 0; fill(g.foot); const f = panel.querySelector('h1,h2'); if (f) { f.tabIndex = -1; f.focus({ preventScroll: true }); } };
-  const line = (who, src, e) => h('div.otline', h('div', who && h('p.who', ja ? h('span', { lang: 'ja' }, who) : [h('span', { lang: 'ja' }, who), ' ', h('small', PEOPLE[who])]), h('p.sentence', J(src))), sayBtn(plain(src), s('play'), () => ({ role: who && ROLE[who] })), tr(e));
+  const line = (who, src, e) => h('div.otline', h('div', who && h('p.who', ja ? h('span', { lang: 'ja' }, who) : [h('span', { lang: 'ja' }, who), ' ', h('small', people[who])]), h('p.sentence', J(src))), sayBtn(plain(src), s('play'), () => ({ role: who && ROLE[who] })), tr(e));
   const note = (x, kind = 'near') => h('p.otnote', { role: 'status', class: 'otnote ' + kind }, h('strong', t(kind)), ' ', x && t(x));
   const tell = el => { panel.querySelector('.otnote')?.remove(); panel.append(el); el.scrollIntoView({ block: 'nearest' }); };
   const k = {
     g, q, ja, lv, pic, panel, J, t, s, tr, line, head, show, next, live, note, tell, voice, sfx, ambience, get en() { return en; }, pay: yen => pay(k, yen), ring: () => play(roomPhone),
     slip: () => { slips++; }, get slips() { return slips; },
-    scene(name, o) { pic.innerHTML = view(name, o); pic.hidden = false; }, // only ever our own drawings
+    scene(name, o) { pic.innerHTML = picture(name, o); pic.hidden = false; }, // only ever our own drawings
     scenePlay(on) { g.stage.querySelector('.ot').classList.toggle('busy', on); }, // more room for the hands-on part on small screens
     async say(who, src, e) { show(line(who, src, e)); voice(who, src); await next(); },
-    async tellAbout(x, mood = 'happy', rule) { show(head(mood, h('h2', t(x))), rule && ruleCard(rule, ja)); await next(); },
+    async tellAbout(x, mood = 'happy', rule) { show(head(mood, h('h2', t(x))), rule && ruleCard(rule, ja, kit.rules)); await next(); },
     // Things to say. A slip is crossed out and explained, and then you choose again. Gives back the one you went with.
     async ask(prompt, opts, ...above) {
       const list = shuffle(opts), off = new Set(); let won; const got = new Promise(ok => (won = ok));
@@ -92,17 +92,17 @@ function table(q) {
   return k;
 }
 
-function ruleCard(id, ja) {
-  const x = RULES[id]; return h('aside.otrule', h('p', ja ? words(x.ja) : x.en), h('p.otsrc', h('a', { href: x.src[1], target: '_blank', rel: 'noopener noreferrer' }, h('span', { lang: 'ja' }, x.src[0])), ' ', h('span', str('source', ja) + ' ' + x.on)));
+export function ruleCard(id, ja, rules = RULES) {
+  const x = rules[id]; return h('aside.otrule', h('p', ja ? words(x.ja) : x.en), h('p.otsrc', h('a', { href: x.src[1], target: '_blank', rel: 'noopener noreferrer' }, h('span', { lang: 'ja' }, x.src[0])), ' ', h('span', str('source', ja) + ' ' + x.on)));
 }
 
-async function finish(k, q, end) {
+export async function finish(k, q, end) {
   const { ja, t } = k, [jt, en, mood, story] = q.endings[end], was = S.data.scenes?.[q.id]?.[end] || 0; k.g.quit(); sfx('win');
   S.data.scenes = { ...S.data.scenes, [q.id]: { ...S.data.scenes?.[q.id], [end]: was + 1 } };
   try { const a = await send('scenes', { id: q.id, ending: end, day: dayId() }); S.data.scenes = a.scenes; S.data.wallet = a.wallet; } catch (e) { unsaved(e); }
-  const again = h('button.btn.main.wide', { onclick: () => playOuting(q.id) }, t('again'));
+  const again = h('button.btn.main.wide', { onclick: () => (q.kit?.play || playOuting)(q.id) }, t('again'));
   fill(document.getElementById('app'), h('main.page.finish.ending.otend', { tabindex: -1 }, h('div.stamped', quiet(ja, mike(mood, 130)), h('div.slam', { 'data-stamp-shown': `s:${q.id}:${end}` }, stampPic(q.id, end))), h('p.kicker', t(was ? 'had' : 'earned')), h('h1', words(jt)), !ja && [h('p.lead', en), h('p', h('strong', t('how') + ': '), howEarned(q.id, end) + '.'), h('p', story)],
-    q.place === 'drugstore' && h('p.muted', t(care(q))), h('div.stack', again, h('a.btn.wide', { href: '#/' + q.place }, t(q.place)))));
+    q.kit ? q.kit.after?.(ja) : q.place === 'drugstore' && h('p.muted', t(care(q))), h('div.stack', again, h('a.btn.wide', { href: '#/' + q.place }, t(q.kit?.back || q.place)))));
   scrollTo(0, 0); document.querySelector('.otend').focus({ preventScroll: true });
 }
 
@@ -117,7 +117,7 @@ export async function playOuting(id) {
 const COVER = { 'k-desk': ['lobby'], 'k-remote': ['room', { who: ['shiba', 'rabbit'] }], 'k-turn': ['room', { who: ['shiba', 'rabbit', 'frog'], mic: 0 }], 'k-ten': ['room', { who: ['shiba', 'rabbit'], phone: true }], 'k-sing': ['room', { who: ['frog'], mic: 0 }], 'y-which': ['street'], 'y-shelf': ['aisles'], 'y-label': ['aisles'], 'y-look': ['aisles'], 'y-ask': ['till'], 'y-slip': ['pharmacy'] };
 
 // Level and language, on the front page and before each game.
-function picker(redraw) {
+export function picker(redraw) {
   const box = h('div.otpick'), draw = () => { const lv = level(), ja = onlyJa();
     fill(box, h('div.otlvls', { role: 'group', 'aria-label': str('level', ja) }, LEVELS.map(x => h('button.btn', { type: 'button', 'aria-pressed': String(x === lv), onclick: () => { keep('kk-ride-level', x); again(); } }, h('b', { lang: 'ja' }, NAMES[x][0]), !ja && h('small', NAMES[x][1])))),
       h('button.otonly', { type: 'button', role: 'switch', 'aria-checked': String(ja), onclick: () => { keep('kk-only-ja', ja ? '0' : '1'); again(); } }, h('i', { 'aria-hidden': 'true' }), h('span', h('b', words(SAY.only[0])), !ja && h('small', SAY.only[1])))); };
