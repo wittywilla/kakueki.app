@@ -1,0 +1,171 @@
+// The direct English of the anime "can-you-swim": every word that's spoken has its own English here, so it has something to light up. The player shows this first, and the natural English of the episode when somebody asks for it.
+// One line each: the Japanese without readings | the English, marked as in an episode. Words the Japanese leaves out are in parentheses. docs/ANIME.md explains it.
+
+// can-you-swim-01
+来月 、 みんな で 海 へ 行きます ！ | {来月 Next month}, {みんな+で all together}, (we) {行きます will go} {へ to} (the) {海 sea}!
+海 ！ いい です ね 。 | (The) {海 sea}! (It) {です is} {いい good}, {ね isn't it}?
+ペンダ さん は 、 とても 上手 です ね ？ | {ペンダ+さん Penda-san} {です is} {とても very} {上手 good at it}, {ね right}?
+… 何 が です か 。 | ...{何 What} {です is} (it){か ?}
+ペンギン です から ！ 泳げます ね ？ | {から Because} (you) {です are} (a) {ペンギン penguin}! (You) {泳げます can swim}, {ね right}?
+… は 、 はい 。 もちろん ！ | ...{は Y}-{はい yes}. {もちろん Of course}!
+… 泳げません 。 | ...(I) {泳げません can't swim}.
+… 誰も いません ね 。 | ...{誰も Nobody} {いません is here}, {ね right}?
+あ ！！ 新しい 先生 です か ！！ | {あ OH}!! {です ARE} (YOU) (THE) {新しい NEW} {先生 TEACHER}{か ?}!
+いいえ 。 … 生徒 です 。 | {いいえ No}. ...(I) {です am} (a) {生徒 student}.
+… でも 、 ペンギン 、 です ね ？ | ...{でも But} (you) {です are} (a) {ペンギン penguin}, {ね right}?
+おにぎり 、 食べます か 。 | (Will you) {食べます eat} (a) {おにぎり rice ball}{か ?}
+泳ぐ 前 に 、 食べないで ください ！！ | {前+に BEFORE} {泳ぐ SWIMMING}, {ください PLEASE} {食べないで DON'T EAT}!!
+… もう 、 食べました 。 | ...(I) {もう already} {食べました ate} (it).
+名前 を 、 どうぞ ！！ | (YOUR) {名前 NAMES}, {どうぞ GO AHEAD}!!
+シズ です 。 七十二歳 です 。 島 へ 、 行きたい です 。 | (I) {です am} {シズ Shizu}. (I) {です#2 am} {七十二歳 seventy-two years old}. (I) {です#3 am} {行きたい wanting to go} {へ to} (an) {島 island}.
+島 ？ … 船 で ？ | (AN) {島 ISLAND}? ...{で By} {船 boat}?
+ノア 。 十一歳 。 … 泳げません 。 | {ノア Noa}. {十一歳 Eleven years old}. ...(I) {泳げません can't swim}.
+ペンダ です 。 … ペンギン です 。 | (I) {です am} {ペンダ Penda}. ...(I) {です#2 am} (a) {ペンギン penguin}.
+ペンギン さん ！ 見せて ください ！ | {ペンギン+さん Penguin-san}! {ください Please} {見せて show} (us)!
+ちょっと 、 泳いで ください 。 | {ください Please} {泳いで swim} {ちょっと a little}.
+じゃあ 、 座って ください 。 床 は 、 水 が … | {じゃあ THEN} {ください PLEASE} {座って SIT DOWN}. {水 WATER}, (ON THE) {床 FLOOR}...
+… 気 を つけて ください 。 | ...{ください Please} {気+を+つけて be careful}.
+… 立って ください 。 | ...{ください Please} {立って stand up}.
+一メートル です 。 | (It) {です is} {一メートル one meter}.
+泳げません ね ？ | (You) {泳げません can't swim}, {ね right}?
+… 誰にも 、 言いません 。 | ...(I) {言いません won't tell} {誰にも anyone}.
+… 一メートル です よ 。 | ...(It) {です is} {一メートル one meter}, {よ you know}.
+ノア さん 、 ありがとう 。 とても 、 速かった です 。 | {ノア+さん Noa-san}, {ありがとう thank you}. (You) {速かった+です were fast}, {とても very}.
+… 速くない です 。 | ...(I) {速くない+です am not fast}.
+… 泳げます ね ？ | ...(You) {泳げます can swim}, {ね right}?
+誰にも 、 言いません 。 | (I) {言いません won't tell} {誰にも anyone}.
+… ペンギン は 、 どうして 泳げません か 。 | ...{どうして Why} {泳げません can't} (a) {ペンギン penguin} {泳げません swim}{か ?}
+怖い です 。 … 水 は 、 とても 多い です 。 | (It) {です is} {怖い scary}. ...(The) {水 water} {です#2 is} {とても very} {多い much}.
+… わたし も 、 怖い です 。 | ...{わたし I}, {も too}, {です am} {怖い scared}.
+水 が ？ | (Of the) {水 water}?
+また 来週 ！！！ | {また AGAIN} {来週 NEXT WEEK}!!!
+… 最後 の クラス です 。 | ...(It) {です is} (the) {最後+の last} {クラス class}.
+… 水 は ？ どこ ？ | ...(The) {水 water}? {どこ Where}?
+
+// can-you-swim-02
+今日 は 、 掃除 の 日 です 。 ドア に 、 書いて あります よ 。 | {今日 Today} {です is} (a) {日 day} {の of} {掃除 cleaning}. {に On} (the) {ドア door}, (it) {あります is} {書いて written}, {よ you know}.
+… 今日 は 、 クラス が … ない です 。 | ...{今日 Today}, {クラス class}... {ない+です there isn't any}.
+残念 です ！ とても 、 残念 です ！ | (It) {です is} {残念 a shame}! (It) {です#2 is} {とても very much} {残念#2 a shame}!
+… とても 、 嬉しい 顔 です よ 。 | ...(It) {です is} (a) {とても very} {嬉しい happy} {顔 face}, {よ you know}.
+… あと 、 五回 です 。 五回 だけ です 。 | ...(It) {です is} {五回 five times} {あと more}. (It) {です#2 is} {だけ only} {五回#2 five times}.
+五回 ？ 何 が です か 。 | {五回 Five times}? {何 What} {です is} (it){か ?}
+… 何でも ない です ！！ | ...(IT) {です IS} {何でも+ない NOTHING}!!
+皆さん ！ ここ 、 広い です よ ！ | {皆さん Everyone}! {ここ This place} {です is} {広い wide}, {よ you know}!
+… あと で 。 | ...{あと+で Later}.
+ノア さん 、 とても 上手 です ね 。 | {ノア+さん Noa-san}, (you) {です are} {とても very} {上手 good at it}, {ね aren't you}?
+テレビ ！ テレビ で 見ました ！ | {テレビ TV}! (I) {見ました saw} (it) {で on} {テレビ#2 TV}!
+だから 、 怖くない です ！！ | {だから SO} (IT) {怖くない+です ISN'T SCARY}!!
+ゆっくり ！！！ 静か に ！！！ 練習 しましょう ！！！ | {ゆっくり SLOWLY}!!! {静か+に QUIETLY}!!! {練習+しましょう LET'S PRACTICE}!!!
+先生 。 声 が 、 大きい です 。 | {先生 Teacher}. (Your) {声 voice} {です is} {大きい loud}.
+じゃあ 、 この 笛 で … | {じゃあ THEN}, {で WITH} {この THIS} {笛 WHISTLE}...
+… ペンダ さん ？ | ...{ペンダ+さん Penda-san}?
+どうして 、 笛 を 取りました か 。 | {どうして Why} {取りました did} (you) {取りました take} (the) {笛 whistle}{か ?}
+… すみません 。 笛 は 、 もう 使いません 。 | ...{すみません Sorry}. (The) {笛 whistle}, (I) {使いません won't use} {もう anymore}.
+前 を 、 見て ください 。 手 は 、 後ろ 。 | {ください Please} {見て look} {前 ahead}. (Your) {手 hands}, {後ろ behind}.
+こう です か 。 | {です Is} (it) {こう like this}{か ?}
+はい 。 じゃあ 、 足 で … | {はい Yes}. {じゃあ Then}, {で with} (your) {足 feet}...
+泳げました ！！ | (I) {泳げました WAS ABLE TO SWIM}!!
+… 水 が 、 ありません よ 。 | ...{ありません There isn't any} {水 water}, {よ you know}.
+… 小さい こと です 。 | ...(It) {です is} (a) {小さい small} {こと thing}.
+少し だけ 、 水 を 入れました ！！ | (I) {入れました PUT IN} {水 WATER}, {だけ ONLY} {少し A LITTLE}!!
+そう です か 。 どこ に です か 。 | {そう+です+か Is that so}. {に In} {どこ where} {です#2 is} (it)?
+ペンダ さん 。 水 は 、 どこ に あります か 。 | {ペンダ+さん Penda-san}. {どこ+に Where} {あります is} (the) {水 water}{か ?}
+… 冷たい です 。 … でも 、 大丈夫 です 。 | ...(It) {です is} {冷たい cold}. ...{でも But} (it) {です#2 is} {大丈夫 all right}.
+おにぎり は 、 大丈夫 です 。 | (The) {おにぎり rice balls} {です are} {大丈夫 all right}.
+じゃあ 、 また 来週 ！ | {じゃあ Well then}, {また again} {来週 next week}!
+… ペンダ さん 。 笛 … 、 ありがとう 。 | ...{ペンダ+さん Penda-san}. (The) {笛 whistle}... {ありがとう thank you}.
+何 の こと です か 。 わたし は 、 笛 が 怖い です よ 。 | {何+の What} {こと thing} {です is} (it){か ?} {わたし I} {です#2 am} {怖い scared} of (the) {笛 whistle}, {よ you know}.
+… 砂 ？ 誰 の です か 。 | ...{砂 Sand}? {誰+の Whose} {です is} (it){か ?}
+そこ は 、 シズ さん の … 。 | {そこ That place} is {シズ+さん Shizu-san}{の 's}...
+プール に 、 砂 は ありません よ ね 。 | {に In} (a) {プール pool}, {ありません there isn't} {砂 sand}, {よ+ね right}?
+… 海 に 、 あります 。 | ...{に In} (the) {海 sea}, {あります there is}.
+… おはよう 、 島 さん 。 | ...{おはよう Good morning}, {島+さん Island-san}.
+
+// can-you-swim-03
+… 五時半 です 。 まだ 、 夜 です 。 | ...(It) {です is} {五時半 half past five}. (It) {です#2 is} {まだ still} {夜 night}.
+朝 です 。 | (It) {です is} {朝 morning}.
+シズ さん は 、 本当 に 来ます か 。 | {来ます Will} {シズ+さん Shizu-san} {本当+に really} {来ます come}{か ?}
+… 来ました ！ | ...(She) {来ました came}!
+泳ぎます か ？ | (Will she) {泳ぎます swim}{か ?}
+… 泳ぎません ね 。 | ...(She) {泳ぎません won't swim}, {ね right}?
+おはよう 、 島 さん 。 … じゃあ 、 また 明日 。 | {おはよう Good morning}, {島+さん Island-san}. ...{じゃあ Well then}, {また again} {明日 tomorrow}.
+… いい 朝 です ね 。 | ...(It) {です is} (a) {いい good} {朝 morning}, {ね isn't it}?
+ペンダ さん 。 その 船 は 、 小さい です よ 。 | {ペンダ+さん Penda-san}. {その That} {船 boat} {です is} {小さい small}, {よ you know}.
+… お 、 おはよう ございます 。 | ...{お G}-{おはよう+ございます good morning}.
+シズ さん 、 よく 来ます か ？ | {シズ+さん Shizu-san}, (do you) {よく often} {来ます come}{か ?}
+どこ まで 、 行きます か 。 | {どこ+まで How far} {行きます do} (you) {行きます go}{か ?}
+足首 まで 。 | {まで Up to} (my) {足首 ankles}.
+どうして 、 足首 まで です か 。 | {どうして Why} {です is} (it) {まで up to} (your) {足首 ankles}{か ?}
+一人 の 時 は 、 足首 まで 。 海 は 、 怖い です から ね 。 | {の+時 When} (I am) {一人 alone}, {まで up to} (my) {足首 ankles}. {から Because} (the) {海 sea} {です is} {怖い scary}, {ね right}?
+あれ は 、 わたし の 窓 です 。 | {あれ That} {です is} {わたし+の my} {窓 window}.
+四十年 、 あの 窓 から 、 島 を 見ました 。 | {四十年 Forty years}, {から from} {あの that} {窓 window}, (I) {見ました looked at} (the) {島 island}.
+島 に 、 誰か います か 。 | {に On} (the) {島 island}, {います is there} {誰か somebody}?
+いいえ 。 誰も いません 。 | {いいえ No}. {誰も Nobody} {いません is there}.
+じゃあ 、 何か あります か 。 | {じゃあ Then} {あります is there} {何か something}?
+… どうして 、 行きたい です か 。 | ...{どうして Why} {です are} (you) {行きたい wanting to go}{か ?}
+島 から 、 わたし の 窓 を 見たい です 。 一度 だけ 。 | {から From} (the) {島 island}, (I) {です am} {見たい wanting to see} {わたし+の my} {窓 window}. {だけ Only} {一度 once}.
+今日 は 、 何人 います か 。 | {今日 Today}, {何人 how many people} {います are there}{か ?}
+じゃあ 、 今日 は 、 膝 まで ！ | {じゃあ Then} {今日 today}, {まで up to} (the) {膝 knees}!
+あの … 。 わたし の 膝 は 、 どこ です か 。 | {あの Um}... {どこ Where} {です are} {わたし+の my} {膝 knees}{か ?}
+本 で 読みました 。 ペンギン の 膝 は 、 お腹 の 中 です 。 | (I) {読みました read} (it) {で in} (a) {本 book}. (A) {ペンギン penguin}{の 's} {膝 knees} {です are} {中 inside} {の#2 of} (the) {お腹 belly}.
+… お腹 ？ | ...(My) {お腹 belly}?
+膝 です ！ ここ は 、 膝 です ！ | (They) {です are} {膝 knees}! {ここ This place} {です#2 is} (my) {膝#2 knees}!
+… あ 。 少し 、 楽しい です 。 | ...{あ Oh}. (It) {です is} {少し a little} {楽しい fun}.
+あ 、 帽子 ！ | {あ Oh}, (my) {帽子 hat}!
+はい 、 帽子 。 | {はい Here}, (your) {帽子 hat}.
+… ノア さん 。 とても 、 速い です ね 。 | ...{ノア+さん Noa-san}. (You) {です are} {とても very} {速い fast}, {ね aren't you}?
+… テレビ で 、 見ました 。 | ...(I) {見ました saw} (it) {で on} {テレビ TV}.
+いい テレビ です ね 。 | (It) {です is} (a) {いい good} {テレビ TV}, {ね isn't it}?
+おはよう ございます ！！！ 海 ！！！ | {おはよう+ございます GOOD MORNING}!!! (THE) {海 SEA}!!!
+ペンダ さん ！！ 海 で 、 練習 です か ！！ | {ペンダ+さん PENDA-SAN}!! {です IS} (IT) {練習 PRACTICE} {で IN} (THE) {海 SEA}{か ?}!
+今日 は 、 どこ まで 泳ぎました か 。 | {今日 TODAY}, {どこ+まで HOW FAR} {泳ぎました DID} (YOU) {泳ぎました SWIM}{か ?}
+歩きました か ！！ それ も 、 素敵 です ！！ | {歩きました DID} (YOU) {歩きました WALK}{か ?}! {それ THAT}, {も TOO}, {です IS} {素敵 WONDERFUL}!!
+… 朝ご飯 の 前 に ！？ | ...{前+に BEFORE} {朝ご飯 BREAKFAST}?!
+… すみません 。 歩きました 。 | ...{すみません Sorry}. (I) {歩きました walked}.
+いい 写真 です ！！ とても 、 いい 写真 です ！！ | (IT) {です IS} (A) {いい GOOD} {写真 PHOTO}!! (IT) {です#2 IS} (A) {とても VERY} {いい#2 GOOD} {写真#2 PHOTO}!!
+… その 写真 、 どこ で 使います か 。 | ...{その That} {写真 photo}, {どこ+で where} {使います will} (you) {使います use} (it){か ?}
+大丈夫 です ！！ | (IT) {です IS} {大丈夫 ALL RIGHT}!!
+ノア さん 。 テレビ の 人 は 、 もう 、 泳ぎません か 。 | {ノア+さん Noa-san}. (The) {人 person} {の on} {テレビ TV}, {泳ぎません don't} (they) {泳ぎません swim} {もう anymore}{か ?}
+… 笛 が 、 怖い です 。 | ...(The) {笛 whistle} {です is} {怖い scary}.
+そう です か 。 … 海 に 、 笛 は ありません ね 。 | {そう+です+か Is that so}. ...{に In} (the) {海 sea}, {ありません there isn't} (a) {笛 whistle}, {ね right}?
+… これ は 、 わたし です か 。 | ...{です Is} {これ this} {わたし me}{か ?}
+
+// can-you-swim-04
+はい ！！ 素敵 です ね ！！ | {はい YES}!! (IT) {です IS} {素敵 WONDERFUL}, {ね ISN'T IT}?!
+「 泳ぎます 」 … 。 誰 が です か 。 | "{泳ぎます Will swim}"... {誰 Who} {です is} (it){か ?}
+この プール は 、 今年 、 四十歳 です ！！ | {この THIS} {プール POOL} {です IS} {四十歳 FORTY YEARS OLD} {今年 THIS YEAR}!!
+八月三十日 、 二時 ！！ 町 の 人 が 、 みんな 来ます ！！ | {八月三十日 AUGUST 30TH}, {二時 TWO O'CLOCK}!! (THE) {人 PEOPLE} {の OF} (THE) {町 TOWN}, {みんな EVERYONE}, {来ます WILL COME}!!
+あの 、 カイ 先生 。 わたし は 、 全然 … | {あの Um}, {カイ+先生 Teacher Kai}. {わたし I}, {全然 not at all}...
+全然 ？ … あ ！！ | {全然 NOT AT ALL}? ...{あ OH}!!
+ポスター が 、 全然 大きくない です ね ！！ わかりました ！！ | (THE) {ポスター POSTER} {大きくない+です IS NOT BIG} {全然 AT ALL}, {ね RIGHT}!! (I) {わかりました UNDERSTOOD}!!
+ペンダ さん ！！ 見ました ！ 会社 の みんな で 、 行きます ！ | {ペンダ+さん Penda-san}!! (I) {見ました saw} (it)! {みんな+で Everyone together} {の from} (the) {会社 company}, (we) {行きます will go}!
+… みんな で ？ | ...{みんな+で Everyone together}?
+はい ！ 社長 も ！ | {はい Yes}! (The) {社長 president}, {も too}!
+… 大きい です ね 。 | ...(It) {です is} {大きい big}, {ね isn't it}?
+… はい 。 家 から 、 見えます 。 | ...{はい Yes}. {から From} (my) {家 house}, (I) {見えます can see} (it).
+いつ 、 泳ぎます か 。 | {いつ When} {泳ぎます will} (you) {泳ぎます swim}{か ?}
+… 二週間 だけ です よ ！ | ...(It) {です is} {だけ only} {二週間 two weeks}, {よ you know}!
+八月三十日 は 、 おにぎり を 、 百個 作ります 。 | (For) {八月三十日 August 30th}, (I) {作ります will make} {百個 a hundred} {おにぎり rice balls}.
+… シズ さん 。 わたし は 、 泳げません 。 | ...{シズ+さん Shizu-san}. {わたし I} {泳げません can't swim}.
+はい 。 知って います 。 | {はい Yes}. (I) {知って+います know}.
+最初 の 日 から 。 | {から From} (the) {最初+の first} {日 day}.
+どうして 、 言いません でした か 。 | {どうして Why} {言いません+でした didn't} (you) {言いません+でした say} (so){か ?}
+それ は 、 ペンダ さん の 話 です から 。 | {から Because} {それ that} {です is} {ペンダ+さん Penda-san}{の 's} {話 story}.
+… 取ります 。 泳げません から 。 | ...(I) {取ります will take} (it) down. {から Because} (I) {泳げません can't swim}.
+… 「 この クラス は 、 夏 で 、 終わります 」 。 | ..."{この This} {クラス class} {終わります will end} {で with} (the) {夏 summer}."
+… 見ました か 。 | ...{見ました Did} (you) {見ました see} (it){か ?}
+二十年 、 ここ で 教えました 。 でも 、 今 は 、 生徒 が 三人 です 。 | {二十年 Twenty years}, (I) {教えました taught} {で at} {ここ this place}. {でも But} {今 now}, (the) {生徒 students} {です are} {三人 three people}.
+ポスター の あと 、 電話 が ありました 。 昨日 だけ で 、 十二人 です 。 | {の+あと After} (the) {ポスター poster}, {ありました there were} {電話 phone calls}. {で In} {昨日 yesterday} {だけ alone}, (it) {です is} {十二人 twelve people}.
+でも 、 ペンダ さん は 、 嫌 です か 。 | {でも But} {ペンダ+さん Penda-san}, {です is} (it) {嫌 unpleasant}{か ?}
+ポスター を 、 取ります か 。 | {取ります Shall} (I) {取ります take} (the) {ポスター poster} down{か ?}
+… 先生 。 声 が 、 小さい です よ 。 | ...{先生 Teacher}. (Your) {声 voice} {です is} {小さい small}, {よ you know}.
+… ありがとう ございます ！！！ | ...{ありがとう+ございます THANK YOU VERY MUCH}!!!
+ちょっと 、 待って ください ！ ポスター は 、 ここ が いい です ！ | {ください Please} {待って wait} {ちょっと a little}! (The) {ポスター poster} {です is} {いい good} {ここ here}!
+ノア さん 。 二十五メートル 、 泳ぎたい です 。 | {ノア+さん Noa-san}. (I) {です am} {泳ぎたい wanting to swim} {二十五メートル twenty-five meters}.
+教えて ください 。 | {ください Please} {教えて teach} (me).
+はい 。 テレビ の 人 に 、 聞いて ください 。 | {はい Yes}. {ください Please} {聞いて ask} {に to} (the) {人 person} {の on} {テレビ TV}.
+… テレビ の 人 は 、 言います 。 「 目 を 、 開けて ください 」 。 | ...(The) {人 person} {の on} {テレビ TV} {言います says}: "{ください Please} {開けて open} (your) {目 eyes}."
+… 開けました 。 | ...(I) {開けました opened} (them).
+いい 写真 です ！！ | (IT) {です IS} (A) {いい GOOD} {写真 PHOTO}!!
+… どこ で 使います か 。 | ...{どこ+で Where} {使います will} (you) {使います use} (it){か ?}
+ノア さん は 、 いません ！ | {ノア+さん Noa-san} {いません isn't here}!
