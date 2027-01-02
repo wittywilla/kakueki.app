@@ -25,7 +25,7 @@ position:relative;overflow:hidden;background:linear-gradient(var(--sky1),var(--s
 .dio-train{grid-area:2/1/3/3;justify-self:end;position:relative;border:0;background:none;padding:0;margin:0 -2px calc(var(--ground) - 6px) 0;cursor:pointer;border-radius:14px}
 .dio-train span{display:block}.dio-train .two{display:none}.dio-train .cattrain{height:min(62px,(100*var(--cqw,1cqw) - 120px)/4);max-width:none} /* the train is four times as long as it's tall, and stays clear of Mike's paw */
 @container (min-width:560px){.dio-train .one{display:none}.dio-train .two{display:block}}[data-wide] .dio-train .one{display:none}[data-wide] .dio-train .two{display:block}
-.dio-train.away .wheel{animation:roll .7s linear infinite}
+.dio-train.away .wheel{animation:roll .7s linear infinite}.dio-train.slow .wheel{animation-duration:1.6s}
 .dio-home>.cat:focus-visible,.dio-train:focus-visible{outline-offset:-3px}
 @media(min-width:680px){.dio-home{--land:140px;min-height:230px}}
 @media(max-width:359.98px){.dio-home{padding-inline:8px}.dio-home>.cat .mike{width:92px!important;height:auto}.dio-train .cattrain{height:min(62px,(100*var(--cqw,1cqw) - 96px)/4)}}
