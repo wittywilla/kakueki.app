@@ -12,7 +12,7 @@ That works, but…|通[つう]じます。でも…
 Not quite|もう 少[すこ]し！
 Not quite right.|少[すこ]し 違[ちが]います。
 Not that one.|それでは ありません。
-Have another go.|もう 一度[いちど] どうぞ。
+Try again.|もう 一度[いちど] どうぞ。
 Listen once more.|もう 一度[いちど] 聞[き]いて みましょう。
 That's it.|そうです。
 That's the order.|この 順番[じゅんばん]です。

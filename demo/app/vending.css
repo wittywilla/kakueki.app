@@ -45,3 +45,8 @@
 @media(max-width:519px){.scene.vm:has(.vmticket){display:block;height:auto}.scene.vm:has(.vmticket)>.vmsay{display:contents}.scene.vm:has(.vmticket)>.vmsay>*{margin-inline:12px!important}.scene.vm:has(.vmstand,.vmticket) .vmnow{position:sticky;top:0;z-index:5;min-height:0;box-shadow:0 2px 8px #0003}.vmnow:empty{display:none}}
 .vmlookin .vmsigns{text-align:left}.vmlookin .vmsigns .jp{justify-content:start}
 @media(min-width:360px) and (max-width:519px) and (orientation:portrait){.stage.scroller .scene.vm:has(.vmstand){display:block;height:auto}.stage.scroller .scene.vm:has(.vmstand)>.vmsay{display:contents}.stage.scroller .scene.vm:has(.vmstand)>.vmsay>*{margin-inline:12px!important}.stage.scroller .vmpic:has(.vmstand){height:460px}}
+/* On a tall or very large screen the width runs out first. The machine and its box shrink together, so the press areas stay on the drawn buttons and the box stands on the same ground. */
+@media(min-width:360px){.vmstand{container-type:size;width:100%;--mh:min(calc(100*var(--cqh,1cqh)),calc(100*var(--cqw,1cqw)*586/360))}.vmstand>.vmmachine{height:var(--mh)}}
+@media(min-width:520px){.vmstand{--mh:min(calc(100*var(--cqh,1cqh)),calc((100*var(--cqw,1cqw) - 8px)/.785))}.vmstand>.vmbox{height:calc(var(--mh)*.31)}.vmstand:not(:has(.vmbox)){--mh:min(calc(100*var(--cqh,1cqh)),calc(100*var(--cqw,1cqw)*586/360))}}
+@media(min-width:1900px) and (min-aspect-ratio:5/4){.scene.vm:has(.vmstand){max-width:min(3200px,calc(150*var(--vh,1vh)));grid-template-columns:minmax(0,1fr) minmax(0,720px);justify-content:center}}
+@media(min-width:1000px) and (max-aspect-ratio:1/1){.scene.vm:has(.vmstand){max-width:min(1500px,94vw)}}

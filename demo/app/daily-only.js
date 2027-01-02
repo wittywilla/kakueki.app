@@ -458,7 +458,7 @@ Add {} new word to my reviews | 新[あたら]しい言葉[ことば]を復習[�
 Add {} new words to my reviews | 新[あたら]しい言葉[ことば]{1}個[こ]を復習[ふくしゅう]に入[い]れる
 Stamps: {} of {} | スタンプ：{1} / {2}
 Not found yet | まだ見[み]つけていません
-Have another go. | もう一度[いちど]どうぞ。
+Try again. | もう一度[いちど]どうぞ。
 Try again. | もう一度[いちど]どうぞ。
 One more, at your level. | 最後[さいご]に、もう一問[いちもん]。
 One more, at your level: {} | 最後[さいご]に、もう一問[いちもん]。

@@ -464,3 +464,5 @@ add('xn2bowlbox', b(-42, -30, 84, 60, '#DDBB84', 1, 2.8) + b(-46, -38, 92, 12, '
 add('xn2boxletter', b(-58, -46, 116, 92, '#FBF6E6', 1, 2.6) + say(0, -24, 11, '静江へ', INK) + say(0, -6, 11.5, '本物では ない。', INK) + say(0, 12, 9.600, 'だが、買ったものの中で', INK) + say(0, 30, 9.600, '一番 気に入っている。', INK), [62, 50]);
 // From the side the flag points the other way, and its words still read left to right.
 N2_TURNED.xn2flag = L('M0 20V-62', 4, WOOD) + p('M0-60h-54q7 17 0 34H0z', '#F9D24A', 2.6) + say(-26, -38, 14, '横断中', INK);
+// A microphone on a stand, as tall as somebody's mouth.
+add('xn2micstand', o(0, -2, 17, 4.5, '#5F5A68', 2.2) + L('M0-3V-84', 3.6, '#5F5A68') + b(-4, -92, 8, 12, '#3A3544', 2, 2) + `<g transform="translate(0 -98)">${p('M-4 8h8l-2 10h-4z', '#3A3544', 1.8) + o(0, 0, 9, 11, '#C9C7CE', 2.4) + L('M-8-4h16M-9 1h18M-3-10v20M4-10v20', 1, '#6B6478')}</g>`, [20, 112]);

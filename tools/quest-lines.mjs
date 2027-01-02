@@ -1,12 +1,13 @@
 // Copied from the app by sync-app.mjs. Change it there.
 import { dailyPlayer } from './daily-player.js';
+import { LEVELS } from '../client/daily-levels.js';
 // Every line the trips can say, by playing each one many times with an imaginary visitor who answers at random. Used here and by the website's recorder.
 export async function questLines({ QUESTS, FARES, GOODS, ROLE, put, marked: mark, rounds = 6000 }) {
   // The same lines come up again and again. Each only needs working out once.
-  const done = new Set(), marked = (t, w) => { const k = `${w}|${t}`; if (!done.has(k)) { done.add(k); mark(t, w); } };
+  const done = new Map(), marked = (t, w) => { let said = done.get(w); if (!said) done.set(w, said = new Set()); if (!said.has(t)) { said.add(t); mark(t, w); } };
   const rnd = a => a[Math.random() * a.length | 0], bills = new Map(), by = w => ROLE[w];
   const bill = (w, n) => { if (!bills.has(w)) bills.set(w, new Set()); bills.get(w).add(n); };
-  const player = () => ({ lv: rnd(['NEW', 'N5', 'N4', 'N3', 'N2', 'N1']),
+  const player = () => ({
     ...dailyPlayer({ line: (t, w) => marked(t, by(w)) }),
     pick: rnd, shuffle: a => [...a].sort(() => Math.random() - .5), chance: p => Math.random() < p, vary: (k, l) => rnd(l), say: async (w, t) => marked(t, by(w)),
     choose: async (p, os) => { for (const o of os) if (/[ぁ-ヶ]/.test(o.jp)) marked(o.jp); return rnd(os).v; },
@@ -21,8 +22,10 @@ export async function questLines({ QUESTS, FARES, GOODS, ROLE, put, marked: mark
   // Quests made of parts play each part on its own. Forms, letters and steps are read, so only their words can be heard.
   const words = (...a) => { for (const t of a.flat()) for (const w of (typeof t === 'string' ? t : '').split(' ')) if (/[ぁ-ヶ一-龠]/.test(w)) marked(w); };
   const reader = { form: async o => { for (const [ja, , os] of o.rows) words(ja, os); return true; }, letter: async o => { words(o.from?.[0], o.title[0], o.lines.flatMap(l => (l.length > 2 ? [l[0], l[2]] : [l[0]])), o.asks.flatMap(a => a[1].map(x => x[0]))); return true; }, steps: async o => { words(o.steps.map(x => x[0])); return true; } };
-  for (const q of QUESTS.filter(q => q.parts)) for (const theme of Object.keys(q.parts)) for (let k = 0; k < 40; k++) await q.play(new Proxy({ ...player(), ...reader, theme }, { get: (o, n) => (n in o ? o[n] : async () => undefined) }));
-  for (const q of QUESTS.filter(q => q.play && !q.parts)) for (const theme of [undefined, ...THEMES]) for (let k = 0; k < (theme ? rounds / 20 : rounds); k++) await q.play(new Proxy({ ...player(), theme }, { get: (o, n) => (n in o ? o[n] : async () => undefined) }));
+  // Everybody who plays is the same visitor with a level and answers of their own, so only those are made each time.
+  const visitor = player(), play = (q, more) => q.play(new Proxy(Object.assign(Object.create(visitor), { lv: rnd(['NEW', 'N5', 'N4', 'N3', 'N2', 'N1']), level: rnd(LEVELS) }, more), { get: (o, n) => (n in o ? o[n] : async () => undefined) }));
+  for (const q of QUESTS.filter(q => q.parts)) for (const theme of Object.keys(q.parts)) for (let k = 0; k < 40; k++) await play(q, { ...reader, theme });
+  for (const q of QUESTS.filter(q => q.play && !q.parts)) for (const theme of [undefined, ...THEMES]) for (let k = 0; k < (theme ? rounds / 20 : rounds); k++) await play(q, { theme });
   // A ticket for one fare used to go further leaves any of these to pay at the other end.
   for (const a of FARES) for (const b of FARES) if (a > b) { bill('駅員', a - b); marked(`あと ${a - b}円[えん] です 。 精算[せいさん]=:fare adjustment を お願[ねが]いします 。`, by('駅員')); }
   // Baskets add up to anything in steps of 5, so the shops get every total up to the largest. The station only has its fares.

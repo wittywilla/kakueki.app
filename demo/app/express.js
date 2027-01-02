@@ -84,7 +84,7 @@ async function begin(scope, { aim = 0, calm = false } = {}) {
   if (!run.ghost && old && bestOf(scope)?.even) run.ghost = old; await doors(() => race(run, { aim, calm })); // the doors close on the old page and open on the race
 }
 const LINES_ON = { meaning: 'What does this mean?', hear: 'What did you hear?', choose: 'Choose the Japanese', read: 'Type the reading', write: 'Type it in Japanese', sound: 'How does this sound?', type: 'Type the sound in romaji', kmean: 'What does this kanji mean?', kpick: 'Choose the kanji', gap: 'Fill in the gap', order: 'Put the words in order' };
-const big = t => h('div.big' + ([...t].length > 7 ? '.long' : ''), { lang: 'ja' }, t), gapSrc = e => /\{([^}]+)\}/.exec(e.jp)[1];
+const big = t => h('div.big' + ([...t].length > 7 ? '.long' : [...t].length > 4 ? '.mid' : ''), { lang: 'ja', style: `--n:${[...t].length}` }, t), gapSrc = e => /\{([^}]+)\}/.exec(e.jp)[1];
 function view(q) {
   const i = S.items.get(q.i), e = i.examples?.[q.e], kb = x => h('span.jp.kbig', { lang: 'ja' }, x.char), label = { meaning: x => x.en, hear: x => x.en, choose: x => h('span', wordFace(x)), sound: x => x.romaji, sign: kb, kmean: x => x.en, kpick: kb }[q.f], v = { title: q.f === 'sign' ? `Which one is "${i.romaji}"?` : LINES_ON[q.f], item: i, grid: ['sound', 'sign', 'kpick'].includes(q.f) };
   if (q.f === 'gap') { const [a, b] = e.jp.split(/\{[^}]+\}/), src = [gapSrc(e), ...e.wrong]; return { ...v, prompt: h('div', h('p.sentence', jp(a), gapThen(b)), h('p.muted', e.en)), options: q.o.map(o => ({ id: o, node: jp(src.find(s => plainOf(s) === o)) })), full: e.jp.replace(/[{}]/g, ''), en: e.en }; }

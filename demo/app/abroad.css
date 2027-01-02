@@ -26,3 +26,5 @@
 .form-paper .fopts button:has(rt){padding-top:12px}.form-paper .flabel{margin-bottom:5px}
 /* Questions and answers in the scenes break between words where there is room. */
 .talkbox :is(.opt,.cue) .phrase>*{word-break:keep-all;overflow-wrap:break-word;overflow-wrap:anywhere}.talkbox .opt .jp{text-wrap:wrap}
+/* On the smallest phones an answer needs the whole width to keep its longest words in one piece. */
+@media(max-width:359px){.stage .talkbox .opts:not(.three,.grid,.pics){grid-template-columns:minmax(0,1fr)!important}.talkbox .opt{padding-inline:8px}.talkbox .opt .jp{font-size:.95em}}

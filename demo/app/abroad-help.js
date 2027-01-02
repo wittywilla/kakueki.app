@@ -57,7 +57,7 @@ export const HELP_QUESTS = [quest('v-emergency', '助', 'もしもの時[とき]
       const N = [['１１９番[ひゃくじゅうきゅうばん]', 'fire and ambulance'], ['１１０番[ひゃくとおばん]', 'police'], ['１１８番[ひゃくじゅうはちばん]', 'coast guard'], ['＃７１１９[しゃーぷなないちいちきゅう]', 'medical advice, in many areas'], ['＃９１１０[しゃーぷきゅういちいちぜろ]', 'police advice, not urgent']];
       const call = async (say, en, n, why) => { await s.say('隣の人', say, en); const o = s.shuffle(N.filter((_, i) => i !== n)).slice(0, 2); await s.choose('Which number?', [yes(`${N[n][0]} です 。`, N[n][1]), ...o.map(x => no(`${x[0]} です 。`, x[1], why))]); };
       await call('家[いえ] に 泥棒[どろぼう] が 入[はい]りました=入る 。', 'Someone has broken into my house.', 1, '１１０ is for crimes and accidents happening now.');
-      await call('夜[よる] 、 熱[ねつ] が 出[で]ました=出る 。 病院[びょういん] へ 行[い]く か 、 迷[まよ]って います 。', 'I\'ve got a fever, and it\'s late. I can\'t decide whether to go to hospital.', 3, '＃７１１９ is for when you\'re not sure. If someone\'s life may be in danger, don\'t wait: call １１９.');
+      await call('夜[よる] 、 熱[ねつ] が 出[で]ました=出る 。 病院[びょういん] へ 行[い]く か 、 迷[まよ]って います 。', 'I\'ve got a fever, and it\'s late. I can\'t decide whether to go to the hospital.', 3, '＃７１１９ is for when you\'re not sure. If someone\'s life may be in danger, don\'t wait: call １１９.');
       await call('海[うみ] で 船[ふね] が 沈[しず]みそう です 。', 'There\'s a boat about to sink at sea.', 2, '１１８ is the coast guard.');
       await call('最近[さいきん] 、 知[し]らない 人[ひと] に よく 後[あと] を つけられます=つける 。 今[いま] は 大丈夫[だいじょうぶ] です 。', 'Lately a stranger keeps following me. I\'m safe right now.', 4, '＃９１１０ is for worries that aren\'t urgent. If it\'s happening now, call １１０.');
     } },

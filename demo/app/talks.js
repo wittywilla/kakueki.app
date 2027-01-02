@@ -62,7 +62,7 @@ export function choose(g, body, options, { draw, right, again, miss = 'That\'s n
   const mark = (b, s) => b.append(h('span.mark', { 'aria-hidden': 'true' }, s));
   const pick = (o, i) => {
     hush(); if (o.ok) { bs.forEach(b => (b.disabled = true)); bs[i].classList.add('ok'); mark(bs[i], '✓'); g.keys = null; sfx(first ? 'good' : 'tap'); return right(first); }
-    first = false; bs[i].disabled = true; bs[i].classList.add('near'); mark(bs[i], '△'); sfx('tap'); verdict(g, 'near', [ja('おしい！'), ' Have another go'], o.why || miss, again ? [again()] : []); bs.find(b => !b.disabled)?.focus({ preventScroll: true });
+    first = false; bs[i].disabled = true; bs[i].classList.add('near'); mark(bs[i], '△'); sfx('tap'); verdict(g, 'near', [ja('おしい！'), ' Try again'], o.why || miss, again ? [again()] : []); bs.find(b => !b.disabled)?.focus({ preventScroll: true });
   };
   add(body, h('div.opts', bs)); g.keys = n => bs[n - 1]?.click(); g.foot.className = 'foot'; fill(g.foot, again && again()); fill(g.stage, body);
 }
@@ -167,7 +167,7 @@ export function playTalk(id) {
         if (exact) { end('ok'); return good(l, miss ? 'That\'s it' : first(ja('ばっちり！')), sameText(l.jp, raw) ? 'Word for word.' : 'That works. This is another way.', 'ok', !sameText(l.jp, raw)); }
         if (keys.length) { end('ok'); return good(l, first(ja('いいね！')), either(keys[0].tip), 'ok', true); }
         const kana = s => parseTokens(s).filter(k => !k.punct).map(k => k.kana).join(''), near = kind === 2 && closeTo(raw, all.flatMap(s => [plain(s), kana(s)]));
-        if (!miss++) { input.classList.add('near'); verdict(g, 'near', near ? [ja('おしい！'), ' Nearly'] : 'Not quite what I was after', near ? 'Check it once more.' : l.key ? ['Try to use ', J(l.key[0].jp), '.'] : 'Have another go, or see one way to say it.', [h('button.btn.quiet', { onclick: () => { end('near'); show(); } }, 'Show me'), h('button.btn.main', { onclick: check }, 'Check')]); return input.focus(); }
+        if (!miss++) { input.classList.add('near'); verdict(g, 'near', near ? [ja('おしい！'), ' Nearly'] : 'Not quite what I was after', near ? 'Check it once more.' : l.key ? ['Try to use ', J(l.key[0].jp), '.'] : 'Try again, or see one way to say it.', [h('button.btn.quiet', { onclick: () => { end('near'); show(); } }, 'Show me'), h('button.btn.main', { onclick: check }, 'Check')]); return input.focus(); }
         end('near'); good(l, 'Compare yours', 'There\'s more than one way to say this. Here\'s one.', 'near', true);
       };
       input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); e.stopPropagation(); check(); } });

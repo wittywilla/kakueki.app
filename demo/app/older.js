@@ -38,7 +38,7 @@
 
   // Things sized by the box they're in, for browsers without container queries.
   if (!can('container-type', 'inline-size')) {
-    const BOXES = '.ic,.dio-home,.band,.dio-arrive,.dio-welcome,.lane,.set,.tv', known = new WeakSet();
+    const BOXES = '.ic,.dio-home,.band,.dio-arrive,.dio-welcome,.lane,.set,.tv,.vmstand', known = new WeakSet();
     const size = el => {
       const s = getComputedStyle(el), px = k => parseFloat(s[k]) || 0, w = el.clientWidth - px('paddingLeft') - px('paddingRight');
       el.style.setProperty('--cqw', w / 100 + 'px'); el.style.setProperty('--cqh', (el.clientHeight - px('paddingTop') - px('paddingBottom')) / 100 + 'px');

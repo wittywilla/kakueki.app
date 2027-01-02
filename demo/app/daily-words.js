@@ -1,5 +1,5 @@
 // Names and word meanings for the "daily" side quests. The key is the word as it's printed.
-export const DAILY_NAMES = { 隣の人: 'Your neighbor', おじいさん: 'Grandfather', 係の人: 'City staff', お客さん: 'Customer', 司書: 'Librarian', 美容師: 'Hairdresser', 獣医: 'Vet' };
+export const DAILY_NAMES = { 隣の人: 'Your neighbor', おじいさん: 'Grandfather', 係の人: 'Staff member', お客さん: 'Customer', 司書: 'Librarian', 美容師: 'Hairdresser', 獣医: 'Vet' };
 export const DAILY_WORDS = {
   "お持ちします": "I'll bring it (humble, from 持つ)",
   "しりとり": "a word game: each word starts with the last sound of the one before",

@@ -10,7 +10,7 @@ const from = resolve(process.argv[2] || '../Kakueki'), out = join(dirname(fileUR
 // The demo is a sample. These are the parts it has; everything else says it's in the full app. Every line and sound they use is on the website: see tools/voice.mjs.
 const SERIES = ['hello-mike', 'my-first-local-train', 'the-little-zoo-next-door', 'can-you-swim', 'wheres-my-right'];
 const QUESTS = ['a-konbini', 'a-supa', 'a-densha', 'a-bus', 'a-tram', 'a-koban', 'a-shokudo', 'd-ramen', 'd-bakery', 'd-konbini', 'm-take', 'm-sign', 'g-hands', 'g-ok', 'v-buy', 'v-pay', 'k-remote', 'y-which', 'l-tap', 'l-shrine'];
-const LINES = new Set(['KANA', 'N5', 'EK', 'TK']), LEVELS = new Set(['N5']), SKIP = new Set(['sw.js', 'index.html', 'manifest.webmanifest', 'secret.js', 'account.js', 'report.js', 'server.js', 'icon.svg']);
+const LINES = new Set(['KANA', 'N5', 'EK', 'TK']), LEVELS = new Set(['N5']), SKIP = new Set(['sw.js', 'index.html', 'manifest.webmanifest', 'secret.js', 'account.js', 'report.js', 'server.js', 'icon.svg', 'inside.js', 'join.js', 'join.css', 'address.js']);
 rmSync(out, { recursive: true, force: true }); mkdirSync(join(out, 'strokes'), { recursive: true });
 for (const f of readdirSync(join(from, 'client'))) if (!SKIP.has(f) && !/^manga-n[1-4]\.js$/.test(f) && /\.(js|css|svg)$/.test(f)) cpSync(join(from, 'client', f), join(out, f));
 
@@ -24,6 +24,8 @@ edit('app.js',
   ["import { reportIssue } from './report.js';\n", "const reportIssue = () => open('https://github.com/wittywilla/Kakueki/issues', '_blank', 'noopener');\n"],
   ["import { serverPage } from './server.js';\n", "const serverPage = () => { location.hash = '#/'; };\n"],
   ["import { auth, accountButtons } from './account.js';\n", "const auth = () => {}, accountButtons = () => [];\n"],
+  ["import { insidePanel, ISSUES } from './inside.js';\n", "const insidePanel = () => null, ISSUES = '';\n"],
+  ["import { arrive, connectPage, connectPanel } from './join.js';\n", "const arrive = () => {}, connectPage = () => { location.hash = '#/'; }, connectPanel = () => null;\n"],
   ['const picker = h(\'nav.lines\', { \'aria-label\': \'Lines\' }, Object.keys(LINES).map(', 'const picker = h(\'nav.lines\', { \'aria-label\': \'Lines\' }, Object.keys(LINES).filter(l => S.content.stations.some(s => s.line === l)).map('],
   ["'It goes to the owner of this server. You\\'ll see everything that\\'s sent.'", "'Opens GitHub in a new tab.'"]);
 // Only the sample's anime, quests and sections. A quest with its own page keeps working; the big sections lead to a page about the full app.
@@ -46,7 +48,7 @@ edit('manga-data.js', ['export const MANGA = ', 'const ALL = '], ...[4, 3, 2, 1]
 
 // What the trips can say is worked out the same way for the website's recordings.
 writeFileSync(join(out, '../../tools/quest-lines.mjs'), '// Copied from the app by sync-app.mjs. Change it there.\n' + read('scripts/quest-lines.js'));
-const { loadContent, REFERENCE } = await import(pathToFileURL(join(from, 'server/content.js')).href), c = loadContent(join(out, 'none')), d = JSON.parse(c.json);
+const { loadContent, REFERENCE, LEVELS: ALL_LEVELS } = await import(pathToFileURL(join(from, 'server/content.js')).href), c = loadContent(join(out, 'none')), d = JSON.parse(c.json);
 d.stations = d.stations.filter(s => LINES.has(s.line)); const ids = new Set(d.stations.flatMap(s => s.items)); d.items = d.items.filter(i => ids.has(i.id)); d.journeys = d.journeys.filter(j => j.level <= 1);
 // Conversations, radio, the newspaper and news in brief, for the demo's level only, with just the words they need.
 for (const k of ['talks', 'radio', 'news', 'briefs']) d.spoken[k] = d.spoken[k].filter(x => LEVELS.has(x.level)); const heard = JSON.stringify([d.spoken.talks, d.spoken.radio, d.spoken.news]).replace(/\[[ぁ-ヶー]+\]/g, ''); d.spoken.words = Object.fromEntries(Object.entries(d.spoken.words).filter(([w]) => heard.includes(w)));
@@ -55,7 +57,10 @@ writeFileSync(join(out, 'content.json'), JSON.stringify(d)); writeFileSync(join(
 const { strokes, credit } = JSON.parse(read('third_party/kanjivg/strokes.json')), sets = { hiragana: i => i.script === 'hiragana', katakana: i => i.script === 'katakana', N5: i => i.kind === 'kanji' && LEVELS.has(i.level) };
 for (const [n, f] of Object.entries(sets)) writeFileSync(join(out, 'strokes', n + '.json'), JSON.stringify({ credit, strokes: Object.fromEntries(d.items.filter(i => i.char && f(i) && strokes[i.char]).map(i => [i.char, strokes[i.char]])) }));
 for (const f of ['fsrs.js', 'exam.js']) writeFileSync(join(out, 'srv-' + f), read('server/' + f));
-writeFileSync(join(out, 'srv-progress.js'), read('server/progress.js').replace("'./fsrs.js'", "'./srv-fsrs.js'").replace("import { LEVELS, REFERENCE } from './content.js';", `const LEVELS = ['N5', 'N4', 'N3', 'N2', 'N1'], REFERENCE = ${JSON.stringify(REFERENCE)};`));
+// The app's own files, which find each other under these names here. Each must match, or this stops.
+const own = (f, ...pairs) => { let s = read('server/' + f); for (const [a, b] of [...pairs, ["from './content.js'", "from './srv-content.js'"]]) { if (s.split(a).length !== 2) throw new Error(`server/${f} has changed. Look at: ${a}`); s = s.replace(a, () => b); } writeFileSync(join(out, 'srv-' + f), s); };
+writeFileSync(join(out, 'srv-content.js'), `// Made by sync-app.mjs from server/content.js in the app.\nexport const LEVELS = ${JSON.stringify(ALL_LEVELS)}, REFERENCE = ${JSON.stringify(REFERENCE)};\n`);
+own('progress.js', ["'./fsrs.js'", "'./srv-fsrs.js'"]); own('carried.js', ["'../client/shop.js'", "'./shop.js'"], ["'../client/express-rules.js'", "'./express-rules.js'"], ["'../client/watched-rules.js'", "'./watched-rules.js'"]); own('progress-file.js', ["'./carried.js'", "'./srv-carried.js'"]);
 const git = (...a) => execFileSync('git', ['-C', from, ...a], { encoding: 'utf8' }).trim();
 writeFileSync(join(out, 'FROM.json'), JSON.stringify({ version: JSON.parse(read('package.json')).version, commit: git('rev-parse', 'HEAD'), counts: { words: c.items.filter(i => i.kind === 'vocab').length, kanji: c.items.filter(i => i.kind === 'kanji').length, grammar: c.items.filter(i => i.kind === 'grammar').length, stops: c.stations.length, manga: (await import(pathToFileURL(join(from, 'client/manga-data.js')).href)).MANGA.length, stories: c.journeys.length }, lines: Object.fromEntries([...new Set(c.stations.map(s => s.line))].map(l => [l, c.stations.filter(s => s.line === l).length])) }, null, 2) + '\n');
 console.log(`Copied ${d.items.length} items, ${d.stations.length} stops and ${d.journeys.length} stories.`);

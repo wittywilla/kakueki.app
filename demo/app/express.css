@@ -26,3 +26,5 @@
 @media(max-height:620px){.xrace .band-train{width:94px;height:24px;transform:translateX(calc(var(--p)*(100*var(--cqw,1cqw) - 110px)))}.xnote{top:1px;font-size:.78rem;line-height:16px}.xrace .foot.near .verdict{display:flex;flex-wrap:wrap;gap:0 8px;min-height:0;margin-bottom:6px}.xrace .foot.near .verdict p{margin:0}.xrace .foot.near{padding-top:6px}.xrace .stage[data-fit="4"]:has(~.foot.near) .qtitle{display:none}.xclock{height:46px;border-radius:13px}.xclock b{font-size:1.15rem}.xready div{font-size:4rem}.xtier{min-height:54px}}
 @media(max-height:480px) and (min-width:560px){.xcard{display:grid;grid-template-columns:auto 1fr;max-width:620px;gap:0 20px;text-align:left}.xcard .mike{grid-row:1/4;align-self:center}}
 @media(max-height:480px) and (min-width:700px){.xpage .xtiers{grid-template-columns:1fr 1fr}.xrace .foot .peek{display:none}}
+/* A word of five to seven letters stays on one line on a narrow phone. */
+@media(max-width:399.98px){.stage:not([data-fit="2"],[data-fit="3"],[data-fit="4"]) .big.mid{font-size:min(3rem,calc((100vw - 40px)/var(--n)));white-space:nowrap}}

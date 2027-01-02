@@ -58,7 +58,7 @@ export function readManga(id) {
   function question(n) {
     const [q, options, right] = asks[n]; let again = false, over = false; const last = n === asks.length - 1; fill(after);
     const bs = shuffle(options.map((t, i) => [t, i])).map(([t, i]) => { const x = h('button.opt', { onclick: () => {
-      if (over) return; if (i !== right && !again && bs.length > 2) { again = true; x.disabled = true; x.classList.add('near'); x.append(h('span.mark', { 'aria-hidden': 'true' }, '△')); fill(after, h('p.nearnote', { role: 'status' }, h('strong', h('span', { lang: 'ja' }, 'おしい！'), ' Not quite right.'), ' Have another go.')); return; }
+      if (over) return; if (i !== right && !again && bs.length > 2) { again = true; x.disabled = true; x.classList.add('near'); x.append(h('span.mark', { 'aria-hidden': 'true' }, '△')); fill(after, h('p.nearnote', { role: 'status' }, h('strong', h('span', { lang: 'ja' }, 'おしい！'), ' Not quite right.'), ' Try again.')); return; }
       over = true; const ok = i === right; if (ok) sfx('good'); else wrong++; bs.forEach(y => { y.el.disabled = true; if (y.i === right) y.el.classList.add('ok'); }); if (!ok) x.classList.add('no');
       if (last) return done(!wrong); const next = h('button.btn.main.wide', { onclick: () => { question(n + 1); quiz.scrollIntoView({ block: 'start' }); quiz.querySelector('h2').focus({ preventScroll: true }); } }, 'Next question');
       fill(after, h('p.nearnote', { role: 'status' }, h('strong', { lang: 'ja', class: ok ? 'good' : 'bad' }, ok ? 'ばっちり！' : 'どんまい！'), ok ? ' That\'s right.' : ' The answer is the one marked in green.'), next); next.focus({ preventScroll: true });

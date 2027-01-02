@@ -838,7 +838,7 @@ Your child has wandered off|子[こ]どもが いなく なった
 Found a small explorer|小[ちい]さい 探検家[たんけんか]を 見[み]つけた
 You looked at a hat for four seconds.|帽子[ぼうし]を 見[み]て いたのは、四秒[よんびょう]だけです。
 Of course they were. They'd made friends with a robot.|やっぱり。ロボットと 友達[ともだち]に なって いました。
-Tell the nearest member of staff.|近[ちか]くの お店[みせ]の 人[ひと]に 言[い]いましょう。
+Tell the nearest staff member.|近[ちか]くの お店[みせ]の 人[ひと]に 言[い]いましょう。
 迷子 is a lost child. They'll know what to do at once.|「迷子[まいご]」は、親[おや]と はぐれた 子[こ]どもの ことです。お店[みせ]の 人[ひと]は すぐに 動[うご]いて くれます。
 A yellow shirt and blue pants.|シャツは バナナの 色[いろ]、ズボンは 晴[は]れた 空[そら]の 色[いろ]です。
 A good start. Add what's yellow, and the pants.|いい 始[はじ]め方[かた]です。何[なに]が 黄色[きいろ]か、ズボンは 何色[なにいろ]かも 言[い]いましょう。
