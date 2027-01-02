@@ -34,6 +34,19 @@ Then open <http://localhost:4174>. [UPDATING.md](UPDATING.md) explains how chang
 
 The site works with a keyboard, follows your device's reduced motion setting, and has its own pause button. Sound is off until you turn it on. If something gets in your way, please [open an issue](https://github.com/wittywilla/kakueki.app/issues).
 
-## Licence
+## Licenses
 
-Code is under [MPL 2.0](LICENSE). Words and pictures are under [CC BY-SA 4.0](LICENSE-CONTENT). The [credits](https://kakueki.app/credits/) list work by others.
+| What | License |
+|---|---|
+| Code | [MPL 2.0](LICENSE) |
+| Words and pictures | [CC BY-SA 4.0](LICENSE-CONTENT) |
+| **Voice recordings**, in `demo/voice/` | **Neither of those.** They're made with [VOICEVOX](https://voicevox.hiroshiba.jp/), and stay under the terms of each voice: [LICENSE-VOICES.md](LICENSE-VOICES.md) |
+| Everything else by other people | [The credits page](https://kakueki.app/credits/) |
+
+### The voices
+
+Every voice in the demo is made with [VOICEVOX](https://voicevox.hiroshiba.jp/), a free Japanese speech program. Thank you to the makers of all of them:
+
+VOICEVOX:四国めたん, VOICEVOX:玄野武宏, VOICEVOX:春日部つむぎ, VOICEVOX:雀松朱司, VOICEVOX:麒ヶ島宗麟, VOICEVOX:東北イタコ, VOICEVOX:九州そら, VOICEVOX:離途, VOICEVOX:剣崎雌雄, VOICEVOX:黒沢冴白, VOICEVOX:白上虎太郎, VOICEVOX:ちび式じい, VOICEVOX:満別花丸, VOICEVOX:中部つるぎ, VOICEVOX:櫻歌ミコ, VOICEVOX:中国うさぎ, VOICEVOX:東北きりたん, VOICEVOX:冥鳴ひまり, VOICEVOX:波音リツ, VOICEVOX:WhiteCUL, VOICEVOX:小夜/SAYO, VOICEVOX:ブイブイ・コバコ, VOICEVOX:東北ずん子, VOICEVOX:雨晴はう
+
+Reusing a recording? Give its credit, follow that voice's terms, and pass them on. [LICENSE-VOICES.md](LICENSE-VOICES.md) links to the terms of every voice.
