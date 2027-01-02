@@ -14,7 +14,7 @@ await cdp('Page.enable'); await cdp('Runtime.enable'); await cdp('Log.enable');
 const [W, H] = (process.argv[3] || '411x642').split('x').map(Number), text = process.argv[4];
 await cdp('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: 1, mobile: W < 700 });
 await cdp('Page.addScriptToEvaluateOnNewDocument', { source: `window.confirm=()=>true;const cw=console.warn;console.warn=(...a)=>{(window.unsaid??=[]).push(a.join(' '));cw(...a)};speechSynthesis.speak=()=>{};HTMLMediaElement.prototype.play=function(){setTimeout(()=>this.onended?.({}),20);return Promise.resolve()};${text ? `document.addEventListener('DOMContentLoaded',()=>document.documentElement.style.fontSize='${text}')` : ''}` });
-await go('/demo/'); await js(`localStorage.clear();localStorage.setItem('kk-untimed','1')`); await go('/demo/'); await w(2500);
+await go('/demo/'); await js(`localStorage.clear();localStorage.setItem('kk-untimed','1')`); await go('/demo/'); await w(2500); await js(`[...document.querySelectorAll('.choose button')].find(b=>/brand new/.test(b.textContent))?.click()`); await w(1500);
 const PART = process.env.PART || ''; // lessons, games, tests or stories: run one part, so they can go side by side
 const walk = async (name, open, n = 30) => {
   const r = await js(`const w=ms=>new Promise(r=>setTimeout(r,ms)),c=await import('/demo/app/core.js'),S=c.S,out={seen:0,boxes:0,whole:0,cut:0,small:0,levels:{},ex:[]};location.hash='#/';await w(80);${open};await w(350);

@@ -25,7 +25,8 @@ export function courseSettings() {
 // ---- finding a stop ----
 // What someone can say they've finished, and the stop that comes after it.
 const LEVELS = [['', 'Not sure'], ['F', 'A few kana'], ['H', 'Hiragana'], ['K', 'All the kana'], ['N5', 'N5'], ['N4', 'N4'], ['N3', 'N3'], ['N2', 'N2 or above']], NEXT = { K: 'N5', N5: 'N4', N4: 'N3', N3: 'N2', N2: 'N1' };
-const after = (stops, id) => id === 'H' ? stops.findIndex(s => s.name.startsWith('Katakana')) : NEXT[id] ? stops.findIndex(s => s.line === NEXT[id]) : 0, called = id => id === 'H' ? 'hiragana' : id === 'K' ? 'all the kana' : id;
+// A course without the next level, like the demo's, starts at its last stop.
+const after = (stops, id) => id === 'H' ? stops.findIndex(s => s.name.startsWith('Katakana')) : NEXT[id] ? (i => i < 0 ? stops.length - 1 : i)(stops.findIndex(s => s.line === NEXT[id])) : 0, called = id => id === 'H' ? 'hiragana' : id === 'K' ? 'all the kana' : id;
 // Answers are kept on this device until the result is used, so a reload or a lost connection doesn't throw them away.
 const KEPT = () => 'kk-place-' + (S.user?.name || '').toLowerCase(), HOURS = 3600000;
 const kept = () => { try { const k = JSON.parse(localStorage.getItem(KEPT())); if (k?.asked?.length && Date.now() - k.ts < 48 * HOURS && k.asked.every(a => S.items.has(a.id))) return k; } catch {} return null; };
