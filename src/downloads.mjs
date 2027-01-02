@@ -24,7 +24,7 @@ export function downloads(assets = []) {
     return { name, id, needs, editions, kind: editions[0]?.kind };
   }).filter(s => s.editions.length);
 }
-export const extras = (assets = []) => ({ server: file(assets, /^kakueki-\d[\w.-]*\.zip$/), sums: file(assets, /^SHA256SUMS\.txt$/), voice: file(assets, /^kakueki-voice-\w+\.bin$/) });
+export const extras = (assets = []) => ({ server: file(assets, /^(Kakueki-Server|kakueki)-\d[\w.-]*\.zip$/), sums: file(assets, /^SHA256SUMS\.txt$/), voice: file(assets, /^kakueki-voice-\w+\.bin$/) });
 
 const button = (f, word, who, cls = '') => f ? `<a class="btn${cls}" href="${f.url}"><span>${word}<span class="vh"> for ${who}</span></span><small>${f.type}, ${f.size}</small></a>` : '';
 const row = (s, g) => `<li class="dl-row${g.files.length > 2 ? ' many' : ''}"${g.arch ? ` data-arch="${g.arch}"` : ''}${g.lite ? ' data-lite' : ''}><div class="dl-who"><b>${g.name}</b>${g.hint && `<span>${g.hint}</span>`}</div><div class="dl-acts">${g.files.map((f, i) => button(f, g.lite ? f.word.replace('Get the', 'Get the Lite') : f.word, `${g.lite ? 'Kakueki Lite, ' : ''}${s.name}, ${g.name}`, i ? ' pale' : '')).join('')}</div></li>`;
